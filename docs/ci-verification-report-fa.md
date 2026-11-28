@@ -1,7 +1,7 @@
 # گزارش راستی‌آزمایی خودکار CI — جوانه‌زبان (PetalSpeak Kids)
 
 - **تست‌های خودکار JUnit / Room / Compose / Navigation / 9-Size Matrix**: `35` تست اجرا شد (`0` شکست، `0` خطا، `0` ردشده)
-- **پوشش کد (JaCoCo Line Coverage)**: `7.8% (445/5695 lines)`
+- **پوشش کد (JaCoCo Line Coverage)**: `7.8% (445/5738 lines)`
 - **تحلیل استاتیک Android Lint**: `0` خطا (Error/Fatal)، `35` هشدار (Warning)
 - **اسکرین‌شات‌های واقعی ثبت‌شده با Roborazzi Native Graphics**: `23` تصویر در `docs/screenshots/`
 - **فایل‌های صوتی آفلاین بسته‌بندی‌شده در APK**: `181` فایل تلفظ انگلیسی آمریکایی (`.ogg`) + `4` افکت صوتی (`.wav`)
@@ -9,16 +9,16 @@
 ## بسته‌های خروجی APK تولیدشده در CI
 | فایل APK | حجم | پیشوند SHA-256 |
 | --- | --- | --- |
-| `app-arm64-v8a-debug.apk` | 21.08 MB | `07cddd90e2c42060...` |
-| `app-armeabi-v7a-debug.apk` | 21.07 MB | `63a77522236eefe8...` |
-| `app-universal-debug.apk` | 21.10 MB | `dea16c5a14837900...` |
-| `app-x86-debug.apk` | 21.08 MB | `63517fe229aa82e2...` |
-| `app-x86_64-debug.apk` | 21.08 MB | `bf3128d3d328ce52...` |
-| `app-arm64-v8a-release-unsigned.apk` | 4.19 MB | `a4aef1dd7ed3da5d...` |
-| `app-armeabi-v7a-release-unsigned.apk` | 4.19 MB | `f57b460332675850...` |
-| `app-universal-release-unsigned.apk` | 4.21 MB | `8161fe5420ddeb71...` |
-| `app-x86-release-unsigned.apk` | 4.19 MB | `b6667b59e353db48...` |
-| `app-x86_64-release-unsigned.apk` | 4.19 MB | `06116927fbd1f369...` |
+| `app-arm64-v8a-debug.apk` | 21.08 MB | `9a13675553cbb25b...` |
+| `app-armeabi-v7a-debug.apk` | 21.07 MB | `c582c74f542e3d41...` |
+| `app-universal-debug.apk` | 21.10 MB | `634ec5d26ff59d60...` |
+| `app-x86-debug.apk` | 21.08 MB | `483bc8d616bdea6e...` |
+| `app-x86_64-debug.apk` | 21.08 MB | `7ec721fb3afb16a1...` |
+| `app-arm64-v8a-release-unsigned.apk` | 4.18 MB | `4acce38868df8904...` |
+| `app-armeabi-v7a-release-unsigned.apk` | 4.18 MB | `d5d9aa606700845a...` |
+| `app-universal-release-unsigned.apk` | 4.20 MB | `d7a2b118352fad31...` |
+| `app-x86-release-unsigned.apk` | 4.18 MB | `75eae3f06ca91a4c...` |
+| `app-x86_64-release-unsigned.apk` | 4.18 MB | `21d0f4f32cf7bcb1...` |
 
 ## فهرست اسکرین‌شات‌های واقعی ثبت‌شده
 - `01_splash_fa.png`
