@@ -24,3 +24,7 @@ keystore.properties
 # Roborazzi local temporary diffs
 app/build/outputs/roborazzi/
 app/src/test/snapshots/
+
+# Python bytecode
+__pycache__/
+*.pyc

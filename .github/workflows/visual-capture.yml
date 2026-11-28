@@ -1,9 +1,6 @@
 name: Visual Capture & Verification Snapshot (Manual Only)
 
 on:
-  push:
-    branches:
-      - "arena/**"
   workflow_dispatch:
     inputs:
       commit_screenshots:
