@@ -8,6 +8,10 @@ plugins {
     jacoco
 }
 
+base {
+    archivesName.set("joyword-kids-v2.0.0")
+}
+
 android {
     namespace = "app.petalspeak.kids"
     compileSdk = 35
@@ -23,10 +27,6 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-    }
-
-    base {
-        archivesName.set("joyword-kids-v2.0.0")
     }
 
     signingConfigs {
