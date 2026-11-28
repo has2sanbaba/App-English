@@ -51,7 +51,10 @@ jobs:
       - name: Run Tests, JaCoCo Coverage, Roborazzi Screenshots, Lint & APK Builds
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest jacocoTestReport recordRoborazziDebug lintDebug assembleDebug assembleRelease --stacktrace
+          ./gradlew testDebugUnitTest jacocoTestReport --stacktrace
+          ./gradlew recordRoborazziDebug --stacktrace
+          ./gradlew lintDebug --stacktrace
+          ./gradlew assembleDebug assembleRelease --stacktrace
 
       - name: Export Screenshots & Generate Factual CI Verification Report
         run: |
