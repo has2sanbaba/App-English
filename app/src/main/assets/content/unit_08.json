@@ -35,6 +35,7 @@
       "meaningFa": "توپ",
       "pronunciationHintFa": "بال",
       "audioAsset": "audio/unit_08_v_ball.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_ball.ogg",
       "imageKey": "ball",
       "exampleEn": "The ball is in the toy box.",
       "exampleFa": "توپ داخل جعبه اسباب‌بازی است.",
@@ -48,6 +49,7 @@
       "meaningFa": "دوچرخه",
       "pronunciationHintFa": "بایک",
       "audioAsset": "audio/unit_08_v_bike.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_bike.ogg",
       "imageKey": "bike",
       "exampleEn": "My new bike is blue.",
       "exampleFa": "دوچرخه نوِ من آبی است.",
@@ -61,6 +63,7 @@
       "meaningFa": "آجرهای خانه‌سازی",
       "pronunciationHintFa": "بلاکس",
       "audioAsset": "audio/unit_08_v_blocks.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_blocks.ogg",
       "imageKey": "blocks",
       "exampleEn": "The blocks are under the desk.",
       "exampleFa": "آجرهای خانه‌سازی زیر میز هستند.",
@@ -74,6 +77,7 @@
       "meaningFa": "ماشین‌های اسباب‌بازی",
       "pronunciationHintFa": "کارز",
       "audioAsset": "audio/unit_08_v_cars.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_cars.ogg",
       "imageKey": "cars",
       "exampleEn": "Two red cars are on the shelf.",
       "exampleFa": "دو ماشین قرمز روی قفسه هستند.",
@@ -87,6 +91,7 @@
       "meaningFa": "عروسک",
       "pronunciationHintFa": "دال",
       "audioAsset": "audio/unit_08_v_doll.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_doll.ogg",
       "imageKey": "doll",
       "exampleEn": "The doll is on the couch.",
       "exampleFa": "عروسک روی مبل است.",
@@ -100,6 +105,7 @@
       "meaningFa": "بازی فکری",
       "pronunciationHintFa": "گِیم",
       "audioAsset": "audio/unit_08_v_game.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_game.ogg",
       "imageKey": "game",
       "exampleEn": "Let us play a board game!",
       "exampleFa": "بیا بازی رومیزی انجام بدهیم!",
@@ -113,6 +119,7 @@
       "meaningFa": "هواپیما",
       "pronunciationHintFa": "پلِین",
       "audioAsset": "audio/unit_08_v_plane.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_plane.ogg",
       "imageKey": "plane",
       "exampleEn": "The plane is on the table.",
       "exampleFa": "هواپیما روی میز است.",
@@ -126,6 +133,7 @@
       "meaningFa": "عروسک نمایشی",
       "pronunciationHintFa": "پاپِت",
       "audioAsset": "audio/unit_08_v_puppet.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_puppet.ogg",
       "imageKey": "puppet",
       "exampleEn": "My puppet can talk!",
       "exampleFa": "عروسک نمایشی من می‌تواند حرف بزند!",
@@ -139,6 +147,7 @@
       "meaningFa": "اسکیت",
       "pronunciationHintFa": "اسکِیتس",
       "audioAsset": "audio/unit_08_v_skates.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_skates.ogg",
       "imageKey": "skates",
       "exampleEn": "My skates are under the table.",
       "exampleFa": "اسکیت‌های من زیر میز هستند.",
@@ -152,6 +161,7 @@
       "meaningFa": "قطار",
       "pronunciationHintFa": "ترِین",
       "audioAsset": "audio/unit_08_v_train.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_train.ogg",
       "imageKey": "train",
       "exampleEn": "The toy train is fast.",
       "exampleFa": "قطار اسباب‌بازی سریع است.",
@@ -165,6 +175,7 @@
       "meaningFa": "اکشن فیگور",
       "pronunciationHintFa": "اَکشِن فیگِر",
       "audioAsset": "audio/unit_08_v_action_figure.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_action_figure.ogg",
       "imageKey": "action_figure",
       "exampleEn": "The action figure is on the shelf.",
       "exampleFa": "اکشن فیگور روی قفسه است.",
@@ -178,6 +189,7 @@
       "meaningFa": "عروسک‌های پولیشی",
       "pronunciationHintFa": "استافت اَنیمالز",
       "audioAsset": "audio/unit_08_v_stuffed_animals.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_stuffed_animals.ogg",
       "imageKey": "stuffed_animals",
       "exampleEn": "My stuffed animals are soft.",
       "exampleFa": "عروسک‌های پولیشی من نرم هستند.",
@@ -191,6 +203,7 @@
       "meaningFa": "مبل",
       "pronunciationHintFa": "کائوچ",
       "audioAsset": "audio/unit_08_v_couch.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_couch.ogg",
       "imageKey": "couch",
       "exampleEn": "Sit on the soft couch.",
       "exampleFa": "روی مبل نرم بنشین.",
@@ -204,6 +217,7 @@
       "meaningFa": "قفسه / طاقچه",
       "pronunciationHintFa": "شِلف",
       "audioAsset": "audio/unit_08_v_shelf.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_shelf.ogg",
       "imageKey": "shelf",
       "exampleEn": "Put the books on the shelf.",
       "exampleFa": "کتاب‌ها را روی قفسه بگذار.",
@@ -217,6 +231,7 @@
       "meaningFa": "میز",
       "pronunciationHintFa": "تِیبِل",
       "audioAsset": "audio/unit_08_v_table.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_table.ogg",
       "imageKey": "table",
       "exampleEn": "The puzzle is on the table.",
       "exampleFa": "پازل روی میز است.",
@@ -230,6 +245,7 @@
       "meaningFa": "جعبه اسباب‌بازی",
       "pronunciationHintFa": "توی باکس",
       "audioAsset": "audio/unit_08_v_toy_box.ogg",
+      "exampleAudioAsset": "audio/unit_08_ex_toy_box.ogg",
       "imageKey": "toy_box",
       "exampleEn": "Put the ball in the toy box.",
       "exampleFa": "توپ را در جعبه اسباب‌بازی بگذار.",
@@ -249,11 +265,13 @@
       "examples": [
         {
           "en": "Where's the ball? It's in the toy box.",
-          "fa": "توپ کجاست؟ داخل جعبه اسباب‌بازی است."
+          "fa": "توپ کجاست؟ داخل جعبه اسباب‌بازی است.",
+          "audioAsset": "audio/unit_08_gr_1_e1.ogg"
         },
         {
           "en": "It's on the shelf.",
-          "fa": "روی قفسه است."
+          "fa": "روی قفسه است.",
+          "audioAsset": "audio/unit_08_gr_1_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -269,11 +287,13 @@
       "examples": [
         {
           "en": "Where are the blocks? They're under the desk.",
-          "fa": "آجرهای خانه‌سازی کجا هستند؟ زیر میز هستند."
+          "fa": "آجرهای خانه‌سازی کجا هستند؟ زیر میز هستند.",
+          "audioAsset": "audio/unit_08_gr_2_e1.ogg"
         },
         {
           "en": "Where are the cars? They're on the table.",
-          "fa": "ماشین‌ها کجا هستند؟ روی میز هستند."
+          "fa": "ماشین‌ها کجا هستند؟ روی میز هستند.",
+          "audioAsset": "audio/unit_08_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -344,7 +364,8 @@
         "word": "quick",
         "fa": "سریع"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_08_ph.ogg"
   },
   "clil": {
     "area": "Math",
@@ -380,23 +401,27 @@
     "titleFa": "اسباب‌بازی‌هایت را شریک شو",
     "descriptionFa": "وقتی اسباب‌بازی‌هایمان را با دوستانمان شریک می‌شویم بازی خیلی خوش‌تر می‌گذرد.",
     "practicePhraseEn": "Here's my toy. Let's share!",
-    "practicePhraseFa": "بفرما اسباب‌بازی من. بیا با هم بازی کنیم!"
+    "practicePhraseFa": "بفرما اسباب‌بازی من. بیا با هم بازی کنیم!",
+    "audioAsset": "audio/unit_08_val.ogg"
   },
   "story": {
     "titleEn": "Where Is the Red Train?",
     "titleFa": "قطار قرمز کجاست؟",
     "panels": [
       {
-        "en": "Pip looks on the shelf. No red train!",
-        "fa": "پیپ روی قفسه را می‌گردد. قطار قرمز نیست!"
+        "en": "Pipo looks on the shelf. No red train!",
+        "fa": "پیپو روی قفسه را می‌گردد. قطار قرمز نیست!",
+        "audioAsset": "audio/unit_08_st_1.ogg"
       },
       {
-        "en": "Pip checks under the couch. Found it!",
-        "fa": "پیپ زیر مبل را نگاه می‌کند. پیدایش کرد!"
+        "en": "Pipo checks under the couch. Found it!",
+        "fa": "پیپو زیر مبل را نگاه می‌کند. پیدایش کرد!",
+        "audioAsset": "audio/unit_08_st_2.ogg"
       },
       {
-        "en": "Pip shares the train with his friend.",
-        "fa": "پیپ قطار را با دوستش شریک می‌شود."
+        "en": "Pipo shares the train with his friend.",
+        "fa": "پیپو قطار را با دوستش شریک می‌شود.",
+        "audioAsset": "audio/unit_08_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -593,6 +618,9 @@
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: بال",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_08_v_ball.ogg",
+      "audioTextEn": "ball",
+      "answerAudioAsset": "audio/unit_08_ex_ball.ogg",
+      "answerAudioTextEn": "The ball is in the toy box.",
       "imageKey": "ball",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -605,16 +633,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "bike",
         "ball",
-        "blocks",
-        "cars"
+        "cars",
+        "bike",
+        "blocks"
       ],
       "correctAnswer": "bike",
       "explanationFa": "آفرین! این تصویر «bike» (دوچرخه) است.",
       "hintFa": "این کلمه به معنی «دوچرخه» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_08_v_bike.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_v_bike.ogg",
+      "answerAudioTextEn": "bike",
       "imageKey": "bike",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -634,9 +665,12 @@
       ],
       "correctAnswer": "ball=توپ|bike=دوچرخه|blocks=آجرهای خانه‌سازی|cars=ماشین‌های اسباب‌بازی",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -671,16 +705,19 @@
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
         "blocks",
+        "cars",
         "ball",
-        "bike",
-        "cars"
+        "bike"
       ],
       "correctAnswer": "blocks",
       "explanationFa": "در فایل صوتی کلمه «blocks» به معنی «آجرهای خانه‌سازی» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «آجرهای خانه‌سازی».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_08_v_blocks.ogg",
-      "imageKey": "blocks",
+      "audioTextEn": "blocks",
+      "answerAudioAsset": "audio/unit_08_ex_blocks.ogg",
+      "answerAudioTextEn": "The blocks are under the desk.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_08_v_blocks"
@@ -689,17 +726,20 @@
       "id": "unit_08_ex_05",
       "unitId": "unit_08",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"cars\" means \"ماشین‌های اسباب‌بازی\".",
-      "promptFa": "درست یا غلط: آیا «cars» به معنی «ماشین‌های اسباب‌بازی» است؟",
+      "promptEn": "True or False: \"cars\" means \"عروسک\".",
+      "promptFa": "درست یا غلط: آیا «cars» به معنی «عروسک» است؟",
       "options": [
         "True",
         "False"
       ],
-      "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! cars یعنی ماشین‌های اسباب‌بازی.",
-      "hintFa": "به تصویر ماشین‌های اسباب‌بازی نگاه کن.",
+      "correctAnswer": "False",
+      "explanationFa": "«cars» به معنی «ماشین‌های اسباب‌بازی» است.",
+      "hintFa": "به تصویر و تلفظ «cars» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_08_v_cars.ogg",
+      "audioTextEn": "cars",
+      "answerAudioAsset": "audio/unit_08_ex_cars.ogg",
+      "answerAudioTextEn": "Two red cars are on the shelf.",
       "imageKey": "cars",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -709,19 +749,22 @@
       "id": "unit_08_ex_06",
       "unitId": "unit_08",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: توپ",
+      "promptEn": "Put the letters in order to spell: \"توپ\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «توپ» ساخته شود.",
       "options": [
-        "a",
-        "b",
         "l",
+        "b",
+        "a",
         "l"
       ],
       "correctAnswer": "ball",
       "explanationFa": "املای درست: ball (توپ).",
       "hintFa": "حرف اول این کلمه «B» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_08_v_ball.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_v_ball.ogg",
+      "answerAudioTextEn": "ball",
       "imageKey": "ball",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -731,16 +774,22 @@
       "id": "unit_08_ex_07",
       "unitId": "unit_08",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"دوچرخه\".",
-      "promptFa": "املای انگلیسی کلمه «دوچرخه» را بنویس.",
+      "promptEn": "Spell the English word for \"دوچرخه\".",
+      "promptFa": "املای انگلیسی کلمه «دوچرخه» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "bike"
+        "k",
+        "i",
+        "b",
+        "e"
       ],
       "correctAnswer": "bike",
       "explanationFa": "آفرین! املای دقیق آن «bike» است.",
-      "hintFa": "این کلمه 4 حرف دارد و با «b» شروع می‌شود.",
+      "hintFa": "این کلمه 4 حرف دارد و با «B» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_08_v_bike.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_v_bike.ogg",
+      "answerAudioTextEn": "bike",
       "imageKey": "bike",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -754,15 +803,18 @@
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
         "doll",
-        "game",
         "plane",
-        "elephant"
+        "elephant",
+        "game"
       ],
       "correctAnswer": "elephant",
       "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -775,16 +827,19 @@
       "promptEn": "Fill in the blank: Where's the ball? It's in the toy _____.",
       "promptFa": "جای خالی را کامل کن: (توپ کجاست؟ داخل جعبه اسباب‌بازی است.)",
       "options": [
-        "box",
-        "ball",
         "bike",
-        "blocks"
+        "box",
+        "blocks",
+        "ball"
       ],
       "correctAnswer": "box",
       "explanationFa": "جمله کامل: «Where's the ball? It's in the toy box.» یعنی «توپ کجاست؟ داخل جعبه اسباب‌بازی است.».",
       "hintFa": "به ترجمه فارسی دقت کن: توپ کجاست؟ داخل جعبه اسباب‌بازی است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_gr_1_e1.ogg",
+      "answerAudioTextEn": "Where's the ball? It's in the toy box.",
       "imageKey": "ball",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -797,18 +852,21 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «توپ روی قفسه است.»",
       "options": [
-        "ball",
-        "is",
+        "the",
         "on",
-        "shelf.",
         "The",
-        "the"
+        "shelf.",
+        "ball",
+        "is"
       ],
       "correctAnswer": "The ball is on the shelf.",
       "explanationFa": "جمله صحیح: The ball is on the shelf. (توپ روی قفسه است.).",
       "hintFa": "جمله با کلمه «The» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_ex_10_ans.ogg",
+      "answerAudioTextEn": "The ball is on the shelf.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -821,18 +879,21 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «آجرهای خانه‌سازی زیر میز هستند.»",
       "options": [
-        "The",
-        "are",
-        "the",
         "under",
         "blocks",
-        "table."
+        "are",
+        "table.",
+        "the",
+        "The"
       ],
       "correctAnswer": "The blocks are under the table.",
       "explanationFa": "آفرین! جمله کامل: The blocks are under the table.",
       "hintFa": "اولین کلمه «The» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_ex_11_ans.ogg",
+      "answerAudioTextEn": "The blocks are under the table.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -845,15 +906,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
-        "My puppet can talk!",
+        "The blocks are under the desk.",
         "The ball is in the toy box.",
-        "The blocks are under the desk."
+        "My puppet can talk!"
       ],
       "correctAnswer": "My puppet can talk!",
       "explanationFa": "درست است! «My puppet can talk!» یعنی «عروسک نمایشی من می‌تواند حرف بزند!».",
       "hintFa": "در تصویر «عروسک نمایشی» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_08_v_puppet.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_ex_puppet.ogg",
+      "answerAudioTextEn": "My puppet can talk!",
       "imageKey": "puppet",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -866,15 +930,18 @@
       "promptEn": "Raha: \"Where's your blue plane?\"\nHow should Sina reply?",
       "promptFa": "مکالمه را کامل کن! Raha گفت: «هواپیمای آبی‌ات کجاست؟». پاسخ درست چیست؟",
       "options": [
-        "It's on the shelf! Here's my plane. Let's share.",
+        "I don't know.",
         "They're in the toy box under the table.",
-        "I don't know."
+        "It's on the shelf! Here's my plane. Let's share."
       ],
       "correctAnswer": "It's on the shelf! Here's my plane. Let's share.",
       "explanationFa": "پاسخ درست: «It's on the shelf! Here's my plane. Let's share.» (روی قفسه است! بفرما هواپیمای من. بیا شریک شویم.).",
       "hintFa": "پاسخ باید به این معنی باشد: روی قفسه است! بفرما هواپیمای من. بیا شریک شویم.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_08_d_1_l1.ogg",
+      "audioTextEn": "Where's your blue plane?",
+      "answerAudioAsset": "audio/unit_08_d_1_l2.ogg",
+      "answerAudioTextEn": "It's on the shelf! Here's my plane. Let's share.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -884,19 +951,22 @@
       "id": "unit_08_ex_14",
       "unitId": "unit_08",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip looks for his missing toy train. What does Pip point to? (اسکیت)",
-      "promptFa": "داستان کوچک پیپ: پیپ دنبال قطار اسباب‌بازی گمشده‌اش می‌گردد. پیپ به «اسکیت» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo looks for his missing toy train. What does Pipo point to? (اسکیت)",
+      "promptFa": "داستان کوچک پیپو: پیپو دنبال قطار اسباب‌بازی گمشده‌اش می‌گردد. پیپو به «اسکیت» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "skates",
-        "ball",
+        "blocks",
         "bike",
-        "blocks"
+        "ball",
+        "skates"
       ],
       "correctAnswer": "skates",
-      "explanationFa": "پیپ خیلی خوشحال شد! «skates» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «skates» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «اسکیت» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_08_v_skates.ogg",
+      "audioAsset": "audio/unit_08_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo looks for his missing toy train.",
+      "answerAudioAsset": "audio/unit_08_v_skates.ogg",
+      "answerAudioTextEn": "skates",
       "imageKey": "skates",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -918,6 +988,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -946,15 +1019,18 @@
       "promptEn": "Phonics Puzzle (qu, x, y): Blend the sounds to make \"جعبه\".",
       "promptFa": "پازل فونیکس (qu, x, y): صداها را کنار هم بگذار تا کلمه «جعبه» ساخته شود.",
       "options": [
+        "x",
         "b",
-        "o",
-        "x"
+        "o"
       ],
       "correctAnswer": "box",
       "explanationFa": "آفرین! ترکیب صداهای «b-o-x» می‌شود «box» (جعبه).",
       "hintFa": "صداهای جداشده: b-o-x",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_ex_16_ans.ogg",
+      "answerAudioTextEn": "box",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -977,6 +1053,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -1009,15 +1088,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "blocks"
-      ],
+      "options": [],
       "correctAnswer": "blocks",
       "explanationFa": "دیکته عالی! کلمه درست «blocks» (آجرهای خانه‌سازی) بود.",
       "hintFa": "معنی این کلمه «آجرهای خانه‌سازی» است و 6 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_08_v_blocks.ogg",
-      "imageKey": "blocks",
+      "audioTextEn": "blocks",
+      "answerAudioAsset": "audio/unit_08_ex_blocks.ogg",
+      "answerAudioTextEn": "The blocks are under the desk.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_08_v_blocks"
@@ -1029,16 +1109,19 @@
       "promptEn": "Quick Quiz: Which English word means \"قطار\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «قطار» است؟",
       "options": [
-        "train",
-        "ball",
         "bike",
-        "blocks"
+        "train",
+        "blocks",
+        "ball"
       ],
       "correctAnswer": "train",
       "explanationFa": "آفرین! «train» یعنی «قطار».",
       "hintFa": "تلفظ تقریبی: ترِین",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_08_v_train.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_v_train.ogg",
+      "answerAudioTextEn": "train",
       "imageKey": "train",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1051,17 +1134,20 @@
       "promptEn": "Unit Challenge! Put every word in the right place.",
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «عروسک زرد کجاست؟»",
       "options": [
-        "yellow",
         "Where",
+        "doll?",
+        "yellow",
         "the",
-        "is",
-        "doll?"
+        "is"
       ],
       "correctAnswer": "Where is the yellow doll?",
       "explanationFa": "فوق‌العاده! جمله «Where is the yellow doll?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: Where — کلمه آخر: doll?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_08_ex_20_ans.ogg",
+      "answerAudioTextEn": "Where is the yellow doll?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

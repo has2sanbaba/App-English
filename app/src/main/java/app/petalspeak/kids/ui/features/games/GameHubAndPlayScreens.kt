@@ -48,6 +48,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
@@ -62,6 +63,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.petalspeak.kids.core.adaptive.currentAdaptiveInfo
 import app.petalspeak.kids.core.audio.SfxKind
@@ -104,7 +106,7 @@ private val gameCatalog = listOf(
     GameCatalogEntry(EducationalGameType.SPELLING_RACE, "مسابقه املا", "Spelling Race", "حروف به‌هم‌ریخته را مرتب کن و املا را کامل کن", "Arrange letter tiles to spell each English word", Icons.Rounded.Spellcheck, PetalColors.BerryPink),
     GameCatalogEntry(EducationalGameType.VOCAB_BINGO, "بینگو واژگان ۳×۳", "Vocabulary Bingo", "واژه‌های خواسته‌شده را روی صفحه پیدا کن و بینگو بگیر", "Find prompted words on a 3x3 board to call BINGO", Icons.Rounded.GridOn, Color(0xFF2563EB)),
     GameCatalogEntry(EducationalGameType.MYSTERY_BOX, "جعبه معما", "Mystery Box", "جعبه‌های مرموز را باز کن و معمای واژه را حل کن", "Open mystery chests and solve playful riddles", Icons.Rounded.CardGiftcard, PetalColors.SunnyGold),
-    GameCatalogEntry(EducationalGameType.DIALOGUE_THEATER, "تئاتر مکالمه", "Dialogue Theater", "در صحنه نمایش پاسخ درست را برای پیپ انتخاب کن", "Pick the right line to complete Pip's stage dialogue", Icons.Rounded.TheaterComedy, Color(0xFF9333EA)),
+    GameCatalogEntry(EducationalGameType.DIALOGUE_THEATER, "تئاتر مکالمه", "Dialogue Theater", "در صحنه نمایش پاسخ درست را برای پیپو انتخاب کن", "Pick the right line to complete Pipo's stage dialogue", Icons.Rounded.TheaterComedy, Color(0xFF9333EA)),
     GameCatalogEntry(EducationalGameType.UNIT_CHALLENGE, "چالش قهرمان یونیت", "Unit Challenge", "ترکیب هیجان‌انگیز شنیداری، تصویر، املا و جمله", "Mixed-skill boss challenge across the whole unit", Icons.Rounded.EmojiEvents, Color(0xFFDC2626)),
 )
 
@@ -129,8 +131,8 @@ fun GameHubScreen(
         item(key = "hub_intro", span = { GridItemSpan(maxLineSpan) }) {
             PipSpeechCard(
                 emotion = PipEmotion.EXCITED,
-                messageFa = "به شهر بازی جوانه‌زبان خوش اومدی! یونیت مورد علاقه‌ات رو انتخاب کن و یکی از ۱۰ بازی آموزشی رو شروع کن!",
-                messageEn = "Welcome to PetalSpeak Game City! Pick a unit and play any of our 10 educational games!",
+                messageFa = "به شهر بازی شادزبان خوش اومدی! یونیت مورد علاقه‌ات رو انتخاب کن و یکی از ۱۰ بازی آموزشی رو شروع کن!",
+                messageEn = "Welcome to JoyWord Game City! Pick a unit and play any of our 10 educational games!",
             )
         }
 
@@ -231,7 +233,7 @@ private fun MemoryMatchGame(
     data class MemCard(val id: Int, val pairKey: String, val label: String, val isEn: Boolean, val audio: String?)
 
     val deck = remember(unit.id) {
-        val sample = unit.vocabulary.take(6)
+        val sample = unit.vocabulary.shuffled().take(6)
         val cards = mutableListOf<MemCard>()
         sample.forEachIndexed { i, v ->
             cards.add(MemCard(i * 2, v.id, v.wordEn, true, v.audioAsset))
@@ -245,10 +247,12 @@ private fun MemoryMatchGame(
     var reported by rememberSaveable { mutableStateOf(false) }
 
     val allMatched = matchedKeys.size == deck.size / 2
-    if (allMatched && !reported) {
-        reported = true
-        onPlaySfx(SfxKind.CELEBRATE)
-        onComplete(matchedKeys.size, matchedKeys.size)
+    LaunchedEffect(allMatched) {
+        if (allMatched && !reported) {
+            reported = true
+            onPlaySfx(SfxKind.CELEBRATE)
+            onComplete(matchedKeys.size, matchedKeys.size)
+        }
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -308,9 +312,23 @@ private fun MemoryMatchGame(
                 ) {
                     if (isFaceUp) {
                         if (card.isEn) {
-                            EnglishText(card.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                            EnglishText(
+                                text = card.label,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         } else {
-                            PersianText(card.label, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                            PersianText(
+                                text = card.label,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     } else {
                         Icon(Icons.Rounded.AutoAwesome, contentDescription = tr("کارت بسته", "Hidden card"), tint = Color.White)
@@ -416,9 +434,15 @@ private fun VocabBingoGame(
                         .padding(6.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 40.dp)
-                        EnglishText(item.wordEn, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 34.dp)
+                        EnglishText(
+                            text = item.wordEn,
+                            style = MaterialTheme.typography.labelMedium,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -447,14 +471,27 @@ private fun SpellingRaceGame(
     onComplete: (Int, Int) -> Unit,
     onBack: () -> Unit,
 ) {
-    val words = remember(unit.id) { unit.vocabulary.filter { it.wordEn.length in 3..9 }.take(5).ifEmpty { unit.vocabulary.take(5) } }
+    val words = remember(unit.id) {
+        unit.vocabulary
+            .filter { v ->
+                val lettersOnly = v.wordEn.filter { it.isLetter() }
+                lettersOnly.length in 3..9
+            }
+            .shuffled()
+            .take(5)
+            .ifEmpty { unit.vocabulary.take(5) }
+    }
     var round by rememberSaveable { mutableIntStateOf(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val active = words.getOrNull(round)
-    val targetLetters = remember(round) { active?.wordEn?.replace(" ", "")?.lowercase().orEmpty() }
-    val pool = remember(round) { targetLetters.map { it.toString() }.shuffled() }
+    val targetLetters = remember(round) { active?.wordEn?.filter { it.isLetter() }?.lowercase().orEmpty() }
+    val pool = remember(round) {
+        val orig = targetLetters.map { it.toString() }
+        val sh = orig.shuffled()
+        if (sh == orig && orig.size > 1) orig.reversed() else sh
+    }
     val chosen = remember(round) { mutableStateListOf<Int>() }
     val built = chosen.mapNotNull { pool.getOrNull(it) }.joinToString("")
 
@@ -556,8 +593,8 @@ private fun SentenceBuilderGame(
     onBack: () -> Unit,
 ) {
     val sentences = remember(unit.id) {
-        unit.grammarPatterns.flatMap { it.examples }.take(5).ifEmpty {
-            unit.vocabulary.take(4).map { BilingualItem(it.exampleEn, it.exampleFa) }
+        unit.grammarPatterns.flatMap { it.examples }.shuffled().take(5).ifEmpty {
+            unit.vocabulary.shuffled().take(4).map { BilingualItem(it.exampleEn, it.exampleFa, it.exampleAudioAsset) }
         }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
@@ -566,7 +603,10 @@ private fun SentenceBuilderGame(
 
     val active = sentences.getOrNull(round)
     val tokens = remember(round) { active?.en?.replace(".", "")?.replace("?", "")?.replace("!", "")?.split(" ")?.filter { it.isNotBlank() }.orEmpty() }
-    val pool = remember(round) { tokens.shuffled() }
+    val pool = remember(round) {
+        val sh = tokens.shuffled()
+        if (sh == tokens && tokens.size > 1) tokens.reversed() else sh
+    }
     val picked = remember(round) { mutableStateListOf<Int>() }
     val built = picked.mapNotNull { pool.getOrNull(it) }.joinToString(" ")
 
@@ -586,8 +626,10 @@ private fun SentenceBuilderGame(
             PersianText(active.fa, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
             Spacer(Modifier.height(8.dp))
             AudioActionRow(
-                onPlayNormal = { onPlayAudio(null, active.en, false) },
-                onPlaySlow = { onPlayAudio(null, active.en, true) },
+                onPlayNormal = { onPlayAudio(active.audioAsset, active.en, false) },
+                onPlaySlow = { onPlayAudio(active.audioAsset, active.en, true) },
+                normalLabelFa = "بشنو جمله",
+                normalLabelEn = "Listen",
             )
         }
         PetalCard(containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f)) {
@@ -610,28 +652,35 @@ private fun SentenceBuilderGame(
                 }
             }
         }
-        PrimaryPillButton(
-            text = tr("بررسی جمله", "Check Sentence"),
-            icon = Icons.Rounded.Check,
-            enabled = picked.size == tokens.size,
-            modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                val expected = tokens.joinToString(" ")
-                if (built.equals(expected, ignoreCase = true)) {
-                    score += 1
-                    onPlaySfx(SfxKind.CORRECT)
-                } else {
-                    onPlaySfx(SfxKind.TRY_AGAIN)
-                }
-                if (round < sentences.lastIndex) {
-                    round += 1
-                } else {
-                    done = true
-                    onPlaySfx(SfxKind.CELEBRATE)
-                    onComplete(score, sentences.size)
-                }
-            },
-        )
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+            SecondaryPillButton(
+                text = tr("پاک کردن", "Clear"),
+                icon = Icons.Rounded.Refresh,
+                onClick = { picked.clear() },
+            )
+            PrimaryPillButton(
+                text = tr("بررسی جمله", "Check Sentence"),
+                icon = Icons.Rounded.Check,
+                enabled = picked.size == tokens.size,
+                modifier = Modifier.weight(1f),
+                onClick = {
+                    val expected = tokens.joinToString(" ")
+                    if (built.equals(expected, ignoreCase = true)) {
+                        score += 1
+                        onPlaySfx(SfxKind.CORRECT)
+                    } else {
+                        onPlaySfx(SfxKind.TRY_AGAIN)
+                    }
+                    if (round < sentences.lastIndex) {
+                        round += 1
+                    } else {
+                        done = true
+                        onPlaySfx(SfxKind.CELEBRATE)
+                        onComplete(score, sentences.size)
+                    }
+                },
+            )
+        }
     }
 }
 
@@ -687,6 +736,7 @@ private fun DialogueTheaterGame(
         )
         options.forEach { reply ->
             PetalCard(
+                modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     val ok = reply.equals(correctReply.textEn, ignoreCase = true)
                     if (ok) {
@@ -754,9 +804,10 @@ private fun MultiRoundVocabGame(
 
         if (!boxOpened) {
             PetalCard(
+                modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     boxOpened = true
-                    onPlayAudio(target.audioAsset, target.wordEn, false)
+                    onPlaySfx(SfxKind.TAP)
                 },
                 containerColor = PetalColors.SunnyGoldLight,
             ) {
@@ -766,19 +817,19 @@ private fun MultiRoundVocabGame(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Icon(Icons.Rounded.CardGiftcard, contentDescription = null, tint = PetalColors.WarmOrange, modifier = Modifier.size(64.dp))
-                    Text(tr("روی جعبه معما ضربه بزن تا باز شود!", "Tap the Mystery Box to open your clue!"), style = MaterialTheme.typography.titleMedium)
+                    Text(tr("روی جعبه معما ضربه بزن تا باز شود!", "Tap the Mystery Box to open your clue!"), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                 }
             }
             return
         }
 
-        PetalCard {
+        PetalCard(modifier = Modifier.fillMaxWidth()) {
             when (gameType) {
                 EducationalGameType.PICTURE_DETECTIVE -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                         WordIllustration(target.imageKey.ifBlank { target.category }, target.wordEn, size = 96.dp)
                         Spacer(Modifier.height(8.dp))
-                        Text(tr("کارآگاه! این تصویر کدام واژه انگلیسی است؟", "Detective! Which English word matches this clue?"), style = MaterialTheme.typography.titleMedium)
+                        Text(tr("کارآگاه! این تصویر کدام واژه انگلیسی است؟", "Detective! Which English word matches this clue?"), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
                         PersianText(target.meaningFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -797,6 +848,7 @@ private fun MultiRoundVocabGame(
                     EnglishText(target.exampleEn.replace(target.wordEn, "____", ignoreCase = true), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
                 }
                 else -> {
+                    // WORD_QUEST & UNIT_CHALLENGE: ZERO pre-answer audio spoiler!
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         WordIllustration(target.imageKey.ifBlank { target.category }, target.wordEn, size = 68.dp)
                         Column(modifier = Modifier.weight(1f)) {
@@ -804,17 +856,13 @@ private fun MultiRoundVocabGame(
                             PersianText(target.meaningFa, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    AudioActionRow(
-                        onPlayNormal = { onPlayAudio(target.audioAsset, target.wordEn, false) },
-                        onPlaySlow = { onPlayAudio(target.audioAsset, target.wordEn, true) },
-                    )
                 }
             }
         }
 
         options.forEach { opt ->
             PetalCard(
+                modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     val ok = opt.id == target.id
                     if (ok) {

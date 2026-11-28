@@ -40,9 +40,9 @@ enum class ExerciseType {
 
 @Serializable
 data class ContentManifest(
-    val schemaVersion: Int = 1,
-    val appBrand: String = "PetalSpeak Kids",
-    val appBrandFa: String = "جوانه‌زبان",
+    val schemaVersion: Int = 2,
+    val appBrand: String = "JoyWord Kids",
+    val appBrandFa: String = "شادزبان",
     val referenceBook: String = "",
     val unitFiles: List<String> = emptyList(),
     val checkpointFiles: List<String> = emptyList(),
@@ -54,6 +54,7 @@ data class ContentManifest(
 data class BilingualItem(
     val en: String,
     val fa: String,
+    val audioAsset: String? = null,
 )
 
 @Serializable
@@ -64,6 +65,7 @@ data class VocabularyItem(
     val meaningFa: String,
     val pronunciationHintFa: String = "",
     val audioAsset: String? = null,
+    val exampleAudioAsset: String? = null,
     val imageKey: String = "",
     val exampleEn: String = "",
     val exampleFa: String = "",
@@ -115,6 +117,7 @@ data class PhonicsSection(
     val titleFa: String,
     val explanationFa: String,
     val blendWords: List<PhonicsBlendWord> = emptyList(),
+    val audioAsset: String? = null,
 )
 
 @Serializable
@@ -140,6 +143,7 @@ data class ValueSection(
     val descriptionFa: String,
     val practicePhraseEn: String,
     val practicePhraseFa: String,
+    val audioAsset: String? = null,
 )
 
 @Serializable
@@ -185,6 +189,9 @@ data class Exercise(
     val hintFa: String? = null,
     val difficulty: Difficulty = Difficulty.EASY,
     val audioAsset: String? = null,
+    val audioTextEn: String? = null,
+    val answerAudioAsset: String? = null,
+    val answerAudioTextEn: String? = null,
     val imageKey: String? = null,
     val pairs: List<ExercisePair> = emptyList(),
     val sourceTag: SourceTag = SourceTag.CORE_CURRICULUM,
@@ -248,6 +255,7 @@ data class StartersSpeakingPrompt(
     val examinerPromptFa: String,
     val modelAnswerEn: String,
     val modelAnswerFa: String,
+    val audioAsset: String? = null,
 )
 
 @Serializable
@@ -302,8 +310,8 @@ enum class EducationalGameType(
         id = "word_quest",
         titleEn = "Word Quest",
         titleFa = "ماجراجویی واژگان",
-        descEn = "Help Pip step across the garden path by picking the right English words!",
-        descFa = "با انتخاب کلمه‌های درست انگلیسی به پیپ کمک کن از مسیر باغ عبور کند!",
+        descEn = "Help Pipo fly across the sunny sky by picking the right English words!",
+        descFa = "با انتخاب کلمه‌های درست انگلیسی به پیپو کمک کن از مسیر شاد عبور کند!",
         colorHex = 0xFF0EA5E9,
     ),
     MEMORY_MATCH(
@@ -318,7 +326,7 @@ enum class EducationalGameType(
         id = "picture_detective",
         titleEn = "Picture Detective",
         titleFa = "کارآگاه تصویر",
-        descEn = "Spot the requested objects hidden inside Pip's big colorful scene!",
+        descEn = "Spot the requested objects hidden inside Pipo's big colorful scene!",
         descFa = "در تصویر بزرگ و رنگی، اشیا یا حیوانات خواسته‌شده را پیدا و لمس کن!",
         colorHex = 0xFF0D9488,
     ),

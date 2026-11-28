@@ -1,4 +1,4 @@
-# گزارش راستی‌آزمایی خودکار CI — جوانه‌زبان (PetalSpeak Kids)
+# گزارش راستی‌آزمایی خودکار CI — شادزبان (JoyWord Kids)
 
 - **تست‌های خودکار JUnit / Room / Compose / Navigation / 9-Size Matrix**: `35` تست اجرا شد (`0` شکست، `0` خطا، `0` ردشده)
 - **پوشش کد (JaCoCo Line Coverage)**: `7.8% (445/5738 lines)`

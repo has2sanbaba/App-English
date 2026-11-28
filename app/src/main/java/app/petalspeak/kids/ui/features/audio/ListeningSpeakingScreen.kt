@@ -3,6 +3,8 @@ package app.petalspeak.kids.ui.features.audio
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.petalspeak.kids.core.adaptive.currentAdaptiveInfo
 import app.petalspeak.kids.core.audio.SfxKind
 import app.petalspeak.kids.core.localization.EnglishText
 import app.petalspeak.kids.core.localization.PersianText
@@ -48,6 +51,7 @@ import app.petalspeak.kids.ui.components.TagPill
 import app.petalspeak.kids.ui.components.WordIllustration
 import app.petalspeak.kids.ui.state.AppUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ListeningSpeakingScreen(
     state: AppUiState,
@@ -57,6 +61,7 @@ fun ListeningSpeakingScreen(
     onPlaySfx: (SfxKind) -> Unit,
     onRecordPractice: (unitId: String, practicedCount: Int) -> Unit,
 ) {
+    val adaptive = currentAdaptiveInfo()
     val units = state.allUnits
     var selectedUnitId by rememberSaveable {
         mutableStateOf(initialUnitId ?: units.firstOrNull()?.id ?: "welcome")
@@ -78,7 +83,7 @@ fun ListeningSpeakingScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(adaptive.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "studio_intro") {
@@ -153,13 +158,15 @@ fun ListeningSpeakingScreen(
                         Spacer(Modifier.height(8.dp))
                         val wordsAudio = activeUnit.phonics.blendWords.joinToString(", ") { it.word }
                         AudioActionRow(
-                            onPlayNormal = { onPlayAudio(null, wordsAudio, false) },
-                            onPlaySlow = { onPlayAudio(null, wordsAudio, true) },
+                            onPlayNormal = { onPlayAudio(activeUnit.phonics.audioAsset, wordsAudio, false) },
+                            onPlaySlow = { onPlayAudio(activeUnit.phonics.audioAsset, wordsAudio, true) },
+                            normalLabelFa = "بشنو آواها",
+                            normalLabelEn = "Listen",
                         )
                     }
                 }
 
-                // Listen & Repeat Word Deck
+                // Listen & Repeat Word Deck (Word + Full Sentence Audio + Responsive Layout!)
                 items(items = activeUnit.vocabulary, key = { it.id }) { item ->
                     PetalCard {
                         Row(
@@ -193,14 +200,22 @@ fun ListeningSpeakingScreen(
                         Spacer(Modifier.height(8.dp))
                         EnglishText(text = item.exampleEn, style = MaterialTheme.typography.bodyMedium)
                         Spacer(Modifier.height(10.dp))
-                        Row(
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             AudioActionRow(
                                 onPlayNormal = { onPlayAudio(item.audioAsset, item.wordEn, false) },
                                 onPlaySlow = { onPlayAudio(item.audioAsset, item.wordEn, true) },
+                                normalLabelFa = "واژه",
+                                normalLabelEn = "Word",
+                            )
+                            AudioActionRow(
+                                onPlayNormal = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, false) },
+                                onPlaySlow = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, true) },
+                                normalLabelFa = "جمله",
+                                normalLabelEn = "Sentence",
                             )
                             PrimaryPillButton(
                                 text = tr("تکرار کردم!", "I Said It!"),

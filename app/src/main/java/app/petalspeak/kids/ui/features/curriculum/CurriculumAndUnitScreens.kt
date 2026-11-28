@@ -349,7 +349,7 @@ fun UnitOverviewScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         PrimaryPillButton(
-                            text = tr("واژگان و فلش‌کارت (${unit.vocabulary.size})", "Flashcards (${unit.vocabulary.size})"),
+                            text = tr("واژگان (${unit.vocabulary.size})", "Words (${unit.vocabulary.size})"),
                             icon = Icons.Rounded.Style,
                             containerColor = accent,
                             modifier = Modifier.weight(1f),

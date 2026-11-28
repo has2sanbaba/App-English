@@ -35,6 +35,7 @@
       "meaningFa": "سر",
       "pronunciationHintFa": "هِد",
       "audioAsset": "audio/unit_03_v_head.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_head.ogg",
       "imageKey": "head",
       "exampleEn": "Touch your head.",
       "exampleFa": "سرت را لمس کن.",
@@ -48,6 +49,7 @@
       "meaningFa": "مو",
       "pronunciationHintFa": "هِیر",
       "audioAsset": "audio/unit_03_v_hair.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_hair.ogg",
       "imageKey": "hair",
       "exampleEn": "She has long hair.",
       "exampleFa": "او موی بلند دارد.",
@@ -61,6 +63,7 @@
       "meaningFa": "چشم",
       "pronunciationHintFa": "آی",
       "audioAsset": "audio/unit_03_v_eye.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_eye.ogg",
       "imageKey": "eye",
       "exampleEn": "I have two eyes.",
       "exampleFa": "من دو چشم دارم.",
@@ -74,6 +77,7 @@
       "meaningFa": "گوش",
       "pronunciationHintFa": "ایِر",
       "audioAsset": "audio/unit_03_v_ear.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_ear.ogg",
       "imageKey": "ear",
       "exampleEn": "I hear with my ears.",
       "exampleFa": "من با گوش‌هایم می‌شنوم.",
@@ -87,6 +91,7 @@
       "meaningFa": "بینی",
       "pronunciationHintFa": "نُوز",
       "audioAsset": "audio/unit_03_v_nose.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_nose.ogg",
       "imageKey": "nose",
       "exampleEn": "I smell with my nose.",
       "exampleFa": "من با بینی‌ام بو می‌کشم.",
@@ -100,6 +105,7 @@
       "meaningFa": "دهان",
       "pronunciationHintFa": "ماوث",
       "audioAsset": "audio/unit_03_v_mouth.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_mouth.ogg",
       "imageKey": "mouth",
       "exampleEn": "I taste with my mouth.",
       "exampleFa": "من با دهانم مزه می‌کنم.",
@@ -113,6 +119,7 @@
       "meaningFa": "بازو / دست",
       "pronunciationHintFa": "آرم",
       "audioAsset": "audio/unit_03_v_arm.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_arm.ogg",
       "imageKey": "arm",
       "exampleEn": "Raise your arm!",
       "exampleFa": "بازویت را بالا ببر!",
@@ -126,6 +133,7 @@
       "meaningFa": "دست (کف دست)",
       "pronunciationHintFa": "هَند",
       "audioAsset": "audio/unit_03_v_hand.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_hand.ogg",
       "imageKey": "hand",
       "exampleEn": "Wash your hands.",
       "exampleFa": "دست‌هایت را بشوی.",
@@ -139,6 +147,7 @@
       "meaningFa": "انگشتان دست",
       "pronunciationHintFa": "فینگِرز",
       "audioAsset": "audio/unit_03_v_fingers.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_fingers.ogg",
       "imageKey": "fingers",
       "exampleEn": "I have ten fingers.",
       "exampleFa": "من ده انگشت دست دارم.",
@@ -152,6 +161,7 @@
       "meaningFa": "پا (ساق و ران)",
       "pronunciationHintFa": "لِگ",
       "audioAsset": "audio/unit_03_v_leg.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_leg.ogg",
       "imageKey": "leg",
       "exampleEn": "I have two legs.",
       "exampleFa": "من دو پا دارم.",
@@ -165,6 +175,7 @@
       "meaningFa": "پا (مچ تا پنجه)",
       "pronunciationHintFa": "فوت",
       "audioAsset": "audio/unit_03_v_foot.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_foot.ogg",
       "imageKey": "foot",
       "exampleEn": "One foot, two feet!",
       "exampleFa": "یک پا، دو پا!",
@@ -178,6 +189,7 @@
       "meaningFa": "انگشتان پا",
       "pronunciationHintFa": "تُوز",
       "audioAsset": "audio/unit_03_v_toes.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_toes.ogg",
       "imageKey": "toes",
       "exampleEn": "Wiggle your ten toes!",
       "exampleFa": "ده انگشت پایت را تکان بده!",
@@ -191,6 +203,7 @@
       "meaningFa": "بزرگ",
       "pronunciationHintFa": "بیگ",
       "audioAsset": "audio/unit_03_v_big.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_big.ogg",
       "imageKey": "big",
       "exampleEn": "It has big ears.",
       "exampleFa": "گوش‌های بزرگ دارد.",
@@ -204,6 +217,7 @@
       "meaningFa": "کوچک",
       "pronunciationHintFa": "اسمال",
       "audioAsset": "audio/unit_03_v_small.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_small.ogg",
       "imageKey": "small",
       "exampleEn": "She has a small nose.",
       "exampleFa": "او بینی کوچکی دارد.",
@@ -217,6 +231,7 @@
       "meaningFa": "بلند / دراز",
       "pronunciationHintFa": "لانگ",
       "audioAsset": "audio/unit_03_v_long.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_long.ogg",
       "imageKey": "long",
       "exampleEn": "He has long legs.",
       "exampleFa": "او پاهای بلندی دارد.",
@@ -230,6 +245,7 @@
       "meaningFa": "کوتاه",
       "pronunciationHintFa": "شورت",
       "audioAsset": "audio/unit_03_v_short.ogg",
+      "exampleAudioAsset": "audio/unit_03_ex_short.ogg",
       "imageKey": "short",
       "exampleEn": "He has short hair.",
       "exampleFa": "او موی کوتاه دارد.",
@@ -249,15 +265,18 @@
       "examples": [
         {
           "en": "Does she have long hair?",
-          "fa": "آیا او موی بلند دارد؟"
+          "fa": "آیا او موی بلند دارد؟",
+          "audioAsset": "audio/unit_03_gr_1_e1.ogg"
         },
         {
           "en": "Yes, she does.",
-          "fa": "بله، دارد."
+          "fa": "بله، دارد.",
+          "audioAsset": "audio/unit_03_gr_1_e2.ogg"
         },
         {
           "en": "No, he doesn't. He has short hair.",
-          "fa": "نه، ندارد. او موی کوتاه دارد."
+          "fa": "نه، ندارد. او موی کوتاه دارد.",
+          "audioAsset": "audio/unit_03_gr_1_e3.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -273,11 +292,13 @@
       "examples": [
         {
           "en": "I have ten fingers.",
-          "fa": "من ده انگشت دست دارم."
+          "fa": "من ده انگشت دست دارم.",
+          "audioAsset": "audio/unit_03_gr_2_e1.ogg"
         },
         {
           "en": "Do you have small hands? Yes, I do.",
-          "fa": "آیا دست‌های کوچکی داری؟ بله دارم."
+          "fa": "آیا دست‌های کوچکی داری؟ بله دارم.",
+          "audioAsset": "audio/unit_03_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -348,7 +369,8 @@
         "word": "map",
         "fa": "نقشه"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_03_ph.ogg"
   },
   "clil": {
     "area": "Life Science",
@@ -384,23 +406,27 @@
     "titleFa": "تمیز بمان",
     "descriptionFa": "قبل از غذا و بعد از بازی، دست‌هایمان را با صابون می‌شوییم، آبکشی می‌کنیم و خشک می‌کنیم.",
     "practicePhraseEn": "I wash my hands with soap.",
-    "practicePhraseFa": "من دست‌هایم را با صابون می‌شویم."
+    "practicePhraseFa": "من دست‌هایم را با صابون می‌شویم.",
+    "audioAsset": "audio/unit_03_val.ogg"
   },
   "story": {
-    "titleEn": "Clean Hands, Happy Pip!",
-    "titleFa": "دست‌های تمیز، پیپِ شاد!",
+    "titleEn": "Clean Hands, Happy Pipo!",
+    "titleFa": "دست‌های تمیز، پیپوی شاد!",
     "panels": [
       {
-        "en": "Pip plays outside and his hands get dusty.",
-        "fa": "پیپ بیرون بازی می‌کند و دست‌هایش خاکی می‌شود."
+        "en": "Pipo plays outside and his hands get dusty.",
+        "fa": "پیپو بیرون بازی می‌کند و دست‌هایش خاکی می‌شود.",
+        "audioAsset": "audio/unit_03_st_1.ogg"
       },
       {
-        "en": "Pip washes with soap and rinses with water.",
-        "fa": "پیپ با صابون می‌شوید و با آب آبکشی می‌کند."
+        "en": "Pipo washes with soap and rinses with water.",
+        "fa": "پیپو با صابون می‌شوید و با آب آبکشی می‌کند.",
+        "audioAsset": "audio/unit_03_st_2.ogg"
       },
       {
-        "en": "Now Pip's clean hands are ready for lunch!",
-        "fa": "حالا دست‌های تمیز پیپ آماده ناهار است!"
+        "en": "Now Pipo's clean hands are ready for lunch!",
+        "fa": "حالا دست‌های تمیز پیپو آماده ناهار است!",
+        "audioAsset": "audio/unit_03_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -587,16 +613,19 @@
       "promptEn": "What does \"head\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «head» چیست؟",
       "options": [
-        "سر",
-        "مو",
         "چشم",
-        "گوش"
+        "مو",
+        "گوش",
+        "سر"
       ],
       "correctAnswer": "سر",
       "explanationFa": "«head» یعنی «سر». مثال: Touch your head.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: هِد",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_03_v_head.ogg",
+      "audioTextEn": "head",
+      "answerAudioAsset": "audio/unit_03_ex_head.ogg",
+      "answerAudioTextEn": "Touch your head.",
       "imageKey": "head",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -609,16 +638,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "hair",
         "head",
+        "ear",
         "eye",
-        "ear"
+        "hair"
       ],
       "correctAnswer": "hair",
       "explanationFa": "آفرین! این تصویر «hair» (مو) است.",
       "hintFa": "این کلمه به معنی «مو» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_03_v_hair.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_v_hair.ogg",
+      "answerAudioTextEn": "hair",
       "imageKey": "hair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -638,9 +670,12 @@
       ],
       "correctAnswer": "head=سر|hair=مو|eye=چشم|ear=گوش",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -674,17 +709,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "eye",
-        "head",
         "hair",
-        "ear"
+        "eye",
+        "ear",
+        "head"
       ],
       "correctAnswer": "eye",
       "explanationFa": "در فایل صوتی کلمه «eye» به معنی «چشم» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «چشم».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_03_v_eye.ogg",
-      "imageKey": "eye",
+      "audioTextEn": "eye",
+      "answerAudioAsset": "audio/unit_03_ex_eye.ogg",
+      "answerAudioTextEn": "I have two eyes.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_03_v_eye"
@@ -700,10 +738,13 @@
         "False"
       ],
       "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! ear یعنی گوش.",
-      "hintFa": "به تصویر گوش نگاه کن.",
+      "explanationFa": "«ear» به معنی «گوش» است.",
+      "hintFa": "به تصویر و تلفظ «ear» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_03_v_ear.ogg",
+      "audioTextEn": "ear",
+      "answerAudioAsset": "audio/unit_03_ex_ear.ogg",
+      "answerAudioTextEn": "I hear with my ears.",
       "imageKey": "ear",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -713,19 +754,22 @@
       "id": "unit_03_ex_06",
       "unitId": "unit_03",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: سر",
+      "promptEn": "Put the letters in order to spell: \"سر\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «سر» ساخته شود.",
       "options": [
         "a",
         "d",
-        "e",
-        "h"
+        "h",
+        "e"
       ],
       "correctAnswer": "head",
       "explanationFa": "املای درست: head (سر).",
       "hintFa": "حرف اول این کلمه «H» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_03_v_head.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_v_head.ogg",
+      "answerAudioTextEn": "head",
       "imageKey": "head",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -735,16 +779,22 @@
       "id": "unit_03_ex_07",
       "unitId": "unit_03",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"مو\".",
-      "promptFa": "املای انگلیسی کلمه «مو» را بنویس.",
+      "promptEn": "Spell the English word for \"مو\".",
+      "promptFa": "املای انگلیسی کلمه «مو» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "hair"
+        "a",
+        "r",
+        "i",
+        "h"
       ],
       "correctAnswer": "hair",
       "explanationFa": "آفرین! املای دقیق آن «hair» است.",
-      "hintFa": "این کلمه 4 حرف دارد و با «h» شروع می‌شود.",
+      "hintFa": "این کلمه 4 حرف دارد و با «H» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_03_v_hair.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_v_hair.ogg",
+      "answerAudioTextEn": "hair",
       "imageKey": "hair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -757,16 +807,19 @@
       "promptEn": "Which word does NOT belong to this unit's topic?",
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
-        "nose",
-        "mouth",
         "arm",
-        "elephant"
+        "elephant",
+        "nose",
+        "mouth"
       ],
       "correctAnswer": "elephant",
       "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -779,16 +832,19 @@
       "promptEn": "Fill in the blank: Does she have long _____?",
       "promptFa": "جای خالی را کامل کن: (آیا او موی بلند دارد؟)",
       "options": [
-        "hair",
         "head",
         "eye",
-        "ear"
+        "ear",
+        "hair"
       ],
       "correctAnswer": "hair",
       "explanationFa": "جمله کامل: «Does she have long hair?» یعنی «آیا او موی بلند دارد؟».",
       "hintFa": "به ترجمه فارسی دقت کن: آیا او موی بلند دارد؟",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_gr_1_e1.ogg",
+      "answerAudioTextEn": "Does she have long hair?",
       "imageKey": "head",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -801,16 +857,19 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «او موی بلند دارد.»",
       "options": [
-        "hair.",
         "has",
         "long",
-        "She"
+        "She",
+        "hair."
       ],
       "correctAnswer": "She has long hair.",
       "explanationFa": "جمله صحیح: She has long hair. (او موی بلند دارد.).",
       "hintFa": "جمله با کلمه «She» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_ex_10_ans.ogg",
+      "answerAudioTextEn": "She has long hair.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -823,16 +882,19 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «من دو چشم دارم.»",
       "options": [
-        "I",
-        "two",
         "have",
-        "eyes."
+        "eyes.",
+        "I",
+        "two"
       ],
       "correctAnswer": "I have two eyes.",
       "explanationFa": "آفرین! جمله کامل: I have two eyes.",
       "hintFa": "اولین کلمه «I» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_ex_11_ans.ogg",
+      "answerAudioTextEn": "I have two eyes.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -845,15 +907,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
+        "I have two eyes.",
         "Wash your hands.",
-        "Touch your head.",
-        "I have two eyes."
+        "Touch your head."
       ],
       "correctAnswer": "Wash your hands.",
       "explanationFa": "درست است! «Wash your hands.» یعنی «دست‌هایت را بشوی.».",
       "hintFa": "در تصویر «دست (کف دست)» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_03_v_hand.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_ex_hand.ogg",
+      "answerAudioTextEn": "Wash your hands.",
       "imageKey": "hand",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -875,6 +940,9 @@
       "hintFa": "پاسخ باید به این معنی باشد: بله دارد! و دست‌های کوتاهی دارد.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_03_d_1_l1.ogg",
+      "audioTextEn": "Does your robot have big eyes?",
+      "answerAudioAsset": "audio/unit_03_d_1_l2.ogg",
+      "answerAudioTextEn": "Yes, it does! And it has short arms.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -884,19 +952,22 @@
       "id": "unit_03_ex_14",
       "unitId": "unit_03",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip draws a friendly cartoon robot. What does Pip point to? (انگشتان دست)",
-      "promptFa": "داستان کوچک پیپ: پیپ یک ربات کارتونی مهربان می‌کشد. پیپ به «انگشتان دست» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo draws a friendly cartoon robot. What does Pipo point to? (انگشتان دست)",
+      "promptFa": "داستان کوچک پیپو: پیپو یک ربات کارتونی مهربان می‌کشد. پیپو به «انگشتان دست» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "fingers",
-        "head",
         "hair",
-        "eye"
+        "eye",
+        "fingers",
+        "head"
       ],
       "correctAnswer": "fingers",
-      "explanationFa": "پیپ خیلی خوشحال شد! «fingers» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «fingers» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «انگشتان دست» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_03_v_fingers.ogg",
+      "audioAsset": "audio/unit_03_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo draws a friendly cartoon robot.",
+      "answerAudioAsset": "audio/unit_03_v_fingers.ogg",
+      "answerAudioTextEn": "fingers",
       "imageKey": "fingers",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -918,6 +989,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -946,15 +1020,18 @@
       "promptEn": "Phonics Puzzle (e, c, g, m): Blend the sounds to make \"حیوان خانگی\".",
       "promptFa": "پازل فونیکس (e, c, g, m): صداها را کنار هم بگذار تا کلمه «حیوان خانگی» ساخته شود.",
       "options": [
-        "e",
+        "t",
         "p",
-        "t"
+        "e"
       ],
       "correctAnswer": "pet",
       "explanationFa": "آفرین! ترکیب صداهای «p-e-t» می‌شود «pet» (حیوان خانگی).",
       "hintFa": "صداهای جداشده: p-e-t",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_ex_16_ans.ogg",
+      "answerAudioTextEn": "pet",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -977,6 +1054,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -1009,15 +1089,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "eye"
-      ],
+      "options": [],
       "correctAnswer": "eye",
       "explanationFa": "دیکته عالی! کلمه درست «eye» (چشم) بود.",
       "hintFa": "معنی این کلمه «چشم» است و 3 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_03_v_eye.ogg",
-      "imageKey": "eye",
+      "audioTextEn": "eye",
+      "answerAudioAsset": "audio/unit_03_ex_eye.ogg",
+      "answerAudioTextEn": "I have two eyes.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_03_v_eye"
@@ -1029,16 +1110,19 @@
       "promptEn": "Quick Quiz: Which English word means \"پا (ساق و ران)\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «پا (ساق و ران)» است؟",
       "options": [
-        "leg",
         "head",
-        "hair",
-        "eye"
+        "eye",
+        "leg",
+        "hair"
       ],
       "correctAnswer": "leg",
       "explanationFa": "آفرین! «leg» یعنی «پا (ساق و ران)».",
       "hintFa": "تلفظ تقریبی: لِگ",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_03_v_leg.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_v_leg.ogg",
+      "answerAudioTextEn": "leg",
       "imageKey": "leg",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1051,17 +1135,20 @@
       "promptEn": "Unit Challenge! Put every word in the right place.",
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «آیا او گوش‌های بزرگ دارد؟»",
       "options": [
-        "he",
-        "have",
-        "ears?",
         "Does",
-        "big"
+        "ears?",
+        "big",
+        "he",
+        "have"
       ],
       "correctAnswer": "Does he have big ears?",
       "explanationFa": "فوق‌العاده! جمله «Does he have big ears?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: Does — کلمه آخر: ears?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_03_ex_20_ans.ogg",
+      "answerAudioTextEn": "Does he have big ears?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

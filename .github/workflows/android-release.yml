@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Semantic version tag (e.g. v1.0.0)"
+        description: "Semantic version tag (e.g. v2.0.0)"
         required: true
-        default: "v1.0.0"
+        default: "v2.0.0"
 
 permissions:
   contents: write
@@ -99,21 +99,21 @@ jobs:
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2.6.1
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-          name: "جوانه‌زبان — PetalSpeak Kids ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}"
+          name: "شادزبان — JoyWord Kids ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}"
           draft: false
           prerelease: false
           files: |
             release_assets/*.apk
             release_assets/SHA256SUMS.txt
           body: |
-            ## جوانه‌زبان (PetalSpeak Kids) — نسخه رسمی امضاشده
+            ## شادزبان (JoyWord Kids) — نسخه رسمی امضاشده
 
-            اپلیکیشن کاملاً آفلاین و امن یادگیری زبان انگلیسی برای کودکان ۸ تا ۱۰ سال (هم‌راستا با سرفصل‌های سطح ۱).
+            اپلیکیشن کاملاً آفلاین، موزیکال و امن یادگیری زبان انگلیسی برای کودکان ۸ تا ۱۰ سال (هم‌راستا با سرفصل‌های سطح ۱، به همراه پیپو پرنده شاد و ۶ آواتار تصویری حیوانات).
 
             ### راهنمای انتخاب فایل نصب (APK)
-            - **`app-universal-release.apk`**: مناسب برای همه گوشی‌ها و تبلت‌های اندرویدی (اندروید ۵.۰ به بالا / API 21+).
-            - **`app-arm64-v8a-release.apk`**: نسخه کم‌حجم‌تر برای اکثر گوشی‌های جدید ۶۴ بیتی.
-            - **`app-armeabi-v7a-release.apk`**: نسخه کم‌حجم‌تر برای گوشی‌ها و تبلت‌های قدیمی‌تر ۳۲ بیتی.
+            - **`joyword-kids-v2.0.0-universal-release.apk`**: مناسب برای همه گوشی‌ها و تبلت‌های اندرویدی (اندروید ۵.۰ به بالا / API 21+).
+            - **`joyword-kids-v2.0.0-arm64-v8a-release.apk`**: نسخه کم‌حجم‌تر برای اکثر گوشی‌های جدید ۶۴ بیتی.
+            - **`joyword-kids-v2.0.0-armeabi-v7a-release.apk`**: نسخه کم‌حجم‌تر برای گوشی‌ها و تبلت‌های قدیمی‌تر ۳۲ بیتی.
             - **`SHA256SUMS.txt`**: کد صحت‌سنجی فایل‌ها برای اطمینان از سالم بودن بسته نصب.
 
             > ساخته شده توسط سید مهراد و مرصاد حسینی — همراه آموزشی مستقل و بدون وابستگی به Pearson یا Cambridge.

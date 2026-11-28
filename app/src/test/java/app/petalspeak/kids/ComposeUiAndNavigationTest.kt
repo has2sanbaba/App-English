@@ -65,9 +65,9 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithText("تنظیمات برنامه").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Open Parent Gate and test protection
+        // Open Parent Gate and verify Persian numeral ("۲۸") unlock works cleanly
         composeRule.onNodeWithText("بخش والدین و معلمان", substring = true).performClick()
-        composeRule.onNodeWithText("پاسخ عددی").performTextInput("28")
+        composeRule.onNodeWithText("پاسخ عددی", substring = true).performTextInput("۲۸")
         composeRule.onNodeWithText("ورود به بخش والدین").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithText("پروفایل‌های کودکان", substring = true).fetchSemanticsNodes().isNotEmpty()
@@ -75,7 +75,7 @@ class ComposeUiAndNavigationTest {
 
         // Navigate back to Settings -> About screen
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
-        composeRule.onNodeWithText("درباره جوانه‌زبان و مجوزها").performClick()
+        composeRule.onNodeWithText("درباره شادزبان و مجوزها").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").fetchSemanticsNodes().isNotEmpty()
         }

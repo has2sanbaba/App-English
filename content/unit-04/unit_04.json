@@ -35,6 +35,7 @@
       "meaningFa": "کلاه",
       "pronunciationHintFa": "هَت",
       "audioAsset": "audio/unit_04_v_hat.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_hat.ogg",
       "imageKey": "hat",
       "exampleEn": "I am wearing a green hat.",
       "exampleFa": "من یک کلاه سبز پوشیده‌ام.",
@@ -48,6 +49,7 @@
       "meaningFa": "پیراهن",
       "pronunciationHintFa": "شِرت",
       "audioAsset": "audio/unit_04_v_shirt.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_shirt.ogg",
       "imageKey": "shirt",
       "exampleEn": "He is wearing a blue shirt.",
       "exampleFa": "او یک پیراهن آبی پوشیده است.",
@@ -61,6 +63,7 @@
       "meaningFa": "تی‌شرت",
       "pronunciationHintFa": "تی‌شِرت",
       "audioAsset": "audio/unit_04_v_t_shirt.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_t_shirt.ogg",
       "imageKey": "t_shirt",
       "exampleEn": "My T-shirt is yellow.",
       "exampleFa": "تی‌شرت من زرد است.",
@@ -74,6 +77,7 @@
       "meaningFa": "بلوز",
       "pronunciationHintFa": "بلاوز",
       "audioAsset": "audio/unit_04_v_blouse.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_blouse.ogg",
       "imageKey": "blouse",
       "exampleEn": "She is wearing a white blouse.",
       "exampleFa": "او یک بلوز سفید پوشیده است.",
@@ -87,6 +91,7 @@
       "meaningFa": "ژاکت / کاپشن",
       "pronunciationHintFa": "جَکِت",
       "audioAsset": "audio/unit_04_v_jacket.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_jacket.ogg",
       "imageKey": "jacket",
       "exampleEn": "Wear your jacket when it is cold.",
       "exampleFa": "وقتی هوا سرد است کاپشنت را بپوش.",
@@ -100,6 +105,7 @@
       "meaningFa": "شلوار",
       "pronunciationHintFa": "پَنتس",
       "audioAsset": "audio/unit_04_v_pants.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_pants.ogg",
       "imageKey": "pants",
       "exampleEn": "She is wearing red pants.",
       "exampleFa": "او شلوار قرمز پوشیده است.",
@@ -113,6 +119,7 @@
       "meaningFa": "شلوارک",
       "pronunciationHintFa": "شورتس",
       "audioAsset": "audio/unit_04_v_shorts.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_shorts.ogg",
       "imageKey": "shorts",
       "exampleEn": "I wear shorts on hot days.",
       "exampleFa": "روزهای گرم شلوارک می‌پوشم.",
@@ -126,6 +133,7 @@
       "meaningFa": "دامن",
       "pronunciationHintFa": "اسکِرت",
       "audioAsset": "audio/unit_04_v_skirt.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_skirt.ogg",
       "imageKey": "skirt",
       "exampleEn": "Her skirt is green.",
       "exampleFa": "دامن او سبز است.",
@@ -139,6 +147,7 @@
       "meaningFa": "پیراهن دخترانه",
       "pronunciationHintFa": "دِرِس",
       "audioAsset": "audio/unit_04_v_dress.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_dress.ogg",
       "imageKey": "dress",
       "exampleEn": "That is a new dress.",
       "exampleFa": "آن یک پیراهن نو است.",
@@ -152,6 +161,7 @@
       "meaningFa": "کفش",
       "pronunciationHintFa": "شوز",
       "audioAsset": "audio/unit_04_v_shoes.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_shoes.ogg",
       "imageKey": "shoes",
       "exampleEn": "My shoes are new.",
       "exampleFa": "کفش‌های من نو هستند.",
@@ -165,6 +175,7 @@
       "meaningFa": "چکمه",
       "pronunciationHintFa": "بوتس",
       "audioAsset": "audio/unit_04_v_boots.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_boots.ogg",
       "imageKey": "boots",
       "exampleEn": "I wear boots in wet weather.",
       "exampleFa": "در هوای بارانی چکمه می‌پوشم.",
@@ -178,6 +189,7 @@
       "meaningFa": "دستکش",
       "pronunciationHintFa": "گلاوز",
       "audioAsset": "audio/unit_04_v_gloves.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_gloves.ogg",
       "imageKey": "gloves",
       "exampleEn": "Warm gloves keep my hands cozy.",
       "exampleFa": "دستکش گرم دست‌هایم را گرم نگه می‌دارد.",
@@ -191,6 +203,7 @@
       "meaningFa": "نو / جدید",
       "pronunciationHintFa": "نیو",
       "audioAsset": "audio/unit_04_v_new.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_new.ogg",
       "imageKey": "new",
       "exampleEn": "I have a new jacket.",
       "exampleFa": "من یک کاپشن نو دارم.",
@@ -204,6 +217,7 @@
       "meaningFa": "کهنه / قدیمی",
       "pronunciationHintFa": "اُلد",
       "audioAsset": "audio/unit_04_v_old.ogg",
+      "exampleAudioAsset": "audio/unit_04_ex_old.ogg",
       "imageKey": "old",
       "exampleEn": "These are my old shoes.",
       "exampleFa": "این‌ها کفش‌های قدیمی من هستند.",
@@ -223,11 +237,13 @@
       "examples": [
         {
           "en": "What are you wearing?",
-          "fa": "چه لباسی پوشیده‌ای؟"
+          "fa": "چه لباسی پوشیده‌ای؟",
+          "audioAsset": "audio/unit_04_gr_1_e1.ogg"
         },
         {
           "en": "I'm wearing a green hat.",
-          "fa": "یک کلاه سبز پوشیده‌ام."
+          "fa": "یک کلاه سبز پوشیده‌ام.",
+          "audioAsset": "audio/unit_04_gr_1_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -243,11 +259,13 @@
       "examples": [
         {
           "en": "What's she wearing? She's wearing red pants.",
-          "fa": "او چه پوشیده؟ شلوار قرمز پوشیده است."
+          "fa": "او چه پوشیده؟ شلوار قرمز پوشیده است.",
+          "audioAsset": "audio/unit_04_gr_2_e1.ogg"
         },
         {
           "en": "He's wearing new boots.",
-          "fa": "او چکمه‌های نو پوشیده است."
+          "fa": "او چکمه‌های نو پوشیده است.",
+          "audioAsset": "audio/unit_04_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -312,7 +330,8 @@
         "word": "neck",
         "fa": "گردن"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_04_ph.ogg"
   },
   "clil": {
     "area": "Social Science",
@@ -348,7 +367,8 @@
     "titleFa": "احترام به همه فرهنگ‌ها",
     "descriptionFa": "مردم فرهنگ‌های مختلف لباس‌های سنتی زیبا و رنگارنگ دارند که به همه آن‌ها احترام می‌گذاریم.",
     "practicePhraseEn": "Traditional clothes are beautiful!",
-    "practicePhraseFa": "لباس‌های محلی خیلی زیبا هستند!"
+    "practicePhraseFa": "لباس‌های محلی خیلی زیبا هستند!",
+    "audioAsset": "audio/unit_04_val.ogg"
   },
   "story": {
     "titleEn": "The Rainy Day Boots",
@@ -356,15 +376,18 @@
     "panels": [
       {
         "en": "Raindrops fall! The playground is wet.",
-        "fa": "قطره‌های باران می‌بارد! حیاط خیس است."
+        "fa": "قطره‌های باران می‌بارد! حیاط خیس است.",
+        "audioAsset": "audio/unit_04_st_1.ogg"
       },
       {
-        "en": "Pip puts on his yellow boots and blue jacket.",
-        "fa": "پیپ چکمه‌های زرد و کاپشن آبی‌اش را می‌پوشد."
+        "en": "Pipo puts on his yellow boots and blue jacket.",
+        "fa": "پیپو چکمه‌های زرد و کاپشن آبی‌اش را می‌پوشد.",
+        "audioAsset": "audio/unit_04_st_2.ogg"
       },
       {
-        "en": "Splash! Pip stays dry and happy.",
-        "fa": "پیپ خشک و خوشحال می‌ماند!"
+        "en": "Splash! Pipo stays dry and happy.",
+        "fa": "پیپو خشک و خوشحال می‌ماند!",
+        "audioAsset": "audio/unit_04_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -547,16 +570,19 @@
       "promptEn": "What does \"hat\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «hat» چیست؟",
       "options": [
-        "کلاه",
         "پیراهن",
-        "تی‌شرت",
-        "بلوز"
+        "بلوز",
+        "کلاه",
+        "تی‌شرت"
       ],
       "correctAnswer": "کلاه",
       "explanationFa": "«hat» یعنی «کلاه». مثال: I am wearing a green hat.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: هَت",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_04_v_hat.ogg",
+      "audioTextEn": "hat",
+      "answerAudioAsset": "audio/unit_04_ex_hat.ogg",
+      "answerAudioTextEn": "I am wearing a green hat.",
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -569,16 +595,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "shirt",
         "hat",
+        "blouse",
         "T-shirt",
-        "blouse"
+        "shirt"
       ],
       "correctAnswer": "shirt",
       "explanationFa": "آفرین! این تصویر «shirt» (پیراهن) است.",
       "hintFa": "این کلمه به معنی «پیراهن» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_04_v_shirt.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_v_shirt.ogg",
+      "answerAudioTextEn": "shirt",
       "imageKey": "shirt",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -598,9 +627,12 @@
       ],
       "correctAnswer": "hat=کلاه|shirt=پیراهن|T-shirt=تی‌شرت|blouse=بلوز",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -634,17 +666,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "T-shirt",
-        "hat",
+        "blouse",
         "shirt",
-        "blouse"
+        "hat",
+        "T-shirt"
       ],
       "correctAnswer": "T-shirt",
       "explanationFa": "در فایل صوتی کلمه «T-shirt» به معنی «تی‌شرت» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «تی‌شرت».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_04_v_t_shirt.ogg",
-      "imageKey": "t_shirt",
+      "audioTextEn": "T-shirt",
+      "answerAudioAsset": "audio/unit_04_ex_t_shirt.ogg",
+      "answerAudioTextEn": "My T-shirt is yellow.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_04_v_t_shirt"
@@ -653,17 +688,20 @@
       "id": "unit_04_ex_05",
       "unitId": "unit_04",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"blouse\" means \"بلوز\".",
-      "promptFa": "درست یا غلط: آیا «blouse» به معنی «بلوز» است؟",
+      "promptEn": "True or False: \"blouse\" means \"ژاکت / کاپشن\".",
+      "promptFa": "درست یا غلط: آیا «blouse» به معنی «ژاکت / کاپشن» است؟",
       "options": [
         "True",
         "False"
       ],
-      "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! blouse یعنی بلوز.",
-      "hintFa": "به تصویر بلوز نگاه کن.",
+      "correctAnswer": "False",
+      "explanationFa": "«blouse» به معنی «بلوز» است.",
+      "hintFa": "به تصویر و تلفظ «blouse» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_04_v_blouse.ogg",
+      "audioTextEn": "blouse",
+      "answerAudioAsset": "audio/unit_04_ex_blouse.ogg",
+      "answerAudioTextEn": "She is wearing a white blouse.",
       "imageKey": "blouse",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -673,18 +711,21 @@
       "id": "unit_04_ex_06",
       "unitId": "unit_04",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: کلاه",
+      "promptEn": "Put the letters in order to spell: \"کلاه\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «کلاه» ساخته شود.",
       "options": [
+        "t",
         "a",
-        "h",
-        "t"
+        "h"
       ],
       "correctAnswer": "hat",
       "explanationFa": "املای درست: hat (کلاه).",
       "hintFa": "حرف اول این کلمه «H» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_04_v_hat.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_v_hat.ogg",
+      "answerAudioTextEn": "hat",
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -694,16 +735,23 @@
       "id": "unit_04_ex_07",
       "unitId": "unit_04",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"پیراهن\".",
-      "promptFa": "املای انگلیسی کلمه «پیراهن» را بنویس.",
+      "promptEn": "Spell the English word for \"پیراهن\".",
+      "promptFa": "املای انگلیسی کلمه «پیراهن» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "shirt"
+        "h",
+        "i",
+        "s",
+        "t",
+        "r"
       ],
       "correctAnswer": "shirt",
       "explanationFa": "آفرین! املای دقیق آن «shirt» است.",
-      "hintFa": "این کلمه 5 حرف دارد و با «s» شروع می‌شود.",
+      "hintFa": "این کلمه 5 حرف دارد و با «S» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_04_v_shirt.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_v_shirt.ogg",
+      "answerAudioTextEn": "shirt",
       "imageKey": "shirt",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -716,16 +764,19 @@
       "promptEn": "Which word does NOT belong to this unit's topic?",
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
-        "jacket",
-        "pants",
         "shorts",
-        "elephant"
+        "elephant",
+        "pants",
+        "jacket"
       ],
       "correctAnswer": "elephant",
       "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -738,8 +789,8 @@
       "promptEn": "Fill in the blank: What are you _____?",
       "promptFa": "جای خالی را کامل کن: (چه لباسی پوشیده‌ای؟)",
       "options": [
-        "wearing",
         "hat",
+        "wearing",
         "shirt",
         "T-shirt"
       ],
@@ -748,6 +799,9 @@
       "hintFa": "به ترجمه فارسی دقت کن: چه لباسی پوشیده‌ای؟",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_gr_1_e1.ogg",
+      "answerAudioTextEn": "What are you wearing?",
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -760,17 +814,20 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «من یک کلاه پوشیده‌ام.»",
       "options": [
-        "a",
         "am",
+        "wearing",
+        "a",
         "hat.",
-        "I",
-        "wearing"
+        "I"
       ],
       "correctAnswer": "I am wearing a hat.",
       "explanationFa": "جمله صحیح: I am wearing a hat. (من یک کلاه پوشیده‌ام.).",
       "hintFa": "جمله با کلمه «I» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_ex_10_ans.ogg",
+      "answerAudioTextEn": "I am wearing a hat.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -783,17 +840,20 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «او شلوار قرمز پوشیده است.»",
       "options": [
-        "is",
-        "She",
-        "red",
         "pants.",
-        "wearing"
+        "She",
+        "is",
+        "wearing",
+        "red"
       ],
       "correctAnswer": "She is wearing red pants.",
       "explanationFa": "آفرین! جمله کامل: She is wearing red pants.",
       "hintFa": "اولین کلمه «She» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_ex_11_ans.ogg",
+      "answerAudioTextEn": "She is wearing red pants.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -806,15 +866,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
-        "Her skirt is green.",
+        "My T-shirt is yellow.",
         "I am wearing a green hat.",
-        "My T-shirt is yellow."
+        "Her skirt is green."
       ],
       "correctAnswer": "Her skirt is green.",
       "explanationFa": "درست است! «Her skirt is green.» یعنی «دامن او سبز است.».",
       "hintFa": "در تصویر «دامن» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_04_v_skirt.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_ex_skirt.ogg",
+      "answerAudioTextEn": "Her skirt is green.",
       "imageKey": "skirt",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -827,15 +890,18 @@
       "promptEn": "Dara: \"It is cold today! What are you wearing?\"\nHow should Laleh reply?",
       "promptFa": "مکالمه را کامل کن! Dara گفت: «امروز هوا سرد است! چه پوشیده‌ای؟». پاسخ درست چیست؟",
       "options": [
-        "I'm wearing a red jacket and warm gloves.",
         "Nice! I'm wearing my new blue boots.",
-        "I don't know."
+        "I don't know.",
+        "I'm wearing a red jacket and warm gloves."
       ],
       "correctAnswer": "I'm wearing a red jacket and warm gloves.",
       "explanationFa": "پاسخ درست: «I'm wearing a red jacket and warm gloves.» (یک کاپشن قرمز و دستکش گرم پوشیده‌ام.).",
       "hintFa": "پاسخ باید به این معنی باشد: یک کاپشن قرمز و دستکش گرم پوشیده‌ام.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_04_d_1_l1.ogg",
+      "audioTextEn": "It is cold today! What are you wearing?",
+      "answerAudioAsset": "audio/unit_04_d_1_l2.ogg",
+      "answerAudioTextEn": "I'm wearing a red jacket and warm gloves.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -845,19 +911,22 @@
       "id": "unit_04_ex_14",
       "unitId": "unit_04",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip checks the weather before going outside. What does Pip point to? (پیراهن دخترانه)",
-      "promptFa": "داستان کوچک پیپ: پیپ قبل از بیرون رفتن آب‌وهوا را چک می‌کند. پیپ به «پیراهن دخترانه» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo checks the weather before going outside. What does Pipo point to? (پیراهن دخترانه)",
+      "promptFa": "داستان کوچک پیپو: پیپو قبل از بیرون رفتن آب‌وهوا را چک می‌کند. پیپو به «پیراهن دخترانه» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "dress",
-        "hat",
         "shirt",
-        "T-shirt"
+        "T-shirt",
+        "dress",
+        "hat"
       ],
       "correctAnswer": "dress",
-      "explanationFa": "پیپ خیلی خوشحال شد! «dress» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «dress» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «پیراهن دخترانه» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_04_v_dress.ogg",
+      "audioAsset": "audio/unit_04_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo checks the weather before going outside.",
+      "answerAudioAsset": "audio/unit_04_v_dress.ogg",
+      "answerAudioTextEn": "dress",
       "imageKey": "dress",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -879,6 +948,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -907,15 +979,18 @@
       "promptEn": "Phonics Puzzle (o, k, ck): Blend the sounds to make \"قابلمه / گلدان\".",
       "promptFa": "پازل فونیکس (o, k, ck): صداها را کنار هم بگذار تا کلمه «قابلمه / گلدان» ساخته شود.",
       "options": [
-        "o",
         "p",
-        "t"
+        "t",
+        "o"
       ],
       "correctAnswer": "pot",
       "explanationFa": "آفرین! ترکیب صداهای «p-o-t» می‌شود «pot» (قابلمه / گلدان).",
       "hintFa": "صداهای جداشده: p-o-t",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_ex_16_ans.ogg",
+      "answerAudioTextEn": "pot",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -938,6 +1013,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -970,15 +1048,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "blouse"
-      ],
+      "options": [],
       "correctAnswer": "blouse",
       "explanationFa": "دیکته عالی! کلمه درست «blouse» (بلوز) بود.",
       "hintFa": "معنی این کلمه «بلوز» است و 6 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_04_v_blouse.ogg",
-      "imageKey": "blouse",
+      "audioTextEn": "blouse",
+      "answerAudioAsset": "audio/unit_04_ex_blouse.ogg",
+      "answerAudioTextEn": "She is wearing a white blouse.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_04_v_blouse"
@@ -990,16 +1069,19 @@
       "promptEn": "Quick Quiz: Which English word means \"کفش\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «کفش» است؟",
       "options": [
-        "shoes",
-        "hat",
         "shirt",
-        "T-shirt"
+        "T-shirt",
+        "hat",
+        "shoes"
       ],
       "correctAnswer": "shoes",
       "explanationFa": "آفرین! «shoes» یعنی «کفش».",
       "hintFa": "تلفظ تقریبی: شوز",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_04_v_shoes.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_v_shoes.ogg",
+      "answerAudioTextEn": "shoes",
       "imageKey": "shoes",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1012,17 +1094,20 @@
       "promptEn": "Unit Challenge! Put every word in the right place.",
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «امروز چه لباسی پوشیده‌ای؟»",
       "options": [
-        "you",
+        "today?",
+        "are",
         "What",
         "wearing",
-        "today?",
-        "are"
+        "you"
       ],
       "correctAnswer": "What are you wearing today?",
       "explanationFa": "فوق‌العاده! جمله «What are you wearing today?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: What — کلمه آخر: today?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_04_ex_20_ans.ogg",
+      "answerAudioTextEn": "What are you wearing today?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

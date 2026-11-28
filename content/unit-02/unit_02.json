@@ -35,6 +35,7 @@
       "meaningFa": "مادر",
       "pronunciationHintFa": "مادِر",
       "audioAsset": "audio/unit_02_v_mother.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_mother.ogg",
       "imageKey": "mother",
       "exampleEn": "This is my mother.",
       "exampleFa": "این مادر من است.",
@@ -48,6 +49,7 @@
       "meaningFa": "پدر",
       "pronunciationHintFa": "فادِر",
       "audioAsset": "audio/unit_02_v_father.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_father.ogg",
       "imageKey": "father",
       "exampleEn": "This is my father.",
       "exampleFa": "این پدر من است.",
@@ -61,6 +63,7 @@
       "meaningFa": "برادر",
       "pronunciationHintFa": "برادِر",
       "audioAsset": "audio/unit_02_v_brother.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_brother.ogg",
       "imageKey": "brother",
       "exampleEn": "I have one brother.",
       "exampleFa": "من یک برادر دارم.",
@@ -74,6 +77,7 @@
       "meaningFa": "خواهر",
       "pronunciationHintFa": "سیستِر",
       "audioAsset": "audio/unit_02_v_sister.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_sister.ogg",
       "imageKey": "sister",
       "exampleEn": "I have two sisters.",
       "exampleFa": "من دو خواهر دارم.",
@@ -87,6 +91,7 @@
       "meaningFa": "پدربزرگ",
       "pronunciationHintFa": "گِرَندفادِر",
       "audioAsset": "audio/unit_02_v_grandfather.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_grandfather.ogg",
       "imageKey": "grandfather",
       "exampleEn": "My grandfather is kind.",
       "exampleFa": "پدربزرگ من مهربان است.",
@@ -100,6 +105,7 @@
       "meaningFa": "مادربزرگ",
       "pronunciationHintFa": "گِرَندمادِر",
       "audioAsset": "audio/unit_02_v_grandmother.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_grandmother.ogg",
       "imageKey": "grandmother",
       "exampleEn": "My grandmother smiles.",
       "exampleFa": "مادربزرگ من لبخند می‌زند.",
@@ -113,6 +119,7 @@
       "meaningFa": "من",
       "pronunciationHintFa": "می",
       "audioAsset": "audio/unit_02_v_me.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_me.ogg",
       "imageKey": "me",
       "exampleEn": "Look at the photo! That is me.",
       "exampleFa": "به عکس نگاه کن! آن من هستم.",
@@ -126,6 +133,7 @@
       "meaningFa": "آلبوم عکس",
       "pronunciationHintFa": "فوتو آلبوم",
       "audioAsset": "audio/unit_02_v_photo_album.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_photo_album.ogg",
       "imageKey": "photo_album",
       "exampleEn": "We look at our photo album.",
       "exampleFa": "ما به آلبوم عکسمان نگاه می‌کنیم.",
@@ -139,6 +147,7 @@
       "meaningFa": "پسر",
       "pronunciationHintFa": "بوی",
       "audioAsset": "audio/unit_02_v_boy.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_boy.ogg",
       "imageKey": "boy",
       "exampleEn": "This boy is my brother.",
       "exampleFa": "این پسر برادر من است.",
@@ -152,6 +161,7 @@
       "meaningFa": "دختر",
       "pronunciationHintFa": "گِرل",
       "audioAsset": "audio/unit_02_v_girl.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_girl.ogg",
       "imageKey": "girl",
       "exampleEn": "This girl is my sister.",
       "exampleFa": "این دختر خواهر من است.",
@@ -165,6 +175,7 @@
       "meaningFa": "مرد",
       "pronunciationHintFa": "مَن",
       "audioAsset": "audio/unit_02_v_man.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_man.ogg",
       "imageKey": "man",
       "exampleEn": "That man is my father.",
       "exampleFa": "آن مرد پدر من است.",
@@ -178,6 +189,7 @@
       "meaningFa": "زن",
       "pronunciationHintFa": "وومَن",
       "audioAsset": "audio/unit_02_v_woman.ogg",
+      "exampleAudioAsset": "audio/unit_02_ex_woman.ogg",
       "imageKey": "woman",
       "exampleEn": "That woman is my mother.",
       "exampleFa": "آن زن مادر من است.",
@@ -197,15 +209,18 @@
       "examples": [
         {
           "en": "How many sisters do you have?",
-          "fa": "چند تا خواهر داری؟"
+          "fa": "چند تا خواهر داری؟",
+          "audioAsset": "audio/unit_02_gr_1_e1.ogg"
         },
         {
           "en": "I have two sisters.",
-          "fa": "من دو خواهر دارم."
+          "fa": "من دو خواهر دارم.",
+          "audioAsset": "audio/unit_02_gr_1_e2.ogg"
         },
         {
           "en": "I have one brother.",
-          "fa": "من یک برادر دارم."
+          "fa": "من یک برادر دارم.",
+          "audioAsset": "audio/unit_02_gr_1_e3.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -221,11 +236,13 @@
       "examples": [
         {
           "en": "Who is he? He's my grandfather.",
-          "fa": "او کیست؟ او پدربزرگ من است."
+          "fa": "او کیست؟ او پدربزرگ من است.",
+          "audioAsset": "audio/unit_02_gr_2_e1.ogg"
         },
         {
           "en": "Who is she? She's my sister.",
-          "fa": "او کیست؟ او خواهر من است."
+          "fa": "او کیست؟ او خواهر من است.",
+          "audioAsset": "audio/unit_02_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -296,7 +313,8 @@
         "word": "bat",
         "fa": "چوب بازی / خفاش"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_02_ph.ogg"
   },
   "clil": {
     "area": "Social Science",
@@ -332,7 +350,8 @@
     "titleFa": "به خانواده‌ات کمک کن",
     "descriptionFa": "کمک کردن به مادر، پدر، خواهر و برادر خانه را پر از شادی می‌کند.",
     "practicePhraseEn": "Can I help you? — Yes, thank you!",
-    "practicePhraseFa": "می‌توانم کمکت کنم؟ — بله، ممنونم!"
+    "practicePhraseFa": "می‌توانم کمکت کنم؟ — بله، ممنونم!",
+    "audioAsset": "audio/unit_02_val.ogg"
   },
   "story": {
     "titleEn": "A Big Family Picnic",
@@ -340,15 +359,18 @@
     "panels": [
       {
         "en": "Grandfather and grandmother bring apples.",
-        "fa": "پدربزرگ و مادربزرگ سیب می‌آورند."
+        "fa": "پدربزرگ و مادربزرگ سیب می‌آورند.",
+        "audioAsset": "audio/unit_02_st_1.ogg"
       },
       {
-        "en": "Pip asks, 'Can I help you?'",
-        "fa": "پیپ می‌پرسد: «می‌توانم کمکتان کنم؟»"
+        "en": "Pipo asks, 'Can I help you?'",
+        "fa": "پیپو می‌پرسد: «می‌توانم کمکتان کنم؟»",
+        "audioAsset": "audio/unit_02_st_2.ogg"
       },
       {
         "en": "Everyone smiles for the family photo!",
-        "fa": "همه برای عکس خانوادگی لبخند می‌زنند!"
+        "fa": "همه برای عکس خانوادگی لبخند می‌زنند!",
+        "audioAsset": "audio/unit_02_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -527,16 +549,19 @@
       "promptEn": "What does \"mother\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «mother» چیست؟",
       "options": [
-        "مادر",
-        "پدر",
+        "خواهر",
         "برادر",
-        "خواهر"
+        "پدر",
+        "مادر"
       ],
       "correctAnswer": "مادر",
       "explanationFa": "«mother» یعنی «مادر». مثال: This is my mother.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: مادِر",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_02_v_mother.ogg",
+      "audioTextEn": "mother",
+      "answerAudioAsset": "audio/unit_02_ex_mother.ogg",
+      "answerAudioTextEn": "This is my mother.",
       "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -551,14 +576,17 @@
       "options": [
         "father",
         "mother",
-        "brother",
-        "sister"
+        "sister",
+        "brother"
       ],
       "correctAnswer": "father",
       "explanationFa": "آفرین! این تصویر «father» (پدر) است.",
       "hintFa": "این کلمه به معنی «پدر» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_02_v_father.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_v_father.ogg",
+      "answerAudioTextEn": "father",
       "imageKey": "father",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -578,9 +606,12 @@
       ],
       "correctAnswer": "mother=مادر|father=پدر|brother=برادر|sister=خواهر",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -614,17 +645,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "brother",
         "mother",
+        "brother",
         "father",
         "sister"
       ],
       "correctAnswer": "brother",
       "explanationFa": "در فایل صوتی کلمه «brother» به معنی «برادر» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «برادر».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_02_v_brother.ogg",
-      "imageKey": "brother",
+      "audioTextEn": "brother",
+      "answerAudioAsset": "audio/unit_02_ex_brother.ogg",
+      "answerAudioTextEn": "I have one brother.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_02_v_brother"
@@ -633,17 +667,20 @@
       "id": "unit_02_ex_05",
       "unitId": "unit_02",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"sister\" means \"خواهر\".",
-      "promptFa": "درست یا غلط: آیا «sister» به معنی «خواهر» است؟",
+      "promptEn": "True or False: \"sister\" means \"پدربزرگ\".",
+      "promptFa": "درست یا غلط: آیا «sister» به معنی «پدربزرگ» است؟",
       "options": [
         "True",
         "False"
       ],
-      "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! sister یعنی خواهر.",
-      "hintFa": "به تصویر خواهر نگاه کن.",
+      "correctAnswer": "False",
+      "explanationFa": "«sister» به معنی «خواهر» است.",
+      "hintFa": "به تصویر و تلفظ «sister» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_02_v_sister.ogg",
+      "audioTextEn": "sister",
+      "answerAudioAsset": "audio/unit_02_ex_sister.ogg",
+      "answerAudioTextEn": "I have two sisters.",
       "imageKey": "sister",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -653,21 +690,24 @@
       "id": "unit_02_ex_06",
       "unitId": "unit_02",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: مادر",
+      "promptEn": "Put the letters in order to spell: \"مادر\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «مادر» ساخته شود.",
       "options": [
-        "e",
-        "h",
-        "m",
         "o",
+        "m",
+        "t",
         "r",
-        "t"
+        "h",
+        "e"
       ],
       "correctAnswer": "mother",
       "explanationFa": "املای درست: mother (مادر).",
       "hintFa": "حرف اول این کلمه «M» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_02_v_mother.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_v_mother.ogg",
+      "answerAudioTextEn": "mother",
       "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -677,16 +717,24 @@
       "id": "unit_02_ex_07",
       "unitId": "unit_02",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"پدر\".",
-      "promptFa": "املای انگلیسی کلمه «پدر» را بنویس.",
+      "promptEn": "Spell the English word for \"پدر\".",
+      "promptFa": "املای انگلیسی کلمه «پدر» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "father"
+        "a",
+        "h",
+        "r",
+        "t",
+        "e",
+        "f"
       ],
       "correctAnswer": "father",
       "explanationFa": "آفرین! املای دقیق آن «father» است.",
-      "hintFa": "این کلمه 6 حرف دارد و با «f» شروع می‌شود.",
+      "hintFa": "این کلمه 6 حرف دارد و با «F» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_02_v_father.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_v_father.ogg",
+      "answerAudioTextEn": "father",
       "imageKey": "father",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -699,16 +747,19 @@
       "promptEn": "Which word does NOT belong to this unit's topic?",
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
-        "grandfather",
-        "grandmother",
         "me",
-        "elephant"
+        "grandfather",
+        "elephant",
+        "grandmother"
       ],
       "correctAnswer": "elephant",
       "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -721,8 +772,8 @@
       "promptEn": "Fill in the blank: How many sisters do you _____?",
       "promptFa": "جای خالی را کامل کن: (چند تا خواهر داری؟)",
       "options": [
-        "have",
         "mother",
+        "have",
         "father",
         "brother"
       ],
@@ -731,6 +782,9 @@
       "hintFa": "به ترجمه فارسی دقت کن: چند تا خواهر داری؟",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_gr_1_e1.ogg",
+      "answerAudioTextEn": "How many sisters do you have?",
       "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -743,16 +797,19 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «من یک برادر دارم.»",
       "options": [
-        "brother.",
+        "one",
         "have",
-        "I",
-        "one"
+        "brother.",
+        "I"
       ],
       "correctAnswer": "I have one brother.",
       "explanationFa": "جمله صحیح: I have one brother. (من یک برادر دارم.).",
       "hintFa": "جمله با کلمه «I» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_ex_10_ans.ogg",
+      "answerAudioTextEn": "I have one brother.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -765,16 +822,19 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «او مادر من است.»",
       "options": [
-        "is",
-        "my",
+        "mother.",
         "She",
-        "mother."
+        "is",
+        "my"
       ],
       "correctAnswer": "She is my mother.",
       "explanationFa": "آفرین! جمله کامل: She is my mother.",
       "hintFa": "اولین کلمه «She» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_ex_11_ans.ogg",
+      "answerAudioTextEn": "She is my mother.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -787,15 +847,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
-        "We look at our photo album.",
         "This is my mother.",
+        "We look at our photo album.",
         "I have one brother."
       ],
       "correctAnswer": "We look at our photo album.",
       "explanationFa": "درست است! «We look at our photo album.» یعنی «ما به آلبوم عکسمان نگاه می‌کنیم.».",
       "hintFa": "در تصویر «آلبوم عکس» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_02_v_photo_album.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_ex_photo_album.ogg",
+      "answerAudioTextEn": "We look at our photo album.",
       "imageKey": "photo_album",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -808,15 +871,18 @@
       "promptEn": "Nadia: \"Who is she?\"\nHow should Reza reply?",
       "promptFa": "مکالمه را کامل کن! Nadia گفت: «او کیست؟». پاسخ درست چیست؟",
       "options": [
-        "She's my grandmother.",
         "I have one brother and one sister!",
-        "I don't know."
+        "I don't know.",
+        "She's my grandmother."
       ],
       "correctAnswer": "She's my grandmother.",
       "explanationFa": "پاسخ درست: «She's my grandmother.» (او مادربزرگ من است.).",
       "hintFa": "پاسخ باید به این معنی باشد: او مادربزرگ من است.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_02_d_1_l1.ogg",
+      "audioTextEn": "Who is she?",
+      "answerAudioAsset": "audio/unit_02_d_1_l2.ogg",
+      "answerAudioTextEn": "She's my grandmother.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -826,19 +892,22 @@
       "id": "unit_02_ex_14",
       "unitId": "unit_02",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip opens a warm family photo album. What does Pip point to? (پسر)",
-      "promptFa": "داستان کوچک پیپ: پیپ یک آلبوم عکس خانوادگی دوست‌داشتنی باز می‌کند. پیپ به «پسر» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo opens a warm family photo album. What does Pipo point to? (پسر)",
+      "promptFa": "داستان کوچک پیپو: پیپو یک آلبوم عکس خانوادگی دوست‌داشتنی باز می‌کند. پیپو به «پسر» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "boy",
-        "mother",
         "father",
-        "brother"
+        "brother",
+        "mother",
+        "boy"
       ],
       "correctAnswer": "boy",
-      "explanationFa": "پیپ خیلی خوشحال شد! «boy» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «boy» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «پسر» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_02_v_boy.ogg",
+      "audioAsset": "audio/unit_02_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo opens a warm family photo album.",
+      "answerAudioAsset": "audio/unit_02_v_boy.ogg",
+      "answerAudioTextEn": "boy",
       "imageKey": "boy",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -860,6 +929,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -888,15 +960,18 @@
       "promptEn": "Phonics Puzzle (i, s, b, d): Blend the sounds to make \"نشستن\".",
       "promptFa": "پازل فونیکس (i, s, b, d): صداها را کنار هم بگذار تا کلمه «نشستن» ساخته شود.",
       "options": [
+        "t",
         "i",
-        "s",
-        "t"
+        "s"
       ],
       "correctAnswer": "sit",
       "explanationFa": "آفرین! ترکیب صداهای «s-i-t» می‌شود «sit» (نشستن).",
       "hintFa": "صداهای جداشده: s-i-t",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_ex_16_ans.ogg",
+      "answerAudioTextEn": "sit",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -919,6 +994,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -951,15 +1029,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "brother"
-      ],
+      "options": [],
       "correctAnswer": "brother",
       "explanationFa": "دیکته عالی! کلمه درست «brother» (برادر) بود.",
       "hintFa": "معنی این کلمه «برادر» است و 7 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_02_v_brother.ogg",
-      "imageKey": "brother",
+      "audioTextEn": "brother",
+      "answerAudioAsset": "audio/unit_02_ex_brother.ogg",
+      "answerAudioTextEn": "I have one brother.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_02_v_brother"
@@ -971,16 +1050,19 @@
       "promptEn": "Quick Quiz: Which English word means \"دختر\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «دختر» است؟",
       "options": [
+        "father",
         "girl",
         "mother",
-        "father",
         "brother"
       ],
       "correctAnswer": "girl",
       "explanationFa": "آفرین! «girl» یعنی «دختر».",
       "hintFa": "تلفظ تقریبی: گِرل",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_02_v_girl.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_v_girl.ogg",
+      "answerAudioTextEn": "girl",
       "imageKey": "girl",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -994,17 +1076,20 @@
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «چند تا خواهر داری؟»",
       "options": [
         "you",
-        "sisters",
         "many",
-        "How",
+        "do",
+        "sisters",
         "have?",
-        "do"
+        "How"
       ],
       "correctAnswer": "How many sisters do you have?",
       "explanationFa": "فوق‌العاده! جمله «How many sisters do you have?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: How — کلمه آخر: have?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_02_ex_20_ans.ogg",
+      "answerAudioTextEn": "How many sisters do you have?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

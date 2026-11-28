@@ -1,26 +1,30 @@
 package app.petalspeak.kids.ui.features.onboarding
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -35,15 +39,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.petalspeak.kids.core.adaptive.currentAdaptiveInfo
 import app.petalspeak.kids.core.localization.EnglishText
 import app.petalspeak.kids.core.localization.tr
 import app.petalspeak.kids.core.theme.PetalColors
 import app.petalspeak.kids.data.settings.UiLanguage
-import app.petalspeak.kids.ui.components.ChildAvatarCircle
+import app.petalspeak.kids.ui.components.ChildAvatarPickerGrid
 import app.petalspeak.kids.ui.components.PetalCard
 import app.petalspeak.kids.ui.components.PipEmotion
 import app.petalspeak.kids.ui.components.PipMascot
@@ -73,27 +77,30 @@ fun SplashScreen(
                     colors = listOf(
                         PetalColors.SkyBlueLight,
                         MaterialTheme.colorScheme.background,
-                        PetalColors.PurpleLight.copy(alpha = 0.55f),
+                        PetalColors.SunnyGoldLight.copy(alpha = 0.55f),
                     ),
                 ),
             )
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(24.dp),
         contentAlignment = Alignment.Center,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
             modifier = Modifier.widthIn(max = 460.dp),
         ) {
-            PipMascot(emotion = PipEmotion.EXCITED, size = 132.dp)
+            PipMascot(emotion = PipEmotion.EXCITED, size = 140.dp)
             Text(
-                text = "جوانه‌زبان",
+                text = "شادزبان",
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.primary,
+                fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
             )
             EnglishText(
-                text = "PetalSpeak Kids",
+                text = "JoyWord Kids",
                 style = MaterialTheme.typography.headlineSmall,
                 color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.ExtraBold,
@@ -107,7 +114,7 @@ fun SplashScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
             PrimaryPillButton(
                 text = tr("بزن بریم!", "Let's Start!"),
                 icon = Icons.Rounded.AutoAwesome,
@@ -119,16 +126,20 @@ fun SplashScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun OnboardingScreen(
     initialLanguage: UiLanguage,
     onSelectLanguage: (UiLanguage) -> Unit,
     onComplete: (name: String, age: Int, avatarId: Int, language: UiLanguage) -> Unit,
 ) {
+    val adaptive = currentAdaptiveInfo()
     var childName by rememberSaveable { mutableStateOf("") }
     var age by rememberSaveable { mutableIntStateOf(9) }
     var avatarId by rememberSaveable { mutableIntStateOf(0) }
     var selectedLang by rememberSaveable { mutableStateOf(initialLanguage) }
+
+    val ageLabelsFa = mapOf(8 to "۸ سال", 9 to "۹ سال", 10 to "۱۰ سال", 11 to "۱۱ سال")
 
     Box(
         modifier = Modifier
@@ -140,47 +151,72 @@ fun OnboardingScreen(
             modifier = Modifier
                 .widthIn(max = 620.dp)
                 .fillMaxSize()
+                .statusBarsPadding()
+                .navigationBarsPadding()
+                .imePadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .padding(horizontal = adaptive.horizontalPadding, vertical = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                PipMascot(emotion = PipEmotion.HAPPY, size = 76.dp)
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = tr("سلام دوست خوبم! من پیپ هستم", "Hi friend! I'm Pip!"),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    Text(
-                        text = tr(
-                            "با هم انگلیسی رو با بازی، داستان، صدا و کارت‌های رنگی یاد می‌گیریم!",
-                            "Let's learn English together with games, stories, audio, and flashcards!",
+            // Welcome banner with Pipo the Joyful Songbird
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(
+                        Brush.horizontalGradient(
+                            colors = listOf(
+                                PetalColors.SkyBlueLight.copy(alpha = 0.85f),
+                                PetalColors.SunnyGoldLight.copy(alpha = 0.65f),
+                            ),
                         ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    .padding(14.dp),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    PipMascot(emotion = PipEmotion.HAPPY, size = 76.dp)
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = tr("سلام دوست خوبم! من پیپو هستم", "Hi friend! I'm Pipo!"),
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.ExtraBold,
+                        )
+                        Text(
+                            text = tr(
+                                "در «شادزبان» با بازی، داستان، صدا و کارت‌های رنگی انگلیسی یاد می‌گیریم!",
+                                "In JoyWord Kids, let's learn English with games, stories, audio & flashcards!",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
 
-            // Language picker (Persian default)
+            // Language picker (responsive FlowRow)
             PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = tr("زبان رابط برنامه", "App Interface Language"),
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     FilterChip(
                         selected = selectedLang == UiLanguage.PERSIAN,
                         onClick = {
                             selectedLang = UiLanguage.PERSIAN
                             onSelectLanguage(UiLanguage.PERSIAN)
                         },
-                        label = { Text("فارسی (پیشنهادی)") },
+                        label = { Text("فارسی (پیشنهادی)", maxLines = 1, softWrap = false) },
                     )
                     FilterChip(
                         selected = selectedLang == UiLanguage.ENGLISH,
@@ -188,16 +224,17 @@ fun OnboardingScreen(
                             selectedLang = UiLanguage.ENGLISH
                             onSelectLanguage(UiLanguage.ENGLISH)
                         },
-                        label = { EnglishText("English") },
+                        label = { EnglishText("English", maxLines = 1) },
                     )
                 }
             }
 
-            // Name & Age
+            // Name & Age (responsive FlowRow — never wraps "11 سال" into multiple lines!)
             PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = tr("اسمت چیه؟", "What is your name?"),
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(8.dp))
                 OutlinedTextField(
@@ -214,68 +251,69 @@ fun OnboardingScreen(
                 Text(
                     text = tr("چند سالته؟", "How old are you?"),
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     listOf(8, 9, 10, 11).forEach { candidate ->
                         FilterChip(
                             selected = age == candidate,
                             onClick = { age = candidate },
                             label = {
-                                Text(tr("$candidate سال", "$candidate yrs"))
+                                Text(
+                                    text = tr(ageLabelsFa[candidate] ?: "$candidate سال", "$candidate yrs"),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
                             },
                         )
                     }
                 }
             }
 
-            // Avatar color picker
+            // Real illustrated animal avatars in a clean 3x2 responsive grid!
             PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
-                    text = tr("آواتار خودت رو انتخاب کن", "Choose your avatar color"),
+                    text = tr("شخصیت و آواتار خودت رو انتخاب کن", "Choose your character avatar"),
                     style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
                 )
                 Spacer(Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    (0..5).forEach { idx ->
-                        val isSelected = avatarId == idx
-                        Box(
-                            modifier = Modifier
-                                .clip(CircleShape)
-                                .border(
-                                    width = if (isSelected) 3.dp else 0.dp,
-                                    color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Transparent,
-                                    shape = CircleShape,
-                                )
-                                .clickable { avatarId = idx }
-                                .padding(3.dp),
-                        ) {
-                            ChildAvatarCircle(
-                                avatarId = idx,
-                                name = childName.ifBlank { "پ" },
-                                sizeDp = 48,
-                            )
-                        }
-                    }
-                }
+                ChildAvatarPickerGrid(
+                    selectedAvatarId = avatarId,
+                    onSelect = { avatarId = it },
+                )
             }
 
             // Privacy & Offline badge
             PetalCard(
+                modifier = Modifier.fillMaxWidth(),
                 containerColor = PetalColors.MeadowGreenLight.copy(alpha = 0.55f),
-                borderColor = PetalColors.MeadowGreen.copy(alpha = 0.3f),
+                borderColor = PetalColors.MeadowGreen.copy(alpha = 0.35f),
             ) {
-                Text(
-                    text = tr(
-                        "کاملاً آفلاین و امن برای کودکان: بدون اینترنت، بدون تبلیغات و بدون جمع‌آوری اطلاعات شخصی.",
-                        "100% offline & kid-safe: no internet required, no ads, and zero personal data collected.",
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Shield,
+                        contentDescription = null,
+                        tint = PetalColors.MeadowGreen,
+                    )
+                    Text(
+                        text = tr(
+                            "کاملاً آفلاین و امن برای کودکان: بدون اینترنت، بدون تبلیغات و بدون جمع‌آوری اطلاعات شخصی.",
+                            "100% offline & kid-safe: no internet required, no ads, and zero personal data collected.",
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
 
             PrimaryPillButton(
@@ -286,7 +324,7 @@ fun OnboardingScreen(
                     onComplete(childName, age, avatarId, selectedLang)
                 },
             )
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
         }
     }
 }

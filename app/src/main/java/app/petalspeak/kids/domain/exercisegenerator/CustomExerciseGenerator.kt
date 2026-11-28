@@ -80,6 +80,9 @@ object CustomExerciseGenerator {
             hintFa = "تلفظ تقریبی: ${target.pronunciationHintFa}",
             difficulty = Difficulty.EASY,
             audioAsset = target.audioAsset,
+            audioTextEn = target.wordEn,
+            answerAudioAsset = target.exampleAudioAsset,
+            answerAudioTextEn = target.exampleEn,
             imageKey = target.imageKey,
             sourceTag = SourceTag.EXTRA_PRACTICE,
             targetVocabId = target.id,
@@ -106,7 +109,10 @@ object CustomExerciseGenerator {
             hintFa = "معنی این کلمه «${target.meaningFa}» است.",
             difficulty = Difficulty.EASY,
             audioAsset = target.audioAsset,
-            imageKey = target.imageKey,
+            audioTextEn = target.wordEn,
+            answerAudioAsset = target.exampleAudioAsset,
+            answerAudioTextEn = target.exampleEn,
+            imageKey = null,
             sourceTag = SourceTag.EXTRA_PRACTICE,
             targetVocabId = target.id,
         )
@@ -134,6 +140,9 @@ object CustomExerciseGenerator {
             hintFa = "به تصویر و تلفظ کلمه دقت کن.",
             difficulty = Difficulty.EASY,
             audioAsset = target.audioAsset,
+            audioTextEn = target.wordEn,
+            answerAudioAsset = target.exampleAudioAsset,
+            answerAudioTextEn = target.exampleEn,
             imageKey = target.imageKey,
             sourceTag = SourceTag.EXTRA_PRACTICE,
             targetVocabId = target.id,
@@ -148,7 +157,9 @@ object CustomExerciseGenerator {
     ): Exercise {
         val clean = target.wordEn.trim()
         return if (clean.all { it.isLetter() } && clean.length in 3..8) {
-            val letters = clean.lowercase().map { it.toString() }.shuffled(rng)
+            val orig = clean.lowercase().map { it.toString() }
+            var letters = orig.shuffled(rng)
+            if (letters == orig) letters = orig.reversed()
             Exercise(
                 id = "${unitId}_gen_order_$idx",
                 unitId = unitId,
@@ -160,25 +171,33 @@ object CustomExerciseGenerator {
                 explanationFa = "املای درست «${target.wordEn}» است.",
                 hintFa = "با حرف «${clean.first().uppercaseChar()}» شروع می‌شود.",
                 difficulty = Difficulty.MEDIUM,
-                audioAsset = target.audioAsset,
+                audioAsset = null,
+                audioTextEn = null,
+                answerAudioAsset = target.audioAsset,
+                answerAudioTextEn = target.wordEn,
                 imageKey = target.imageKey,
                 sourceTag = SourceTag.EXTRA_PRACTICE,
                 targetVocabId = target.id,
             )
         } else {
             val words = target.exampleEn.split(" ").filter { it.isNotBlank() }
+            var shuffledWords = words.shuffled(rng)
+            if (shuffledWords == words && words.size > 1) shuffledWords = words.reversed()
             Exercise(
                 id = "${unitId}_gen_sent_$idx",
                 unitId = unitId,
                 type = ExerciseType.SENTENCE_BUILDER,
                 promptEn = "Build the sentence: \"${target.exampleFa}\"",
                 promptFa = "جمله را بساز: «${target.exampleFa}»",
-                options = words.shuffled(rng),
+                options = shuffledWords,
                 correctAnswer = target.exampleEn,
                 explanationFa = "جمله کامل: ${target.exampleEn}",
                 hintFa = "اولین کلمه «${words.firstOrNull().orEmpty()}» است.",
                 difficulty = Difficulty.MEDIUM,
-                audioAsset = target.audioAsset,
+                audioAsset = null,
+                audioTextEn = null,
+                answerAudioAsset = target.exampleAudioAsset,
+                answerAudioTextEn = target.exampleEn,
                 imageKey = target.imageKey,
                 sourceTag = SourceTag.EXTRA_PRACTICE,
                 targetVocabId = target.id,

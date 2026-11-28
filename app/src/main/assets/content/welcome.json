@@ -31,6 +31,7 @@
       "meaningFa": "دانش‌آموز",
       "pronunciationHintFa": "استیودنت",
       "audioAsset": "audio/welcome_v_student.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_student.ogg",
       "imageKey": "student",
       "exampleEn": "I am a student.",
       "exampleFa": "من یک دانش‌آموز هستم.",
@@ -44,6 +45,7 @@
       "meaningFa": "معلم",
       "pronunciationHintFa": "تیچر",
       "audioAsset": "audio/welcome_v_teacher.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_teacher.ogg",
       "imageKey": "teacher",
       "exampleEn": "Hello, teacher!",
       "exampleFa": "سلام معلم!",
@@ -57,6 +59,7 @@
       "meaningFa": "دَر",
       "pronunciationHintFa": "دور",
       "audioAsset": "audio/welcome_v_door.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_door.ogg",
       "imageKey": "door",
       "exampleEn": "Point to the door.",
       "exampleFa": "به در اشاره کن.",
@@ -70,6 +73,7 @@
       "meaningFa": "پنجره",
       "pronunciationHintFa": "ویندو",
       "audioAsset": "audio/welcome_v_window.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_window.ogg",
       "imageKey": "window",
       "exampleEn": "Look at the window.",
       "exampleFa": "به پنجره نگاه کن.",
@@ -83,6 +87,7 @@
       "meaningFa": "بلند شو",
       "pronunciationHintFa": "استند آپ",
       "audioAsset": "audio/welcome_v_stand_up.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_stand_up.ogg",
       "imageKey": "stand_up",
       "exampleEn": "Please stand up.",
       "exampleFa": "لطفاً بلند شو.",
@@ -96,6 +101,7 @@
       "meaningFa": "بنشین",
       "pronunciationHintFa": "سیت داون",
       "audioAsset": "audio/welcome_v_sit_down.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_sit_down.ogg",
       "imageKey": "sit_down",
       "exampleEn": "Please sit down.",
       "exampleFa": "لطفاً بنشین.",
@@ -109,6 +115,7 @@
       "meaningFa": "دستت را بالا ببر",
       "pronunciationHintFa": "رِیز یور هند",
       "audioAsset": "audio/welcome_v_raise_your_hand.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_raise_your_hand.ogg",
       "imageKey": "raise_your_hand",
       "exampleEn": "Raise your hand in class.",
       "exampleFa": "در کلاس دستت را بالا ببر.",
@@ -122,6 +129,7 @@
       "meaningFa": "دست بزن",
       "pronunciationHintFa": "کلپ یور هندز",
       "audioAsset": "audio/welcome_v_clap_your_hands.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_clap_your_hands.ogg",
       "imageKey": "clap_your_hands",
       "exampleEn": "Clap your hands twice!",
       "exampleFa": "دو بار دست بزن!",
@@ -135,6 +143,7 @@
       "meaningFa": "بچرخ",
       "pronunciationHintFa": "تِرن اَراوند",
       "audioAsset": "audio/welcome_v_turn_around.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_turn_around.ogg",
       "imageKey": "turn_around",
       "exampleEn": "Stand up and turn around.",
       "exampleFa": "بلند شو و بچرخ.",
@@ -148,6 +157,7 @@
       "meaningFa": "سلام",
       "pronunciationHintFa": "هِلو",
       "audioAsset": "audio/welcome_v_hello.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_hello.ogg",
       "imageKey": "hello",
       "exampleEn": "Hello! What is your name?",
       "exampleFa": "سلام! اسمت چیست؟",
@@ -161,6 +171,7 @@
       "meaningFa": "خداحافظ",
       "pronunciationHintFa": "گودبای",
       "audioAsset": "audio/welcome_v_goodbye.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_goodbye.ogg",
       "imageKey": "goodbye",
       "exampleEn": "Goodbye, my friend!",
       "exampleFa": "خداحافظ دوست من!",
@@ -174,6 +185,7 @@
       "meaningFa": "دوست",
       "pronunciationHintFa": "فِرِند",
       "audioAsset": "audio/welcome_v_friend.ogg",
+      "exampleAudioAsset": "audio/welcome_ex_friend.ogg",
       "imageKey": "friend",
       "exampleEn": "You are my friend.",
       "exampleFa": "تو دوست من هستی.",
@@ -193,15 +205,18 @@
       "examples": [
         {
           "en": "Hello! What's your name?",
-          "fa": "سلام! اسم تو چیست؟"
+          "fa": "سلام! اسم تو چیست؟",
+          "audioAsset": "audio/welcome_gr_1_e1.ogg"
         },
         {
           "en": "I'm Sara.",
-          "fa": "من سارا هستم."
+          "fa": "من سارا هستم.",
+          "audioAsset": "audio/welcome_gr_1_e2.ogg"
         },
         {
           "en": "How are you? I'm fine, thanks.",
-          "fa": "حالت چطور است؟ خوبم، ممنون."
+          "fa": "حالت چطور است؟ خوبم، ممنون.",
+          "audioAsset": "audio/welcome_gr_1_e3.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -217,11 +232,13 @@
       "examples": [
         {
           "en": "Stand up, please.",
-          "fa": "لطفاً بلند شو."
+          "fa": "لطفاً بلند شو.",
+          "audioAsset": "audio/welcome_gr_2_e1.ogg"
         },
         {
           "en": "Point to the door.",
-          "fa": "به در اشاره کن."
+          "fa": "به در اشاره کن.",
+          "audioAsset": "audio/welcome_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -241,9 +258,9 @@
           "audioAsset": "audio/welcome_d_1_l1.ogg"
         },
         {
-          "speaker": "Pip",
-          "textEn": "Hi! I'm Pip. How are you?",
-          "textFa": "سلام! من پیپ هستم. حالتان چطور است؟",
+          "speaker": "Pipo",
+          "textEn": "Hi! I'm Pipo. How are you?",
+          "textFa": "سلام! من پیپو هستم. حالتان چطور است؟",
           "audioAsset": "audio/welcome_d_1_l2.ogg"
         },
         {
@@ -253,7 +270,7 @@
           "audioAsset": "audio/welcome_d_1_l3.ogg"
         },
         {
-          "speaker": "Pip",
+          "speaker": "Pipo",
           "textEn": "Thank you! Goodbye!",
           "textFa": "ممنونم! خداحافظ!",
           "audioAsset": "audio/welcome_d_1_l4.ogg"
@@ -282,7 +299,8 @@
         "word": "go",
         "fa": "برو"
       }
-    ]
+    ],
+    "audioAsset": "audio/welcome_ph.ogg"
   },
   "clil": {
     "area": "Classroom Readiness",
@@ -318,23 +336,27 @@
     "titleFa": "آماده و دوست‌داشتنی باش",
     "descriptionFa": "وقتی وارد کلاس می‌شویم با لبخند سلام می‌کنیم و به دستورهای معلم توجه می‌کنیم.",
     "practicePhraseEn": "Hello, teacher! I am ready.",
-    "practicePhraseFa": "سلام معلم! من آماده‌ام."
+    "practicePhraseFa": "سلام معلم! من آماده‌ام.",
+    "audioAsset": "audio/welcome_val.ogg"
   },
   "story": {
-    "titleEn": "Pip's First School Day",
-    "titleFa": "اولین روز مدرسه پیپ",
+    "titleEn": "Pipo's First School Day",
+    "titleFa": "اولین روز مدرسه پیپو",
     "panels": [
       {
-        "en": "Pip arrives at the classroom door and smiles.",
-        "fa": "پیپ به در کلاس می‌رسد و لبخند می‌زند."
+        "en": "Pipo arrives at the classroom door and smiles.",
+        "fa": "پیپو به در کلاس می‌رسد و لبخند می‌زند.",
+        "audioAsset": "audio/welcome_st_1.ogg"
       },
       {
         "en": "The teacher says, 'Hello! What's your name?'",
-        "fa": "معلم می‌گوید: «سلام! اسمت چیست؟»"
+        "fa": "معلم می‌گوید: «سلام! اسمت چیست؟»",
+        "audioAsset": "audio/welcome_st_2.ogg"
       },
       {
-        "en": "'I'm Pip!' says Pip happily and sits down.",
-        "fa": "پیپ با خوشحالی می‌گوید: «من پیپ هستم!» و می‌نشیند."
+        "en": "'I'm Pipo!' says Pipo happily and sits down.",
+        "fa": "پیپو با خوشحالی می‌گوید: «من پیپو هستم!» و می‌نشیند.",
+        "audioAsset": "audio/welcome_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -513,16 +535,19 @@
       "promptEn": "What does \"student\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «student» چیست؟",
       "options": [
-        "دانش‌آموز",
-        "معلم",
         "دَر",
-        "پنجره"
+        "پنجره",
+        "دانش‌آموز",
+        "معلم"
       ],
       "correctAnswer": "دانش‌آموز",
       "explanationFa": "«student» یعنی «دانش‌آموز». مثال: I am a student.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: استیودنت",
       "difficulty": "EASY",
       "audioAsset": "audio/welcome_v_student.ogg",
+      "audioTextEn": "student",
+      "answerAudioAsset": "audio/welcome_ex_student.ogg",
+      "answerAudioTextEn": "I am a student.",
       "imageKey": "student",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -535,16 +560,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "teacher",
+        "window",
         "student",
         "door",
-        "window"
+        "teacher"
       ],
       "correctAnswer": "teacher",
       "explanationFa": "آفرین! این تصویر «teacher» (معلم) است.",
       "hintFa": "این کلمه به معنی «معلم» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/welcome_v_teacher.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_v_teacher.ogg",
+      "answerAudioTextEn": "teacher",
       "imageKey": "teacher",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -564,9 +592,12 @@
       ],
       "correctAnswer": "student=دانش‌آموز|teacher=معلم|door=دَر|window=پنجره",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -600,17 +631,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
+        "window",
         "door",
         "student",
-        "teacher",
-        "window"
+        "teacher"
       ],
       "correctAnswer": "door",
       "explanationFa": "در فایل صوتی کلمه «door» به معنی «دَر» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «دَر».",
       "difficulty": "EASY",
       "audioAsset": "audio/welcome_v_door.ogg",
-      "imageKey": "door",
+      "audioTextEn": "door",
+      "answerAudioAsset": "audio/welcome_ex_door.ogg",
+      "answerAudioTextEn": "Point to the door.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "welcome_v_door"
@@ -626,10 +660,13 @@
         "False"
       ],
       "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! window یعنی پنجره.",
-      "hintFa": "به تصویر پنجره نگاه کن.",
+      "explanationFa": "«window» به معنی «پنجره» است.",
+      "hintFa": "به تصویر و تلفظ «window» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/welcome_v_window.ogg",
+      "audioTextEn": "window",
+      "answerAudioAsset": "audio/welcome_ex_window.ogg",
+      "answerAudioTextEn": "Look at the window.",
       "imageKey": "window",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -639,22 +676,25 @@
       "id": "welcome_ex_06",
       "unitId": "welcome",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: دانش‌آموز",
+      "promptEn": "Put the letters in order to spell: \"دانش‌آموز\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «دانش‌آموز» ساخته شود.",
       "options": [
-        "d",
-        "e",
-        "n",
+        "u",
         "s",
+        "n",
+        "e",
         "t",
         "t",
-        "u"
+        "d"
       ],
       "correctAnswer": "student",
       "explanationFa": "املای درست: student (دانش‌آموز).",
       "hintFa": "حرف اول این کلمه «S» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/welcome_v_student.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_v_student.ogg",
+      "answerAudioTextEn": "student",
       "imageKey": "student",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -664,16 +704,25 @@
       "id": "welcome_ex_07",
       "unitId": "welcome",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"معلم\".",
-      "promptFa": "املای انگلیسی کلمه «معلم» را بنویس.",
+      "promptEn": "Spell the English word for \"معلم\".",
+      "promptFa": "املای انگلیسی کلمه «معلم» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "teacher"
+        "e",
+        "e",
+        "h",
+        "t",
+        "r",
+        "c",
+        "a"
       ],
       "correctAnswer": "teacher",
       "explanationFa": "آفرین! املای دقیق آن «teacher» است.",
-      "hintFa": "این کلمه 7 حرف دارد و با «t» شروع می‌شود.",
+      "hintFa": "این کلمه 7 حرف دارد و با «T» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/welcome_v_teacher.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_v_teacher.ogg",
+      "answerAudioTextEn": "teacher",
       "imageKey": "teacher",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -696,6 +745,9 @@
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -708,16 +760,19 @@
       "promptEn": "Fill in the blank: Hello! What's your _____?",
       "promptFa": "جای خالی را کامل کن: (سلام! اسم تو چیست؟)",
       "options": [
-        "name",
         "student",
+        "door",
         "teacher",
-        "door"
+        "name"
       ],
       "correctAnswer": "name",
       "explanationFa": "جمله کامل: «Hello! What's your name?» یعنی «سلام! اسم تو چیست؟».",
       "hintFa": "به ترجمه فارسی دقت کن: سلام! اسم تو چیست؟",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_gr_1_e1.ogg",
+      "answerAudioTextEn": "Hello! What's your name?",
       "imageKey": "student",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -728,18 +783,21 @@
       "unitId": "welcome",
       "type": "SENTENCE_BUILDER",
       "promptEn": "Tap the words in the right order to build the sentence.",
-      "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «سلام! من پیپ هستم.»",
+      "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «سلام! من پیپو هستم.»",
       "options": [
-        "am",
         "Hello!",
+        "am",
         "I",
-        "Pip."
+        "Pipo."
       ],
-      "correctAnswer": "Hello! I am Pip.",
-      "explanationFa": "جمله صحیح: Hello! I am Pip. (سلام! من پیپ هستم.).",
+      "correctAnswer": "Hello! I am Pipo.",
+      "explanationFa": "جمله صحیح: Hello! I am Pipo. (سلام! من پیپو هستم.).",
       "hintFa": "جمله با کلمه «Hello!» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_ex_10_ans.ogg",
+      "answerAudioTextEn": "Hello! I am Pipo.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -752,15 +810,18 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «حالت چطور است؟»",
       "options": [
+        "you?",
         "How",
-        "are",
-        "you?"
+        "are"
       ],
       "correctAnswer": "How are you?",
       "explanationFa": "آفرین! جمله کامل: How are you?",
       "hintFa": "اولین کلمه «How» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_ex_11_ans.ogg",
+      "answerAudioTextEn": "How are you?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -773,15 +834,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
+        "Point to the door.",
         "Clap your hands twice!",
-        "I am a student.",
-        "Point to the door."
+        "I am a student."
       ],
       "correctAnswer": "Clap your hands twice!",
       "explanationFa": "درست است! «Clap your hands twice!» یعنی «دو بار دست بزن!».",
       "hintFa": "در تصویر «دست بزن» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/welcome_v_clap_your_hands.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_ex_clap_your_hands.ogg",
+      "answerAudioTextEn": "Clap your hands twice!",
       "imageKey": "clap_your_hands",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -791,18 +855,21 @@
       "id": "welcome_ex_13",
       "unitId": "welcome",
       "type": "DIALOGUE_COMPLETION",
-      "promptEn": "Teacher: \"Hello! What's your name?\"\nHow should Pip reply?",
+      "promptEn": "Teacher: \"Hello! What's your name?\"\nHow should Pipo reply?",
       "promptFa": "مکالمه را کامل کن! Teacher گفت: «سلام! اسم تو چیست؟». پاسخ درست چیست؟",
       "options": [
-        "Hi! I'm Pip. How are you?",
-        "Thank you! Goodbye!",
-        "I don't know."
+        "I don't know.",
+        "Hi! I'm Pipo. How are you?",
+        "Thank you! Goodbye!"
       ],
-      "correctAnswer": "Hi! I'm Pip. How are you?",
-      "explanationFa": "پاسخ درست: «Hi! I'm Pip. How are you?» (سلام! من پیپ هستم. حالتان چطور است؟).",
-      "hintFa": "پاسخ باید به این معنی باشد: سلام! من پیپ هستم. حالتان چطور است؟",
+      "correctAnswer": "Hi! I'm Pipo. How are you?",
+      "explanationFa": "پاسخ درست: «Hi! I'm Pipo. How are you?» (سلام! من پیپو هستم. حالتان چطور است؟).",
+      "hintFa": "پاسخ باید به این معنی باشد: سلام! من پیپو هستم. حالتان چطور است؟",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/welcome_d_1_l1.ogg",
+      "audioTextEn": "Hello! What's your name?",
+      "answerAudioAsset": "audio/welcome_d_1_l2.ogg",
+      "answerAudioTextEn": "Hi! I'm Pipo. How are you?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -812,19 +879,22 @@
       "id": "welcome_ex_14",
       "unitId": "welcome",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip walks into the sunny classroom. What does Pip point to? (بچرخ)",
-      "promptFa": "داستان کوچک پیپ: پیپ وارد کلاس آفتابی می‌شود. پیپ به «بچرخ» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo walks into the sunny classroom. What does Pipo point to? (بچرخ)",
+      "promptFa": "داستان کوچک پیپو: پیپو وارد کلاس آفتابی می‌شود. پیپو به «بچرخ» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "turn around",
-        "student",
         "teacher",
-        "door"
+        "door",
+        "student",
+        "turn around"
       ],
       "correctAnswer": "turn around",
-      "explanationFa": "پیپ خیلی خوشحال شد! «turn around» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «turn around» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «بچرخ» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/welcome_v_turn_around.ogg",
+      "audioAsset": "audio/welcome_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo walks into the sunny classroom.",
+      "answerAudioAsset": "audio/welcome_v_turn_around.ogg",
+      "answerAudioTextEn": "turn around",
       "imageKey": "turn_around",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -846,6 +916,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -874,14 +947,17 @@
       "promptEn": "Phonics Puzzle (A–Z Basics): Blend the sounds to make \"سلام\".",
       "promptFa": "پازل فونیکس (A–Z Basics): صداها را کنار هم بگذار تا کلمه «سلام» ساخته شود.",
       "options": [
-        "h",
-        "i"
+        "i",
+        "h"
       ],
       "correctAnswer": "hi",
       "explanationFa": "آفرین! ترکیب صداهای «h-i» می‌شود «hi» (سلام).",
       "hintFa": "صداهای جداشده: h-i",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_ex_16_ans.ogg",
+      "answerAudioTextEn": "hi",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -904,6 +980,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -936,15 +1015,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "door"
-      ],
+      "options": [],
       "correctAnswer": "door",
       "explanationFa": "دیکته عالی! کلمه درست «door» (دَر) بود.",
       "hintFa": "معنی این کلمه «دَر» است و 4 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/welcome_v_door.ogg",
-      "imageKey": "door",
+      "audioTextEn": "door",
+      "answerAudioAsset": "audio/welcome_ex_door.ogg",
+      "answerAudioTextEn": "Point to the door.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "welcome_v_door"
@@ -965,7 +1045,10 @@
       "explanationFa": "آفرین! «hello» یعنی «سلام».",
       "hintFa": "تلفظ تقریبی: هِلو",
       "difficulty": "EASY",
-      "audioAsset": "audio/welcome_v_hello.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_v_hello.ogg",
+      "answerAudioTextEn": "hello",
       "imageKey": "hello",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -979,9 +1062,9 @@
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «لطفاً بنشین و گوش بده.»",
       "options": [
         "sit",
-        "Please",
         "listen.",
         "down",
+        "Please",
         "and"
       ],
       "correctAnswer": "Please sit down and listen.",
@@ -989,6 +1072,9 @@
       "hintFa": "کلمه اول: Please — کلمه آخر: listen.",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/welcome_ex_20_ans.ogg",
+      "answerAudioTextEn": "Please sit down and listen.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

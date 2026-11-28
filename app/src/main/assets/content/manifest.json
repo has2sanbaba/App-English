@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
-  "appBrand": "PetalSpeak Kids",
-  "appBrandFa": "جوانه‌زبان",
+  "schemaVersion": 2,
+  "appBrand": "JoyWord Kids",
+  "appBrandFa": "شادزبان",
   "referenceBook": "Big English 1 — Student Book — Second Edition (ISBN 9781292202907)",
   "unitFiles": [
     "welcome.json",

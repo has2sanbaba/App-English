@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -154,13 +156,18 @@ fun PrimaryPillButton(
         modifier = modifier.defaultMinSize(minWidth = 48.dp, minHeight = 52.dp),
         shape = RoundedCornerShape(18.dp),
         colors = ButtonDefaults.buttonColors(containerColor = containerColor),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(19.dp))
+            Spacer(Modifier.width(6.dp))
         }
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -177,35 +184,45 @@ fun SecondaryPillButton(
         enabled = enabled,
         modifier = modifier.defaultMinSize(minWidth = 48.dp, minHeight = 50.dp),
         shape = RoundedCornerShape(18.dp),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(19.dp))
+            Spacer(Modifier.width(6.dp))
         }
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        Text(
+            text = text,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AudioActionRow(
     onPlayNormal: () -> Unit,
     onPlaySlow: () -> Unit,
     modifier: Modifier = Modifier,
+    normalLabelFa: String = "بشنو",
+    normalLabelEn: String = "Listen",
+    slowLabelFa: String = "آهسته",
+    slowLabelEn: String = "Slow",
 ) {
-    Row(
+    FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Surface(
             onClick = onPlayNormal,
             shape = RoundedCornerShape(14.dp),
             color = MaterialTheme.colorScheme.primaryContainer,
-            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 46.dp),
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 13.dp, vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -213,11 +230,14 @@ fun AudioActionRow(
                     imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
                     contentDescription = tr("پخش تلفظ انگلیسی", "Play English audio"),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(20.dp),
                 )
                 Text(
-                    text = tr("بشنو", "Listen"),
+                    text = tr(normalLabelFa, normalLabelEn),
                     style = MaterialTheme.typography.labelLarge,
                     color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
@@ -225,10 +245,10 @@ fun AudioActionRow(
             onClick = onPlaySlow,
             shape = RoundedCornerShape(14.dp),
             color = MaterialTheme.colorScheme.tertiaryContainer,
-            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 46.dp),
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
@@ -236,11 +256,14 @@ fun AudioActionRow(
                     imageVector = Icons.Rounded.SlowMotionVideo,
                     contentDescription = tr("پخش آهسته تلفظ", "Play slow pronunciation"),
                     tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                    modifier = Modifier.size(19.dp),
                 )
                 Text(
-                    text = tr("آهسته", "Slow"),
+                    text = tr(slowLabelFa, slowLabelEn),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onTertiaryContainer,
+                    maxLines = 1,
+                    softWrap = false,
                 )
             }
         }
@@ -317,32 +340,13 @@ fun StarCounterChip(
 @Composable
 fun ChildAvatarCircle(
     avatarId: Int,
-    name: String,
+    @Suppress("UNUSED_PARAMETER") name: String = "",
     sizeDp: Int = 48,
     modifier: Modifier = Modifier,
 ) {
-    val palette = listOf(
-        PetalColors.Purple,
-        PetalColors.SkyBlue,
-        PetalColors.Teal,
-        PetalColors.WarmOrange,
-        PetalColors.BerryPink,
-        PetalColors.MeadowGreen,
+    ChildAvatarIllustration(
+        avatarId = avatarId,
+        sizeDp = sizeDp,
+        modifier = modifier,
     )
-    val bg = palette[avatarId.coerceAtLeast(0) % palette.size]
-    val initials = name.trim().take(1).ifEmpty { "P" }
-    Box(
-        modifier = modifier
-            .size(sizeDp.dp)
-            .clip(CircleShape)
-            .background(bg),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = initials,
-            style = MaterialTheme.typography.titleLarge,
-            color = Color.White,
-            fontWeight = FontWeight.ExtraBold,
-        )
-    }
 }

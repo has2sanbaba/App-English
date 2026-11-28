@@ -137,6 +137,7 @@ class AppViewModel(
         val unlockedBadge = values[7] as BadgeDefinition?
 
         container.audioEngine.setSoundEnabled(settings.soundEffectsEnabled)
+        container.audioEngine.setMusicEnabled(settings.musicEnabled)
 
         AppUiState(
             isLoading = loading,
@@ -263,11 +264,17 @@ class AppViewModel(
     }
 
     fun setSoundEnabled(enabled: Boolean) {
+        container.audioEngine.setSoundEnabled(enabled)
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setSoundEffects(enabled) }
     }
 
     fun setMusicEnabled(enabled: Boolean) {
+        container.audioEngine.setMusicEnabled(enabled)
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setMusicEnabled(enabled) }
+    }
+
+    fun setSlowSpeechDefault(enabled: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setSlowSpeechDefault(enabled) }
     }
 
     fun setReduceMotion(enabled: Boolean) {
@@ -410,14 +417,13 @@ class AppViewModel(
 
     private suspend fun refreshBadges(profileId: Long) {
         val profile = profileDao.getById(profileId) ?: return
-        val currentState = uiState.value
-        val existing = currentState.achievements
+        val existing = achievementDao.getAllForProfile(profileId).map { it.badgeId }.toSet()
         val unlockedIds = GamificationEngine.evaluateUnlockedBadgeIds(
             totalStars = profile.totalStars,
             streakDays = profile.streakDays,
-            lessons = currentState.lessonProgress.values.toList(),
+            lessons = lessonDao.getAllForProfile(profileId),
             words = wordDao.getAllForProfile(profileId),
-            assessments = currentState.recentAssessments,
+            assessments = assessmentDao.getAllForProfile(profileId),
         )
         val newlyUnlocked = unlockedIds - existing
         if (newlyUnlocked.isNotEmpty()) {

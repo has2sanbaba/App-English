@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -35,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -51,6 +53,7 @@ import app.petalspeak.kids.data.database.LearnerProfileEntity
 import app.petalspeak.kids.data.settings.ThemeMode
 import app.petalspeak.kids.data.settings.UiLanguage
 import app.petalspeak.kids.ui.components.ChildAvatarCircle
+import app.petalspeak.kids.ui.components.ChildAvatarPickerGrid
 import app.petalspeak.kids.ui.components.PetalCard
 import app.petalspeak.kids.ui.components.PetalTopBar
 import app.petalspeak.kids.ui.components.PipEmotion
@@ -71,6 +74,7 @@ fun SettingsScreen(
     onSetTheme: (ThemeMode) -> Unit,
     onSetSound: (Boolean) -> Unit,
     onSetMusic: (Boolean) -> Unit,
+    onSetSlowSpeech: (Boolean) -> Unit = {},
     onSetReduceMotion: (Boolean) -> Unit,
     onSetTextScale: (Float) -> Unit,
     onSetDailyGoal: (Int) -> Unit,
@@ -207,6 +211,11 @@ fun SettingsScreen(
                         onCheckedChange = onSetMusic,
                     )
                     SettingSwitchRow(
+                        title = tr("پخش آهسته پیش‌فرض تلفظ انگلیسی", "Slow English Pronunciation by Default"),
+                        checked = settings.slowSpeechDefault,
+                        onCheckedChange = onSetSlowSpeech,
+                    )
+                    SettingSwitchRow(
                         title = tr("کاهش انیمیشن‌ها (Reduce Motion)", "Reduce Motion Animations"),
                         checked = settings.reduceMotion,
                         onCheckedChange = onSetReduceMotion,
@@ -240,7 +249,7 @@ fun SettingsScreen(
                         onClick = onOpenParentArea,
                     )
                     SecondaryPillButton(
-                        text = tr("درباره جوانه‌زبان و مجوزها", "About PetalSpeak & Licenses"),
+                        text = tr("درباره شادزبان و مجوزها", "About JoyWord Kids & Licenses"),
                         icon = Icons.Rounded.Info,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = onOpenAbout,
@@ -288,6 +297,17 @@ fun ParentAreaScreen(
     var gateError by rememberSaveable { mutableStateOf(false) }
 
     var newChildName by rememberSaveable { mutableStateOf("") }
+    var newChildAvatar by rememberSaveable { mutableIntStateOf(0) }
+
+    fun normalizeDigits(raw: String): String = buildString {
+        raw.forEach { ch ->
+            when (ch) {
+                in '0'..'9' -> append(ch)
+                in '\u06F0'..'\u06F9' -> append(('0'.code + (ch.code - 0x06F0)).toChar())
+                in '\u0660'..'\u0669' -> append(('0'.code + (ch.code - 0x0660)).toChar())
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -303,6 +323,7 @@ fun ParentAreaScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
+                    .imePadding()
                     .background(MaterialTheme.colorScheme.background)
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -314,10 +335,13 @@ fun ParentAreaScreen(
                 )
                 OutlinedTextField(
                     value = gateInput,
-                    onValueChange = { gateInput = it.filter { ch -> ch.isDigit() }; gateError = false },
+                    onValueChange = {
+                        gateInput = it.filter { ch -> ch.isDigit() }
+                        gateError = false
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    label = { Text(tr("پاسخ عددی", "Numeric answer")) },
+                    label = { Text(tr("پاسخ عددی (مثلاً ۲۸ یا 28)", "Numeric answer")) },
                     isError = gateError,
                     shape = RoundedCornerShape(16.dp),
                 )
@@ -333,7 +357,7 @@ fun ParentAreaScreen(
                     icon = Icons.Rounded.LockOpen,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        if (gateInput.trim() == "28") {
+                        if (normalizeDigits(gateInput.trim()) == "28") {
                             unlocked = true
                         } else {
                             gateError = true
@@ -348,6 +372,7 @@ fun ParentAreaScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .imePadding()
                 .background(MaterialTheme.colorScheme.background),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -421,14 +446,22 @@ fun ParentAreaScreen(
                         shape = RoundedCornerShape(14.dp),
                     )
                     Spacer(Modifier.height(10.dp))
+                    Text(tr("انتخاب شخصیت آواتار", "Choose Character Avatar"), style = MaterialTheme.typography.labelLarge)
+                    Spacer(Modifier.height(6.dp))
+                    ChildAvatarPickerGrid(
+                        selectedAvatarId = newChildAvatar,
+                        onSelect = { newChildAvatar = it },
+                    )
+                    Spacer(Modifier.height(10.dp))
                     PrimaryPillButton(
                         text = tr("ساخت و فعال‌سازی پروفایل", "Create & Switch Profile"),
                         icon = Icons.Rounded.Add,
                         enabled = newChildName.isNotBlank(),
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
-                            onCreateProfile(newChildName, state.profiles.size % 6)
+                            onCreateProfile(newChildName, newChildAvatar)
                             newChildName = ""
+                            newChildAvatar = (newChildAvatar + 1) % 6
                         },
                     )
                 }
@@ -464,7 +497,7 @@ fun AboutScreen(
     Scaffold(
         topBar = {
             PetalTopBar(
-                title = tr("درباره جوانه‌زبان", "About PetalSpeak Kids"),
+                title = tr("درباره شادزبان", "About JoyWord Kids"),
                 onBack = onBack,
             )
         },
@@ -485,8 +518,8 @@ fun AboutScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         PipMascot(emotion = PipEmotion.HAPPY, size = 96.dp)
-                        Text("جوانه‌زبان", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
-                        EnglishText("PetalSpeak Kids", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
+                        Text("شادزبان", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+                        EnglishText("JoyWord Kids", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.secondary)
                         TagPill(text = "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", color = PetalColors.Teal)
                     }
                 }
@@ -522,8 +555,8 @@ fun AboutScreen(
                     Spacer(Modifier.height(6.dp))
                     Text(
                         text = tr(
-                            "«جوانه‌زبان» (PetalSpeak Kids) یک همراه آموزشی مستقل و اختصاصی برای یادگیری زبان انگلیسی در سطح مقدماتی (Pre-A1، هم‌راستا با سرفصل‌های آموزشی Big English 1 – Second Edition) است. این برنامه هیچ وابستگی، تأییدیه رسمی یا نمایندگی از انتشارات Pearson Education یا Cambridge University Press & Assessment ندارد و از هیچ صفحه اسکن‌شده، تصویر، صوت یا آزمون کپی‌شده‌ای استفاده نمی‌کند. تمامی تمرین‌ها، داستان‌ها، تصویرسازی‌ها، برگه‌های چاپی و فایل‌های صوتی اختصاصی و اصلی هستند.",
-                            "PetalSpeak Kids is an independent educational Learning Companion aligned with Pre-A1 curriculum themes (including Big English 1 – Second Edition topics). It is not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment. No copyrighted pages, artwork, audio recordings, or official tests are copied; all exercises, illustrations, stories, printables, and audio are original.",
+                            "«شادزبان» (JoyWord Kids) یک همراه آموزشی مستقل و اختصاصی برای یادگیری زبان انگلیسی در سطح مقدماتی (Pre-A1، هم‌راستا با سرفصل‌های آموزشی Big English 1 – Second Edition) است. این برنامه هیچ وابستگی، تأییدیه رسمی یا نمایندگی از انتشارات Pearson Education یا Cambridge University Press & Assessment ندارد و از هیچ صفحه اسکن‌شده، تصویر، صوت یا آزمون کپی‌شده‌ای استفاده نمی‌کند. تمامی تمرین‌ها، داستان‌ها، تصویرسازی‌ها، برگه‌های چاپی، موسیقی پس‌زمینه و فایل‌های صوتی اختصاصی و اصلی هستند.",
+                            "JoyWord Kids (شادزبان) is an independent educational Learning Companion aligned with Pre-A1 curriculum themes (including Big English 1 – Second Edition topics). It is not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment. No copyrighted pages, artwork, audio recordings, or official tests are copied; all exercises, illustrations, stories, printables, background music, and audio are original.",
                         ),
                         style = MaterialTheme.typography.bodySmall,
                     )

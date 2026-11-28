@@ -35,6 +35,7 @@
       "meaningFa": "گرفتن (توپ)",
       "pronunciationHintFa": "کَچینگ",
       "audioAsset": "audio/unit_09_v_catching.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_catching.ogg",
       "imageKey": "catching",
       "exampleEn": "He is catching the ball.",
       "exampleFa": "او دارد توپ را می‌گیرد.",
@@ -48,6 +49,7 @@
       "meaningFa": "رقصیدن",
       "pronunciationHintFa": "دَنسینگ",
       "audioAsset": "audio/unit_09_v_dancing.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_dancing.ogg",
       "imageKey": "dancing",
       "exampleEn": "Are they dancing? Yes, they are.",
       "exampleFa": "آیا دارند می‌رقصند؟ بله.",
@@ -61,6 +63,7 @@
       "meaningFa": "ضربه زدن",
       "pronunciationHintFa": "هیتینگ",
       "audioAsset": "audio/unit_09_v_hitting.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_hitting.ogg",
       "imageKey": "hitting",
       "exampleEn": "She is hitting the ball.",
       "exampleFa": "او دارد به توپ ضربه می‌زند.",
@@ -74,6 +77,7 @@
       "meaningFa": "پریدن",
       "pronunciationHintFa": "جامپینگ",
       "audioAsset": "audio/unit_09_v_jumping.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_jumping.ogg",
       "imageKey": "jumping",
       "exampleEn": "I am jumping rope!",
       "exampleFa": "من دارم طناب می‌زنم!",
@@ -87,6 +91,7 @@
       "meaningFa": "شوت زدن",
       "pronunciationHintFa": "کیکینگ",
       "audioAsset": "audio/unit_09_v_kicking.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_kicking.ogg",
       "imageKey": "kicking",
       "exampleEn": "He is kicking the soccer ball.",
       "exampleFa": "او دارد توپ فوتبال را شوت می‌زند.",
@@ -100,6 +105,7 @@
       "meaningFa": "دوچرخه‌سواری کردن",
       "pronunciationHintFa": "رایدینگ",
       "audioAsset": "audio/unit_09_v_riding.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_riding.ogg",
       "imageKey": "riding",
       "exampleEn": "She is riding her bike.",
       "exampleFa": "او دارد دوچرخه‌سواری می‌کند.",
@@ -113,6 +119,7 @@
       "meaningFa": "دویدن",
       "pronunciationHintFa": "رانینگ",
       "audioAsset": "audio/unit_09_v_running.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_running.ogg",
       "imageKey": "running",
       "exampleEn": "We are running in the park.",
       "exampleFa": "ما در پارک می‌دویم.",
@@ -126,6 +133,7 @@
       "meaningFa": "آواز خواندن",
       "pronunciationHintFa": "سینگینگ",
       "audioAsset": "audio/unit_09_v_singing.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_singing.ogg",
       "imageKey": "singing",
       "exampleEn": "Is she singing? Yes, she is.",
       "exampleFa": "آیا او دارد آواز می‌خواند؟ بله.",
@@ -139,6 +147,7 @@
       "meaningFa": "اسکیت بازی کردن",
       "pronunciationHintFa": "اسکِیتینگ",
       "audioAsset": "audio/unit_09_v_skating.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_skating.ogg",
       "imageKey": "skating",
       "exampleEn": "They are skating together.",
       "exampleFa": "آن‌ها با هم اسکیت بازی می‌کنند.",
@@ -152,6 +161,7 @@
       "meaningFa": "پرتاب کردن",
       "pronunciationHintFa": "ثروینگ",
       "audioAsset": "audio/unit_09_v_throwing.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_throwing.ogg",
       "imageKey": "throwing",
       "exampleEn": "I am throwing the ball.",
       "exampleFa": "من دارم توپ را پرتاب می‌کنم.",
@@ -165,6 +175,7 @@
       "meaningFa": "سنگ",
       "pronunciationHintFa": "راک",
       "audioAsset": "audio/unit_09_v_rock.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_rock.ogg",
       "imageKey": "rock",
       "exampleEn": "Rock breaks scissors!",
       "exampleFa": "سنگ قیچی را می‌شکند!",
@@ -178,6 +189,7 @@
       "meaningFa": "کاغذ",
       "pronunciationHintFa": "پِیپِر",
       "audioAsset": "audio/unit_09_v_paper.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_paper.ogg",
       "imageKey": "paper",
       "exampleEn": "Paper covers rock!",
       "exampleFa": "کاغذ سنگ را می‌پوشاند!",
@@ -191,6 +203,7 @@
       "meaningFa": "قیچی",
       "pronunciationHintFa": "سیزِرز",
       "audioAsset": "audio/unit_09_v_scissors.ogg",
+      "exampleAudioAsset": "audio/unit_09_ex_scissors.ogg",
       "imageKey": "scissors",
       "exampleEn": "Scissors cut paper!",
       "exampleFa": "قیچی کاغذ را می‌برد!",
@@ -210,11 +223,13 @@
       "examples": [
         {
           "en": "Is she singing? Yes, she is.",
-          "fa": "آیا او دارد آواز می‌خواند؟ بله."
+          "fa": "آیا او دارد آواز می‌خواند؟ بله.",
+          "audioAsset": "audio/unit_09_gr_1_e1.ogg"
         },
         {
           "en": "Is he running? No, he isn't.",
-          "fa": "آیا او دارد می‌دود؟ نه."
+          "fa": "آیا او دارد می‌دود؟ نه.",
+          "audioAsset": "audio/unit_09_gr_1_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -230,11 +245,13 @@
       "examples": [
         {
           "en": "Are they dancing? No, they aren't.",
-          "fa": "آیا دارند می‌رقصند؟ نه."
+          "fa": "آیا دارند می‌رقصند؟ نه.",
+          "audioAsset": "audio/unit_09_gr_2_e1.ogg"
         },
         {
           "en": "Are they kicking the ball? Yes, they are.",
-          "fa": "آیا دارند توپ را شوت می‌زنند؟ بله."
+          "fa": "آیا دارند توپ را شوت می‌زنند؟ بله.",
+          "audioAsset": "audio/unit_09_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -305,7 +322,8 @@
         "word": "zap",
         "fa": "جرقه سریع"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_09_ph.ogg"
   },
   "clil": {
     "area": "Physical Education",
@@ -341,23 +359,27 @@
     "titleFa": "مراقب بدنت باش",
     "descriptionFa": "ورزش کردن، دویدن، پریدن، آب خوردن و خواب خوب به ما کمک می‌کند سالم و پرانرژی بمانیم.",
     "practicePhraseEn": "Running and jumping keep my body strong!",
-    "practicePhraseFa": "دویدن و پریدن بدن من را قوی نگه می‌دارد!"
+    "practicePhraseFa": "دویدن و پریدن بدن من را قوی نگه می‌دارد!",
+    "audioAsset": "audio/unit_09_val.ogg"
   },
   "story": {
     "titleEn": "The Big Playground Day",
     "titleFa": "روز بزرگ بازی در حیاط",
     "panels": [
       {
-        "en": "Pip is throwing and catching a bright red ball.",
-        "fa": "پیپ یک توپ قرمز روشن را پرتاب می‌کند و می‌گیرد."
+        "en": "Pipo is throwing and catching a bright red ball.",
+        "fa": "پیپو یک توپ قرمز روشن را پرتاب می‌کند و می‌گیرد.",
+        "audioAsset": "audio/unit_09_st_1.ogg"
       },
       {
-        "en": "'Is Pip skating?' asks his friend. 'No, he's jumping!'",
-        "fa": "دوستش می‌پرسد: «آیا پیپ اسکیت بازی می‌کند؟» «نه، دارد می‌پرد!»"
+        "en": "'Is Pipo skating?' asks his friend. 'No, he's jumping!'",
+        "fa": "دوستش می‌پرسد: «آیا پیپو اسکیت بازی می‌کند؟» «نه، دارد می‌پرد!»",
+        "audioAsset": "audio/unit_09_st_2.ogg"
       },
       {
-        "en": "After play time, Pip drinks cool water.",
-        "fa": "بعد از بازی، پیپ آب خنک می‌نوشد."
+        "en": "After play time, Pipo drinks cool water.",
+        "fa": "بعد از بازی، پیپو آب خنک می‌نوشد.",
+        "audioAsset": "audio/unit_09_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -539,15 +561,18 @@
       "promptFa": "معنی فارسی واژه «catching» چیست؟",
       "options": [
         "گرفتن (توپ)",
+        "پریدن",
         "رقصیدن",
-        "ضربه زدن",
-        "پریدن"
+        "ضربه زدن"
       ],
       "correctAnswer": "گرفتن (توپ)",
       "explanationFa": "«catching» یعنی «گرفتن (توپ)». مثال: He is catching the ball.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: کَچینگ",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_09_v_catching.ogg",
+      "audioTextEn": "catching",
+      "answerAudioAsset": "audio/unit_09_ex_catching.ogg",
+      "answerAudioTextEn": "He is catching the ball.",
       "imageKey": "catching",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -560,16 +585,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "dancing",
-        "catching",
         "hitting",
-        "jumping"
+        "catching",
+        "jumping",
+        "dancing"
       ],
       "correctAnswer": "dancing",
       "explanationFa": "آفرین! این تصویر «dancing» (رقصیدن) است.",
       "hintFa": "این کلمه به معنی «رقصیدن» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_09_v_dancing.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_v_dancing.ogg",
+      "answerAudioTextEn": "dancing",
       "imageKey": "dancing",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -589,9 +617,12 @@
       ],
       "correctAnswer": "catching=گرفتن (توپ)|dancing=رقصیدن|hitting=ضربه زدن|jumping=پریدن",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -626,16 +657,19 @@
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
         "hitting",
-        "catching",
         "dancing",
-        "jumping"
+        "jumping",
+        "catching"
       ],
       "correctAnswer": "hitting",
       "explanationFa": "در فایل صوتی کلمه «hitting» به معنی «ضربه زدن» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «ضربه زدن».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_09_v_hitting.ogg",
-      "imageKey": "hitting",
+      "audioTextEn": "hitting",
+      "answerAudioAsset": "audio/unit_09_ex_hitting.ogg",
+      "answerAudioTextEn": "She is hitting the ball.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_09_v_hitting"
@@ -651,10 +685,13 @@
         "False"
       ],
       "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! jumping یعنی پریدن.",
-      "hintFa": "به تصویر پریدن نگاه کن.",
+      "explanationFa": "«jumping» به معنی «پریدن» است.",
+      "hintFa": "به تصویر و تلفظ «jumping» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_09_v_jumping.ogg",
+      "audioTextEn": "jumping",
+      "answerAudioAsset": "audio/unit_09_ex_jumping.ogg",
+      "answerAudioTextEn": "I am jumping rope!",
       "imageKey": "jumping",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -664,22 +701,25 @@
       "id": "unit_09_ex_06",
       "unitId": "unit_09",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: رقصیدن",
+      "promptEn": "Put the letters in order to spell: \"رقصیدن\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «رقصیدن» ساخته شود.",
       "options": [
-        "a",
-        "c",
-        "d",
-        "g",
         "i",
+        "g",
         "n",
-        "n"
+        "d",
+        "a",
+        "n",
+        "c"
       ],
       "correctAnswer": "dancing",
       "explanationFa": "املای درست: dancing (رقصیدن).",
       "hintFa": "حرف اول این کلمه «D» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_09_v_dancing.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_v_dancing.ogg",
+      "answerAudioTextEn": "dancing",
       "imageKey": "dancing",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -689,16 +729,25 @@
       "id": "unit_09_ex_07",
       "unitId": "unit_09",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"ضربه زدن\".",
-      "promptFa": "املای انگلیسی کلمه «ضربه زدن» را بنویس.",
+      "promptEn": "Spell the English word for \"ضربه زدن\".",
+      "promptFa": "املای انگلیسی کلمه «ضربه زدن» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "hitting"
+        "t",
+        "t",
+        "i",
+        "n",
+        "h",
+        "i",
+        "g"
       ],
       "correctAnswer": "hitting",
       "explanationFa": "آفرین! املای دقیق آن «hitting» است.",
-      "hintFa": "این کلمه 7 حرف دارد و با «h» شروع می‌شود.",
+      "hintFa": "این کلمه 7 حرف دارد و با «H» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_09_v_hitting.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_v_hitting.ogg",
+      "answerAudioTextEn": "hitting",
       "imageKey": "hitting",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -711,9 +760,9 @@
       "promptEn": "Which word does NOT belong to this unit's topic?",
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
+        "running",
         "kicking",
         "riding",
-        "running",
         "elephant"
       ],
       "correctAnswer": "elephant",
@@ -721,6 +770,9 @@
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -733,16 +785,19 @@
       "promptEn": "Fill in the blank: Is she singing? Yes, she _____.",
       "promptFa": "جای خالی را کامل کن: (آیا او دارد آواز می‌خواند؟ بله.)",
       "options": [
-        "is",
+        "hitting",
         "catching",
         "dancing",
-        "hitting"
+        "is"
       ],
       "correctAnswer": "is",
       "explanationFa": "جمله کامل: «Is she singing? Yes, she is.» یعنی «آیا او دارد آواز می‌خواند؟ بله.».",
       "hintFa": "به ترجمه فارسی دقت کن: آیا او دارد آواز می‌خواند؟ بله.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_gr_1_e1.ogg",
+      "answerAudioTextEn": "Is she singing? Yes, she is.",
       "imageKey": "catching",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -755,16 +810,19 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «آیا او الان آواز می‌خواند؟»",
       "options": [
-        "Is",
-        "now?",
+        "singing",
         "she",
-        "singing"
+        "now?",
+        "Is"
       ],
       "correctAnswer": "Is she singing now?",
       "explanationFa": "جمله صحیح: Is she singing now? (آیا او الان آواز می‌خواند؟).",
       "hintFa": "جمله با کلمه «Is» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_ex_10_ans.ogg",
+      "answerAudioTextEn": "Is she singing now?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -777,17 +835,20 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «آن‌ها دارند توپ را شوت می‌زنند.»",
       "options": [
-        "are",
-        "the",
+        "kicking",
         "They",
         "ball.",
-        "kicking"
+        "the",
+        "are"
       ],
       "correctAnswer": "They are kicking the ball.",
       "explanationFa": "آفرین! جمله کامل: They are kicking the ball.",
       "hintFa": "اولین کلمه «They» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_ex_11_ans.ogg",
+      "answerAudioTextEn": "They are kicking the ball.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -800,15 +861,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
-        "Is she singing? Yes, she is.",
         "He is catching the ball.",
+        "Is she singing? Yes, she is.",
         "She is hitting the ball."
       ],
       "correctAnswer": "Is she singing? Yes, she is.",
       "explanationFa": "درست است! «Is she singing? Yes, she is.» یعنی «آیا او دارد آواز می‌خواند؟ بله.».",
       "hintFa": "در تصویر «آواز خواندن» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_09_v_singing.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_ex_singing.ogg",
+      "answerAudioTextEn": "Is she singing? Yes, she is.",
       "imageKey": "singing",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -821,15 +885,18 @@
       "promptEn": "Omid: \"Look at Sara! Is she riding her bike?\"\nHow should Nava reply?",
       "promptFa": "مکالمه را کامل کن! Omid گفت: «به سارا نگاه کن! آیا دارد دوچرخه‌سواری می‌کند؟». پاسخ درست چیست؟",
       "options": [
-        "No, she isn't. She's jumping rope!",
         "Yes, they are! Let's play too!",
-        "I don't know."
+        "I don't know.",
+        "No, she isn't. She's jumping rope!"
       ],
       "correctAnswer": "No, she isn't. She's jumping rope!",
       "explanationFa": "پاسخ درست: «No, she isn't. She's jumping rope!» (نه! دارد طناب می‌زند!).",
       "hintFa": "پاسخ باید به این معنی باشد: نه! دارد طناب می‌زند!",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_09_d_1_l1.ogg",
+      "audioTextEn": "Look at Sara! Is she riding her bike?",
+      "answerAudioAsset": "audio/unit_09_d_1_l2.ogg",
+      "answerAudioTextEn": "No, she isn't. She's jumping rope!",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -839,19 +906,22 @@
       "id": "unit_09_ex_14",
       "unitId": "unit_09",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip plays happily in the sunny school playground. What does Pip point to? (اسکیت بازی کردن)",
-      "promptFa": "داستان کوچک پیپ: پیپ در حیاط آفتابی مدرسه با شادی بازی می‌کند. پیپ به «اسکیت بازی کردن» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo plays happily in the sunny school playground. What does Pipo point to? (اسکیت بازی کردن)",
+      "promptFa": "داستان کوچک پیپو: پیپو در حیاط آفتابی مدرسه با شادی بازی می‌کند. پیپو به «اسکیت بازی کردن» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "skating",
         "catching",
         "dancing",
+        "skating",
         "hitting"
       ],
       "correctAnswer": "skating",
-      "explanationFa": "پیپ خیلی خوشحال شد! «skating» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «skating» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «اسکیت بازی کردن» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_09_v_skating.ogg",
+      "audioAsset": "audio/unit_09_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo plays happily in the sunny school playground.",
+      "answerAudioAsset": "audio/unit_09_v_skating.ogg",
+      "answerAudioTextEn": "skating",
       "imageKey": "skating",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -873,6 +943,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -902,14 +975,17 @@
       "promptFa": "پازل فونیکس (ss, z, zz): صداها را کنار هم بگذار تا کلمه «زیپ» ساخته شود.",
       "options": [
         "i",
-        "p",
-        "z"
+        "z",
+        "p"
       ],
       "correctAnswer": "zip",
       "explanationFa": "آفرین! ترکیب صداهای «z-i-p» می‌شود «zip» (زیپ).",
       "hintFa": "صداهای جداشده: z-i-p",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_ex_16_ans.ogg",
+      "answerAudioTextEn": "zip",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -932,6 +1008,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -964,15 +1043,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "jumping"
-      ],
+      "options": [],
       "correctAnswer": "jumping",
       "explanationFa": "دیکته عالی! کلمه درست «jumping» (پریدن) بود.",
       "hintFa": "معنی این کلمه «پریدن» است و 7 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_09_v_jumping.ogg",
-      "imageKey": "jumping",
+      "audioTextEn": "jumping",
+      "answerAudioAsset": "audio/unit_09_ex_jumping.ogg",
+      "answerAudioTextEn": "I am jumping rope!",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_09_v_jumping"
@@ -984,16 +1064,19 @@
       "promptEn": "Quick Quiz: Which English word means \"پرتاب کردن\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «پرتاب کردن» است؟",
       "options": [
-        "throwing",
         "catching",
         "dancing",
+        "throwing",
         "hitting"
       ],
       "correctAnswer": "throwing",
       "explanationFa": "آفرین! «throwing» یعنی «پرتاب کردن».",
       "hintFa": "تلفظ تقریبی: ثروینگ",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_09_v_throwing.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_v_throwing.ogg",
+      "answerAudioTextEn": "throwing",
       "imageKey": "throwing",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1008,14 +1091,17 @@
       "options": [
         "together?",
         "they",
-        "dancing",
-        "Are"
+        "Are",
+        "dancing"
       ],
       "correctAnswer": "Are they dancing together?",
       "explanationFa": "فوق‌العاده! جمله «Are they dancing together?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: Are — کلمه آخر: together?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_09_ex_20_ans.ogg",
+      "answerAudioTextEn": "Are they dancing together?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

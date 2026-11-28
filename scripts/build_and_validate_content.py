@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds and strictly validates the complete PetalSpeak Kids (جوانه‌زبان)
+Builds and strictly validates the complete JoyWord Kids (شادزبان)
 curriculum JSON dataset aligned with Big English 1 — Second Edition (ISBN 9781292202907).
 
 All texts, stories, dialogues, songs/chants, and exercises are 100% ORIGINAL
@@ -8,8 +8,10 @@ learning companion material created to teach the verified syllabus objectives
 without copying copyrighted Pearson or Cambridge text.
 """
 
+import hashlib
 import json
 import os
+import random
 import sys
 from pathlib import Path
 
@@ -65,6 +67,28 @@ def slug(text: str) -> str:
     )
 
 
+def deterministic_shuffle(items, seed_key: str):
+    res = list(items)
+    if len(res) <= 1:
+        return res
+    digest = hashlib.sha256(seed_key.encode("utf-8")).digest()
+    rng = random.Random(int.from_bytes(digest[:8], "big"))
+    rng.shuffle(res)
+    return res
+
+
+def scramble_tiles(items, seed_key: str):
+    """Deterministically scrambles letter/word tiles so the order is never already solved."""
+    orig = list(items)
+    if len(orig) <= 1:
+        return orig
+    for attempt in range(8):
+        cand = deterministic_shuffle(orig, f"{seed_key}#{attempt}")
+        if cand != orig:
+            return cand
+    return list(reversed(orig))
+
+
 def vocab(uid, word_en, meaning_fa, pron_fa, ex_en, ex_fa, category, source="CORE_CURRICULUM", image_key=None):
     wid = f"{uid}_v_{slug(word_en)}"
     return {
@@ -74,6 +98,7 @@ def vocab(uid, word_en, meaning_fa, pron_fa, ex_en, ex_fa, category, source="COR
         "meaningFa": meaning_fa,
         "pronunciationHintFa": pron_fa,
         "audioAsset": f"audio/{wid}.ogg",
+        "exampleAudioAsset": f"audio/{uid}_ex_{slug(word_en)}.ogg",
         "imageKey": image_key or slug(word_en),
         "exampleEn": ex_en,
         "exampleFa": ex_fa,
@@ -91,7 +116,14 @@ def grammar(uid, idx, title_en, title_fa, rule_en, rule_fa, pattern, examples, s
         "explanationEn": rule_en,
         "explanationFa": rule_fa,
         "pattern": pattern,
-        "examples": [{"en": e[0], "fa": e[1]} for e in examples],
+        "examples": [
+            {
+                "en": e[0],
+                "fa": e[1],
+                "audioAsset": f"audio/{uid}_gr_{idx}_e{i+1}.ogg",
+            }
+            for i, e in enumerate(examples)
+        ],
         "sourceTag": source,
     }
 
@@ -115,6 +147,19 @@ def dialogue(uid, idx, title_en, title_fa, lines, source="CORE_CURRICULUM"):
     }
 
 
+SHUFFLED_OPTION_TYPES = {
+    "MULTIPLE_CHOICE",
+    "PICTURE_MATCHING",
+    "LISTENING_QUIZ",
+    "ODD_ONE_OUT",
+    "FILL_IN_BLANKS",
+    "PICTURE_DESCRIPTION",
+    "DIALOGUE_COMPLETION",
+    "INTERACTIVE_STORY",
+    "QUICK_QUIZ",
+}
+
+
 def ex(
     uid,
     idx,
@@ -131,19 +176,29 @@ def ex(
     pairs=None,
     source="CORE_CURRICULUM",
     target_vocab_id=None,
+    audio_text_en=None,
+    answer_audio_asset=None,
+    answer_audio_text_en=None,
 ):
+    eid = f"{uid}_ex_{idx:02d}"
+    final_options = list(options)
+    if ex_type in SHUFFLED_OPTION_TYPES and len(final_options) > 1:
+        final_options = deterministic_shuffle(final_options, eid)
     return {
-        "id": f"{uid}_ex_{idx:02d}",
+        "id": eid,
         "unitId": uid,
         "type": ex_type,
         "promptEn": prompt_en,
         "promptFa": prompt_fa,
-        "options": options,
+        "options": final_options,
         "correctAnswer": correct,
         "explanationFa": explanation_fa,
         "hintFa": hint_fa,
         "difficulty": difficulty,
         "audioAsset": audio_asset,
+        "audioTextEn": audio_text_en,
+        "answerAudioAsset": answer_audio_asset,
+        "answerAudioTextEn": answer_audio_text_en,
         "imageKey": image_key,
         "pairs": pairs or [],
         "sourceTag": source,
@@ -259,7 +314,7 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         pool = [item["meaningFa"] for item in v if item["meaningFa"] != target_fa]
         return [target_fa] + pool[:count]
 
-    # 1. MULTIPLE_CHOICE (vocab meaning)
+    # 1. MULTIPLE_CHOICE (vocab meaning — speaks ONLY the English prompt word, never the Persian answer)
     t0 = v_at(0)
     exercises.append(ex(
         uid, 1, "MULTIPLE_CHOICE",
@@ -270,9 +325,12 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         f"«{t0['wordEn']}» یعنی «{t0['meaningFa']}». مثال: {t0['exampleEn']}",
         f"به تصویر دقت کن! تلفظ تقریبی: {t0['pronunciationHintFa']}",
         "EASY", t0["audioAsset"], t0["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t0["id"],
+        audio_text_en=t0["wordEn"],
+        answer_audio_asset=t0["exampleAudioAsset"],
+        answer_audio_text_en=t0["exampleEn"],
     ))
 
-    # 2. PICTURE_MATCHING
+    # 2. PICTURE_MATCHING (ZERO pre-answer audio spoiler! Answer audio plays after submitting)
     t1 = v_at(1)
     exercises.append(ex(
         uid, 2, "PICTURE_MATCHING",
@@ -282,7 +340,9 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         t1["wordEn"],
         f"آفرین! این تصویر «{t1['wordEn']}» ({t1['meaningFa']}) است.",
         f"این کلمه به معنی «{t1['meaningFa']}» است.",
-        "EASY", t1["audioAsset"], t1["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t1["id"],
+        "EASY", None, t1["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t1["id"],
+        answer_audio_asset=t1["audioAsset"],
+        answer_audio_text_en=t1["wordEn"],
     ))
 
     # 3. WORD_MATCHING (4 pairs)
@@ -294,13 +354,13 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         [p["wordEn"] for p in pair_items],
         "|".join(f"{p['wordEn']}={p['meaningFa']}" for p in pair_items),
         "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-        "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+        "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
         "EASY", None, None,
         pairs=[{"left": p["wordEn"], "right": p["meaningFa"], "imageKey": p["imageKey"]} for p in pair_items],
         source="CORE_CURRICULUM",
     ))
 
-    # 4. LISTENING_QUIZ
+    # 4. LISTENING_QUIZ (Pure listening stimulus — speaks the target word; NO image spoiler!)
     t2 = v_at(2)
     exercises.append(ex(
         uid, 4, "LISTENING_QUIZ",
@@ -309,49 +369,64 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         distractors(t2["wordEn"]),
         t2["wordEn"],
         f"در فایل صوتی کلمه «{t2['wordEn']}» به معنی «{t2['meaningFa']}» گفته شد.",
-        "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
-        "EASY", t2["audioAsset"], t2["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t2["id"],
+        f"می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «{t2['meaningFa']}».",
+        "EASY", t2["audioAsset"], None, source="CORE_CURRICULUM", target_vocab_id=t2["id"],
+        audio_text_en=t2["wordEn"],
+        answer_audio_asset=t2["exampleAudioAsset"],
+        answer_audio_text_en=t2["exampleEn"],
     ))
 
-    # 5. TRUE_OR_FALSE
+    # 5. TRUE_OR_FALSE (Alternates True/False per unit; audio speaks ONLY the prompt word, never True/False!)
     t3 = v_at(3)
+    t3_other = v_at(4)
+    make_true = (sum(ord(ch) for ch in uid) % 2 == 0)
+    shown_fa = t3["meaningFa"] if make_true else t3_other["meaningFa"]
+    tf_answer = "True" if make_true else "False"
     exercises.append(ex(
         uid, 5, "TRUE_OR_FALSE",
-        f"True or False: \"{t3['wordEn']}\" means \"{t3['meaningFa']}\".",
-        f"درست یا غلط: آیا «{t3['wordEn']}» به معنی «{t3['meaningFa']}» است؟",
+        f"True or False: \"{t3['wordEn']}\" means \"{shown_fa}\".",
+        f"درست یا غلط: آیا «{t3['wordEn']}» به معنی «{shown_fa}» است؟",
         ["True", "False"],
-        "True",
-        f"بله، کاملاً درست است! {t3['wordEn']} یعنی {t3['meaningFa']}.",
-        f"به تصویر {t3['meaningFa']} نگاه کن.",
+        tf_answer,
+        f"«{t3['wordEn']}» به معنی «{t3['meaningFa']}» است.",
+        f"به تصویر و تلفظ «{t3['wordEn']}» دقت کن.",
         "EASY", t3["audioAsset"], t3["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t3["id"],
+        audio_text_en=t3["wordEn"],
+        answer_audio_asset=t3["exampleAudioAsset"],
+        answer_audio_text_en=t3["exampleEn"],
     ))
 
-    # 6. WORD_ORDERING (letter scramble for short clean word)
+    # 6. WORD_ORDERING (letter scramble — NO pre-answer audio spoiler; scrambled non-identity!)
     short_candidates = [w for w in v if w["wordEn"].isalpha() and 3 <= len(w["wordEn"]) <= 7]
     tw = short_candidates[0] if short_candidates else t0
     letters = list(tw["wordEn"].lower())
     exercises.append(ex(
         uid, 6, "WORD_ORDERING",
-        f"Put the letters in order to spell: {tw['meaningFa']}",
+        f"Put the letters in order to spell: \"{tw['meaningFa']}\"",
         f"حروف را به ترتیب درست بچین تا کلمه «{tw['meaningFa']}» ساخته شود.",
-        sorted(letters),
+        scramble_tiles(letters, f"{uid}_ex_06"),
         tw["wordEn"].lower(),
         f"املای درست: {tw['wordEn']} ({tw['meaningFa']}).",
         f"حرف اول این کلمه «{tw['wordEn'][0].upper()}» است.",
-        "MEDIUM", tw["audioAsset"], tw["imageKey"], source="CORE_CURRICULUM", target_vocab_id=tw["id"],
+        "MEDIUM", None, tw["imageKey"], source="CORE_CURRICULUM", target_vocab_id=tw["id"],
+        answer_audio_asset=tw["audioAsset"],
+        answer_audio_text_en=tw["wordEn"],
     ))
 
-    # 7. SPELLING_PRACTICE
+    # 7. SPELLING_PRACTICE (Scrambled individual letters — NEVER a single full-word tile, NO spoiler!)
     ts = short_candidates[1] if len(short_candidates) > 1 else tw
+    ts_letters = list(ts["wordEn"].lower())
     exercises.append(ex(
         uid, 7, "SPELLING_PRACTICE",
-        f"Type the English spelling for \"{ts['meaningFa']}\".",
-        f"املای انگلیسی کلمه «{ts['meaningFa']}» را بنویس.",
-        [ts["wordEn"]],
+        f"Spell the English word for \"{ts['meaningFa']}\".",
+        f"املای انگلیسی کلمه «{ts['meaningFa']}» را با مرتب‌کردن حروف بساز.",
+        scramble_tiles(ts_letters, f"{uid}_ex_07"),
         ts["wordEn"].lower(),
         f"آفرین! املای دقیق آن «{ts['wordEn']}» است.",
-        f"این کلمه {len(ts['wordEn'])} حرف دارد و با «{ts['wordEn'][0]}» شروع می‌شود.",
-        "MEDIUM", ts["audioAsset"], ts["imageKey"], source="CORE_CURRICULUM", target_vocab_id=ts["id"],
+        f"این کلمه {len(ts['wordEn'])} حرف دارد و با «{ts['wordEn'][0].upper()}» شروع می‌شود.",
+        "MEDIUM", None, ts["imageKey"], source="CORE_CURRICULUM", target_vocab_id=ts["id"],
+        answer_audio_asset=ts["audioAsset"],
+        answer_audio_text_en=ts["wordEn"],
     ))
 
     # 8. ODD_ONE_OUT
@@ -369,10 +444,11 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         "MEDIUM", None, None, source="EXTRA_PRACTICE",
     ))
 
-    # 9. FILL_IN_BLANKS (from grammar example)
+    # 9. FILL_IN_BLANKS (from grammar example — full sentence audio plays AFTER answering!)
     g0 = gram_list[0]
-    g_ex_en = g0["examples"][0]["en"]
-    g_ex_fa = g0["examples"][0]["fa"]
+    g_ex_obj = g0["examples"][0]
+    g_ex_en = g_ex_obj["en"]
+    g_ex_fa = g_ex_obj["fa"]
     words_in_sent = g_ex_en.replace("?", "").replace(".", "").replace("!", "").split()
     blank_word = words_in_sent[-1] if len(words_in_sent) >= 2 else t0["wordEn"]
     blanked = g_ex_en.replace(blank_word, "_____", 1)
@@ -386,20 +462,24 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         f"جمله کامل: «{g_ex_en}» یعنی «{g_ex_fa}».",
         f"به ترجمه فارسی دقت کن: {g_ex_fa}",
         "MEDIUM", None, v_at(0)["imageKey"], source="CORE_CURRICULUM",
+        answer_audio_asset=g_ex_obj["audioAsset"],
+        answer_audio_text_en=g_ex_en,
     ))
 
-    # 10. SENTENCE_BUILDER (from extra_sentences[0])
+    # 10. SENTENCE_BUILDER (from extra_sentences[0] — guaranteed scrambled; full sentence audio after answer!)
     s0_en, s0_fa = extra_sentences[0]
     s0_tokens = s0_en.split()
     exercises.append(ex(
         uid, 10, "SENTENCE_BUILDER",
         "Tap the words in the right order to build the sentence.",
         f"کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «{s0_fa}»",
-        sorted(s0_tokens, key=lambda w: w.lower()),
+        scramble_tiles(s0_tokens, f"{uid}_ex_10"),
         s0_en,
         f"جمله صحیح: {s0_en} ({s0_fa}).",
         f"جمله با کلمه «{s0_tokens[0]}» شروع می‌شود.",
         "MEDIUM", None, None, source="CORE_CURRICULUM",
+        answer_audio_asset=f"audio/{uid}_ex_10_ans.ogg",
+        answer_audio_text_en=s0_en,
     ))
 
     # 11. SENTENCE_BUILDER #2 (grammar question)
@@ -409,14 +489,16 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         uid, 11, "SENTENCE_BUILDER",
         "Build the English sentence from the tiles.",
         f"جمله انگلیسی را بساز: «{s1_fa}»",
-        sorted(s1_tokens, key=lambda w: len(w)),
+        scramble_tiles(s1_tokens, f"{uid}_ex_11"),
         s1_en,
         f"آفرین! جمله کامل: {s1_en}",
         f"اولین کلمه «{s1_tokens[0]}» است.",
         "MEDIUM", None, None, source="EXTRA_PRACTICE",
+        answer_audio_asset=f"audio/{uid}_ex_11_ans.ogg",
+        answer_audio_text_en=s1_en,
     ))
 
-    # 12. PICTURE_DESCRIPTION
+    # 12. PICTURE_DESCRIPTION (NO pre-answer spoiler! Full example sentence audio plays AFTER answer!)
     t7 = v_at(7)
     desc_correct = t7["exampleEn"]
     desc_opts = [
@@ -432,10 +514,12 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         desc_correct,
         f"درست است! «{desc_correct}» یعنی «{t7['exampleFa']}».",
         f"در تصویر «{t7['meaningFa']}» را می‌بینی.",
-        "MEDIUM", t7["audioAsset"], t7["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t7["id"],
+        "MEDIUM", None, t7["imageKey"], source="CORE_CURRICULUM", target_vocab_id=t7["id"],
+        answer_audio_asset=t7["exampleAudioAsset"],
+        answer_audio_text_en=desc_correct,
     ))
 
-    # 13. DIALOGUE_COMPLETION
+    # 13. DIALOGUE_COMPLETION (Plays ONLY the opening question line — NEVER the reply!)
     d0 = dlg_list[0]
     line_q = d0["lines"][0]
     line_a = d0["lines"][1]
@@ -449,20 +533,26 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         f"پاسخ درست: «{line_a['textEn']}» ({line_a['textFa']}).",
         f"پاسخ باید به این معنی باشد: {line_a['textFa']}",
         "MEDIUM", line_q["audioAsset"], None, source="CORE_CURRICULUM",
+        audio_text_en=line_q["textEn"],
+        answer_audio_asset=line_a["audioAsset"],
+        answer_audio_text_en=line_a["textEn"],
     ))
 
-    # 14. INTERACTIVE_STORY
+    # 14. INTERACTIVE_STORY (Plays ONLY the story lead-in sentence, NEVER the missing answer word!)
     story_s_en, story_s_fa = extra_sentences[2]
     t8 = v_at(8)
     exercises.append(ex(
         uid, 14, "INTERACTIVE_STORY",
-        f"Pip's Mini Story: {story_s_en} What does Pip point to? ({t8['meaningFa']})",
-        f"داستان کوچک پیپ: {story_s_fa} پیپ به «{t8['meaningFa']}» اشاره می‌کند. کلمه درست کدام است؟",
+        f"Pipo's Mini Story: {story_s_en} What does Pipo point to? ({t8['meaningFa']})",
+        f"داستان کوچک پیپو: {story_s_fa} پیپو به «{t8['meaningFa']}» اشاره می‌کند. کلمه درست کدام است؟",
         distractors(t8["wordEn"]),
         t8["wordEn"],
-        f"پیپ خیلی خوشحال شد! «{t8['wordEn']}» داستان را کامل کرد.",
+        f"پیپو خیلی خوشحال شد! «{t8['wordEn']}» داستان را کامل کرد.",
         f"به معنی فارسی «{t8['meaningFa']}» دقت کن.",
-        "MEDIUM", t8["audioAsset"], t8["imageKey"], source="EXTRA_PRACTICE", target_vocab_id=t8["id"],
+        "MEDIUM", f"audio/{uid}_ex_14_prompt.ogg", t8["imageKey"], source="EXTRA_PRACTICE", target_vocab_id=t8["id"],
+        audio_text_en=story_s_en,
+        answer_audio_asset=t8["audioAsset"],
+        answer_audio_text_en=t8["wordEn"],
     ))
 
     # 15. MEMORY_CARDS (mini inline 3-pair)
@@ -487,11 +577,13 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         uid, 16, "WORD_PUZZLE",
         f"Phonics Puzzle ({phonics['sounds']}): Blend the sounds to make \"{pw['fa']}\".",
         f"پازل فونیکس ({phonics['sounds']}): صداها را کنار هم بگذار تا کلمه «{pw['fa']}» ساخته شود.",
-        sorted(p_letters),
+        scramble_tiles(p_letters, f"{uid}_ex_16"),
         pw["word"],
         f"آفرین! ترکیب صداهای «{pw['parts']}» می‌شود «{pw['word']}» ({pw['fa']}).",
         f"صداهای جداشده: {pw['parts']}",
         "MEDIUM", None, None, source="CORE_CURRICULUM",
+        answer_audio_asset=f"audio/{uid}_ex_16_ans.ogg",
+        answer_audio_text_en=pw["word"],
     ))
 
     # 17. DRAG_AND_DROP (CLIL / category grouping)
@@ -509,20 +601,23 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         source="CORE_CURRICULUM",
     ))
 
-    # 18. DICTATION
+    # 18. DICTATION (EMPTY options so real English keyboard input renders! Audio plays target word cleanly)
     td = short_candidates[2] if len(short_candidates) > 2 else ts
     exercises.append(ex(
         uid, 18, "DICTATION",
         "Listen to the word and type what you hear.",
         "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-        [td["wordEn"]],
+        [],
         td["wordEn"].lower(),
         f"دیکته عالی! کلمه درست «{td['wordEn']}» ({td['meaningFa']}) بود.",
         f"معنی این کلمه «{td['meaningFa']}» است و {len(td['wordEn'])} حرف دارد.",
-        "HARD", td["audioAsset"], td["imageKey"], source="EXTRA_PRACTICE", target_vocab_id=td["id"],
+        "HARD", td["audioAsset"], None, source="EXTRA_PRACTICE", target_vocab_id=td["id"],
+        audio_text_en=td["wordEn"],
+        answer_audio_asset=td["exampleAudioAsset"],
+        answer_audio_text_en=td["exampleEn"],
     ))
 
-    # 19. QUICK_QUIZ
+    # 19. QUICK_QUIZ (ZERO pre-answer audio spoiler!)
     t9 = v_at(9)
     exercises.append(ex(
         uid, 19, "QUICK_QUIZ",
@@ -532,21 +627,25 @@ def generate_rich_exercises(uid, vocab_list, gram_list, dlg_list, phonics, clil,
         t9["wordEn"],
         f"آفرین! «{t9['wordEn']}» یعنی «{t9['meaningFa']}».",
         f"تلفظ تقریبی: {t9['pronunciationHintFa']}",
-        "EASY", t9["audioAsset"], t9["imageKey"], source="EXTRA_PRACTICE", target_vocab_id=t9["id"],
+        "EASY", None, t9["imageKey"], source="EXTRA_PRACTICE", target_vocab_id=t9["id"],
+        answer_audio_asset=t9["audioAsset"],
+        answer_audio_text_en=t9["wordEn"],
     ))
 
-    # 20. CHALLENGE_MODE
+    # 20. CHALLENGE_MODE (Sentence Builder challenge — guaranteed scrambled word tiles!)
     s3_en, s3_fa = extra_sentences[3]
     s3_tokens = s3_en.split()
     exercises.append(ex(
         uid, 20, "CHALLENGE_MODE",
         "Unit Challenge! Put every word in the right place.",
         f"چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «{s3_fa}»",
-        sorted(s3_tokens, key=lambda w: w.lower(), reverse=True),
+        scramble_tiles(s3_tokens, f"{uid}_ex_20"),
         s3_en,
         f"فوق‌العاده! جمله «{s3_en}» را مثل یک قهرمان ساختی!",
         f"کلمه اول: {s3_tokens[0]} — کلمه آخر: {s3_tokens[-1]}",
         "HARD", None, None, source="EXTRA_PRACTICE",
+        answer_audio_asset=f"audio/{uid}_ex_20_ans.ogg",
+        answer_audio_text_en=s3_en,
     ))
 
     return exercises
@@ -590,9 +689,9 @@ def build_units():
     w_dlg = [
         dialogue("welcome", 1, "First Day in Class", "اولین روز کلاس", [
             ("Teacher", "Hello! What's your name?", "سلام! اسم تو چیست؟"),
-            ("Pip", "Hi! I'm Pip. How are you?", "سلام! من پیپ هستم. حالتان چطور است؟"),
+            ("Pipo", "Hi! I'm Pipo. How are you?", "سلام! من پیپو هستم. حالتان چطور است؟"),
             ("Teacher", "I'm fine, thanks. Welcome to class!", "خوبم ممنون. به کلاس خوش آمدی!"),
-            ("Pip", "Thank you! Goodbye!", "ممنونم! خداحافظ!"),
+            ("Pipo", "Thank you! Goodbye!", "ممنونم! خداحافظ!"),
         ])
     ]
     w_phonics = {
@@ -625,9 +724,9 @@ def build_units():
         "practicePhraseFa": "سلام معلم! من آماده‌ام.",
     }
     w_ex = generate_rich_exercises("welcome", w_vocab, w_gram, w_dlg, w_phonics, w_clil, [
-        ("Hello! I am Pip.", "سلام! من پیپ هستم."),
+        ("Hello! I am Pipo.", "سلام! من پیپو هستم."),
         ("How are you?", "حالت چطور است؟"),
-        ("Pip walks into the sunny classroom.", "پیپ وارد کلاس آفتابی می‌شود."),
+        ("Pipo walks into the sunny classroom.", "پیپو وارد کلاس آفتابی می‌شود."),
         ("Please sit down and listen.", "لطفاً بنشین و گوش بده."),
     ])
     units.append({
@@ -658,12 +757,12 @@ def build_units():
         },
         "values": w_value,
         "story": {
-            "titleEn": "Pip's First School Day",
-            "titleFa": "اولین روز مدرسه پیپ",
+            "titleEn": "Pipo's First School Day",
+            "titleFa": "اولین روز مدرسه پیپو",
             "panels": [
-                {"en": "Pip arrives at the classroom door and smiles.", "fa": "پیپ به در کلاس می‌رسد و لبخند می‌زند."},
+                {"en": "Pipo arrives at the classroom door and smiles.", "fa": "پیپو به در کلاس می‌رسد و لبخند می‌زند."},
                 {"en": "The teacher says, 'Hello! What's your name?'", "fa": "معلم می‌گوید: «سلام! اسمت چیست؟»"},
-                {"en": "'I'm Pip!' says Pip happily and sits down.", "fa": "پیپ با خوشحالی می‌گوید: «من پیپ هستم!» و می‌نشیند."},
+                {"en": "'I'm Pipo!' says Pipo happily and sits down.", "fa": "پیپو با خوشحالی می‌گوید: «من پیپو هستم!» و می‌نشیند."},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -749,7 +848,7 @@ def build_units():
     u1_ex = generate_rich_exercises("unit_01", u1_vocab, u1_gram, u1_dlg, u1_phonics, u1_clil, [
         ("It is a blue ruler.", "این یک خط‌کش آبی است."),
         ("What are they?", "آن‌ها چیستند؟"),
-        ("Pip opens his bright classroom backpack.", "پیپ کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند."),
+        ("Pipo opens his bright classroom backpack.", "پیپو کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند."),
         ("They are green pencils.", "آن‌ها مدادهای سبز هستند."),
     ])
     units.append({
@@ -784,9 +883,9 @@ def build_units():
             "titleEn": "The Colorful Pencil Case",
             "titleFa": "جامدادی رنگارنگ",
             "panels": [
-                {"en": "Pip looks on the desk. 'What is it?'", "fa": "پیپ به میز نگاه می‌کند و می‌پرسد: «این چیست؟»"},
+                {"en": "Pipo looks on the desk. 'What is it?'", "fa": "پیپو به میز نگاه می‌کند و می‌پرسد: «این چیست؟»"},
                 {"en": "'It's a green ruler and three red crayons!'", "fa": "«این یک خط‌کش سبز و سه مداد شمعی قرمز است!»"},
-                {"en": "Pip says 'Thank you!' to his helpful friend.", "fa": "پیپ به دوست مهربانش می‌گوید: «ممنونم!»"},
+                {"en": "Pipo says 'Thank you!' to his helpful friend.", "fa": "پیپو به دوست مهربانش می‌گوید: «ممنونم!»"},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -869,7 +968,7 @@ def build_units():
     u2_ex = generate_rich_exercises("unit_02", u2_vocab, u2_gram, u2_dlg, u2_phonics, u2_clil, [
         ("I have one brother.", "من یک برادر دارم."),
         ("She is my mother.", "او مادر من است."),
-        ("Pip opens a warm family photo album.", "پیپ یک آلبوم عکس خانوادگی دوست‌داشتنی باز می‌کند."),
+        ("Pipo opens a warm family photo album.", "پیپو یک آلبوم عکس خانوادگی دوست‌داشتنی باز می‌کند."),
         ("How many sisters do you have?", "چند تا خواهر داری؟"),
     ])
     units.append({
@@ -905,7 +1004,7 @@ def build_units():
             "titleFa": "پیک‌نیک بزرگ خانوادگی",
             "panels": [
                 {"en": "Grandfather and grandmother bring apples.", "fa": "پدربزرگ و مادربزرگ سیب می‌آورند."},
-                {"en": "Pip asks, 'Can I help you?'", "fa": "پیپ می‌پرسد: «می‌توانم کمکتان کنم؟»"},
+                {"en": "Pipo asks, 'Can I help you?'", "fa": "پیپو می‌پرسد: «می‌توانم کمکتان کنم؟»"},
                 {"en": "Everyone smiles for the family photo!", "fa": "همه برای عکس خانوادگی لبخند می‌زنند!"},
             ],
             "sourceTag": "EXTRA_PRACTICE",
@@ -993,7 +1092,7 @@ def build_units():
     u3_ex = generate_rich_exercises("unit_03", u3_vocab, u3_gram, u3_dlg, u3_phonics, u3_clil, [
         ("She has long hair.", "او موی بلند دارد."),
         ("I have two eyes.", "من دو چشم دارم."),
-        ("Pip draws a friendly cartoon robot.", "پیپ یک ربات کارتونی مهربان می‌کشد."),
+        ("Pipo draws a friendly cartoon robot.", "پیپو یک ربات کارتونی مهربان می‌کشد."),
         ("Does he have big ears?", "آیا او گوش‌های بزرگ دارد؟"),
     ])
     units.append({
@@ -1025,12 +1124,12 @@ def build_units():
         },
         "values": u3_value,
         "story": {
-            "titleEn": "Clean Hands, Happy Pip!",
-            "titleFa": "دست‌های تمیز، پیپِ شاد!",
+            "titleEn": "Clean Hands, Happy Pipo!",
+            "titleFa": "دست‌های تمیز، پیپوی شاد!",
             "panels": [
-                {"en": "Pip plays outside and his hands get dusty.", "fa": "پیپ بیرون بازی می‌کند و دست‌هایش خاکی می‌شود."},
-                {"en": "Pip washes with soap and rinses with water.", "fa": "پیپ با صابون می‌شوید و با آب آبکشی می‌کند."},
-                {"en": "Now Pip's clean hands are ready for lunch!", "fa": "حالا دست‌های تمیز پیپ آماده ناهار است!"},
+                {"en": "Pipo plays outside and his hands get dusty.", "fa": "پیپو بیرون بازی می‌کند و دست‌هایش خاکی می‌شود."},
+                {"en": "Pipo washes with soap and rinses with water.", "fa": "پیپو با صابون می‌شوید و با آب آبکشی می‌کند."},
+                {"en": "Now Pipo's clean hands are ready for lunch!", "fa": "حالا دست‌های تمیز پیپو آماده ناهار است!"},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1113,7 +1212,7 @@ def build_units():
     u4_ex = generate_rich_exercises("unit_04", u4_vocab, u4_gram, u4_dlg, u4_phonics, u4_clil, [
         ("I am wearing a hat.", "من یک کلاه پوشیده‌ام."),
         ("She is wearing red pants.", "او شلوار قرمز پوشیده است."),
-        ("Pip checks the weather before going outside.", "پیپ قبل از بیرون رفتن آب‌وهوا را چک می‌کند."),
+        ("Pipo checks the weather before going outside.", "پیپو قبل از بیرون رفتن آب‌وهوا را چک می‌کند."),
         ("What are you wearing today?", "امروز چه لباسی پوشیده‌ای؟"),
     ])
     units.append({
@@ -1149,8 +1248,8 @@ def build_units():
             "titleFa": "چکمه‌های روز بارانی",
             "panels": [
                 {"en": "Raindrops fall! The playground is wet.", "fa": "قطره‌های باران می‌بارد! حیاط خیس است."},
-                {"en": "Pip puts on his yellow boots and blue jacket.", "fa": "پیپ چکمه‌های زرد و کاپشن آبی‌اش را می‌پوشد."},
-                {"en": "Splash! Pip stays dry and happy.", "fa": "پیپ خشک و خوشحال می‌ماند!"},
+                {"en": "Pipo puts on his yellow boots and blue jacket.", "fa": "پیپو چکمه‌های زرد و کاپشن آبی‌اش را می‌پوشد."},
+                {"en": "Splash! Pipo stays dry and happy.", "fa": "پیپو خشک و خوشحال می‌ماند!"},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1236,7 +1335,7 @@ def build_units():
     u5_ex = generate_rich_exercises("unit_05", u5_vocab, u5_gram, u5_dlg, u5_phonics, u5_clil, [
         ("He is in the kitchen.", "او در آشپزخانه است."),
         ("I am reading a book.", "من دارم کتاب می‌خوانم."),
-        ("Pip looks around the cozy home.", "پیپ نگاهی به خانه گرم و دنج می‌اندازد."),
+        ("Pipo looks around the cozy home.", "پیپو نگاهی به خانه گرم و دنج می‌اندازد."),
         ("Where are you right now?", "همین الان کجایی؟"),
     ])
     units.append({
@@ -1268,12 +1367,12 @@ def build_units():
         },
         "values": u5_value,
         "story": {
-            "titleEn": "Pip Draws a Shape House",
-            "titleFa": "خانه هندسی پیپ",
+            "titleEn": "Pipo Draws a Shape House",
+            "titleFa": "خانه هندسی پیپو",
             "panels": [
-                {"en": "Pip is in the living room drawing a house.", "fa": "پیپ در اتاق نشیمن دارد یک خانه می‌کشد."},
+                {"en": "Pipo is in the living room drawing a house.", "fa": "پیپو در اتاق نشیمن دارد یک خانه می‌کشد."},
                 {"en": "The roof is a triangle and the door is a rectangle.", "fa": "سقف مثلثی و در مستطیلی است."},
-                {"en": "Then Pip cleans up his crayons neatly!", "fa": "بعد پیپ مداد شمعی‌هایش را مرتب جمع می‌کند!"},
+                {"en": "Then Pipo cleans up his crayons neatly!", "fa": "بعد پیپو مداد شمعی‌هایش را مرتب جمع می‌کند!"},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1358,7 +1457,7 @@ def build_units():
     u6_ex = generate_rich_exercises("unit_06", u6_vocab, u6_gram, u6_dlg, u6_phonics, u6_clil, [
         ("The goat is eating.", "بز دارد غذا می‌خورد."),
         ("The hens are running.", "مرغ‌ها دارند می‌دوند."),
-        ("Pip visits a green sunny farm.", "پیپ به یک مزرعه سبز و آفتابی می‌رود."),
+        ("Pipo visits a green sunny farm.", "پیپو به یک مزرعه سبز و آفتابی می‌رود."),
         ("What is the duck doing?", "اردک دارد چه کار می‌کند؟"),
     ])
     units.append({
@@ -1390,12 +1489,12 @@ def build_units():
         },
         "values": u6_value,
         "story": {
-            "titleEn": "Pip Feeds the Chicks",
-            "titleFa": "پیپ به جوجه‌ها دانه می‌دهد",
+            "titleEn": "Pipo Feeds the Chicks",
+            "titleFa": "پیپو به جوجه‌ها دانه می‌دهد",
             "panels": [
                 {"en": "Five yellow chicks run across the farmyard.", "fa": "پنج جوجه زرد در حیاط مزرعه می‌دوند."},
-                {"en": "Pip gently gives them clean water and seeds.", "fa": "پیپ با مهربانی به آن‌ها آب تمیز و دانه می‌دهد."},
-                {"en": "Cheep, cheep! The happy chicks thank Pip.", "fa": "جیک‌جیک! جوجه‌های شاد از پیپ تشکر می‌کنند."},
+                {"en": "Pipo gently gives them clean water and seeds.", "fa": "پیپو با مهربانی به آن‌ها آب تمیز و دانه می‌دهد."},
+                {"en": "Cheep, cheep! The happy chicks thank Pipo.", "fa": "جیک‌جیک! جوجه‌های شاد از پیپو تشکر می‌کنند."},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1479,7 +1578,7 @@ def build_units():
     u7_ex = generate_rich_exercises("unit_07", u7_vocab, u7_gram, u7_dlg, u7_phonics, u7_clil, [
         ("I have salad and juice.", "من سالاد و آبمیوه دارم."),
         ("She has milk and cake.", "او شیر و کیک دارد."),
-        ("Pip decorates the bright birthday party table.", "پیپ میز جشن تولد رنگارنگ را تزئین می‌کند."),
+        ("Pipo decorates the bright birthday party table.", "پیپو میز جشن تولد رنگارنگ را تزئین می‌کند."),
         ("What does he have today?", "او امروز چه خوراکی دارد؟"),
     ])
     units.append({
@@ -1511,12 +1610,12 @@ def build_units():
         },
         "values": u7_value,
         "story": {
-            "titleEn": "Pip's Saturday Picnic Party",
-            "titleFa": "جشن شنبه پیپ",
+            "titleEn": "Pipo's Saturday Picnic Party",
+            "titleFa": "جشن شنبه پیپو",
             "panels": [
-                {"en": "Today is Saturday! Pip's friends arrive.", "fa": "امروز شنبه است! دوستان پیپ می‌رسند."},
+                {"en": "Today is Saturday! Pipo's friends arrive.", "fa": "امروز شنبه است! دوستان پیپو می‌رسند."},
                 {"en": "They enjoy apples, salad, pizza, and orange juice.", "fa": "آن‌ها از سیب، سالاد، پیتزا و آب‌پرتقال لذت می‌برند."},
-                {"en": "'What a wonderful celebration!' cheers Pip.", "fa": "پیپ با خوشحالی می‌گوید: «چه جشن فوق‌العاده‌ای!»"},
+                {"en": "'What a wonderful celebration!' cheers Pipo.", "fa": "پیپو با خوشحالی می‌گوید: «چه جشن فوق‌العاده‌ای!»"},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1602,7 +1701,7 @@ def build_units():
     u8_ex = generate_rich_exercises("unit_08", u8_vocab, u8_gram, u8_dlg, u8_phonics, u8_clil, [
         ("The ball is on the shelf.", "توپ روی قفسه است."),
         ("The blocks are under the table.", "آجرهای خانه‌سازی زیر میز هستند."),
-        ("Pip looks for his missing toy train.", "پیپ دنبال قطار اسباب‌بازی گمشده‌اش می‌گردد."),
+        ("Pipo looks for his missing toy train.", "پیپو دنبال قطار اسباب‌بازی گمشده‌اش می‌گردد."),
         ("Where is the yellow doll?", "عروسک زرد کجاست؟"),
     ])
     units.append({
@@ -1637,9 +1736,9 @@ def build_units():
             "titleEn": "Where Is the Red Train?",
             "titleFa": "قطار قرمز کجاست؟",
             "panels": [
-                {"en": "Pip looks on the shelf. No red train!", "fa": "پیپ روی قفسه را می‌گردد. قطار قرمز نیست!"},
-                {"en": "Pip checks under the couch. Found it!", "fa": "پیپ زیر مبل را نگاه می‌کند. پیدایش کرد!"},
-                {"en": "Pip shares the train with his friend.", "fa": "پیپ قطار را با دوستش شریک می‌شود."},
+                {"en": "Pipo looks on the shelf. No red train!", "fa": "پیپو روی قفسه را می‌گردد. قطار قرمز نیست!"},
+                {"en": "Pipo checks under the couch. Found it!", "fa": "پیپو زیر مبل را نگاه می‌کند. پیدایش کرد!"},
+                {"en": "Pipo shares the train with his friend.", "fa": "پیپو قطار را با دوستش شریک می‌شود."},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1722,7 +1821,7 @@ def build_units():
     u9_ex = generate_rich_exercises("unit_09", u9_vocab, u9_gram, u9_dlg, u9_phonics, u9_clil, [
         ("Is she singing now?", "آیا او الان آواز می‌خواند؟"),
         ("They are kicking the ball.", "آن‌ها دارند توپ را شوت می‌زنند."),
-        ("Pip plays happily in the sunny school playground.", "پیپ در حیاط آفتابی مدرسه با شادی بازی می‌کند."),
+        ("Pipo plays happily in the sunny school playground.", "پیپو در حیاط آفتابی مدرسه با شادی بازی می‌کند."),
         ("Are they dancing together?", "آیا آن‌ها با هم می‌رقصند؟"),
     ])
     units.append({
@@ -1757,9 +1856,9 @@ def build_units():
             "titleEn": "The Big Playground Day",
             "titleFa": "روز بزرگ بازی در حیاط",
             "panels": [
-                {"en": "Pip is throwing and catching a bright red ball.", "fa": "پیپ یک توپ قرمز روشن را پرتاب می‌کند و می‌گیرد."},
-                {"en": "'Is Pip skating?' asks his friend. 'No, he's jumping!'", "fa": "دوستش می‌پرسد: «آیا پیپ اسکیت بازی می‌کند؟» «نه، دارد می‌پرد!»"},
-                {"en": "After play time, Pip drinks cool water.", "fa": "بعد از بازی، پیپ آب خنک می‌نوشد."},
+                {"en": "Pipo is throwing and catching a bright red ball.", "fa": "پیپو یک توپ قرمز روشن را پرتاب می‌کند و می‌گیرد."},
+                {"en": "'Is Pipo skating?' asks his friend. 'No, he's jumping!'", "fa": "دوستش می‌پرسد: «آیا پیپو اسکیت بازی می‌کند؟» «نه، دارد می‌پرد!»"},
+                {"en": "After play time, Pipo drinks cool water.", "fa": "بعد از بازی، پیپو آب خنک می‌نوشد."},
             ],
             "sourceTag": "EXTRA_PRACTICE",
         },
@@ -1814,20 +1913,27 @@ def build_checkpoints(units_by_id):
             u1["vocabulary"][2]["wordEn"],
             f"کلمه درست «{u1['vocabulary'][2]['wordEn']}» ({u1['vocabulary'][2]['meaningFa']}) بود.",
             "دوباره گوش بده و به صدای اول کلمه دقت کن.",
-            "MEDIUM", u1["vocabulary"][2]["audioAsset"], u1["vocabulary"][2]["imageKey"],
+            "MEDIUM", u1["vocabulary"][2]["audioAsset"], None,
             source="CORE_CURRICULUM",
+            audio_text_en=u1["vocabulary"][2]["wordEn"],
+            answer_audio_asset=u1["vocabulary"][2]["exampleAudioAsset"],
+            answer_audio_text_en=u1["vocabulary"][2]["exampleEn"],
         ))
         idx += 1
+        cp_word = u2["vocabulary"][1]
+        cp_clean_letters = [ch for ch in cp_word["wordEn"].lower() if ch.isalpha()]
         cp_exercises.append(ex(
-            cp_id, idx, "CHALLENGE_MODE",
-            "Final Checkpoint Challenge!",
-            f"چالش نهایی {title_fa}: کلمه انگلیسی «{u2['vocabulary'][1]['meaningFa']}» را بنویس.",
-            [u2["vocabulary"][1]["wordEn"]],
-            u2["vocabulary"][1]["wordEn"].lower(),
-            f"عالی! املای درست «{u2['vocabulary'][1]['wordEn']}» است.",
-            f"با حرف «{u2['vocabulary'][1]['wordEn'][0].upper()}» شروع می‌شود.",
-            "HARD", u2["vocabulary"][1]["audioAsset"], u2["vocabulary"][1]["imageKey"],
+            cp_id, idx, "SPELLING_PRACTICE",
+            f"Final Checkpoint Spelling: Spell \"{cp_word['meaningFa']}\".",
+            f"چالش نهایی {title_fa}: حروف کلمه انگلیسی «{cp_word['meaningFa']}» را مرتب کن.",
+            scramble_tiles(cp_clean_letters, f"{cp_id}_final"),
+            "".join(cp_clean_letters),
+            f"عالی! املای درست «{cp_word['wordEn']}» است.",
+            f"با حرف «{cp_word['wordEn'][0].upper()}» شروع می‌شود.",
+            "HARD", None, cp_word["imageKey"],
             source="EXTRA_PRACTICE",
+            answer_audio_asset=cp_word["audioAsset"],
+            answer_audio_text_en=cp_word["wordEn"],
         ))
 
         return {
@@ -1866,12 +1972,12 @@ def build_starters():
                 "descriptionFa": "تشخیص اسم، عدد، تصویر درست و رنگ‌ها با شنیدن صدای انگلیسی واضح",
                 "maxShields": 5,
                 "exercises": [
-                    ex("starters_l", 1, "LISTENING_QUIZ", "Part 1 — Listen: Who is wearing the green hat?", "بخش ۱ — گوش بده: چه کسی کلاه سبز پوشیده است؟", ["Tom", "Anna", "Ben"], "Tom", "تام کلاه سبز پوشیده است.", "به نام و رنگ کلاه دقت کن.", "EASY", "audio/unit_04_v_hat.ogg", "hat", source="EXTRA_PRACTICE"),
-                    ex("starters_l", 2, "LISTENING_QUIZ", "Part 2 — Listen for the number: How many pencils does Sara have?", "بخش ۲ — گوش بده: سارا چند مداد دارد؟", ["3", "5", "8"], "5", "سارا پنج (five) مداد دارد.", "عدد ۵ به انگلیسی five است.", "EASY", "audio/unit_01_v_pencil.ogg", "pencil", source="EXTRA_PRACTICE"),
-                    ex("starters_l", 3, "LISTENING_QUIZ", "Part 3 — Listen and pick the animal on the farm.", "بخش ۳ — گوش بده و حیوان درست را انتخاب کن.", ["duck", "horse", "frog"], "duck", "صدای کلمه duck (اردک) پخش شد.", "این حیوان در برکه شنا می‌کند.", "EASY", "audio/unit_06_v_duck.ogg", "duck", source="EXTRA_PRACTICE"),
-                    ex("starters_l", 4, "LISTENING_QUIZ", "Part 3 — What is Pip having at the party?", "بخش ۳ — پیپ در جشن چه خوراکی دارد؟", ["cake", "salad", "milk"], "cake", "پیپ در جشن تولد کیک (cake) دارد.", "یک خوراکی شیرین جشن تولد!", "EASY", "audio/unit_07_v_cake.ogg", "cake", source="EXTRA_PRACTICE"),
-                    ex("starters_l", 5, "LISTENING_QUIZ", "Part 4 — Listen for the toy and color: Where is the ball?", "بخش ۴ — گوش بده: کدام اسباب‌بازی را شنیدی؟", ["ball", "bike", "train"], "ball", "کلمه ball (توپ) گفته شد.", "یک اسباب‌بازی گرد برای بازی!", "MEDIUM", "audio/unit_08_v_ball.ogg", "ball", source="EXTRA_PRACTICE"),
-                    ex("starters_l", 6, "LISTENING_QUIZ", "Part 4 — Listen to the playground action.", "بخش ۴ — به فعل حرکتی گوش بده و انتخاب کن.", ["jumping", "singing", "kicking"], "jumping", "کلمه jumping (پریدن) پخش شد.", "با پا به بالا می‌پریم!", "MEDIUM", "audio/unit_09_v_jumping.ogg", "jumping", source="EXTRA_PRACTICE"),
+                    ex("starters_l", 1, "LISTENING_QUIZ", "Part 1 — Listen: Who is wearing the green hat?", "بخش ۱ — گوش بده: چه کسی کلاه سبز پوشیده است؟", ["Tom", "Anna", "Ben"], "Tom", "در فایل صوتی گفته شد: Tom is wearing a green hat today.", "به نام و رنگ کلاه دقت کن.", "EASY", "audio/starters_l_01.ogg", "hat", source="EXTRA_PRACTICE", audio_text_en="Look at Tom! Tom is wearing a green hat today."),
+                    ex("starters_l", 2, "LISTENING_QUIZ", "Part 2 — Listen for the number: How many pencils does Sara have?", "بخش ۲ — گوش بده: سارا چند مداد دارد؟", ["3", "5", "8"], "5", "سارا پنج (five) مداد دارد.", "عدد ۵ به انگلیسی five است.", "EASY", "audio/starters_l_02.ogg", "pencil", source="EXTRA_PRACTICE", audio_text_en="Sara has five yellow pencils on her desk."),
+                    ex("starters_l", 3, "LISTENING_QUIZ", "Part 3 — Listen and pick the animal on the farm.", "بخش ۳ — گوش بده و حیوان درست را انتخاب کن.", ["duck", "horse", "frog"], "duck", "در جمله گفته شد: The brown duck is swimming in the pond.", "این حیوان در برکه شنا می‌کند.", "EASY", "audio/starters_l_03.ogg", None, source="EXTRA_PRACTICE", audio_text_en="Look at the sunny farm! The little brown duck is swimming in the pond."),
+                    ex("starters_l", 4, "LISTENING_QUIZ", "Part 3 — What is Pipo having at the party?", "بخش ۳ — پیپو در جشن چه خوراکی دارد؟", ["cake", "salad", "milk"], "cake", "پیپو در جشن تولد کیک (cake) دارد.", "یک خوراکی شیرین جشن تولد!", "EASY", "audio/starters_l_04.ogg", None, source="EXTRA_PRACTICE", audio_text_en="Happy birthday! Pipo is having a big chocolate cake at the party."),
+                    ex("starters_l", 5, "LISTENING_QUIZ", "Part 4 — Listen: Which toy is under the bed?", "بخش ۴ — گوش بده: کدام اسباب‌بازی زیر تخت است؟", ["ball", "bike", "train"], "ball", "در جمله گفته شد: My blue ball is under the bed.", "یک اسباب‌بازی گرد برای بازی!", "MEDIUM", "audio/starters_l_05.ogg", None, source="EXTRA_PRACTICE", audio_text_en="Where is my blue ball? Oh, look! The blue ball is under the bed."),
+                    ex("starters_l", 6, "LISTENING_QUIZ", "Part 4 — Listen to the playground action.", "بخش ۴ — به جمله زمین بازی گوش بده و فعل درست را انتخاب کن.", ["jumping", "singing", "kicking"], "jumping", "در جمله گفته شد: Look at Ben! He is jumping on the playground.", "با پا به بالا می‌پریم!", "MEDIUM", "audio/starters_l_06.ogg", None, source="EXTRA_PRACTICE", audio_text_en="Look at Ben on the playground! He is jumping very high."),
                 ],
             },
             {
@@ -1881,12 +1987,12 @@ def build_starters():
                 "descriptionFa": "تشخیص درست/غلط، املای حروف درهم، تکمیل متن کوتاه و پاسخ به سؤال داستان",
                 "maxShields": 5,
                 "exercises": [
-                    ex("starters_rw", 1, "TRUE_OR_FALSE", "Part 1 — Look at the book. Sentence: 'This is a book.'", "بخش ۱ — به تصویر کتاب نگاه کن. آیا جمله «This is a book.» درست است؟", ["True", "False"], "True", "بله! book به معنی کتاب است.", "تصویر کتاب را بررسی کن.", "EASY", "audio/unit_01_v_book.ogg", "book", source="EXTRA_PRACTICE"),
-                    ex("starters_rw", 2, "TRUE_OR_FALSE", "Part 2 — Picture check: 'The goat is sleeping.' (Look: it is eating!)", "بخش ۲ — اگر بز در حال خوردن باشد، آیا جمله «The goat is sleeping.» درست است؟", ["True", "False"], "False", "غلط است! sleeping یعنی خوابیدن، نه خوردن.", "تفاوت eating و sleeping را یادآوری کن.", "MEDIUM", "audio/unit_06_v_goat.ogg", "goat", source="EXTRA_PRACTICE"),
-                    ex("starters_rw", 3, "WORD_ORDERING", "Part 3 — Unscramble the letters for 'سیب'.", "بخش ۳ — حروف را مرتب کن تا کلمه انگلیسی «سیب» ساخته شود.", ["p", "a", "e", "l", "p"], "apple", "آفرین! املای درست apple است.", "با حرف A شروع می‌شود.", "MEDIUM", "audio/unit_07_v_apple.ogg", "apple", source="EXTRA_PRACTICE"),
-                    ex("starters_rw", 4, "FILL_IN_BLANKS", "Part 4 — Complete the text: 'I smell a flower with my _____.'", "بخش ۴ — متن را کامل کن: من گل را با ... بو می‌کنم.", ["nose", "foot", "chair", "shoe"], "nose", "با بینی (nose) بو می‌کشیم!", "یکی از اعضای صورت است.", "EASY", "audio/unit_03_v_nose.ogg", "nose", source="EXTRA_PRACTICE"),
-                    ex("starters_rw", 5, "SPELLING_PRACTICE", "Part 5 — Story question: Where is the ball? It is in the toy ___.", "بخش ۵ — پاسخ یک‌کلمه‌ای بنویس: توپ داخل جعبه (box) است.", ["box"], "box", "آفرین! کلمه box سه حرف دارد.", "جعبه به انگلیسی: b-o-x", "MEDIUM", None, "toy_box", source="EXTRA_PRACTICE"),
-                    ex("starters_rw", 6, "SENTENCE_BUILDER", "Bonus Writing — Build a full sentence.", "تمرین نوشتن — این جمله را به ترتیب درست بچین.", ["wearing", "She", "dress.", "a", "is"], "She is wearing a dress.", "عالی! She is wearing a dress.", "با She شروع می‌شود.", "HARD", None, "dress", source="EXTRA_PRACTICE"),
+                    ex("starters_rw", 1, "TRUE_OR_FALSE", "Part 1 — Look at the book. Sentence: 'This is a book.'", "بخش ۱ — به تصویر کتاب نگاه کن. آیا جمله «This is a book.» درست است؟", ["True", "False"], "True", "بله! book به معنی کتاب است.", "تصویر کتاب را بررسی کن.", "EASY", "audio/starters_rw_01.ogg", "book", source="EXTRA_PRACTICE", audio_text_en="This is a book."),
+                    ex("starters_rw", 2, "TRUE_OR_FALSE", "Part 2 — Picture check: 'The goat is sleeping.' (Look: it is eating!)", "بخش ۲ — اگر بز در حال خوردن باشد، آیا جمله «The goat is sleeping.» درست است؟", ["True", "False"], "False", "غلط است! sleeping یعنی خوابیدن، نه خوردن.", "تفاوت eating و sleeping را یادآوری کن.", "MEDIUM", "audio/starters_rw_02.ogg", "goat", source="EXTRA_PRACTICE", audio_text_en="The goat is sleeping."),
+                    ex("starters_rw", 3, "WORD_ORDERING", "Part 3 — Unscramble the letters for 'سیب'.", "بخش ۳ — حروف را مرتب کن تا کلمه انگلیسی «سیب» ساخته شود.", ["p", "a", "e", "l", "p"], "apple", "آفرین! املای درست apple است.", "با حرف A شروع می‌شود.", "MEDIUM", None, "apple", source="EXTRA_PRACTICE", answer_audio_asset="audio/unit_07_v_apple.ogg", answer_audio_text_en="apple"),
+                    ex("starters_rw", 4, "FILL_IN_BLANKS", "Part 4 — Complete the text: 'I smell a flower with my _____.'", "بخش ۴ — متن را کامل کن: من گل را با ... بو می‌کنم.", ["nose", "foot", "chair", "shoe"], "nose", "با بینی (nose) بو می‌کشیم!", "یکی از اعضای صورت است.", "EASY", None, "nose", source="EXTRA_PRACTICE", answer_audio_asset="audio/starters_rw_04_ans.ogg", answer_audio_text_en="I smell a flower with my nose."),
+                    ex("starters_rw", 5, "SPELLING_PRACTICE", "Part 5 — Story question: Where is the ball? It is in the toy ___.", "بخش ۵ — حروف کلمه «جعبه» (box) را مرتب کن.", ["x", "b", "o"], "box", "آفرین! کلمه box سه حرف دارد.", "جعبه به انگلیسی: b-o-x", "MEDIUM", None, "toy_box", source="EXTRA_PRACTICE", answer_audio_asset="audio/starters_rw_05_ans.ogg", answer_audio_text_en="It is in the toy box."),
+                    ex("starters_rw", 6, "SENTENCE_BUILDER", "Bonus Writing — Build a full sentence.", "تمرین نوشتن — این جمله را به ترتیب درست بچین.", ["wearing", "She", "dress.", "a", "is"], "She is wearing a dress.", "عالی! She is wearing a dress.", "با She شروع می‌شود.", "HARD", None, "dress", source="EXTRA_PRACTICE", answer_audio_asset="audio/starters_rw_06_ans.ogg", answer_audio_text_en="She is wearing a dress."),
                 ],
             },
             {
@@ -1903,8 +2009,8 @@ def build_starters():
                         {"left": "sister", "right": "خواهر", "imageKey": "sister"},
                     ], source="EXTRA_PRACTICE"),
                     ex("starters_v", 2, "ODD_ONE_OUT", "Find the word that is NOT food.", "کدام کلمه جزو خوراکی‌ها نیست؟", ["pizza", "salad", "jacket", "apple"], "jacket", "jacket (کاپشن) جزو لباس‌هاست نه خوراکی‌ها!", "سه کلمه دیگر خوراکی هستند.", "EASY", None, None, source="EXTRA_PRACTICE"),
-                    ex("starters_v", 3, "PICTURE_MATCHING", "Pick the right word for the picture.", "کلمه انگلیسی درست تصویر را انتخاب کن.", ["kitchen", "bedroom", "bathroom", "couch"], "kitchen", "آفرین! این تصویر آشپزخانه (kitchen) است.", "جایی که غذا درست می‌کنیم.", "EASY", "audio/unit_05_v_kitchen.ogg", "kitchen", source="EXTRA_PRACTICE"),
-                    ex("starters_v", 4, "MULTIPLE_CHOICE", "Which word means 'دوچرخه'?", "کدام کلمه به معنی «دوچرخه» است؟", ["bike", "plane", "train", "doll"], "bike", "bike به معنی دوچرخه است.", "چرخ دارد و رکاب می‌زنیم!", "EASY", "audio/unit_08_v_bike.ogg", "bike", source="EXTRA_PRACTICE"),
+                    ex("starters_v", 3, "PICTURE_MATCHING", "Pick the right word for the picture.", "کلمه انگلیسی درست تصویر را انتخاب کن.", ["kitchen", "bedroom", "bathroom", "couch"], "kitchen", "آفرین! این تصویر آشپزخانه (kitchen) است.", "جایی که غذا درست می‌کنیم.", "EASY", None, "kitchen", source="EXTRA_PRACTICE", answer_audio_asset="audio/unit_05_v_kitchen.ogg", answer_audio_text_en="kitchen"),
+                    ex("starters_v", 4, "MULTIPLE_CHOICE", "Which word means 'دوچرخه'?", "کدام کلمه به معنی «دوچرخه» است؟", ["bike", "plane", "train", "doll"], "bike", "bike به معنی دوچرخه است.", "چرخ دارد و رکاب می‌زنیم!", "EASY", None, "bike", source="EXTRA_PRACTICE", answer_audio_asset="audio/unit_08_v_bike.ogg", answer_audio_text_en="bike"),
                 ],
             },
         ],
@@ -1954,7 +2060,7 @@ def build_cutouts():
         "id": "cutouts_catalog",
         "titleEn": "Cutouts & Printable A4 Activities",
         "titleFa": "کارت‌های بریدنی و برگه‌های چاپی (A4)",
-        "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی جوانه‌زبان و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
+        "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی شادزبان (JoyWord Kids) و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
         "items": [
             {
                 "id": "cutout_01",
@@ -2008,8 +2114,8 @@ def build_cutouts():
             },
             {
                 "id": "cutout_06",
-                "titleEn": "Unit 9 — PetalSpeak Garden Board Game",
-                "titleFa": "بازی رومیزی باغ جوانه‌زبان (کل دوره)",
+                "titleEn": "Unit 9 — JoyWord Adventure Board Game",
+                "titleFa": "بازی رومیزی ماجراجویی شادزبان (کل دوره)",
                 "category": "Board Game",
                 "unitRef": "unit_09",
                 "pdfAsset": "printables/cutout_06_playtime_boardgame.pdf",
@@ -2030,6 +2136,23 @@ def build_cutouts():
     }
 
 
+def enrich_audio_assets(units, starters):
+    """Attaches bundled .ogg audio paths to EVERY story panel, phonics drill, value phrase, and Starters speaking prompt."""
+    for u in units:
+        uid = u["id"]
+        # Story panels
+        for p_idx, panel in enumerate(u["story"].get("panels", [])):
+            panel["audioAsset"] = f"audio/{uid}_st_{p_idx+1}.ogg"
+        # Phonics audio
+        u["phonics"]["audioAsset"] = f"audio/{uid}_ph.ogg"
+        # Value practice phrase audio
+        u["values"]["audioAsset"] = f"audio/{uid}_val.ogg"
+
+    for sp in starters.get("speakingPrompts", []):
+        part = sp["part"]
+        sp["audioAsset"] = f"audio/starters_sp_{part}.ogg"
+
+
 def validate_all(units, checkpoints, starters, cutouts):
     seen_ids = set()
     errors = []
@@ -2042,6 +2165,22 @@ def validate_all(units, checkpoints, starters, cutouts):
         else:
             seen_ids.add(item_id)
 
+    def check_exercise_rules(e):
+        if e["type"] not in VALID_EXERCISE_TYPES:
+            errors.append(f"Invalid exercise type {e['type']} in {e['id']}")
+        if not e["correctAnswer"]:
+            errors.append(f"Missing correctAnswer in {e['id']}")
+        if not e["promptEn"] or not e["promptFa"] or not e["explanationFa"]:
+            errors.append(f"Missing prompt/explanation in {e['id']}")
+        if e["type"] == "DICTATION" and e.get("options"):
+            errors.append(f"DICTATION '{e['id']}' must have empty options (not multiple choice)")
+        if e["type"] in ("SPELLING_PRACTICE", "WORD_ORDERING") and len(e.get("options", [])) < 3:
+            errors.append(f"{e['type']} '{e['id']}' must have >=3 scrambled letter tiles")
+        if e.get("audioAsset") and not e.get("audioTextEn"):
+            errors.append(f"Exercise '{e['id']}' has audioAsset without explicit audioTextEn")
+        if e["type"] in ("PICTURE_MATCHING", "PICTURE_DESCRIPTION", "QUICK_QUIZ") and e.get("audioAsset"):
+            errors.append(f"Exercise '{e['id']}' ({e['type']}) must not spoil answer with pre-answer audioAsset")
+
     for u in units:
         check_unique(u["id"], "unit")
         assert u["titleEn"] and u["titleFa"], f"Missing unit title {u['id']}"
@@ -2053,16 +2192,13 @@ def validate_all(units, checkpoints, starters, cutouts):
                 errors.append(f"Empty word/meaning in {v['id']}")
             if v["unitId"] != u["id"]:
                 errors.append(f"Unit mismatch in {v['id']}")
+            if not v.get("exampleAudioAsset"):
+                errors.append(f"Missing exampleAudioAsset in {v['id']}")
         ex_ids = set()
         for e in u["exercises"]:
             check_unique(e["id"], f"{u['id']}.exercise")
             ex_ids.add(e["id"])
-            if e["type"] not in VALID_EXERCISE_TYPES:
-                errors.append(f"Invalid exercise type {e['type']} in {e['id']}")
-            if not e["correctAnswer"]:
-                errors.append(f"Missing correctAnswer in {e['id']}")
-            if not e["promptEn"] or not e["promptFa"] or not e["explanationFa"]:
-                errors.append(f"Missing prompt/explanation in {e['id']}")
+            check_exercise_rules(e)
         for l in u["lessons"]:
             check_unique(l["id"], f"{u['id']}.lesson")
             for vid in l["vocabularyIds"]:
@@ -2076,13 +2212,13 @@ def validate_all(units, checkpoints, starters, cutouts):
         check_unique(cp["id"], "checkpoint")
         for e in cp["exercises"]:
             check_unique(e["id"], f"{cp['id']}.exercise")
-            if e["type"] not in VALID_EXERCISE_TYPES:
-                errors.append(f"Invalid type in {e['id']}")
+            check_exercise_rules(e)
 
     for p in starters["papers"]:
         check_unique(p["id"], "starters.paper")
         for e in p["exercises"]:
             check_unique(e["id"], f"{p['id']}.exercise")
+            check_exercise_rules(e)
 
     for c in cutouts["items"]:
         check_unique(c["id"], "cutouts")
@@ -2115,13 +2251,14 @@ def main():
     starters = build_starters()
     cutouts = build_cutouts()
 
+    enrich_audio_assets(units, starters)
     validate_all(units, checkpoints, starters, cutouts)
 
     # Write manifest & individual files into app assets + content/ mirror
     manifest = {
-        "schemaVersion": 1,
-        "appBrand": "PetalSpeak Kids",
-        "appBrandFa": "جوانه‌زبان",
+        "schemaVersion": 2,
+        "appBrand": "JoyWord Kids",
+        "appBrandFa": "شادزبان",
         "referenceBook": "Big English 1 — Student Book — Second Edition (ISBN 9781292202907)",
         "unitFiles": [f"{u['id']}.json" for u in units],
         "checkpointFiles": [f"{cp['id']}.json" for cp in checkpoints],

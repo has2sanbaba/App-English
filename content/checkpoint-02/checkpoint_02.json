@@ -43,16 +43,19 @@
       "promptEn": "What does \"hat\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «hat» چیست؟",
       "options": [
-        "کلاه",
         "پیراهن",
-        "تی‌شرت",
-        "بلوز"
+        "بلوز",
+        "کلاه",
+        "تی‌شرت"
       ],
       "correctAnswer": "کلاه",
       "explanationFa": "«hat» یعنی «کلاه». مثال: I am wearing a green hat.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: هَت",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_04_v_hat.ogg",
+      "audioTextEn": "hat",
+      "answerAudioAsset": "audio/unit_04_ex_hat.ogg",
+      "answerAudioTextEn": "I am wearing a green hat.",
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -65,17 +68,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "T-shirt",
-        "hat",
+        "blouse",
         "shirt",
-        "blouse"
+        "hat",
+        "T-shirt"
       ],
       "correctAnswer": "T-shirt",
       "explanationFa": "در فایل صوتی کلمه «T-shirt» به معنی «تی‌شرت» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «تی‌شرت».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_04_v_t_shirt.ogg",
-      "imageKey": "t_shirt",
+      "audioTextEn": "T-shirt",
+      "answerAudioAsset": "audio/unit_04_ex_t_shirt.ogg",
+      "answerAudioTextEn": "My T-shirt is yellow.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_04_v_t_shirt"
@@ -94,9 +100,12 @@
       ],
       "correctAnswer": "hat=کلاه|shirt=پیراهن|T-shirt=تی‌شرت|blouse=بلوز",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -132,14 +141,17 @@
       "options": [
         "مسواک زدن",
         "شانه کردن مو",
-        "نقاشی کشیدن",
-        "نوشیدن"
+        "نوشیدن",
+        "نقاشی کشیدن"
       ],
       "correctAnswer": "مسواک زدن",
       "explanationFa": "«brushing my teeth» یعنی «مسواک زدن». مثال: I am brushing my teeth.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: براشینگ مای تیت",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_05_v_brushing_my_teeth.ogg",
+      "audioTextEn": "brushing my teeth",
+      "answerAudioAsset": "audio/unit_05_ex_brushing_my_teeth.ogg",
+      "answerAudioTextEn": "I am brushing my teeth.",
       "imageKey": "brushing_my_teeth",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -153,16 +165,19 @@
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
         "drawing",
-        "brushing my teeth",
+        "drinking",
         "combing my hair",
-        "drinking"
+        "brushing my teeth"
       ],
       "correctAnswer": "drawing",
       "explanationFa": "در فایل صوتی کلمه «drawing» به معنی «نقاشی کشیدن» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «نقاشی کشیدن».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_05_v_drawing.ogg",
-      "imageKey": "drawing",
+      "audioTextEn": "drawing",
+      "answerAudioAsset": "audio/unit_05_ex_drawing.ogg",
+      "answerAudioTextEn": "He is drawing a house.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_05_v_drawing"
@@ -181,9 +196,12 @@
       ],
       "correctAnswer": "brushing my teeth=مسواک زدن|combing my hair=شانه کردن مو|drawing=نقاشی کشیدن|drinking=نوشیدن",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -217,16 +235,19 @@
       "promptEn": "What does \"cat\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «cat» چیست؟",
       "options": [
-        "گربه",
-        "گاو",
+        "اردک",
         "سگ",
-        "اردک"
+        "گربه",
+        "گاو"
       ],
       "correctAnswer": "گربه",
       "explanationFa": "«cat» یعنی «گربه». مثال: The cat is sleeping.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: کَت",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_06_v_cat.ogg",
+      "audioTextEn": "cat",
+      "answerAudioAsset": "audio/unit_06_ex_cat.ogg",
+      "answerAudioTextEn": "The cat is sleeping.",
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -239,17 +260,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "dog",
+        "duck",
         "cat",
         "cow",
-        "duck"
+        "dog"
       ],
       "correctAnswer": "dog",
       "explanationFa": "در فایل صوتی کلمه «dog» به معنی «سگ» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «سگ».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_06_v_dog.ogg",
-      "imageKey": "dog",
+      "audioTextEn": "dog",
+      "answerAudioAsset": "audio/unit_06_ex_dog.ogg",
+      "answerAudioTextEn": "The dog is running fast.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_06_v_dog"
@@ -268,9 +292,12 @@
       ],
       "correctAnswer": "cat=گربه|cow=گاو|dog=سگ|duck=اردک",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -313,6 +340,9 @@
       "hintFa": "هر کلمه از یکی از سه واحد قبلی است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -341,17 +371,20 @@
       "promptEn": "Checkpoint Listening: Pick the word you hear.",
       "promptFa": "شنیداری ارزیابی: به صدا گوش بده و کلمه درست را انتخاب کن.",
       "options": [
-        "drawing",
+        "drinking",
         "T-shirt",
-        "dog",
-        "drinking"
+        "drawing",
+        "dog"
       ],
       "correctAnswer": "drawing",
       "explanationFa": "کلمه درست «drawing» (نقاشی کشیدن) بود.",
       "hintFa": "دوباره گوش بده و به صدای اول کلمه دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_05_v_drawing.ogg",
-      "imageKey": "drawing",
+      "audioTextEn": "drawing",
+      "answerAudioAsset": "audio/unit_05_ex_drawing.ogg",
+      "answerAudioTextEn": "He is drawing a house.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": null
@@ -359,17 +392,22 @@
     {
       "id": "checkpoint_02_ex_12",
       "unitId": "checkpoint_02",
-      "type": "CHALLENGE_MODE",
-      "promptEn": "Final Checkpoint Challenge!",
-      "promptFa": "چالش نهایی ارزیابی دوم (واحدهای ۴ تا ۶): کلمه انگلیسی «گاو» را بنویس.",
+      "type": "SPELLING_PRACTICE",
+      "promptEn": "Final Checkpoint Spelling: Spell \"گاو\".",
+      "promptFa": "چالش نهایی ارزیابی دوم (واحدهای ۴ تا ۶): حروف کلمه انگلیسی «گاو» را مرتب کن.",
       "options": [
-        "cow"
+        "o",
+        "w",
+        "c"
       ],
       "correctAnswer": "cow",
       "explanationFa": "عالی! املای درست «cow» است.",
       "hintFa": "با حرف «C» شروع می‌شود.",
       "difficulty": "HARD",
-      "audioAsset": "audio/unit_06_v_cow.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_v_cow.ogg",
+      "answerAudioTextEn": "cow",
       "imageKey": "cow",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

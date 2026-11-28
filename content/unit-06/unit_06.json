@@ -35,6 +35,7 @@
       "meaningFa": "گربه",
       "pronunciationHintFa": "کَت",
       "audioAsset": "audio/unit_06_v_cat.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_cat.ogg",
       "imageKey": "cat",
       "exampleEn": "The cat is sleeping.",
       "exampleFa": "گربه خوابیده است.",
@@ -48,6 +49,7 @@
       "meaningFa": "گاو",
       "pronunciationHintFa": "کائو",
       "audioAsset": "audio/unit_06_v_cow.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_cow.ogg",
       "imageKey": "cow",
       "exampleEn": "The cow is eating grass.",
       "exampleFa": "گاو دارد علف می‌خورد.",
@@ -61,6 +63,7 @@
       "meaningFa": "سگ",
       "pronunciationHintFa": "داگ",
       "audioAsset": "audio/unit_06_v_dog.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_dog.ogg",
       "imageKey": "dog",
       "exampleEn": "The dog is running fast.",
       "exampleFa": "سگ تند می‌دود.",
@@ -74,6 +77,7 @@
       "meaningFa": "اردک",
       "pronunciationHintFa": "داک",
       "audioAsset": "audio/unit_06_v_duck.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_duck.ogg",
       "imageKey": "duck",
       "exampleEn": "The duck is swimming.",
       "exampleFa": "اردک دارد شنا می‌کند.",
@@ -87,6 +91,7 @@
       "meaningFa": "قورباغه",
       "pronunciationHintFa": "فراگ",
       "audioAsset": "audio/unit_06_v_frog.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_frog.ogg",
       "imageKey": "frog",
       "exampleEn": "The frog is jumping high.",
       "exampleFa": "قورباغه بالا می‌پرد.",
@@ -100,6 +105,7 @@
       "meaningFa": "بز",
       "pronunciationHintFa": "گُوت",
       "audioAsset": "audio/unit_06_v_goat.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_goat.ogg",
       "imageKey": "goat",
       "exampleEn": "What is the goat doing? It is eating.",
       "exampleFa": "بز چه کار می‌کند؟ دارد غذا می‌خورد.",
@@ -113,6 +119,7 @@
       "meaningFa": "مرغ",
       "pronunciationHintFa": "هِن",
       "audioAsset": "audio/unit_06_v_hen.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_hen.ogg",
       "imageKey": "hen",
       "exampleEn": "The hens are running.",
       "exampleFa": "مرغ‌ها دارند می‌دوند.",
@@ -126,6 +133,7 @@
       "meaningFa": "اسب",
       "pronunciationHintFa": "هورس",
       "audioAsset": "audio/unit_06_v_horse.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_horse.ogg",
       "imageKey": "horse",
       "exampleEn": "The horse is jumping.",
       "exampleFa": "اسب دارد می‌پرد.",
@@ -139,6 +147,7 @@
       "meaningFa": "گوسفند",
       "pronunciationHintFa": "شیپ",
       "audioAsset": "audio/unit_06_v_sheep.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_sheep.ogg",
       "imageKey": "sheep",
       "exampleEn": "The white sheep is sleeping.",
       "exampleFa": "گوسفند سفید خوابیده است.",
@@ -152,6 +161,7 @@
       "meaningFa": "لاک‌پشت",
       "pronunciationHintFa": "تِرتِل",
       "audioAsset": "audio/unit_06_v_turtle.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_turtle.ogg",
       "imageKey": "turtle",
       "exampleEn": "The turtle is swimming slowly.",
       "exampleFa": "لاک‌پشت آرام شنا می‌کند.",
@@ -165,6 +175,7 @@
       "meaningFa": "پرواز کردن",
       "pronunciationHintFa": "فلایینگ",
       "audioAsset": "audio/unit_06_v_flying.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_flying.ogg",
       "imageKey": "flying",
       "exampleEn": "The duck is flying!",
       "exampleFa": "اردک دارد پرواز می‌کند!",
@@ -178,6 +189,7 @@
       "meaningFa": "پریدن",
       "pronunciationHintFa": "جامپینگ",
       "audioAsset": "audio/unit_06_v_jumping.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_jumping.ogg",
       "imageKey": "jumping",
       "exampleEn": "The frog is jumping!",
       "exampleFa": "قورباغه دارد می‌پرد!",
@@ -191,6 +203,7 @@
       "meaningFa": "دویدن",
       "pronunciationHintFa": "رانینگ",
       "audioAsset": "audio/unit_06_v_running.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_running.ogg",
       "imageKey": "running",
       "exampleEn": "The horses are running!",
       "exampleFa": "اسب‌ها دارند می‌دوند!",
@@ -204,6 +217,7 @@
       "meaningFa": "خوابیدن",
       "pronunciationHintFa": "اسلیپینگ",
       "audioAsset": "audio/unit_06_v_sleeping.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_sleeping.ogg",
       "imageKey": "sleeping",
       "exampleEn": "The cat is sleeping.",
       "exampleFa": "گربه دارد می‌خوابد.",
@@ -217,6 +231,7 @@
       "meaningFa": "شنا کردن",
       "pronunciationHintFa": "سوئیمینگ",
       "audioAsset": "audio/unit_06_v_swimming.ogg",
+      "exampleAudioAsset": "audio/unit_06_ex_swimming.ogg",
       "imageKey": "swimming",
       "exampleEn": "The ducks are swimming.",
       "exampleFa": "اردک‌ها دارند شنا می‌کنند.",
@@ -236,11 +251,13 @@
       "examples": [
         {
           "en": "What's the goat doing? It's eating.",
-          "fa": "بز چه کار می‌کند؟ دارد می‌خورد."
+          "fa": "بز چه کار می‌کند؟ دارد می‌خورد.",
+          "audioAsset": "audio/unit_06_gr_1_e1.ogg"
         },
         {
           "en": "What's the duck doing? It's swimming.",
-          "fa": "اردک چه کار می‌کند؟ دارد شنا می‌کند."
+          "fa": "اردک چه کار می‌کند؟ دارد شنا می‌کند.",
+          "audioAsset": "audio/unit_06_gr_1_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -256,11 +273,13 @@
       "examples": [
         {
           "en": "What are the hens doing? They're running.",
-          "fa": "مرغ‌ها چه کار می‌کنند؟ دارند می‌دوند."
+          "fa": "مرغ‌ها چه کار می‌کنند؟ دارند می‌دوند.",
+          "audioAsset": "audio/unit_06_gr_2_e1.ogg"
         },
         {
           "en": "What are the frogs doing? They're jumping.",
-          "fa": "قورباغه‌ها چه کار می‌کنند؟ دارند می‌پرند."
+          "fa": "قورباغه‌ها چه کار می‌کنند؟ دارند می‌پرند.",
+          "audioAsset": "audio/unit_06_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -331,7 +350,8 @@
         "word": "jam",
         "fa": "مربا"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_06_ph.ogg"
   },
   "clil": {
     "area": "Social Science",
@@ -367,23 +387,27 @@
     "titleFa": "با حیوانات مهربان باش",
     "descriptionFa": "به حیوانات غذا می‌دهیم، آب تمیز می‌گذاریم و با لطافت از آن‌ها مراقبت می‌کنیم.",
     "practicePhraseEn": "I am feeding the little chicks.",
-    "practicePhraseFa": "من به جوجه‌های کوچک غذا می‌دهم."
+    "practicePhraseFa": "من به جوجه‌های کوچک غذا می‌دهم.",
+    "audioAsset": "audio/unit_06_val.ogg"
   },
   "story": {
-    "titleEn": "Pip Feeds the Chicks",
-    "titleFa": "پیپ به جوجه‌ها دانه می‌دهد",
+    "titleEn": "Pipo Feeds the Chicks",
+    "titleFa": "پیپو به جوجه‌ها دانه می‌دهد",
     "panels": [
       {
         "en": "Five yellow chicks run across the farmyard.",
-        "fa": "پنج جوجه زرد در حیاط مزرعه می‌دوند."
+        "fa": "پنج جوجه زرد در حیاط مزرعه می‌دوند.",
+        "audioAsset": "audio/unit_06_st_1.ogg"
       },
       {
-        "en": "Pip gently gives them clean water and seeds.",
-        "fa": "پیپ با مهربانی به آن‌ها آب تمیز و دانه می‌دهد."
+        "en": "Pipo gently gives them clean water and seeds.",
+        "fa": "پیپو با مهربانی به آن‌ها آب تمیز و دانه می‌دهد.",
+        "audioAsset": "audio/unit_06_st_2.ogg"
       },
       {
-        "en": "Cheep, cheep! The happy chicks thank Pip.",
-        "fa": "جیک‌جیک! جوجه‌های شاد از پیپ تشکر می‌کنند."
+        "en": "Cheep, cheep! The happy chicks thank Pipo.",
+        "fa": "جیک‌جیک! جوجه‌های شاد از پیپو تشکر می‌کنند.",
+        "audioAsset": "audio/unit_06_st_3.ogg"
       }
     ],
     "sourceTag": "EXTRA_PRACTICE"
@@ -568,16 +592,19 @@
       "promptEn": "What does \"cat\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «cat» چیست؟",
       "options": [
-        "گربه",
-        "گاو",
+        "اردک",
         "سگ",
-        "اردک"
+        "گربه",
+        "گاو"
       ],
       "correctAnswer": "گربه",
       "explanationFa": "«cat» یعنی «گربه». مثال: The cat is sleeping.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: کَت",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_06_v_cat.ogg",
+      "audioTextEn": "cat",
+      "answerAudioAsset": "audio/unit_06_ex_cat.ogg",
+      "answerAudioTextEn": "The cat is sleeping.",
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -590,16 +617,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "cow",
+        "duck",
         "cat",
-        "dog",
-        "duck"
+        "cow",
+        "dog"
       ],
       "correctAnswer": "cow",
       "explanationFa": "آفرین! این تصویر «cow» (گاو) است.",
       "hintFa": "این کلمه به معنی «گاو» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_06_v_cow.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_v_cow.ogg",
+      "answerAudioTextEn": "cow",
       "imageKey": "cow",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -619,9 +649,12 @@
       ],
       "correctAnswer": "cat=گربه|cow=گاو|dog=سگ|duck=اردک",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -655,17 +688,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "dog",
+        "duck",
         "cat",
         "cow",
-        "duck"
+        "dog"
       ],
       "correctAnswer": "dog",
       "explanationFa": "در فایل صوتی کلمه «dog» به معنی «سگ» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «سگ».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_06_v_dog.ogg",
-      "imageKey": "dog",
+      "audioTextEn": "dog",
+      "answerAudioAsset": "audio/unit_06_ex_dog.ogg",
+      "answerAudioTextEn": "The dog is running fast.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_06_v_dog"
@@ -674,17 +710,20 @@
       "id": "unit_06_ex_05",
       "unitId": "unit_06",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"duck\" means \"اردک\".",
-      "promptFa": "درست یا غلط: آیا «duck» به معنی «اردک» است؟",
+      "promptEn": "True or False: \"duck\" means \"قورباغه\".",
+      "promptFa": "درست یا غلط: آیا «duck» به معنی «قورباغه» است؟",
       "options": [
         "True",
         "False"
       ],
-      "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! duck یعنی اردک.",
-      "hintFa": "به تصویر اردک نگاه کن.",
+      "correctAnswer": "False",
+      "explanationFa": "«duck» به معنی «اردک» است.",
+      "hintFa": "به تصویر و تلفظ «duck» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_06_v_duck.ogg",
+      "audioTextEn": "duck",
+      "answerAudioAsset": "audio/unit_06_ex_duck.ogg",
+      "answerAudioTextEn": "The duck is swimming.",
       "imageKey": "duck",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -694,18 +733,21 @@
       "id": "unit_06_ex_06",
       "unitId": "unit_06",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: گربه",
+      "promptEn": "Put the letters in order to spell: \"گربه\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «گربه» ساخته شود.",
       "options": [
         "a",
-        "c",
-        "t"
+        "t",
+        "c"
       ],
       "correctAnswer": "cat",
       "explanationFa": "املای درست: cat (گربه).",
       "hintFa": "حرف اول این کلمه «C» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_06_v_cat.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_v_cat.ogg",
+      "answerAudioTextEn": "cat",
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -715,16 +757,21 @@
       "id": "unit_06_ex_07",
       "unitId": "unit_06",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"گاو\".",
-      "promptFa": "املای انگلیسی کلمه «گاو» را بنویس.",
+      "promptEn": "Spell the English word for \"گاو\".",
+      "promptFa": "املای انگلیسی کلمه «گاو» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "cow"
+        "o",
+        "w",
+        "c"
       ],
       "correctAnswer": "cow",
       "explanationFa": "آفرین! املای دقیق آن «cow» است.",
-      "hintFa": "این کلمه 3 حرف دارد و با «c» شروع می‌شود.",
+      "hintFa": "این کلمه 3 حرف دارد و با «C» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_06_v_cow.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_v_cow.ogg",
+      "answerAudioTextEn": "cow",
       "imageKey": "cow",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -737,16 +784,19 @@
       "promptEn": "Which word does NOT belong to this unit's topic?",
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
-        "frog",
         "goat",
-        "hen",
-        "notebook"
+        "notebook",
+        "frog",
+        "hen"
       ],
       "correctAnswer": "notebook",
       "explanationFa": "کلمه «notebook» (دفترچه) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -759,9 +809,9 @@
       "promptEn": "Fill in the blank: What's the goat doing? It's _____.",
       "promptFa": "جای خالی را کامل کن: (بز چه کار می‌کند؟ دارد می‌خورد.)",
       "options": [
+        "cow",
         "eating",
         "cat",
-        "cow",
         "dog"
       ],
       "correctAnswer": "eating",
@@ -769,6 +819,9 @@
       "hintFa": "به ترجمه فارسی دقت کن: بز چه کار می‌کند؟ دارد می‌خورد.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_gr_1_e1.ogg",
+      "answerAudioTextEn": "What's the goat doing? It's eating.",
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -791,6 +844,9 @@
       "hintFa": "جمله با کلمه «The» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_ex_10_ans.ogg",
+      "answerAudioTextEn": "The goat is eating.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -805,14 +861,17 @@
       "options": [
         "The",
         "are",
-        "hens",
-        "running."
+        "running.",
+        "hens"
       ],
       "correctAnswer": "The hens are running.",
       "explanationFa": "آفرین! جمله کامل: The hens are running.",
       "hintFa": "اولین کلمه «The» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_ex_11_ans.ogg",
+      "answerAudioTextEn": "The hens are running.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -825,15 +884,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
-        "The horse is jumping.",
+        "The dog is running fast.",
         "The cat is sleeping.",
-        "The dog is running fast."
+        "The horse is jumping."
       ],
       "correctAnswer": "The horse is jumping.",
       "explanationFa": "درست است! «The horse is jumping.» یعنی «اسب دارد می‌پرد.».",
       "hintFa": "در تصویر «اسب» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_06_v_horse.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_ex_horse.ogg",
+      "answerAudioTextEn": "The horse is jumping.",
       "imageKey": "horse",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -847,14 +909,17 @@
       "promptFa": "مکالمه را کامل کن! Parsa گفت: «به برکه نگاه کن! اردک چه کار می‌کند؟». پاسخ درست چیست؟",
       "options": [
         "It's swimming! And look at the green frogs.",
-        "They're jumping on the leaves!",
-        "I don't know."
+        "I don't know.",
+        "They're jumping on the leaves!"
       ],
       "correctAnswer": "It's swimming! And look at the green frogs.",
       "explanationFa": "پاسخ درست: «It's swimming! And look at the green frogs.» (دارد شنا می‌کند! و به قورباغه‌های سبز نگاه کن.).",
       "hintFa": "پاسخ باید به این معنی باشد: دارد شنا می‌کند! و به قورباغه‌های سبز نگاه کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_06_d_1_l1.ogg",
+      "audioTextEn": "Look at the pond! What's the duck doing?",
+      "answerAudioAsset": "audio/unit_06_d_1_l2.ogg",
+      "answerAudioTextEn": "It's swimming! And look at the green frogs.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -864,19 +929,22 @@
       "id": "unit_06_ex_14",
       "unitId": "unit_06",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip visits a green sunny farm. What does Pip point to? (گوسفند)",
-      "promptFa": "داستان کوچک پیپ: پیپ به یک مزرعه سبز و آفتابی می‌رود. پیپ به «گوسفند» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo visits a green sunny farm. What does Pipo point to? (گوسفند)",
+      "promptFa": "داستان کوچک پیپو: پیپو به یک مزرعه سبز و آفتابی می‌رود. پیپو به «گوسفند» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "sheep",
         "cat",
         "cow",
-        "dog"
+        "dog",
+        "sheep"
       ],
       "correctAnswer": "sheep",
-      "explanationFa": "پیپ خیلی خوشحال شد! «sheep» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «sheep» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «گوسفند» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_06_v_sheep.ogg",
+      "audioAsset": "audio/unit_06_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo visits a green sunny farm.",
+      "answerAudioAsset": "audio/unit_06_v_sheep.ogg",
+      "answerAudioTextEn": "sheep",
       "imageKey": "sheep",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -898,6 +966,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -926,15 +997,18 @@
       "promptEn": "Phonics Puzzle (r, h, j): Blend the sounds to make \"قرمز\".",
       "promptFa": "پازل فونیکس (r, h, j): صداها را کنار هم بگذار تا کلمه «قرمز» ساخته شود.",
       "options": [
+        "r",
         "d",
-        "e",
-        "r"
+        "e"
       ],
       "correctAnswer": "red",
       "explanationFa": "آفرین! ترکیب صداهای «r-e-d» می‌شود «red» (قرمز).",
       "hintFa": "صداهای جداشده: r-e-d",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_ex_16_ans.ogg",
+      "answerAudioTextEn": "red",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -957,6 +1031,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -989,15 +1066,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "dog"
-      ],
+      "options": [],
       "correctAnswer": "dog",
       "explanationFa": "دیکته عالی! کلمه درست «dog» (سگ) بود.",
       "hintFa": "معنی این کلمه «سگ» است و 3 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_06_v_dog.ogg",
-      "imageKey": "dog",
+      "audioTextEn": "dog",
+      "answerAudioAsset": "audio/unit_06_ex_dog.ogg",
+      "answerAudioTextEn": "The dog is running fast.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_06_v_dog"
@@ -1009,16 +1087,19 @@
       "promptEn": "Quick Quiz: Which English word means \"لاک‌پشت\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «لاک‌پشت» است؟",
       "options": [
+        "dog",
         "turtle",
-        "cat",
         "cow",
-        "dog"
+        "cat"
       ],
       "correctAnswer": "turtle",
       "explanationFa": "آفرین! «turtle» یعنی «لاک‌پشت».",
       "hintFa": "تلفظ تقریبی: تِرتِل",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_06_v_turtle.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_v_turtle.ogg",
+      "answerAudioTextEn": "turtle",
       "imageKey": "turtle",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1033,15 +1114,18 @@
       "options": [
         "What",
         "the",
-        "is",
+        "doing?",
         "duck",
-        "doing?"
+        "is"
       ],
       "correctAnswer": "What is the duck doing?",
       "explanationFa": "فوق‌العاده! جمله «What is the duck doing?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: What — کلمه آخر: doing?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_06_ex_20_ans.ogg",
+      "answerAudioTextEn": "What is the duck doing?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

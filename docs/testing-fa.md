@@ -1,6 +1,6 @@
-# راهنمای تست و تضمین کیفیت — جوانه‌زبان (PetalSpeak Kids)
+# راهنمای تست و تضمین کیفیت — شادزبان (JoyWord Kids)
 
-برنامه **جوانه‌زبان** دارای چندین لایه تست خودکار است که در هر Push و Pull Request به‌طور کامل روی GitHub Actions اجرا می‌شوند.
+برنامه **شادزبان** دارای چندین لایه تست خودکار است که در هر Push و Pull Request به‌طور کامل روی GitHub Actions اجرا می‌شوند.
 
 ## ۱. اعتبارسنجی محتوای آموزشی (Content Validation)
 اسکریپت `scripts/build_and_validate_content.py` و کلاس `ContentValidator.kt` موارد زیر را بررسی می‌کنند:
