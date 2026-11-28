@@ -1,0 +1,137 @@
+name: Visual Capture & Verification Snapshot (Manual Only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_screenshots:
+        description: "Commit captured Roborazzi screenshots into docs/screenshots/ on the active non-main branch"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  capture-and-report:
+    name: Capture Real Roborazzi Screenshots & Metrics
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    if: github.ref != 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.2
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.1.0
+
+      - name: Validate curriculum & synthesize offline American English audio
+        run: |
+          python3 scripts/build_and_validate_content.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
+          python3 -m pip install --break-system-packages --quiet edge-tts || true
+          python3 scripts/generate_offline_audio.py
+
+      - name: Run Tests, JaCoCo Coverage, Roborazzi Screenshots, Lint & APK Builds
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest jacocoTestReport recordRoborazziDebug lintDebug assembleDebug assembleRelease --stacktrace
+
+      - name: Export Screenshots & Generate Factual CI Verification Report
+        run: |
+          rm -rf docs/screenshots
+          mkdir -p docs/screenshots
+          cp app/src/test/snapshots/*.png docs/screenshots/
+
+          python3 - <<'PY'
+          import glob, hashlib, os, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          audio_files = sorted(glob.glob("app/src/main/assets/audio/*"))
+          ogg_count = sum(1 for f in audio_files if f.endswith(".ogg"))
+          wav_count = sum(1 for f in audio_files if f.endswith(".wav"))
+
+          # Parse JUnit XML reports
+          tests = failures = errors = skipped = 0
+          for xml_path in sorted(glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml")):
+              root = ET.parse(xml_path).getroot()
+              tests += int(root.attrib.get("tests", 0))
+              failures += int(root.attrib.get("failures", 0))
+              errors += int(root.attrib.get("errors", 0))
+              skipped += int(root.attrib.get("skipped", 0))
+
+          # Parse JaCoCo XML
+          jacoco_xml = Path("app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml")
+          line_cov = "N/A"
+          if jacoco_xml.exists():
+              jroot = ET.parse(jacoco_xml).getroot()
+              for c in jroot.findall("counter"):
+                  if c.attrib.get("type") == "LINE":
+                      covered = int(c.attrib["covered"])
+                      missed = int(c.attrib["missed"])
+                      pct = (covered * 100.0 / (covered + missed)) if (covered + missed) else 0.0
+                      line_cov = f"{pct:.1f}% ({covered}/{covered + missed} lines)"
+
+          # Parse Android Lint XML
+          lint_xml = Path("app/build/reports/lint-results-debug.xml")
+          lint_errors = lint_warnings = 0
+          if lint_xml.exists():
+              lroot = ET.parse(lint_xml).getroot()
+              for issue in lroot.findall("issue"):
+                  sev = issue.attrib.get("severity", "")
+                  if sev in ("Error", "Fatal"):
+                      lint_errors += 1
+                  elif sev == "Warning":
+                      lint_warnings += 1
+
+          # Collect APK sizes & SHA-256
+          apks = sorted(glob.glob("app/build/outputs/apk/**/*.apk", recursive=True))
+          apk_rows = []
+          for apk in apks:
+              size_mb = os.path.getsize(apk) / (1024 * 1024)
+              sha = hashlib.sha256(open(apk, "rb").read()).hexdigest()
+              apk_rows.append(f"| `{os.path.basename(apk)}` | {size_mb:.2f} MB | `{sha[:16]}...` |")
+
+          shots = sorted(glob.glob("docs/screenshots/*.png"))
+
+          report = [
+              "# گزارش راستی‌آزمایی خودکار CI — جوانه‌زبان (PetalSpeak Kids)",
+              "",
+              f"- **تست‌های خودکار JUnit / Room / Compose / Navigation / 9-Size Matrix**: `{tests}` تست اجرا شد (`{failures}` شکست، `{errors}` خطا، `{skipped}` ردشده)",
+              f"- **پوشش کد (JaCoCo Line Coverage)**: `{line_cov}`",
+              f"- **تحلیل استاتیک Android Lint**: `{lint_errors}` خطا (Error/Fatal)، `{lint_warnings}` هشدار (Warning)",
+              f"- **اسکرین‌شات‌های واقعی ثبت‌شده با Roborazzi Native Graphics**: `{len(shots)}` تصویر در `docs/screenshots/`",
+              f"- **فایل‌های صوتی آفلاین بسته‌بندی‌شده در APK**: `{ogg_count}` فایل تلفظ انگلیسی آمریکایی (`.ogg`) + `{wav_count}` افکت صوتی (`.wav`)",
+              "",
+              "## بسته‌های خروجی APK تولیدشده در CI",
+              "| فایل APK | حجم | پیشوند SHA-256 |",
+              "| --- | --- | --- |",
+              *apk_rows,
+              "",
+              "## فهرست اسکرین‌شات‌های واقعی ثبت‌شده",
+              *[f"- `{os.path.basename(s)}`" for s in shots],
+          ]
+          Path("docs/ci-verification-report-fa.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+          print("\n".join(report))
+          PY
+
+      - name: Commit Real Screenshots & Verification Report to Active Branch
+        if: inputs.commit_screenshots == true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots docs/ci-verification-report-fa.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(visual): update real Roborazzi screenshots and CI verification report"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
