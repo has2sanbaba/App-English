@@ -1,12 +1,6 @@
 name: Visual Capture & Verification Snapshot (Manual Only)
 
 on:
-  push:
-    branches:
-      - "arena/**"
-    paths-ignore:
-      - "docs/screenshots/**"
-      - "docs/ci-verification-report-fa.md"
   workflow_dispatch:
     inputs:
       commit_screenshots:
