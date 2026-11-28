@@ -1,0 +1,25 @@
+# Gradle & Android build outputs
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Generated runtime speech audio (synthesized cleanly in CI before APK packaging)
+app/src/main/assets/audio/*.ogg
+
+# Never commit keystores or signing credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+
+# Roborazzi local temporary diffs
+app/build/outputs/roborazzi/
+app/src/test/snapshots/

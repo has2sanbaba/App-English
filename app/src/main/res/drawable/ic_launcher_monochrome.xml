@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Monochrome themed icon silhouette (Pip + open book + star) -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M54,34 C54,28 59,24 64,25 C63,30 59,34 54,34 Z M54,34 C54,29 49,25 44,26 C45,31 49,34 54,34 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M72.5,25.5 L74.4,29.7 L79,30.2 L75.5,33.2 L76.6,37.8 L72.5,35.3 L68.4,37.8 L69.5,33.2 L66,30.2 L70.6,29.7 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillType="evenOdd"
+        android:pathData="M39,34 L48,40 C50,38.5 52,37.5 54,37.5 C56,37.5 58,38.5 60,40 L69,34 L73,45 C74,48 75,52 75,56 C75,66 66,73 54,73 C42,73 33,66 33,56 C33,52 34,48 35,45 Z M46.5,46 A6,6 0 1,0 46.5,58 A6,6 0 1,0 46.5,46 Z M61.5,46 A6,6 0 1,0 61.5,58 A6,6 0 1,0 61.5,46 Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M27,72 L53,75 L53,86 L27,83 Z M81,72 L55,75 L55,86 L81,83 Z" />
+</vector>

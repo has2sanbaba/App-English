@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "appBrand": "PetalSpeak Kids",
+  "appBrandFa": "جوانه‌زبان",
+  "referenceBook": "Big English 1 — Student Book — Second Edition (ISBN 9781292202907)",
+  "unitFiles": [
+    "welcome.json",
+    "unit_01.json",
+    "unit_02.json",
+    "unit_03.json",
+    "unit_04.json",
+    "unit_05.json",
+    "unit_06.json",
+    "unit_07.json",
+    "unit_08.json",
+    "unit_09.json"
+  ],
+  "checkpointFiles": [
+    "checkpoint_01.json",
+    "checkpoint_02.json",
+    "checkpoint_03.json"
+  ],
+  "startersFile": "starters.json",
+  "cutoutsFile": "cutouts.json"
+}

@@ -1,0 +1,379 @@
+{
+  "id": "checkpoint_03",
+  "checkpointNumber": 3,
+  "titleEn": "Checkpoint 3 (Units 7–9)",
+  "titleFa": "ارزیابی سوم (واحدهای ۷ تا ۹)",
+  "coveredUnitIds": [
+    "unit_07",
+    "unit_08",
+    "unit_09"
+  ],
+  "bookPagesRef": "pp. 120–123",
+  "canDoStatements": [
+    {
+      "en": "Name party foods, drinks, and days of the week",
+      "fa": "نام‌بردن خوراکی‌ها، نوشیدنی‌ها و روزهای هفته"
+    },
+    {
+      "en": "Use have / has in questions and answers",
+      "fa": "کاربرد درست have و has در پرسش و پاسخ"
+    },
+    {
+      "en": "Name toys and bedroom furniture",
+      "fa": "نام‌بردن اسباب‌بازی‌ها و وسایل اتاق"
+    },
+    {
+      "en": "Use in, on, and under to locate objects",
+      "fa": "استفاده از in, on, under برای بیان مکان"
+    },
+    {
+      "en": "Name 10 active play words",
+      "fa": "نام‌بردن ۱۰ فعل حرکتی بازی و ورزش"
+    },
+    {
+      "en": "Ask and answer Is she...? / Are they...?",
+      "fa": "پرسش و پاسخ بله/خیر درباره فعالیت‌ها"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "checkpoint_03_ex_01",
+      "unitId": "checkpoint_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"apple\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «apple» چیست؟",
+      "options": [
+        "سیب",
+        "کیک",
+        "میوه",
+        "انگور"
+      ],
+      "correctAnswer": "سیب",
+      "explanationFa": "«apple» یعنی «سیب». مثال: I have a red apple.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: اَپِل",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_07_v_apple.ogg",
+      "imageKey": "apple",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_07_v_apple"
+    },
+    {
+      "id": "checkpoint_03_ex_02",
+      "unitId": "checkpoint_03",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "fruit",
+        "apple",
+        "cake",
+        "grapes"
+      ],
+      "correctAnswer": "fruit",
+      "explanationFa": "در فایل صوتی کلمه «fruit» به معنی «میوه» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_07_v_fruit.ogg",
+      "imageKey": "fruit",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_07_v_fruit"
+    },
+    {
+      "id": "checkpoint_03_ex_03",
+      "unitId": "checkpoint_03",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "apple",
+        "cake",
+        "fruit",
+        "grapes"
+      ],
+      "correctAnswer": "apple=سیب|cake=کیک|fruit=میوه|grapes=انگور",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "apple",
+          "right": "سیب",
+          "imageKey": "apple"
+        },
+        {
+          "left": "cake",
+          "right": "کیک",
+          "imageKey": "cake"
+        },
+        {
+          "left": "fruit",
+          "right": "میوه",
+          "imageKey": "fruit"
+        },
+        {
+          "left": "grapes",
+          "right": "انگور",
+          "imageKey": "grapes"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_03_ex_04",
+      "unitId": "checkpoint_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"ball\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «ball» چیست؟",
+      "options": [
+        "توپ",
+        "دوچرخه",
+        "آجرهای خانه‌سازی",
+        "ماشین‌های اسباب‌بازی"
+      ],
+      "correctAnswer": "توپ",
+      "explanationFa": "«ball» یعنی «توپ». مثال: The ball is in the toy box.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: بال",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_08_v_ball.ogg",
+      "imageKey": "ball",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_08_v_ball"
+    },
+    {
+      "id": "checkpoint_03_ex_05",
+      "unitId": "checkpoint_03",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "blocks",
+        "ball",
+        "bike",
+        "cars"
+      ],
+      "correctAnswer": "blocks",
+      "explanationFa": "در فایل صوتی کلمه «blocks» به معنی «آجرهای خانه‌سازی» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_08_v_blocks.ogg",
+      "imageKey": "blocks",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_08_v_blocks"
+    },
+    {
+      "id": "checkpoint_03_ex_06",
+      "unitId": "checkpoint_03",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "ball",
+        "bike",
+        "blocks",
+        "cars"
+      ],
+      "correctAnswer": "ball=توپ|bike=دوچرخه|blocks=آجرهای خانه‌سازی|cars=ماشین‌های اسباب‌بازی",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "ball",
+          "right": "توپ",
+          "imageKey": "ball"
+        },
+        {
+          "left": "bike",
+          "right": "دوچرخه",
+          "imageKey": "bike"
+        },
+        {
+          "left": "blocks",
+          "right": "آجرهای خانه‌سازی",
+          "imageKey": "blocks"
+        },
+        {
+          "left": "cars",
+          "right": "ماشین‌های اسباب‌بازی",
+          "imageKey": "cars"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_03_ex_07",
+      "unitId": "checkpoint_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"catching\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «catching» چیست؟",
+      "options": [
+        "گرفتن (توپ)",
+        "رقصیدن",
+        "ضربه زدن",
+        "پریدن"
+      ],
+      "correctAnswer": "گرفتن (توپ)",
+      "explanationFa": "«catching» یعنی «گرفتن (توپ)». مثال: He is catching the ball.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: کَچینگ",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_09_v_catching.ogg",
+      "imageKey": "catching",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_09_v_catching"
+    },
+    {
+      "id": "checkpoint_03_ex_08",
+      "unitId": "checkpoint_03",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "hitting",
+        "catching",
+        "dancing",
+        "jumping"
+      ],
+      "correctAnswer": "hitting",
+      "explanationFa": "در فایل صوتی کلمه «hitting» به معنی «ضربه زدن» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_09_v_hitting.ogg",
+      "imageKey": "hitting",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_09_v_hitting"
+    },
+    {
+      "id": "checkpoint_03_ex_09",
+      "unitId": "checkpoint_03",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "catching",
+        "dancing",
+        "hitting",
+        "jumping"
+      ],
+      "correctAnswer": "catching=گرفتن (توپ)|dancing=رقصیدن|hitting=ضربه زدن|jumping=پریدن",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "catching",
+          "right": "گرفتن (توپ)",
+          "imageKey": "catching"
+        },
+        {
+          "left": "dancing",
+          "right": "رقصیدن",
+          "imageKey": "dancing"
+        },
+        {
+          "left": "hitting",
+          "right": "ضربه زدن",
+          "imageKey": "hitting"
+        },
+        {
+          "left": "jumping",
+          "right": "پریدن",
+          "imageKey": "jumping"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_03_ex_10",
+      "unitId": "checkpoint_03",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match words from all three units!",
+      "promptFa": "واژگان هر سه واحد را با معنی فارسی آن‌ها تطبیق بده!",
+      "options": [
+        "apple",
+        "ball",
+        "catching"
+      ],
+      "correctAnswer": "apple=سیب|ball=توپ|catching=گرفتن (توپ)",
+      "explanationFa": "آفرین! مرور ترکیبی هر سه واحد را عالی انجام دادی.",
+      "hintFa": "هر کلمه از یکی از سه واحد قبلی است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "apple",
+          "right": "سیب",
+          "imageKey": "apple"
+        },
+        {
+          "left": "ball",
+          "right": "توپ",
+          "imageKey": "ball"
+        },
+        {
+          "left": "catching",
+          "right": "گرفتن (توپ)",
+          "imageKey": "catching"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_03_ex_11",
+      "unitId": "checkpoint_03",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Checkpoint Listening: Pick the word you hear.",
+      "promptFa": "شنیداری ارزیابی: به صدا گوش بده و کلمه درست را انتخاب کن.",
+      "options": [
+        "blocks",
+        "fruit",
+        "hitting",
+        "cars"
+      ],
+      "correctAnswer": "blocks",
+      "explanationFa": "کلمه درست «blocks» (آجرهای خانه‌سازی) بود.",
+      "hintFa": "دوباره گوش بده و به صدای اول کلمه دقت کن.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_08_v_blocks.ogg",
+      "imageKey": "blocks",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_03_ex_12",
+      "unitId": "checkpoint_03",
+      "type": "CHALLENGE_MODE",
+      "promptEn": "Final Checkpoint Challenge!",
+      "promptFa": "چالش نهایی ارزیابی سوم (واحدهای ۷ تا ۹): کلمه انگلیسی «رقصیدن» را بنویس.",
+      "options": [
+        "dancing"
+      ],
+      "correctAnswer": "dancing",
+      "explanationFa": "عالی! املای درست «dancing» است.",
+      "hintFa": "با حرف «D» شروع می‌شود.",
+      "difficulty": "HARD",
+      "audioAsset": "audio/unit_09_v_dancing.ogg",
+      "imageKey": "dancing",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    }
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "id": "checkpoint_01",
+  "checkpointNumber": 1,
+  "titleEn": "Checkpoint 1 (Units 1–3)",
+  "titleFa": "ارزیابی اول (واحدهای ۱ تا ۳)",
+  "coveredUnitIds": [
+    "unit_01",
+    "unit_02",
+    "unit_03"
+  ],
+  "bookPagesRef": "pp. 40–43",
+  "canDoStatements": [
+    {
+      "en": "Name classroom objects and basic colors",
+      "fa": "نام‌بردن وسایل کلاس و رنگ‌های اصلی"
+    },
+    {
+      "en": "Ask and answer with What is it? / What are they?",
+      "fa": "پرسش و پاسخ درباره یک یا چند وسیله"
+    },
+    {
+      "en": "Name family members clearly",
+      "fa": "نام‌بردن اعضای خانواده به انگلیسی"
+    },
+    {
+      "en": "Ask and answer about brothers and sisters",
+      "fa": "پرسش و پاسخ درباره تعداد برادر و خواهر"
+    },
+    {
+      "en": "Name parts of the body and size adjectives",
+      "fa": "نام‌بردن اعضای بدن و صفت‌های اندازه"
+    },
+    {
+      "en": "Ask and answer with Does he/she have...?",
+      "fa": "پرسش و پاسخ درباره ویژگی‌های ظاهری"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "checkpoint_01_ex_01",
+      "unitId": "checkpoint_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"backpack\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «backpack» چیست؟",
+      "options": [
+        "کوله‌پشتی",
+        "کتاب",
+        "صندلی",
+        "مداد شمعی"
+      ],
+      "correctAnswer": "کوله‌پشتی",
+      "explanationFa": "«backpack» یعنی «کوله‌پشتی». مثال: My backpack is blue.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: بَک‌پَک",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_backpack.ogg",
+      "imageKey": "backpack",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_backpack"
+    },
+    {
+      "id": "checkpoint_01_ex_02",
+      "unitId": "checkpoint_01",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "chair",
+        "backpack",
+        "book",
+        "crayon"
+      ],
+      "correctAnswer": "chair",
+      "explanationFa": "در فایل صوتی کلمه «chair» به معنی «صندلی» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_chair.ogg",
+      "imageKey": "chair",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_chair"
+    },
+    {
+      "id": "checkpoint_01_ex_03",
+      "unitId": "checkpoint_01",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "backpack",
+        "book",
+        "chair",
+        "crayon"
+      ],
+      "correctAnswer": "backpack=کوله‌پشتی|book=کتاب|chair=صندلی|crayon=مداد شمعی",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "backpack",
+          "right": "کوله‌پشتی",
+          "imageKey": "backpack"
+        },
+        {
+          "left": "book",
+          "right": "کتاب",
+          "imageKey": "book"
+        },
+        {
+          "left": "chair",
+          "right": "صندلی",
+          "imageKey": "chair"
+        },
+        {
+          "left": "crayon",
+          "right": "مداد شمعی",
+          "imageKey": "crayon"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_01_ex_04",
+      "unitId": "checkpoint_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"mother\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «mother» چیست؟",
+      "options": [
+        "مادر",
+        "پدر",
+        "برادر",
+        "خواهر"
+      ],
+      "correctAnswer": "مادر",
+      "explanationFa": "«mother» یعنی «مادر». مثال: This is my mother.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: مادِر",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_02_v_mother.ogg",
+      "imageKey": "mother",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_02_v_mother"
+    },
+    {
+      "id": "checkpoint_01_ex_05",
+      "unitId": "checkpoint_01",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "brother",
+        "mother",
+        "father",
+        "sister"
+      ],
+      "correctAnswer": "brother",
+      "explanationFa": "در فایل صوتی کلمه «brother» به معنی «برادر» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_02_v_brother.ogg",
+      "imageKey": "brother",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_02_v_brother"
+    },
+    {
+      "id": "checkpoint_01_ex_06",
+      "unitId": "checkpoint_01",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "mother",
+        "father",
+        "brother",
+        "sister"
+      ],
+      "correctAnswer": "mother=مادر|father=پدر|brother=برادر|sister=خواهر",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "mother",
+          "right": "مادر",
+          "imageKey": "mother"
+        },
+        {
+          "left": "father",
+          "right": "پدر",
+          "imageKey": "father"
+        },
+        {
+          "left": "brother",
+          "right": "برادر",
+          "imageKey": "brother"
+        },
+        {
+          "left": "sister",
+          "right": "خواهر",
+          "imageKey": "sister"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_01_ex_07",
+      "unitId": "checkpoint_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"head\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «head» چیست؟",
+      "options": [
+        "سر",
+        "مو",
+        "چشم",
+        "گوش"
+      ],
+      "correctAnswer": "سر",
+      "explanationFa": "«head» یعنی «سر». مثال: Touch your head.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: هِد",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_03_v_head.ogg",
+      "imageKey": "head",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_03_v_head"
+    },
+    {
+      "id": "checkpoint_01_ex_08",
+      "unitId": "checkpoint_01",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "eye",
+        "head",
+        "hair",
+        "ear"
+      ],
+      "correctAnswer": "eye",
+      "explanationFa": "در فایل صوتی کلمه «eye» به معنی «چشم» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_03_v_eye.ogg",
+      "imageKey": "eye",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_03_v_eye"
+    },
+    {
+      "id": "checkpoint_01_ex_09",
+      "unitId": "checkpoint_01",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "head",
+        "hair",
+        "eye",
+        "ear"
+      ],
+      "correctAnswer": "head=سر|hair=مو|eye=چشم|ear=گوش",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "head",
+          "right": "سر",
+          "imageKey": "head"
+        },
+        {
+          "left": "hair",
+          "right": "مو",
+          "imageKey": "hair"
+        },
+        {
+          "left": "eye",
+          "right": "چشم",
+          "imageKey": "eye"
+        },
+        {
+          "left": "ear",
+          "right": "گوش",
+          "imageKey": "ear"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_01_ex_10",
+      "unitId": "checkpoint_01",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match words from all three units!",
+      "promptFa": "واژگان هر سه واحد را با معنی فارسی آن‌ها تطبیق بده!",
+      "options": [
+        "backpack",
+        "mother",
+        "head"
+      ],
+      "correctAnswer": "backpack=کوله‌پشتی|mother=مادر|head=سر",
+      "explanationFa": "آفرین! مرور ترکیبی هر سه واحد را عالی انجام دادی.",
+      "hintFa": "هر کلمه از یکی از سه واحد قبلی است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "backpack",
+          "right": "کوله‌پشتی",
+          "imageKey": "backpack"
+        },
+        {
+          "left": "mother",
+          "right": "مادر",
+          "imageKey": "mother"
+        },
+        {
+          "left": "head",
+          "right": "سر",
+          "imageKey": "head"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_01_ex_11",
+      "unitId": "checkpoint_01",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Checkpoint Listening: Pick the word you hear.",
+      "promptFa": "شنیداری ارزیابی: به صدا گوش بده و کلمه درست را انتخاب کن.",
+      "options": [
+        "brother",
+        "chair",
+        "eye",
+        "sister"
+      ],
+      "correctAnswer": "brother",
+      "explanationFa": "کلمه درست «brother» (برادر) بود.",
+      "hintFa": "دوباره گوش بده و به صدای اول کلمه دقت کن.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_02_v_brother.ogg",
+      "imageKey": "brother",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_01_ex_12",
+      "unitId": "checkpoint_01",
+      "type": "CHALLENGE_MODE",
+      "promptEn": "Final Checkpoint Challenge!",
+      "promptFa": "چالش نهایی ارزیابی اول (واحدهای ۱ تا ۳): کلمه انگلیسی «مو» را بنویس.",
+      "options": [
+        "hair"
+      ],
+      "correctAnswer": "hair",
+      "explanationFa": "عالی! املای درست «hair» است.",
+      "hintFa": "با حرف «H» شروع می‌شود.",
+      "difficulty": "HARD",
+      "audioAsset": "audio/unit_03_v_hair.ogg",
+      "imageKey": "hair",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    }
+  ]
+}

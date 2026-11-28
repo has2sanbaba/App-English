@@ -1,0 +1,574 @@
+package app.petalspeak.kids.ui.features.lesson
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bookmark
+import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Flip
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.petalspeak.kids.core.localization.EnglishText
+import app.petalspeak.kids.core.localization.PersianText
+import app.petalspeak.kids.core.localization.tr
+import app.petalspeak.kids.core.theme.PetalColors
+import app.petalspeak.kids.core.theme.parseHexColor
+import app.petalspeak.kids.data.database.WordMasteryState
+import app.petalspeak.kids.data.model.LessonContent
+import app.petalspeak.kids.data.model.UnitContent
+import app.petalspeak.kids.data.model.VocabularyItem
+import app.petalspeak.kids.ui.components.AudioActionRow
+import app.petalspeak.kids.ui.components.PetalCard
+import app.petalspeak.kids.ui.components.PetalTopBar
+import app.petalspeak.kids.ui.components.PipEmotion
+import app.petalspeak.kids.ui.components.PipSpeechCard
+import app.petalspeak.kids.ui.components.PrimaryPillButton
+import app.petalspeak.kids.ui.components.ProgressPillBar
+import app.petalspeak.kids.ui.components.SecondaryPillButton
+import app.petalspeak.kids.ui.components.TagPill
+import app.petalspeak.kids.ui.components.WordIllustration
+import app.petalspeak.kids.ui.state.AppUiState
+
+@Composable
+fun LessonScreen(
+    unit: UnitContent,
+    lesson: LessonContent,
+    onBack: () -> Unit,
+    onPlayAudio: (assetPath: String?, textEn: String, slow: Boolean) -> Unit,
+    onCompleteLesson: (scorePercent: Int) -> Unit,
+    onGoToExercises: () -> Unit,
+) {
+    val accent = parseHexColor(unit.themeColorHex)
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    val totalSteps = 5
+    var completed by rememberSaveable { mutableStateOf(false) }
+
+    Scaffold(
+        topBar = {
+            PetalTopBar(
+                title = tr(lesson.titleFa, lesson.titleEn),
+                subtitle = tr("گام ${step + 1} از $totalSteps", "Step ${step + 1} of $totalSteps"),
+                onBack = onBack,
+            )
+        },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(MaterialTheme.colorScheme.background)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            ProgressPillBar(progress = (step + 1).toFloat() / totalSteps.toFloat(), color = accent)
+
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(bottom = 12.dp),
+            ) {
+                when (step) {
+                    // Step 0: Warmup & Key Vocabulary
+                    0 -> {
+                        item(key = "s0_intro") {
+                            PipSpeechCard(
+                                emotion = PipEmotion.TEACHING,
+                                messageFa = lesson.instructionFa,
+                                messageEn = lesson.titleEn,
+                                englishSubtitle = lesson.titleEn,
+                            )
+                        }
+                        val lessonVocab = unit.vocabulary.filter { it.id in lesson.vocabularyIds }.ifEmpty { unit.vocabulary.take(6) }
+                        items(items = lessonVocab, key = { it.id }) { item ->
+                            PetalCard {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                ) {
+                                    WordIllustration(
+                                        visualTag = item.imageKey.ifBlank { item.category },
+                                        wordEn = item.wordEn,
+                                        accentColor = accent,
+                                        size = 60.dp,
+                                    )
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        EnglishText(
+                                            text = item.wordEn,
+                                            style = MaterialTheme.typography.titleLarge,
+                                            color = accent,
+                                            fontWeight = FontWeight.ExtraBold,
+                                        )
+                                        if (item.pronunciationHintFa.isNotBlank()) {
+                                            PersianText(
+                                                text = item.pronunciationHintFa,
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                        PersianText(
+                                            text = item.meaningFa,
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                    }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                EnglishText(text = item.exampleEn, style = MaterialTheme.typography.bodyMedium)
+                                PersianText(
+                                    text = item.exampleFa,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(item.audioAsset, item.wordEn, false) },
+                                    onPlaySlow = { onPlayAudio(item.audioAsset, item.wordEn, true) },
+                                )
+                            }
+                        }
+                    }
+
+                    // Step 1: Child-friendly Grammar Patterns
+                    1 -> {
+                        item(key = "s1_intro") {
+                            PipSpeechCard(
+                                emotion = PipEmotion.FRIENDLY_HINT,
+                                messageFa = "بیایید الگوهای جمله‌سازی ساده این بخش را یاد بگیریم!",
+                                messageEn = "Let's learn the simple sentence patterns for this unit!",
+                            )
+                        }
+                        items(items = unit.grammarPatterns, key = { it.id }) { g ->
+                            PetalCard(borderColor = accent.copy(alpha = 0.35f)) {
+                                EnglishText(
+                                    text = g.pattern,
+                                    style = MaterialTheme.typography.titleLarge,
+                                    color = accent,
+                                    fontWeight = FontWeight.ExtraBold,
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    text = tr(g.explanationFa, g.explanationEn),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                g.examples.forEach { ex ->
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .padding(vertical = 4.dp)
+                                            .clip(RoundedCornerShape(14.dp))
+                                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+                                            .padding(10.dp),
+                                    ) {
+                                        Column {
+                                            EnglishText(text = ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+                                            PersianText(text = ex.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    }
+                                }
+                                Spacer(Modifier.height(6.dp))
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(null, g.examples.firstOrNull()?.en ?: g.pattern, false) },
+                                    onPlaySlow = { onPlayAudio(null, g.examples.firstOrNull()?.en ?: g.pattern, true) },
+                                )
+                            }
+                        }
+                    }
+
+                    // Step 2: Story & Interactive Dialogue
+                    2 -> {
+                        val primaryDialogue = unit.dialogues.firstOrNull()
+                        item(key = "s2_story_header") {
+                            PipSpeechCard(
+                                emotion = PipEmotion.LISTENING,
+                                messageFa = "به داستان کوتاه و مکالمه گوش بده و با شخصیت‌ها تکرار کن!",
+                                messageEn = "Listen to the short story and dialogue, then repeat aloud!",
+                                englishSubtitle = primaryDialogue?.titleEn ?: unit.story.titleEn,
+                            )
+                        }
+                        if (primaryDialogue != null) {
+                            items(items = primaryDialogue.lines, key = { "${it.speaker}_${it.textEn}" }) { line ->
+                                PetalCard {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                        verticalAlignment = Alignment.CenterVertically,
+                                    ) {
+                                        TagPill(text = line.speaker, color = accent)
+                                        AudioActionRow(
+                                            onPlayNormal = { onPlayAudio(line.audioAsset, line.textEn, false) },
+                                            onPlaySlow = { onPlayAudio(line.audioAsset, line.textEn, true) },
+                                        )
+                                    }
+                                    Spacer(Modifier.height(8.dp))
+                                    EnglishText(
+                                        text = line.textEn,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                    PersianText(
+                                        text = line.textFa,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                        }
+                        if (unit.story.panels.isNotEmpty()) {
+                            item(key = "s2_story_card") {
+                                PetalCard(borderColor = PetalColors.Purple.copy(alpha = 0.3f)) {
+                                    TagPill(text = tr("داستانک مکمل (Extra Practice)", "Mini Story (Extra Practice)"), color = PetalColors.Purple)
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(tr(unit.story.titleFa, unit.story.titleEn), style = MaterialTheme.typography.titleMedium)
+                                    Spacer(Modifier.height(6.dp))
+                                    unit.story.panels.forEach { panel ->
+                                        EnglishText(panel.en, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                        PersianText(panel.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Spacer(Modifier.height(6.dp))
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Step 3: Phonics + CLIL + Culture + Values
+                    3 -> {
+                        item(key = "s3_phonics") {
+                            PetalCard(borderColor = PetalColors.Purple.copy(alpha = 0.35f)) {
+                                TagPill(text = tr("تلفظ و آواشناسی (Phonics)", "Phonics & Sounds"), color = PetalColors.Purple)
+                                Spacer(Modifier.height(6.dp))
+                                EnglishText(text = unit.phonics.sounds, style = MaterialTheme.typography.titleLarge, color = PetalColors.Purple)
+                                Spacer(Modifier.height(4.dp))
+                                Text(unit.phonics.explanationFa, style = MaterialTheme.typography.bodyMedium)
+                                Spacer(Modifier.height(8.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    unit.phonics.blendWords.take(4).forEach { bw ->
+                                        TagPill(text = bw.word, color = accent)
+                                    }
+                                }
+                                Spacer(Modifier.height(8.dp))
+                                val sampleText = unit.phonics.blendWords.joinToString(", ") { it.word }
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(null, sampleText, false) },
+                                    onPlaySlow = { onPlayAudio(null, sampleText, true) },
+                                )
+                            }
+                        }
+                        item(key = "s3_clil") {
+                            PetalCard(borderColor = PetalColors.Teal.copy(alpha = 0.35f)) {
+                                TagPill(text = "${tr("ارتباط با", "Content Connection:")} ${unit.clil.area}", color = PetalColors.Teal)
+                                Spacer(Modifier.height(6.dp))
+                                Text(tr(unit.clil.titleFa, unit.clil.titleEn), style = MaterialTheme.typography.titleMedium)
+                                Spacer(Modifier.height(4.dp))
+                                Text(unit.clil.summaryFa, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                        item(key = "s3_culture_value") {
+                            PetalCard(borderColor = PetalColors.WarmOrange.copy(alpha = 0.35f)) {
+                                TagPill(text = tr("فرهنگ و ارزش‌های خوب", "Culture & Values"), color = PetalColors.WarmOrange)
+                                Spacer(Modifier.height(6.dp))
+                                Text(tr(unit.culture.titleFa, unit.culture.titleEn), style = MaterialTheme.typography.titleMedium)
+                                Text(unit.culture.summaryFa, style = MaterialTheme.typography.bodySmall)
+                                Spacer(Modifier.height(8.dp))
+                                Text(tr("ارزش اخلاقی: ${unit.values.titleFa}", "Value: ${unit.values.titleEn}"), style = MaterialTheme.typography.titleSmall, color = PetalColors.MeadowGreen)
+                                Text(unit.values.descriptionFa, style = MaterialTheme.typography.bodySmall)
+                                Spacer(Modifier.height(4.dp))
+                                EnglishText(unit.values.practicePhraseEn, style = MaterialTheme.typography.bodyMedium, color = PetalColors.MeadowGreen, fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+
+                    // Step 4: Completion Celebration
+                    else -> {
+                        item(key = "s4_done") {
+                            PipSpeechCard(
+                                emotion = PipEmotion.CONGRATULATIONS,
+                                messageFa = "آفرین قهرمان! این درس را با موفقیت به پایان رساندی و ستاره گرفتی!",
+                                messageEn = "Bravo champion! You completed this lesson and earned stars!",
+                                englishSubtitle = "Great job! Keep shining!",
+                            )
+                        }
+                        item(key = "s4_next") {
+                            PetalCard {
+                                Text(
+                                    text = tr("حالا نوبت تمرین‌های سرگرم‌کننده است!", "Now try the fun interactive exercises!"),
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
+                                Spacer(Modifier.height(10.dp))
+                                PrimaryPillButton(
+                                    text = tr("شروع تمرین‌های این یونیت", "Start Unit Exercises"),
+                                    icon = Icons.Rounded.PlayArrow,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    onClick = onGoToExercises,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Bottom step navigation bar
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                if (step > 0) {
+                    SecondaryPillButton(
+                        text = tr("قبلی", "Back"),
+                        modifier = Modifier.weight(1f),
+                        onClick = { step -= 1 },
+                    )
+                }
+                PrimaryPillButton(
+                    text = if (step < totalSteps - 1) tr("مرحله بعدی", "Next Step") else tr("ثبت پایان درس", "Finish Lesson"),
+                    icon = if (step < totalSteps - 1) Icons.Rounded.PlayArrow else Icons.Rounded.CheckCircle,
+                    containerColor = accent,
+                    modifier = Modifier.weight(1.4f),
+                    onClick = {
+                        if (step < totalSteps - 1) {
+                            step += 1
+                            if (step == totalSteps - 1 && !completed) {
+                                completed = true
+                                onCompleteLesson(100)
+                            }
+                        } else {
+                            if (!completed) {
+                                completed = true
+                                onCompleteLesson(100)
+                            }
+                            onBack()
+                        }
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun VocabularyExplorerScreen(
+    unit: UnitContent,
+    state: AppUiState,
+    onBack: () -> Unit,
+    onPlayAudio: (assetPath: String?, textEn: String, slow: Boolean) -> Unit,
+    onToggleFavorite: (vocabId: String) -> Unit,
+    onMarkReview: (vocabId: String, known: Boolean) -> Unit,
+) {
+    val accent = parseHexColor(unit.themeColorHex)
+    var filterMode by rememberSaveable { mutableIntStateOf(0) } // 0=All, 1=Favorites, 2=Needs Practice
+    var currentIndex by rememberSaveable { mutableIntStateOf(0) }
+    var isFlipped by rememberSaveable { mutableStateOf(false) }
+
+    val filtered = unit.vocabulary.filter { item ->
+        val progress = state.wordProgress[item.id]
+        when (filterMode) {
+            1 -> progress?.isFavorite == true
+            2 -> progress == null || progress.stateEnum() !in setOf(WordMasteryState.ALMOST_MASTERED, WordMasteryState.MASTERED)
+            else -> true
+        }
+    }.ifEmpty { unit.vocabulary }
+
+    val safeIndex = currentIndex.coerceIn(0, (filtered.size - 1).coerceAtLeast(0))
+    val activeItem: VocabularyItem? = filtered.getOrNull(safeIndex)
+
+    Scaffold(
+        topBar = {
+            PetalTopBar(
+                title = tr("واژگان: ${unit.titleFa}", "Vocabulary: ${unit.titleEn}"),
+                subtitle = "${safeIndex + 1} / ${filtered.size}",
+                onBack = onBack,
+            )
+        },
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .background(MaterialTheme.colorScheme.background)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = filterMode == 0,
+                    onClick = { filterMode = 0; currentIndex = 0; isFlipped = false },
+                    label = { Text(tr("همه (${unit.vocabulary.size})", "All")) },
+                )
+                FilterChip(
+                    selected = filterMode == 1,
+                    onClick = { filterMode = 1; currentIndex = 0; isFlipped = false },
+                    label = { Text(tr("نشان‌شده‌ها", "Favorites")) },
+                )
+                FilterChip(
+                    selected = filterMode == 2,
+                    onClick = { filterMode = 2; currentIndex = 0; isFlipped = false },
+                    label = { Text(tr("نیاز به تمرین", "Practice")) },
+                )
+            }
+
+            if (activeItem != null) {
+                val progress = state.wordProgress[activeItem.id]
+                val isFav = progress?.isFavorite == true
+                val masteryLabel = when (progress?.stateEnum() ?: WordMasteryState.NEW) {
+                    WordMasteryState.NEW -> tr("جدید", "New")
+                    WordMasteryState.LEARNING, WordMasteryState.PRACTICING -> tr("در حال یادگیری", "Learning")
+                    WordMasteryState.NEEDS_REVIEW -> tr("نیازمند مرور", "Needs Review")
+                    WordMasteryState.ALMOST_MASTERED, WordMasteryState.MASTERED -> tr("مسلط", "Mastered")
+                }
+
+                PetalCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .clickable { isFlipped = !isFlipped },
+                    borderColor = accent.copy(alpha = 0.45f),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        TagPill(text = masteryLabel, color = accent)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { onToggleFavorite(activeItem.id) }) {
+                                Icon(
+                                    imageVector = if (isFav) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder,
+                                    contentDescription = tr("نشان‌گذاری واژه", "Favorite word"),
+                                    tint = PetalColors.SunnyGold,
+                                )
+                            }
+                            IconButton(onClick = { isFlipped = !isFlipped }) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Flip,
+                                    contentDescription = tr("برگرداندن کارت", "Flip card"),
+                                    tint = accent,
+                                )
+                            }
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            WordIllustration(
+                                visualTag = activeItem.imageKey.ifBlank { activeItem.category },
+                                wordEn = activeItem.wordEn,
+                                accentColor = accent,
+                                size = 104.dp,
+                            )
+                            if (!isFlipped) {
+                                EnglishText(
+                                    text = activeItem.wordEn,
+                                    style = MaterialTheme.typography.displaySmall,
+                                    color = accent,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    textAlign = TextAlign.Center,
+                                )
+                                if (activeItem.pronunciationHintFa.isNotBlank()) {
+                                    PersianText(
+                                        text = activeItem.pronunciationHintFa,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                                Text(
+                                    text = tr("برای دیدن معنی و مثال، روی کارت ضربه بزن", "Tap card to flip for meaning & example"),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            } else {
+                                PersianText(
+                                    text = activeItem.meaningFa,
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    textAlign = TextAlign.Center,
+                                )
+                                EnglishText(
+                                    text = activeItem.exampleEn,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    textAlign = TextAlign.Center,
+                                )
+                                PersianText(
+                                    text = activeItem.exampleFa,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
+                            AudioActionRow(
+                                onPlayNormal = { onPlayAudio(activeItem.audioAsset, activeItem.wordEn, false) },
+                                onPlaySlow = { onPlayAudio(activeItem.audioAsset, activeItem.wordEn, true) },
+                            )
+                        }
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    SecondaryPillButton(
+                        text = tr("تمرین بیشتر", "Practice Again"),
+                        icon = Icons.Rounded.Refresh,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            onMarkReview(activeItem.id, false)
+                            isFlipped = false
+                            currentIndex = (safeIndex + 1) % filtered.size
+                        },
+                    )
+                    PrimaryPillButton(
+                        text = tr("بلدم!", "I Know It!"),
+                        icon = Icons.Rounded.CheckCircle,
+                        containerColor = PetalColors.MeadowGreen,
+                        modifier = Modifier.weight(1f),
+                        onClick = {
+                            onMarkReview(activeItem.id, true)
+                            isFlipped = false
+                            currentIndex = (safeIndex + 1) % filtered.size
+                        },
+                    )
+                }
+            }
+        }
+    }
+}

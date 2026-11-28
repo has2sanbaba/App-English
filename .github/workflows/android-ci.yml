@@ -1,0 +1,101 @@
+name: Android CI — Build, Test, Lint & Visual Verification
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-build:
+    name: Validate Content, Test, Screenshot & Build APKs
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.2
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.1.0
+
+      - name: Validate curriculum JSON bundle
+        run: python3 scripts/build_and_validate_content.py
+
+      - name: Synthesize offline American English pronunciation audio (.ogg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
+          python3 -m pip install --break-system-packages --quiet edge-tts || true
+          python3 scripts/generate_offline_audio.py
+          ls -la app/src/main/assets/audio | head -n 25
+          echo "Total bundled audio files: $(ls -1 app/src/main/assets/audio | wc -l)"
+
+      - name: Grant Gradle Wrapper execute permission
+        run: chmod +x gradlew
+
+      - name: Run Unit, Room, Compose UI, Navigation & 9-Size Responsive Tests + Coverage
+        run: ./gradlew testDebugUnitTest jacocoTestReport --stacktrace
+
+      - name: Record Roborazzi Native-Graphics Screenshots (23 real screens/configs)
+        run: ./gradlew recordRoborazziDebug --stacktrace
+
+      - name: Run Android Lint Static Analysis
+        run: ./gradlew lintDebug --stacktrace
+
+      - name: Assemble Debug APKs (Universal + ABI Splits)
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Assemble Release APKs (Verify R8 Full Shrinking & Minification)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Generate APK SHA-256 Checksums
+        run: |
+          mkdir -p artifacts/apks
+          find app/build/outputs/apk -name "*.apk" -exec cp {} artifacts/apks/ \;
+          cd artifacts/apks
+          sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload Build APKs & Checksums
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: petalspeak-apks
+          path: artifacts/apks/
+          retention-days: 30
+
+      - name: Upload Roborazzi Real UI Screenshots
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: roborazzi-screenshots
+          path: app/src/test/snapshots/*.png
+          retention-days: 30
+
+      - name: Upload Test, Coverage & Lint Reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: test-and-lint-reports
+          path: |
+            app/build/reports/tests/
+            app/build/reports/jacoco/
+            app/build/reports/lint-results-debug.html
+            app/build/reports/lint-results-debug.xml
+          retention-days: 14

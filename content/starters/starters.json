@@ -1,0 +1,435 @@
+{
+  "id": "starters_practice",
+  "titleEn": "Pre A1 Starters Practice",
+  "titleFa": "تمرین آزمون کمبریج (Pre A1 Starters)",
+  "disclaimerFa": "این بخش تمرین مستقل و هم‌سطح قالب آزمون Cambridge Pre A1 Starters است و هیچ سؤال کپی‌رایت‌شده رسمی بازنشر نشده است. در این آزمون مردودی وجود ندارد و کودک بین ۱ تا ۵ سپر افتخار (Shields) دریافت می‌کند!",
+  "papers": [
+    {
+      "id": "starters_listening",
+      "titleEn": "Listening Practice (4 Parts)",
+      "titleFa": "تمرین شنیداری (۴ بخش)",
+      "descriptionFa": "تشخیص اسم، عدد، تصویر درست و رنگ‌ها با شنیدن صدای انگلیسی واضح",
+      "maxShields": 5,
+      "exercises": [
+        {
+          "id": "starters_l_ex_01",
+          "unitId": "starters_l",
+          "type": "LISTENING_QUIZ",
+          "promptEn": "Part 1 — Listen: Who is wearing the green hat?",
+          "promptFa": "بخش ۱ — گوش بده: چه کسی کلاه سبز پوشیده است؟",
+          "options": [
+            "Tom",
+            "Anna",
+            "Ben"
+          ],
+          "correctAnswer": "Tom",
+          "explanationFa": "تام کلاه سبز پوشیده است.",
+          "hintFa": "به نام و رنگ کلاه دقت کن.",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_04_v_hat.ogg",
+          "imageKey": "hat",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_l_ex_02",
+          "unitId": "starters_l",
+          "type": "LISTENING_QUIZ",
+          "promptEn": "Part 2 — Listen for the number: How many pencils does Sara have?",
+          "promptFa": "بخش ۲ — گوش بده: سارا چند مداد دارد؟",
+          "options": [
+            "3",
+            "5",
+            "8"
+          ],
+          "correctAnswer": "5",
+          "explanationFa": "سارا پنج (five) مداد دارد.",
+          "hintFa": "عدد ۵ به انگلیسی five است.",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_01_v_pencil.ogg",
+          "imageKey": "pencil",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_l_ex_03",
+          "unitId": "starters_l",
+          "type": "LISTENING_QUIZ",
+          "promptEn": "Part 3 — Listen and pick the animal on the farm.",
+          "promptFa": "بخش ۳ — گوش بده و حیوان درست را انتخاب کن.",
+          "options": [
+            "duck",
+            "horse",
+            "frog"
+          ],
+          "correctAnswer": "duck",
+          "explanationFa": "صدای کلمه duck (اردک) پخش شد.",
+          "hintFa": "این حیوان در برکه شنا می‌کند.",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_06_v_duck.ogg",
+          "imageKey": "duck",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_l_ex_04",
+          "unitId": "starters_l",
+          "type": "LISTENING_QUIZ",
+          "promptEn": "Part 3 — What is Pip having at the party?",
+          "promptFa": "بخش ۳ — پیپ در جشن چه خوراکی دارد؟",
+          "options": [
+            "cake",
+            "salad",
+            "milk"
+          ],
+          "correctAnswer": "cake",
+          "explanationFa": "پیپ در جشن تولد کیک (cake) دارد.",
+          "hintFa": "یک خوراکی شیرین جشن تولد!",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_07_v_cake.ogg",
+          "imageKey": "cake",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_l_ex_05",
+          "unitId": "starters_l",
+          "type": "LISTENING_QUIZ",
+          "promptEn": "Part 4 — Listen for the toy and color: Where is the ball?",
+          "promptFa": "بخش ۴ — گوش بده: کدام اسباب‌بازی را شنیدی؟",
+          "options": [
+            "ball",
+            "bike",
+            "train"
+          ],
+          "correctAnswer": "ball",
+          "explanationFa": "کلمه ball (توپ) گفته شد.",
+          "hintFa": "یک اسباب‌بازی گرد برای بازی!",
+          "difficulty": "MEDIUM",
+          "audioAsset": "audio/unit_08_v_ball.ogg",
+          "imageKey": "ball",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_l_ex_06",
+          "unitId": "starters_l",
+          "type": "LISTENING_QUIZ",
+          "promptEn": "Part 4 — Listen to the playground action.",
+          "promptFa": "بخش ۴ — به فعل حرکتی گوش بده و انتخاب کن.",
+          "options": [
+            "jumping",
+            "singing",
+            "kicking"
+          ],
+          "correctAnswer": "jumping",
+          "explanationFa": "کلمه jumping (پریدن) پخش شد.",
+          "hintFa": "با پا به بالا می‌پریم!",
+          "difficulty": "MEDIUM",
+          "audioAsset": "audio/unit_09_v_jumping.ogg",
+          "imageKey": "jumping",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        }
+      ]
+    },
+    {
+      "id": "starters_reading_writing",
+      "titleEn": "Reading & Writing Practice (5 Parts)",
+      "titleFa": "تمرین خواندن و نوشتن (۵ بخش)",
+      "descriptionFa": "تشخیص درست/غلط، املای حروف درهم، تکمیل متن کوتاه و پاسخ به سؤال داستان",
+      "maxShields": 5,
+      "exercises": [
+        {
+          "id": "starters_rw_ex_01",
+          "unitId": "starters_rw",
+          "type": "TRUE_OR_FALSE",
+          "promptEn": "Part 1 — Look at the book. Sentence: 'This is a book.'",
+          "promptFa": "بخش ۱ — به تصویر کتاب نگاه کن. آیا جمله «This is a book.» درست است؟",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanationFa": "بله! book به معنی کتاب است.",
+          "hintFa": "تصویر کتاب را بررسی کن.",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_01_v_book.ogg",
+          "imageKey": "book",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_rw_ex_02",
+          "unitId": "starters_rw",
+          "type": "TRUE_OR_FALSE",
+          "promptEn": "Part 2 — Picture check: 'The goat is sleeping.' (Look: it is eating!)",
+          "promptFa": "بخش ۲ — اگر بز در حال خوردن باشد، آیا جمله «The goat is sleeping.» درست است؟",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanationFa": "غلط است! sleeping یعنی خوابیدن، نه خوردن.",
+          "hintFa": "تفاوت eating و sleeping را یادآوری کن.",
+          "difficulty": "MEDIUM",
+          "audioAsset": "audio/unit_06_v_goat.ogg",
+          "imageKey": "goat",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_rw_ex_03",
+          "unitId": "starters_rw",
+          "type": "WORD_ORDERING",
+          "promptEn": "Part 3 — Unscramble the letters for 'سیب'.",
+          "promptFa": "بخش ۳ — حروف را مرتب کن تا کلمه انگلیسی «سیب» ساخته شود.",
+          "options": [
+            "p",
+            "a",
+            "e",
+            "l",
+            "p"
+          ],
+          "correctAnswer": "apple",
+          "explanationFa": "آفرین! املای درست apple است.",
+          "hintFa": "با حرف A شروع می‌شود.",
+          "difficulty": "MEDIUM",
+          "audioAsset": "audio/unit_07_v_apple.ogg",
+          "imageKey": "apple",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_rw_ex_04",
+          "unitId": "starters_rw",
+          "type": "FILL_IN_BLANKS",
+          "promptEn": "Part 4 — Complete the text: 'I smell a flower with my _____.'",
+          "promptFa": "بخش ۴ — متن را کامل کن: من گل را با ... بو می‌کنم.",
+          "options": [
+            "nose",
+            "foot",
+            "chair",
+            "shoe"
+          ],
+          "correctAnswer": "nose",
+          "explanationFa": "با بینی (nose) بو می‌کشیم!",
+          "hintFa": "یکی از اعضای صورت است.",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_03_v_nose.ogg",
+          "imageKey": "nose",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_rw_ex_05",
+          "unitId": "starters_rw",
+          "type": "SPELLING_PRACTICE",
+          "promptEn": "Part 5 — Story question: Where is the ball? It is in the toy ___.",
+          "promptFa": "بخش ۵ — پاسخ یک‌کلمه‌ای بنویس: توپ داخل جعبه (box) است.",
+          "options": [
+            "box"
+          ],
+          "correctAnswer": "box",
+          "explanationFa": "آفرین! کلمه box سه حرف دارد.",
+          "hintFa": "جعبه به انگلیسی: b-o-x",
+          "difficulty": "MEDIUM",
+          "audioAsset": null,
+          "imageKey": "toy_box",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_rw_ex_06",
+          "unitId": "starters_rw",
+          "type": "SENTENCE_BUILDER",
+          "promptEn": "Bonus Writing — Build a full sentence.",
+          "promptFa": "تمرین نوشتن — این جمله را به ترتیب درست بچین.",
+          "options": [
+            "wearing",
+            "She",
+            "dress.",
+            "a",
+            "is"
+          ],
+          "correctAnswer": "She is wearing a dress.",
+          "explanationFa": "عالی! She is wearing a dress.",
+          "hintFa": "با She شروع می‌شود.",
+          "difficulty": "HARD",
+          "audioAsset": null,
+          "imageKey": "dress",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        }
+      ]
+    },
+    {
+      "id": "starters_vocabulary",
+      "titleEn": "Starters Core Vocabulary",
+      "titleFa": "مرور واژگان کلیدی استارترز",
+      "descriptionFa": "مرور واژگان موضوعی مدرسه، خانواده، بدن، لباس، خانه، حیوانات، غذا و بازی",
+      "maxShields": 5,
+      "exercises": [
+        {
+          "id": "starters_v_ex_01",
+          "unitId": "starters_v",
+          "type": "WORD_MATCHING",
+          "promptEn": "Match classroom and family words.",
+          "promptFa": "واژگان مدرسه و خانواده را به معنی فارسی وصل کن.",
+          "options": [
+            "ruler",
+            "mother",
+            "crayon",
+            "sister"
+          ],
+          "correctAnswer": "ruler=خط‌کش|mother=مادر|crayon=مداد شمعی|sister=خواهر",
+          "explanationFa": "تمام جفت‌ها درست تطبیق داده شدند!",
+          "hintFa": "دقت کن هر کلمه از کدام درس است.",
+          "difficulty": "EASY",
+          "audioAsset": null,
+          "imageKey": null,
+          "pairs": [
+            {
+              "left": "ruler",
+              "right": "خط‌کش",
+              "imageKey": "ruler"
+            },
+            {
+              "left": "mother",
+              "right": "مادر",
+              "imageKey": "mother"
+            },
+            {
+              "left": "crayon",
+              "right": "مداد شمعی",
+              "imageKey": "crayon"
+            },
+            {
+              "left": "sister",
+              "right": "خواهر",
+              "imageKey": "sister"
+            }
+          ],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_v_ex_02",
+          "unitId": "starters_v",
+          "type": "ODD_ONE_OUT",
+          "promptEn": "Find the word that is NOT food.",
+          "promptFa": "کدام کلمه جزو خوراکی‌ها نیست؟",
+          "options": [
+            "pizza",
+            "salad",
+            "jacket",
+            "apple"
+          ],
+          "correctAnswer": "jacket",
+          "explanationFa": "jacket (کاپشن) جزو لباس‌هاست نه خوراکی‌ها!",
+          "hintFa": "سه کلمه دیگر خوراکی هستند.",
+          "difficulty": "EASY",
+          "audioAsset": null,
+          "imageKey": null,
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_v_ex_03",
+          "unitId": "starters_v",
+          "type": "PICTURE_MATCHING",
+          "promptEn": "Pick the right word for the picture.",
+          "promptFa": "کلمه انگلیسی درست تصویر را انتخاب کن.",
+          "options": [
+            "kitchen",
+            "bedroom",
+            "bathroom",
+            "couch"
+          ],
+          "correctAnswer": "kitchen",
+          "explanationFa": "آفرین! این تصویر آشپزخانه (kitchen) است.",
+          "hintFa": "جایی که غذا درست می‌کنیم.",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_05_v_kitchen.ogg",
+          "imageKey": "kitchen",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        },
+        {
+          "id": "starters_v_ex_04",
+          "unitId": "starters_v",
+          "type": "MULTIPLE_CHOICE",
+          "promptEn": "Which word means 'دوچرخه'?",
+          "promptFa": "کدام کلمه به معنی «دوچرخه» است؟",
+          "options": [
+            "bike",
+            "plane",
+            "train",
+            "doll"
+          ],
+          "correctAnswer": "bike",
+          "explanationFa": "bike به معنی دوچرخه است.",
+          "hintFa": "چرخ دارد و رکاب می‌زنیم!",
+          "difficulty": "EASY",
+          "audioAsset": "audio/unit_08_v_bike.ogg",
+          "imageKey": "bike",
+          "pairs": [],
+          "sourceTag": "EXTRA_PRACTICE",
+          "targetVocabId": null
+        }
+      ]
+    }
+  ],
+  "speakingPrompts": [
+    {
+      "part": 1,
+      "titleEn": "Part 1: Point & Identify",
+      "titleFa": "بخش ۱: اشاره و معرفی در تصویر",
+      "examinerPromptEn": "Hello! What's your name? Look at this picture. Where is the red backpack?",
+      "examinerPromptFa": "سلام! اسمت چیست؟ به این تصویر نگاه کن. کوله‌پشتی قرمز کجاست؟",
+      "modelAnswerEn": "Hello! My name is Sara. Here is the red backpack!",
+      "modelAnswerFa": "سلام! اسم من سارا است. کوله‌پشتی قرمز اینجاست!"
+    },
+    {
+      "part": 2,
+      "titleEn": "Part 2: Object Cards",
+      "titleFa": "بخش ۲: کارت‌های اشیا و مکان‌ها",
+      "examinerPromptEn": "Look at the ball. Put the ball under the table. What is this?",
+      "examinerPromptFa": "به توپ نگاه کن. توپ را زیر میز بگذار. این چیست؟",
+      "modelAnswerEn": "It's a ball. Now the ball is under the table.",
+      "modelAnswerFa": "این یک توپ است. حالا توپ زیر میز است."
+    },
+    {
+      "part": 3,
+      "titleEn": "Part 3: Describe People & Animals",
+      "titleFa": "بخش ۳: توصیف افراد و حیوانات",
+      "examinerPromptEn": "What is the girl wearing? What is the duck doing?",
+      "examinerPromptFa": "دختر چه لباسی پوشیده؟ اردک چه کار می‌کند؟",
+      "modelAnswerEn": "She is wearing a blue dress. The duck is swimming.",
+      "modelAnswerFa": "او یک پیراهن آبی پوشیده است. اردک دارد شنا می‌کند."
+    },
+    {
+      "part": 4,
+      "titleEn": "Part 4: Talk About Yourself",
+      "titleFa": "بخش ۴: گفت‌وگو درباره خودت",
+      "examinerPromptEn": "How old are you? What is your favorite food? What games do you like?",
+      "examinerPromptFa": "چند سالت است؟ غذای مورد علاقه‌ات چیست؟ چه بازی‌هایی دوست داری؟",
+      "modelAnswerEn": "I am nine. My favorite food is pizza. I like riding my bike!",
+      "modelAnswerFa": "من نه سالم است. غذای مورد علاقه‌ام پیتزا است. دوچرخه‌سواری دوست دارم!"
+    }
+  ]
+}

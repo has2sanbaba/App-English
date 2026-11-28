@@ -1,0 +1,119 @@
+name: Android Release — Signed APK & GitHub Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Semantic version tag (e.g. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release-signed-apk:
+    name: Build Signed Release APKs & Publish GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Verify Release Signing Secrets Are Configured
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          KEYSTORE_PW: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PW: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PW" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PW" ]; then
+            echo "::error::Release signing secrets are missing!"
+            echo "Refusing to publish an unsigned commercial GitHub Release."
+            echo "Please configure RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, and RELEASE_KEY_PASSWORD in Repository Settings -> Secrets and variables -> Actions (see docs/release-fa.md)."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.2
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.1.0
+
+      - name: Validate curriculum & bundle offline American English audio
+        run: |
+          python3 scripts/build_and_validate_content.py
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
+          python3 -m pip install --break-system-packages --quiet edge-tts || true
+          python3 scripts/generate_offline_audio.py
+
+      - name: Decode Release Keystore into Ephemeral Runner Temp
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 --decode > "${RUNNER_TEMP}/release.jks"
+          chmod 600 "${RUNNER_TEMP}/release.jks"
+
+      - name: Run Tests, Lint & Build Signed Release APKs
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ runner.temp }}/release.jks
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest lintRelease assembleRelease --stacktrace
+
+      - name: Verify APK Signatures with apksigner & Generate SHA-256 Checksums
+        run: |
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          mkdir -p release_assets
+          for apk in app/build/outputs/apk/release/*.apk; do
+            "$BUILD_TOOLS_DIR/apksigner" verify --verbose --print-certs "$apk"
+            cp "$apk" release_assets/
+          done
+          cd release_assets
+          sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Cleanup Ephemeral Keystore
+        if: always()
+        run: rm -f "${RUNNER_TEMP}/release.jks"
+
+      - name: Attest Build Provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v3.1.0
+        with:
+          subject-path: "release_assets/*.apk"
+
+      - name: Publish Signed GitHub Release
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2.6.1
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+          name: "جوانه‌زبان — PetalSpeak Kids ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}"
+          draft: false
+          prerelease: false
+          files: |
+            release_assets/*.apk
+            release_assets/SHA256SUMS.txt
+          body: |
+            ## جوانه‌زبان (PetalSpeak Kids) — نسخه رسمی امضاشده
+
+            اپلیکیشن کاملاً آفلاین و امن یادگیری زبان انگلیسی برای کودکان ۸ تا ۱۰ سال (هم‌راستا با سرفصل‌های سطح ۱).
+
+            ### راهنمای انتخاب فایل نصب (APK)
+            - **`app-universal-release.apk`**: مناسب برای همه گوشی‌ها و تبلت‌های اندرویدی (اندروید ۵.۰ به بالا / API 21+).
+            - **`app-arm64-v8a-release.apk`**: نسخه کم‌حجم‌تر برای اکثر گوشی‌های جدید ۶۴ بیتی.
+            - **`app-armeabi-v7a-release.apk`**: نسخه کم‌حجم‌تر برای گوشی‌ها و تبلت‌های قدیمی‌تر ۳۲ بیتی.
+            - **`SHA256SUMS.txt`**: کد صحت‌سنجی فایل‌ها برای اطمینان از سالم بودن بسته نصب.
+
+            > ساخته شده توسط سید مهراد و مرصاد حسینی — همراه آموزشی مستقل و بدون وابستگی به Pearson یا Cambridge.

@@ -1,0 +1,1084 @@
+{
+  "id": "unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "U5",
+  "titleEn": "Busy at Home",
+  "titleFa": "مشغله‌های خانه",
+  "subtitleFa": "کارهای روزمره، اتاق‌های خانه، شکل‌های هندسی و خانه‌ها",
+  "themeColorHex": "#D97706",
+  "accentColorHex": "#FBBF24",
+  "bookPagesRef": "pp. 56–67",
+  "objectives": [
+    {
+      "en": "Describe daily home activities using -ing",
+      "fa": "بیان فعالیت‌های روزمره در خانه"
+    },
+    {
+      "en": "Name rooms of the house and ask Where's...?",
+      "fa": "نام‌بردن اتاق‌ها و پرسیدن مکان افراد"
+    },
+    {
+      "en": "Recognize shapes (square, circle, triangle, rectangle)",
+      "fa": "شناخت شکل‌های هندسی به انگلیسی"
+    },
+    {
+      "en": "Blend phonics u, f, ff and help with home chores",
+      "fa": "تمرین صداهای u, f, ff و کمک در کارهای خانه"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "unit_05_v_brushing_my_teeth",
+      "unitId": "unit_05",
+      "wordEn": "brushing my teeth",
+      "meaningFa": "مسواک زدن",
+      "pronunciationHintFa": "براشینگ مای تیت",
+      "audioAsset": "audio/unit_05_v_brushing_my_teeth.ogg",
+      "imageKey": "brushing_my_teeth",
+      "exampleEn": "I am brushing my teeth.",
+      "exampleFa": "دارم مسواک می‌زنم.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_combing_my_hair",
+      "unitId": "unit_05",
+      "wordEn": "combing my hair",
+      "meaningFa": "شانه کردن مو",
+      "pronunciationHintFa": "کومینگ مای هِیر",
+      "audioAsset": "audio/unit_05_v_combing_my_hair.ogg",
+      "imageKey": "combing_my_hair",
+      "exampleEn": "I am combing my hair.",
+      "exampleFa": "دارم موهایم را شانه می‌کنم.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_drawing",
+      "unitId": "unit_05",
+      "wordEn": "drawing",
+      "meaningFa": "نقاشی کشیدن",
+      "pronunciationHintFa": "درایینگ",
+      "audioAsset": "audio/unit_05_v_drawing.ogg",
+      "imageKey": "drawing",
+      "exampleEn": "He is drawing a house.",
+      "exampleFa": "او دارد یک خانه نقاشی می‌کشد.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_drinking",
+      "unitId": "unit_05",
+      "wordEn": "drinking",
+      "meaningFa": "نوشیدن",
+      "pronunciationHintFa": "درینکینگ",
+      "audioAsset": "audio/unit_05_v_drinking.ogg",
+      "imageKey": "drinking",
+      "exampleEn": "She is drinking water.",
+      "exampleFa": "او دارد آب می‌نوشد.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_eating",
+      "unitId": "unit_05",
+      "wordEn": "eating",
+      "meaningFa": "غذا خوردن",
+      "pronunciationHintFa": "ایتینگ",
+      "audioAsset": "audio/unit_05_v_eating.ogg",
+      "imageKey": "eating",
+      "exampleEn": "We are eating lunch.",
+      "exampleFa": "ما داریم ناهار می‌خوریم.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_making_lunch",
+      "unitId": "unit_05",
+      "wordEn": "making lunch",
+      "meaningFa": "درست کردن ناهار",
+      "pronunciationHintFa": "میکینگ لانچ",
+      "audioAsset": "audio/unit_05_v_making_lunch.ogg",
+      "imageKey": "making_lunch",
+      "exampleEn": "Dad is making lunch.",
+      "exampleFa": "بابا دارد ناهار درست می‌کند.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_playing",
+      "unitId": "unit_05",
+      "wordEn": "playing",
+      "meaningFa": "بازی کردن",
+      "pronunciationHintFa": "پلِیینگ",
+      "audioAsset": "audio/unit_05_v_playing.ogg",
+      "imageKey": "playing",
+      "exampleEn": "They are playing a game.",
+      "exampleFa": "آن‌ها دارند بازی می‌کنند.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_reading",
+      "unitId": "unit_05",
+      "wordEn": "reading",
+      "meaningFa": "خواندن",
+      "pronunciationHintFa": "ریدینگ",
+      "audioAsset": "audio/unit_05_v_reading.ogg",
+      "imageKey": "reading",
+      "exampleEn": "She is reading a book.",
+      "exampleFa": "او دارد کتاب می‌خواند.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_taking_a_bath",
+      "unitId": "unit_05",
+      "wordEn": "taking a bath",
+      "meaningFa": "حمام کردن",
+      "pronunciationHintFa": "تیکینگ اِ بَث",
+      "audioAsset": "audio/unit_05_v_taking_a_bath.ogg",
+      "imageKey": "taking_a_bath",
+      "exampleEn": "The puppy is taking a bath.",
+      "exampleFa": "توله سگ دارد حمام می‌کند.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_talking_on_the_phone",
+      "unitId": "unit_05",
+      "wordEn": "talking on the phone",
+      "meaningFa": "تلفن صحبت کردن",
+      "pronunciationHintFa": "تاکینگ آن دِ فُون",
+      "audioAsset": "audio/unit_05_v_talking_on_the_phone.ogg",
+      "imageKey": "talking_on_the_phone",
+      "exampleEn": "Mom is talking on the phone.",
+      "exampleFa": "مامان دارد با تلفن صحبت می‌کند.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_washing",
+      "unitId": "unit_05",
+      "wordEn": "washing",
+      "meaningFa": "شستن",
+      "pronunciationHintFa": "واشینگ",
+      "audioAsset": "audio/unit_05_v_washing.ogg",
+      "imageKey": "washing",
+      "exampleEn": "I am washing my face.",
+      "exampleFa": "دارم صورتم را می‌شویم.",
+      "category": "home_activities",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_kitchen",
+      "unitId": "unit_05",
+      "wordEn": "kitchen",
+      "meaningFa": "آشپزخانه",
+      "pronunciationHintFa": "کیچِن",
+      "audioAsset": "audio/unit_05_v_kitchen.ogg",
+      "imageKey": "kitchen",
+      "exampleEn": "Mom is in the kitchen.",
+      "exampleFa": "مامان در آشپزخانه است.",
+      "category": "rooms",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_bedroom",
+      "unitId": "unit_05",
+      "wordEn": "bedroom",
+      "meaningFa": "اتاق خواب",
+      "pronunciationHintFa": "بِدروم",
+      "audioAsset": "audio/unit_05_v_bedroom.ogg",
+      "imageKey": "bedroom",
+      "exampleEn": "I am in the bedroom.",
+      "exampleFa": "من در اتاق خواب هستم.",
+      "category": "rooms",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_bathroom",
+      "unitId": "unit_05",
+      "wordEn": "bathroom",
+      "meaningFa": "حمام / سرویس بهداشتی",
+      "pronunciationHintFa": "بَثروم",
+      "audioAsset": "audio/unit_05_v_bathroom.ogg",
+      "imageKey": "bathroom",
+      "exampleEn": "He is in the bathroom.",
+      "exampleFa": "او در حمام است.",
+      "category": "rooms",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_living_room",
+      "unitId": "unit_05",
+      "wordEn": "living room",
+      "meaningFa": "اتاق نشیمن",
+      "pronunciationHintFa": "لیوینگ روم",
+      "audioAsset": "audio/unit_05_v_living_room.ogg",
+      "imageKey": "living_room",
+      "exampleEn": "We are in the living room.",
+      "exampleFa": "ما در اتاق نشیمن هستیم.",
+      "category": "rooms",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_v_dining_room",
+      "unitId": "unit_05",
+      "wordEn": "dining room",
+      "meaningFa": "اتاق غذاخوری",
+      "pronunciationHintFa": "داینینگ روم",
+      "audioAsset": "audio/unit_05_v_dining_room.ogg",
+      "imageKey": "dining_room",
+      "exampleEn": "Dad is in the dining room.",
+      "exampleFa": "بابا در اتاق غذاخوری است.",
+      "category": "rooms",
+      "sourceTag": "CORE_CURRICULUM"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "unit_05_g_1",
+      "unitId": "unit_05",
+      "titleEn": "Where's...? He's/She's in the...",
+      "titleFa": "پرسیدن مکان افراد در خانه",
+      "explanationEn": "Use 'Where's [name]?' (Where is = Where's). Answer 'He's/She's in the [room].'",
+      "explanationFa": "برای پرسیدن اینکه کسی در کدام اتاق است می‌گوییم Where's ...? و جواب می‌دهیم He's/She's in the ...",
+      "pattern": "Where's Ali? -> He's in the kitchen.",
+      "examples": [
+        {
+          "en": "Where's Dylan? He's in the dining room.",
+          "fa": "دیلن کجاست؟ در اتاق غذاخوری است."
+        },
+        {
+          "en": "Where are you? I'm in the bedroom.",
+          "fa": "کجایی؟ در اتاق خواب هستم."
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_g_2",
+      "unitId": "unit_05",
+      "titleEn": "What are you doing? / I'm ...-ing",
+      "titleFa": "گفتن درباره کار در حال انجام",
+      "explanationEn": "Add -ing to show what someone is doing right now!",
+      "explanationFa": "وقتی می‌خواهیم بگوییم همین الان چه کاری انجام می‌دهیم به آخر فعل ing اضافه می‌کنیم.",
+      "pattern": "What are you doing? -> I'm reading.",
+      "examples": [
+        {
+          "en": "What are you doing? I'm reading.",
+          "fa": "چه کار می‌کنی؟ دارم کتاب می‌خوانم."
+        },
+        {
+          "en": "What's he doing? He's drawing.",
+          "fa": "او چه کار می‌کند؟ دارد نقاشی می‌کشد."
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "unit_05_d_1",
+      "unitId": "unit_05",
+      "titleEn": "Busy Morning at Home",
+      "titleFa": "صبح پرمشغله در خانه",
+      "lines": [
+        {
+          "speaker": "Sara",
+          "textEn": "Where's Amir?",
+          "textFa": "امیر کجاست؟",
+          "audioAsset": "audio/unit_05_d_1_l1.ogg"
+        },
+        {
+          "speaker": "Mom",
+          "textEn": "He's in the living room.",
+          "textFa": "او در اتاق نشیمن است.",
+          "audioAsset": "audio/unit_05_d_1_l2.ogg"
+        },
+        {
+          "speaker": "Sara",
+          "textEn": "What's he doing?",
+          "textFa": "دارد چه کار می‌کند؟",
+          "audioAsset": "audio/unit_05_d_1_l3.ogg"
+        },
+        {
+          "speaker": "Mom",
+          "textEn": "He's drawing a big house with shapes!",
+          "textFa": "دارد یک خانه بزرگ با شکل‌های هندسی نقاشی می‌کشد!",
+          "audioAsset": "audio/unit_05_d_1_l4.ogg"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    }
+  ],
+  "phonics": {
+    "sounds": "u, f, ff",
+    "titleFa": "صداهای u, f, ff",
+    "explanationFa": "صدای کوتاه u (/ʌ/) مثل sun و صدای f و ff (/f/) مثل fun و off را تمرین کن!",
+    "blendWords": [
+      {
+        "parts": "r-u-n",
+        "word": "run",
+        "fa": "دویدن"
+      },
+      {
+        "parts": "s-u-n",
+        "word": "sun",
+        "fa": "خورشید"
+      },
+      {
+        "parts": "f-u-n",
+        "word": "fun",
+        "fa": "سرگرمی / خوش‌گذرانی"
+      },
+      {
+        "parts": "o-ff",
+        "word": "off",
+        "fa": "خاموش / جدا"
+      },
+      {
+        "parts": "f-o-g",
+        "word": "fog",
+        "fa": "مه"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Art",
+    "titleEn": "Shapes in Art",
+    "titleFa": "هنر: شکل‌های هندسی",
+    "summaryFa": "در نقاشی خانه و اشیای اطرافمان شکل‌های مربع (square)، دایره (circle)، مثلث (triangle) و مستطیل (rectangle) می‌بینیم.",
+    "keyWords": [
+      {
+        "en": "square",
+        "fa": "مربع"
+      },
+      {
+        "en": "circle",
+        "fa": "دایره"
+      },
+      {
+        "en": "triangle",
+        "fa": "مثلث"
+      },
+      {
+        "en": "rectangle",
+        "fa": "مستطیل"
+      }
+    ]
+  },
+  "culture": {
+    "titleEn": "Homes Around the World",
+    "titleFa": "خانه‌های گوناگون در دنیا",
+    "summaryFa": "مردم دنیا در خانه‌های متفاوتی زندگی می‌کنند: آپارتمان (apartment)، خانه قایقی (houseboat)، یورت (yurt) و فانوس دریایی (lighthouse)!"
+  },
+  "values": {
+    "titleEn": "Help at Home",
+    "titleFa": "در خانه کمک کن",
+    "descriptionFa": "مرتب کردن اتاق و کمک به شستن یا خشک کردن ظرف‌ها نشانه مسئولیت‌پذیری است.",
+    "practicePhraseEn": "I am cleaning my room!",
+    "practicePhraseFa": "من دارم اتاقم را مرتب می‌کنم!"
+  },
+  "story": {
+    "titleEn": "Pip Draws a Shape House",
+    "titleFa": "خانه هندسی پیپ",
+    "panels": [
+      {
+        "en": "Pip is in the living room drawing a house.",
+        "fa": "پیپ در اتاق نشیمن دارد یک خانه می‌کشد."
+      },
+      {
+        "en": "The roof is a triangle and the door is a rectangle.",
+        "fa": "سقف مثلثی و در مستطیلی است."
+      },
+      {
+        "en": "Then Pip cleans up his crayons neatly!",
+        "fa": "بعد پیپ مداد شمعی‌هایش را مرتب جمع می‌کند!"
+      }
+    ],
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "unit_05_l1",
+      "unitId": "unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "New Words & Pictures",
+      "titleFa": "واژگان جدید و تصویرها",
+      "instructionFa": "با کلمات اصلی درس «مشغله‌های خانه» آشنا شو، تلفظ آمریکایی آن‌ها را بشنو و با تصویر یاد بگیر.",
+      "objectives": [
+        "شناخت و تلفظ واژگان اصلی مشغله‌های خانه"
+      ],
+      "vocabularyIds": [
+        "unit_05_v_brushing_my_teeth",
+        "unit_05_v_combing_my_hair",
+        "unit_05_v_drawing",
+        "unit_05_v_drinking",
+        "unit_05_v_eating",
+        "unit_05_v_making_lunch",
+        "unit_05_v_playing",
+        "unit_05_v_reading"
+      ],
+      "exerciseIds": [
+        "unit_05_ex_01",
+        "unit_05_ex_02",
+        "unit_05_ex_03",
+        "unit_05_ex_04"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_l2",
+      "unitId": "unit_05",
+      "order": 2,
+      "kind": "VOCABULARY_PLUS",
+      "titleEn": "More Words & Listening",
+      "titleFa": "واژگان بیشتر و تمرین شنیداری",
+      "instructionFa": "بقیه واژگان این واحد را یاد بگیر و با گوش‌دادن، کلمه درست را تشخیص بده.",
+      "objectives": [
+        "تقویت مهارت شنیداری و یادآوری واژگان"
+      ],
+      "vocabularyIds": [
+        "unit_05_v_taking_a_bath",
+        "unit_05_v_talking_on_the_phone",
+        "unit_05_v_washing",
+        "unit_05_v_kitchen",
+        "unit_05_v_bedroom",
+        "unit_05_v_bathroom",
+        "unit_05_v_living_room",
+        "unit_05_v_dining_room"
+      ],
+      "exerciseIds": [
+        "unit_05_ex_05",
+        "unit_05_ex_06",
+        "unit_05_ex_07",
+        "unit_05_ex_08"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_l3",
+      "unitId": "unit_05",
+      "order": 3,
+      "kind": "GRAMMAR",
+      "titleEn": "Sentence Patterns",
+      "titleFa": "الگوهای جمله و گرامر ساده",
+      "instructionFa": "یاد بگیر چطور با کلمات جدید سؤال بپرسی و جمله‌های درست بسازی.",
+      "objectives": [
+        "ساخت جمله‌های کوتاه و کاربردی"
+      ],
+      "vocabularyIds": [
+        "unit_05_v_brushing_my_teeth",
+        "unit_05_v_combing_my_hair",
+        "unit_05_v_drawing",
+        "unit_05_v_drinking",
+        "unit_05_v_eating",
+        "unit_05_v_making_lunch"
+      ],
+      "exerciseIds": [
+        "unit_05_ex_09",
+        "unit_05_ex_10",
+        "unit_05_ex_11",
+        "unit_05_ex_12"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_l4",
+      "unitId": "unit_05",
+      "order": 4,
+      "kind": "DIALOGUE",
+      "titleEn": "Speak & Story Time",
+      "titleFa": "مکالمه و داستان تعاملی",
+      "instructionFa": "به مکالمه گوش بده، نقش یکی از شخصیت‌ها را تمرین کن و داستان را کامل کن.",
+      "objectives": [
+        "تمرین گفت‌وگو و خواندن داستان کوتاه"
+      ],
+      "vocabularyIds": [
+        "unit_05_v_brushing_my_teeth",
+        "unit_05_v_combing_my_hair",
+        "unit_05_v_drawing",
+        "unit_05_v_drinking",
+        "unit_05_v_eating",
+        "unit_05_v_making_lunch"
+      ],
+      "exerciseIds": [
+        "unit_05_ex_13",
+        "unit_05_ex_14",
+        "unit_05_ex_15"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_l5",
+      "unitId": "unit_05",
+      "order": 5,
+      "kind": "PHONICS_CLIL",
+      "titleEn": "Phonics (u, f, ff) & World",
+      "titleFa": "فونیکس (u, f, ff)، علم و فرهنگ",
+      "instructionFa": "صداهای u, f, ff را ترکیب کن، نکته علمی (هنر: شکل‌های هندسی) و ارزش اخلاقی (در خانه کمک کن) را یاد بگیر.",
+      "objectives": [
+        "ترکیب صداهای u, f, ff",
+        "هنر: شکل‌های هندسی",
+        "در خانه کمک کن"
+      ],
+      "vocabularyIds": [
+        "unit_05_v_bedroom",
+        "unit_05_v_bathroom",
+        "unit_05_v_living_room",
+        "unit_05_v_dining_room"
+      ],
+      "exerciseIds": [
+        "unit_05_ex_16",
+        "unit_05_ex_17",
+        "unit_05_ex_18"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_05_l6",
+      "unitId": "unit_05",
+      "order": 6,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Unit Review & Mini Challenge",
+      "titleFa": "مرور کامل و چالش پایان واحد",
+      "instructionFa": "تمام مهارت‌های شنیداری، خواندن، نوشتن و جمله‌سازی این واحد را با هم محک بزن!",
+      "objectives": [
+        "ارزیابی نهایی و تثبیت یادگیری واحد"
+      ],
+      "vocabularyIds": [
+        "unit_05_v_brushing_my_teeth",
+        "unit_05_v_combing_my_hair",
+        "unit_05_v_drawing",
+        "unit_05_v_drinking",
+        "unit_05_v_eating",
+        "unit_05_v_making_lunch",
+        "unit_05_v_playing",
+        "unit_05_v_reading",
+        "unit_05_v_taking_a_bath",
+        "unit_05_v_talking_on_the_phone",
+        "unit_05_v_washing",
+        "unit_05_v_kitchen",
+        "unit_05_v_bedroom",
+        "unit_05_v_bathroom",
+        "unit_05_v_living_room",
+        "unit_05_v_dining_room"
+      ],
+      "exerciseIds": [
+        "unit_05_ex_19",
+        "unit_05_ex_20"
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "unit_05_ex_01",
+      "unitId": "unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"brushing my teeth\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «brushing my teeth» چیست؟",
+      "options": [
+        "مسواک زدن",
+        "شانه کردن مو",
+        "نقاشی کشیدن",
+        "نوشیدن"
+      ],
+      "correctAnswer": "مسواک زدن",
+      "explanationFa": "«brushing my teeth» یعنی «مسواک زدن». مثال: I am brushing my teeth.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: براشینگ مای تیت",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_brushing_my_teeth.ogg",
+      "imageKey": "brushing_my_teeth",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_brushing_my_teeth"
+    },
+    {
+      "id": "unit_05_ex_02",
+      "unitId": "unit_05",
+      "type": "PICTURE_MATCHING",
+      "promptEn": "Look at the picture and pick the matching English word.",
+      "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
+      "options": [
+        "combing my hair",
+        "brushing my teeth",
+        "drawing",
+        "drinking"
+      ],
+      "correctAnswer": "combing my hair",
+      "explanationFa": "آفرین! این تصویر «combing my hair» (شانه کردن مو) است.",
+      "hintFa": "این کلمه به معنی «شانه کردن مو» است.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_combing_my_hair.ogg",
+      "imageKey": "combing_my_hair",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_combing_my_hair"
+    },
+    {
+      "id": "unit_05_ex_03",
+      "unitId": "unit_05",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "brushing my teeth",
+        "combing my hair",
+        "drawing",
+        "drinking"
+      ],
+      "correctAnswer": "brushing my teeth=مسواک زدن|combing my hair=شانه کردن مو|drawing=نقاشی کشیدن|drinking=نوشیدن",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "brushing my teeth",
+          "right": "مسواک زدن",
+          "imageKey": "brushing_my_teeth"
+        },
+        {
+          "left": "combing my hair",
+          "right": "شانه کردن مو",
+          "imageKey": "combing_my_hair"
+        },
+        {
+          "left": "drawing",
+          "right": "نقاشی کشیدن",
+          "imageKey": "drawing"
+        },
+        {
+          "left": "drinking",
+          "right": "نوشیدن",
+          "imageKey": "drinking"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_04",
+      "unitId": "unit_05",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "drawing",
+        "brushing my teeth",
+        "combing my hair",
+        "drinking"
+      ],
+      "correctAnswer": "drawing",
+      "explanationFa": "در فایل صوتی کلمه «drawing» به معنی «نقاشی کشیدن» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_drawing.ogg",
+      "imageKey": "drawing",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_drawing"
+    },
+    {
+      "id": "unit_05_ex_05",
+      "unitId": "unit_05",
+      "type": "TRUE_OR_FALSE",
+      "promptEn": "True or False: \"drinking\" means \"نوشیدن\".",
+      "promptFa": "درست یا غلط: آیا «drinking» به معنی «نوشیدن» است؟",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanationFa": "بله، کاملاً درست است! drinking یعنی نوشیدن.",
+      "hintFa": "به تصویر نوشیدن نگاه کن.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_drinking.ogg",
+      "imageKey": "drinking",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_drinking"
+    },
+    {
+      "id": "unit_05_ex_06",
+      "unitId": "unit_05",
+      "type": "WORD_ORDERING",
+      "promptEn": "Put the letters in order to spell: نقاشی کشیدن",
+      "promptFa": "حروف را به ترتیب درست بچین تا کلمه «نقاشی کشیدن» ساخته شود.",
+      "options": [
+        "a",
+        "d",
+        "g",
+        "i",
+        "n",
+        "r",
+        "w"
+      ],
+      "correctAnswer": "drawing",
+      "explanationFa": "املای درست: drawing (نقاشی کشیدن).",
+      "hintFa": "حرف اول این کلمه «D» است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_05_v_drawing.ogg",
+      "imageKey": "drawing",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_drawing"
+    },
+    {
+      "id": "unit_05_ex_07",
+      "unitId": "unit_05",
+      "type": "SPELLING_PRACTICE",
+      "promptEn": "Type the English spelling for \"غذا خوردن\".",
+      "promptFa": "املای انگلیسی کلمه «غذا خوردن» را بنویس.",
+      "options": [
+        "eating"
+      ],
+      "correctAnswer": "eating",
+      "explanationFa": "آفرین! املای دقیق آن «eating» است.",
+      "hintFa": "این کلمه 6 حرف دارد و با «e» شروع می‌شود.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_05_v_eating.ogg",
+      "imageKey": "eating",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_eating"
+    },
+    {
+      "id": "unit_05_ex_08",
+      "unitId": "unit_05",
+      "type": "ODD_ONE_OUT",
+      "promptEn": "Which word does NOT belong to this unit's topic?",
+      "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
+      "options": [
+        "eating",
+        "making lunch",
+        "playing",
+        "elephant"
+      ],
+      "correctAnswer": "elephant",
+      "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
+      "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_09",
+      "unitId": "unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Fill in the blank: Where's Dylan? He's in the dining _____.",
+      "promptFa": "جای خالی را کامل کن: (دیلن کجاست؟ در اتاق غذاخوری است.)",
+      "options": [
+        "room",
+        "brushing my teeth",
+        "combing my hair",
+        "drawing"
+      ],
+      "correctAnswer": "room",
+      "explanationFa": "جمله کامل: «Where's Dylan? He's in the dining room.» یعنی «دیلن کجاست؟ در اتاق غذاخوری است.».",
+      "hintFa": "به ترجمه فارسی دقت کن: دیلن کجاست؟ در اتاق غذاخوری است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": "brushing_my_teeth",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_10",
+      "unitId": "unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Tap the words in the right order to build the sentence.",
+      "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «او در آشپزخانه است.»",
+      "options": [
+        "He",
+        "in",
+        "is",
+        "kitchen.",
+        "the"
+      ],
+      "correctAnswer": "He is in the kitchen.",
+      "explanationFa": "جمله صحیح: He is in the kitchen. (او در آشپزخانه است.).",
+      "hintFa": "جمله با کلمه «He» شروع می‌شود.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_11",
+      "unitId": "unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the English sentence from the tiles.",
+      "promptFa": "جمله انگلیسی را بساز: «من دارم کتاب می‌خوانم.»",
+      "options": [
+        "I",
+        "a",
+        "am",
+        "book.",
+        "reading"
+      ],
+      "correctAnswer": "I am reading a book.",
+      "explanationFa": "آفرین! جمله کامل: I am reading a book.",
+      "hintFa": "اولین کلمه «I» است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_12",
+      "unitId": "unit_05",
+      "type": "PICTURE_DESCRIPTION",
+      "promptEn": "Choose the sentence that best describes the picture.",
+      "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
+      "options": [
+        "She is reading a book.",
+        "I am brushing my teeth.",
+        "He is drawing a house."
+      ],
+      "correctAnswer": "She is reading a book.",
+      "explanationFa": "درست است! «She is reading a book.» یعنی «او دارد کتاب می‌خواند.».",
+      "hintFa": "در تصویر «خواندن» را می‌بینی.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_05_v_reading.ogg",
+      "imageKey": "reading",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_reading"
+    },
+    {
+      "id": "unit_05_ex_13",
+      "unitId": "unit_05",
+      "type": "DIALOGUE_COMPLETION",
+      "promptEn": "Sara: \"Where's Amir?\"\nHow should Mom reply?",
+      "promptFa": "مکالمه را کامل کن! Sara گفت: «امیر کجاست؟». پاسخ درست چیست؟",
+      "options": [
+        "He's in the living room.",
+        "He's drawing a big house with shapes!",
+        "I don't know."
+      ],
+      "correctAnswer": "He's in the living room.",
+      "explanationFa": "پاسخ درست: «He's in the living room.» (او در اتاق نشیمن است.).",
+      "hintFa": "پاسخ باید به این معنی باشد: او در اتاق نشیمن است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_05_d_1_l1.ogg",
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_14",
+      "unitId": "unit_05",
+      "type": "INTERACTIVE_STORY",
+      "promptEn": "Pip's Mini Story: Pip looks around the cozy home. What does Pip point to? (حمام کردن)",
+      "promptFa": "داستان کوچک پیپ: پیپ نگاهی به خانه گرم و دنج می‌اندازد. پیپ به «حمام کردن» اشاره می‌کند. کلمه درست کدام است؟",
+      "options": [
+        "taking a bath",
+        "brushing my teeth",
+        "combing my hair",
+        "drawing"
+      ],
+      "correctAnswer": "taking a bath",
+      "explanationFa": "پیپ خیلی خوشحال شد! «taking a bath» داستان را کامل کرد.",
+      "hintFa": "به معنی فارسی «حمام کردن» دقت کن.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_05_v_taking_a_bath.ogg",
+      "imageKey": "taking_a_bath",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "unit_05_v_taking_a_bath"
+    },
+    {
+      "id": "unit_05_ex_15",
+      "unitId": "unit_05",
+      "type": "MEMORY_CARDS",
+      "promptEn": "Flip and match all 3 word-meaning pairs!",
+      "promptFa": "کارت‌ها را برگردان و هر ۳ جفت کلمه و معنی را پیدا کن!",
+      "options": [
+        "drinking",
+        "eating",
+        "making lunch"
+      ],
+      "correctAnswer": "drinking=نوشیدن|eating=غذا خوردن|making lunch=درست کردن ناهار",
+      "explanationFa": "حافظه فوق‌العاده‌ای داری! همه جفت‌ها پیدا شدند.",
+      "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "drinking",
+          "right": "نوشیدن",
+          "imageKey": "drinking"
+        },
+        {
+          "left": "eating",
+          "right": "غذا خوردن",
+          "imageKey": "eating"
+        },
+        {
+          "left": "making lunch",
+          "right": "درست کردن ناهار",
+          "imageKey": "making_lunch"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_16",
+      "unitId": "unit_05",
+      "type": "WORD_PUZZLE",
+      "promptEn": "Phonics Puzzle (u, f, ff): Blend the sounds to make \"دویدن\".",
+      "promptFa": "پازل فونیکس (u, f, ff): صداها را کنار هم بگذار تا کلمه «دویدن» ساخته شود.",
+      "options": [
+        "n",
+        "r",
+        "u"
+      ],
+      "correctAnswer": "run",
+      "explanationFa": "آفرین! ترکیب صداهای «r-u-n» می‌شود «run» (دویدن).",
+      "hintFa": "صداهای جداشده: r-u-n",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_17",
+      "unitId": "unit_05",
+      "type": "DRAG_AND_DROP",
+      "promptEn": "Place each Shapes in Art word into its matching slot.",
+      "promptFa": "هر کلمه از بخش «هنر: شکل‌های هندسی» را در جای درست خودش قرار بده.",
+      "options": [
+        "square",
+        "circle",
+        "triangle",
+        "rectangle"
+      ],
+      "correctAnswer": "square=مربع|circle=دایره|triangle=مثلث|rectangle=مستطیل",
+      "explanationFa": "عالی! مفاهیم هنر: شکل‌های هندسی را خیلی خوب یاد گرفتی.",
+      "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "square",
+          "right": "مربع",
+          "imageKey": "square"
+        },
+        {
+          "left": "circle",
+          "right": "دایره",
+          "imageKey": "circle"
+        },
+        {
+          "left": "triangle",
+          "right": "مثلث",
+          "imageKey": "triangle"
+        },
+        {
+          "left": "rectangle",
+          "right": "مستطیل",
+          "imageKey": "rectangle"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_05_ex_18",
+      "unitId": "unit_05",
+      "type": "DICTATION",
+      "promptEn": "Listen to the word and type what you hear.",
+      "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
+      "options": [
+        "playing"
+      ],
+      "correctAnswer": "playing",
+      "explanationFa": "دیکته عالی! کلمه درست «playing» (بازی کردن) بود.",
+      "hintFa": "معنی این کلمه «بازی کردن» است و 7 حرف دارد.",
+      "difficulty": "HARD",
+      "audioAsset": "audio/unit_05_v_playing.ogg",
+      "imageKey": "playing",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "unit_05_v_playing"
+    },
+    {
+      "id": "unit_05_ex_19",
+      "unitId": "unit_05",
+      "type": "QUICK_QUIZ",
+      "promptEn": "Quick Quiz: Which English word means \"تلفن صحبت کردن\"?",
+      "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «تلفن صحبت کردن» است؟",
+      "options": [
+        "talking on the phone",
+        "brushing my teeth",
+        "combing my hair",
+        "drawing"
+      ],
+      "correctAnswer": "talking on the phone",
+      "explanationFa": "آفرین! «talking on the phone» یعنی «تلفن صحبت کردن».",
+      "hintFa": "تلفظ تقریبی: تاکینگ آن دِ فُون",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_talking_on_the_phone.ogg",
+      "imageKey": "talking_on_the_phone",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "unit_05_v_talking_on_the_phone"
+    },
+    {
+      "id": "unit_05_ex_20",
+      "unitId": "unit_05",
+      "type": "CHALLENGE_MODE",
+      "promptEn": "Unit Challenge! Put every word in the right place.",
+      "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «همین الان کجایی؟»",
+      "options": [
+        "you",
+        "Where",
+        "right",
+        "now?",
+        "are"
+      ],
+      "correctAnswer": "Where are you right now?",
+      "explanationFa": "فوق‌العاده! جمله «Where are you right now?» را مثل یک قهرمان ساختی!",
+      "hintFa": "کلمه اول: Where — کلمه آخر: now?",
+      "difficulty": "HARD",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "memory_match",
+    "picture_detective",
+    "listen_and_catch",
+    "sentence_builder",
+    "spelling_race",
+    "vocab_bingo",
+    "mystery_box",
+    "dialogue_theater",
+    "unit_challenge"
+  ]
+}
