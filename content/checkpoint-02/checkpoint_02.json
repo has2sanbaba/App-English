@@ -1,0 +1,379 @@
+{
+  "id": "checkpoint_02",
+  "checkpointNumber": 2,
+  "titleEn": "Checkpoint 2 (Units 4–6)",
+  "titleFa": "ارزیابی دوم (واحدهای ۴ تا ۶)",
+  "coveredUnitIds": [
+    "unit_04",
+    "unit_05",
+    "unit_06"
+  ],
+  "bookPagesRef": "pp. 80–83",
+  "canDoStatements": [
+    {
+      "en": "Name clothes and footwear accurately",
+      "fa": "نام‌بردن انواع لباس و کفش"
+    },
+    {
+      "en": "Ask and answer what people are wearing",
+      "fa": "پرسش و پاسخ درباره لباس پوشیده‌شده"
+    },
+    {
+      "en": "Describe daily home activities using -ing",
+      "fa": "بیان فعالیت‌های روزمره در خانه"
+    },
+    {
+      "en": "Name rooms of the house and ask Where's...?",
+      "fa": "نام‌بردن اتاق‌ها و پرسیدن مکان افراد"
+    },
+    {
+      "en": "Identify 10 farm animals and their actions",
+      "fa": "شناخت حیوانات مزرعه و کارهای آن‌ها"
+    },
+    {
+      "en": "Ask and answer with What's it doing? / What are they doing?",
+      "fa": "پرسش و پاسخ درباره کار یک یا چند حیوان"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "checkpoint_02_ex_01",
+      "unitId": "checkpoint_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"hat\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «hat» چیست؟",
+      "options": [
+        "کلاه",
+        "پیراهن",
+        "تی‌شرت",
+        "بلوز"
+      ],
+      "correctAnswer": "کلاه",
+      "explanationFa": "«hat» یعنی «کلاه». مثال: I am wearing a green hat.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: هَت",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_04_v_hat.ogg",
+      "imageKey": "hat",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_04_v_hat"
+    },
+    {
+      "id": "checkpoint_02_ex_02",
+      "unitId": "checkpoint_02",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "T-shirt",
+        "hat",
+        "shirt",
+        "blouse"
+      ],
+      "correctAnswer": "T-shirt",
+      "explanationFa": "در فایل صوتی کلمه «T-shirt» به معنی «تی‌شرت» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_04_v_t_shirt.ogg",
+      "imageKey": "t_shirt",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_04_v_t_shirt"
+    },
+    {
+      "id": "checkpoint_02_ex_03",
+      "unitId": "checkpoint_02",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "hat",
+        "shirt",
+        "T-shirt",
+        "blouse"
+      ],
+      "correctAnswer": "hat=کلاه|shirt=پیراهن|T-shirt=تی‌شرت|blouse=بلوز",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "hat",
+          "right": "کلاه",
+          "imageKey": "hat"
+        },
+        {
+          "left": "shirt",
+          "right": "پیراهن",
+          "imageKey": "shirt"
+        },
+        {
+          "left": "T-shirt",
+          "right": "تی‌شرت",
+          "imageKey": "t_shirt"
+        },
+        {
+          "left": "blouse",
+          "right": "بلوز",
+          "imageKey": "blouse"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_02_ex_04",
+      "unitId": "checkpoint_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"brushing my teeth\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «brushing my teeth» چیست؟",
+      "options": [
+        "مسواک زدن",
+        "شانه کردن مو",
+        "نقاشی کشیدن",
+        "نوشیدن"
+      ],
+      "correctAnswer": "مسواک زدن",
+      "explanationFa": "«brushing my teeth» یعنی «مسواک زدن». مثال: I am brushing my teeth.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: براشینگ مای تیت",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_brushing_my_teeth.ogg",
+      "imageKey": "brushing_my_teeth",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_brushing_my_teeth"
+    },
+    {
+      "id": "checkpoint_02_ex_05",
+      "unitId": "checkpoint_02",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "drawing",
+        "brushing my teeth",
+        "combing my hair",
+        "drinking"
+      ],
+      "correctAnswer": "drawing",
+      "explanationFa": "در فایل صوتی کلمه «drawing» به معنی «نقاشی کشیدن» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_05_v_drawing.ogg",
+      "imageKey": "drawing",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_05_v_drawing"
+    },
+    {
+      "id": "checkpoint_02_ex_06",
+      "unitId": "checkpoint_02",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "brushing my teeth",
+        "combing my hair",
+        "drawing",
+        "drinking"
+      ],
+      "correctAnswer": "brushing my teeth=مسواک زدن|combing my hair=شانه کردن مو|drawing=نقاشی کشیدن|drinking=نوشیدن",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "brushing my teeth",
+          "right": "مسواک زدن",
+          "imageKey": "brushing_my_teeth"
+        },
+        {
+          "left": "combing my hair",
+          "right": "شانه کردن مو",
+          "imageKey": "combing_my_hair"
+        },
+        {
+          "left": "drawing",
+          "right": "نقاشی کشیدن",
+          "imageKey": "drawing"
+        },
+        {
+          "left": "drinking",
+          "right": "نوشیدن",
+          "imageKey": "drinking"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_02_ex_07",
+      "unitId": "checkpoint_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"cat\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «cat» چیست؟",
+      "options": [
+        "گربه",
+        "گاو",
+        "سگ",
+        "اردک"
+      ],
+      "correctAnswer": "گربه",
+      "explanationFa": "«cat» یعنی «گربه». مثال: The cat is sleeping.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: کَت",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_06_v_cat.ogg",
+      "imageKey": "cat",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_06_v_cat"
+    },
+    {
+      "id": "checkpoint_02_ex_08",
+      "unitId": "checkpoint_02",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "dog",
+        "cat",
+        "cow",
+        "duck"
+      ],
+      "correctAnswer": "dog",
+      "explanationFa": "در فایل صوتی کلمه «dog» به معنی «سگ» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_06_v_dog.ogg",
+      "imageKey": "dog",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_06_v_dog"
+    },
+    {
+      "id": "checkpoint_02_ex_09",
+      "unitId": "checkpoint_02",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "cat",
+        "cow",
+        "dog",
+        "duck"
+      ],
+      "correctAnswer": "cat=گربه|cow=گاو|dog=سگ|duck=اردک",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "cat",
+          "right": "گربه",
+          "imageKey": "cat"
+        },
+        {
+          "left": "cow",
+          "right": "گاو",
+          "imageKey": "cow"
+        },
+        {
+          "left": "dog",
+          "right": "سگ",
+          "imageKey": "dog"
+        },
+        {
+          "left": "duck",
+          "right": "اردک",
+          "imageKey": "duck"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_02_ex_10",
+      "unitId": "checkpoint_02",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match words from all three units!",
+      "promptFa": "واژگان هر سه واحد را با معنی فارسی آن‌ها تطبیق بده!",
+      "options": [
+        "hat",
+        "brushing my teeth",
+        "cat"
+      ],
+      "correctAnswer": "hat=کلاه|brushing my teeth=مسواک زدن|cat=گربه",
+      "explanationFa": "آفرین! مرور ترکیبی هر سه واحد را عالی انجام دادی.",
+      "hintFa": "هر کلمه از یکی از سه واحد قبلی است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "hat",
+          "right": "کلاه",
+          "imageKey": "hat"
+        },
+        {
+          "left": "brushing my teeth",
+          "right": "مسواک زدن",
+          "imageKey": "brushing_my_teeth"
+        },
+        {
+          "left": "cat",
+          "right": "گربه",
+          "imageKey": "cat"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_02_ex_11",
+      "unitId": "checkpoint_02",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Checkpoint Listening: Pick the word you hear.",
+      "promptFa": "شنیداری ارزیابی: به صدا گوش بده و کلمه درست را انتخاب کن.",
+      "options": [
+        "drawing",
+        "T-shirt",
+        "dog",
+        "drinking"
+      ],
+      "correctAnswer": "drawing",
+      "explanationFa": "کلمه درست «drawing» (نقاشی کشیدن) بود.",
+      "hintFa": "دوباره گوش بده و به صدای اول کلمه دقت کن.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_05_v_drawing.ogg",
+      "imageKey": "drawing",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "checkpoint_02_ex_12",
+      "unitId": "checkpoint_02",
+      "type": "CHALLENGE_MODE",
+      "promptEn": "Final Checkpoint Challenge!",
+      "promptFa": "چالش نهایی ارزیابی دوم (واحدهای ۴ تا ۶): کلمه انگلیسی «گاو» را بنویس.",
+      "options": [
+        "cow"
+      ],
+      "correctAnswer": "cow",
+      "explanationFa": "عالی! املای درست «cow» است.",
+      "hintFa": "با حرف «C» شروع می‌شود.",
+      "difficulty": "HARD",
+      "audioAsset": "audio/unit_06_v_cow.ogg",
+      "imageKey": "cow",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    }
+  ]
+}

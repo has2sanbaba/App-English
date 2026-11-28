@@ -1,0 +1,1056 @@
+{
+  "id": "unit_01",
+  "order": 1,
+  "unitNumber": 1,
+  "code": "U1",
+  "titleEn": "Good Morning, Class!",
+  "titleFa": "صبح بخیر، کلاس!",
+  "subtitleFa": "وسایل مدرسه، رنگ‌ها، شمارش ۱ تا ۱۰ و ادب کلاسی",
+  "themeColorHex": "#2563EB",
+  "accentColorHex": "#60A5FA",
+  "bookPagesRef": "pp. 4–15",
+  "objectives": [
+    {
+      "en": "Name classroom objects and basic colors",
+      "fa": "نام‌بردن وسایل کلاس و رنگ‌های اصلی"
+    },
+    {
+      "en": "Ask and answer with What is it? / What are they?",
+      "fa": "پرسش و پاسخ درباره یک یا چند وسیله"
+    },
+    {
+      "en": "Count classroom objects from 1 to 10",
+      "fa": "شمارش وسایل کلاس از ۱ تا ۱۰"
+    },
+    {
+      "en": "Blend phonics sounds a, t, p, n and use polite words",
+      "fa": "خواندن صداهای a, t, p, n و استفاده از کلمات مؤدبانه"
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "unit_01_v_backpack",
+      "unitId": "unit_01",
+      "wordEn": "backpack",
+      "meaningFa": "کوله‌پشتی",
+      "pronunciationHintFa": "بَک‌پَک",
+      "audioAsset": "audio/unit_01_v_backpack.ogg",
+      "imageKey": "backpack",
+      "exampleEn": "My backpack is blue.",
+      "exampleFa": "کوله‌پشتی من آبی است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_book",
+      "unitId": "unit_01",
+      "wordEn": "book",
+      "meaningFa": "کتاب",
+      "pronunciationHintFa": "بوک",
+      "audioAsset": "audio/unit_01_v_book.ogg",
+      "imageKey": "book",
+      "exampleEn": "It is a green book.",
+      "exampleFa": "این یک کتاب سبز است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_chair",
+      "unitId": "unit_01",
+      "wordEn": "chair",
+      "meaningFa": "صندلی",
+      "pronunciationHintFa": "چِر",
+      "audioAsset": "audio/unit_01_v_chair.ogg",
+      "imageKey": "chair",
+      "exampleEn": "It is a yellow chair.",
+      "exampleFa": "این یک صندلی زرد است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_crayon",
+      "unitId": "unit_01",
+      "wordEn": "crayon",
+      "meaningFa": "مداد شمعی",
+      "pronunciationHintFa": "کرِیان",
+      "audioAsset": "audio/unit_01_v_crayon.ogg",
+      "imageKey": "crayon",
+      "exampleEn": "They are red crayons.",
+      "exampleFa": "آن‌ها مداد شمعی‌های قرمز هستند.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_desk",
+      "unitId": "unit_01",
+      "wordEn": "desk",
+      "meaningFa": "میز تحریر",
+      "pronunciationHintFa": "دِسک",
+      "audioAsset": "audio/unit_01_v_desk.ogg",
+      "imageKey": "desk",
+      "exampleEn": "My book is on the desk.",
+      "exampleFa": "کتاب من روی میز است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_eraser",
+      "unitId": "unit_01",
+      "wordEn": "eraser",
+      "meaningFa": "پاک‌کن",
+      "pronunciationHintFa": "ایرِیسر",
+      "audioAsset": "audio/unit_01_v_eraser.ogg",
+      "imageKey": "eraser",
+      "exampleEn": "It is a white eraser.",
+      "exampleFa": "این یک پاک‌کن سفید است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_marker",
+      "unitId": "unit_01",
+      "wordEn": "marker",
+      "meaningFa": "ماژیک",
+      "pronunciationHintFa": "مارکر",
+      "audioAsset": "audio/unit_01_v_marker.ogg",
+      "imageKey": "marker",
+      "exampleEn": "It is a blue marker.",
+      "exampleFa": "این یک ماژیک آبی است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_pen",
+      "unitId": "unit_01",
+      "wordEn": "pen",
+      "meaningFa": "خودکار",
+      "pronunciationHintFa": "پِن",
+      "audioAsset": "audio/unit_01_v_pen.ogg",
+      "imageKey": "pen",
+      "exampleEn": "It is a red pen.",
+      "exampleFa": "این یک خودکار قرمز است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_pencil",
+      "unitId": "unit_01",
+      "wordEn": "pencil",
+      "meaningFa": "مداد",
+      "pronunciationHintFa": "پِنسل",
+      "audioAsset": "audio/unit_01_v_pencil.ogg",
+      "imageKey": "pencil",
+      "exampleEn": "I have two yellow pencils.",
+      "exampleFa": "من دو مداد زرد دارم.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_ruler",
+      "unitId": "unit_01",
+      "wordEn": "ruler",
+      "meaningFa": "خط‌کش",
+      "pronunciationHintFa": "رولِر",
+      "audioAsset": "audio/unit_01_v_ruler.ogg",
+      "imageKey": "ruler",
+      "exampleEn": "What is it? It is a ruler.",
+      "exampleFa": "این چیست؟ این یک خط‌کش است.",
+      "category": "classroom_items",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_red",
+      "unitId": "unit_01",
+      "wordEn": "red",
+      "meaningFa": "قرمز",
+      "pronunciationHintFa": "رِد",
+      "audioAsset": "audio/unit_01_v_red.ogg",
+      "imageKey": "red",
+      "exampleEn": "The crayon is red.",
+      "exampleFa": "مداد شمعی قرمز است.",
+      "category": "colors",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_blue",
+      "unitId": "unit_01",
+      "wordEn": "blue",
+      "meaningFa": "آبی",
+      "pronunciationHintFa": "بلو",
+      "audioAsset": "audio/unit_01_v_blue.ogg",
+      "imageKey": "blue",
+      "exampleEn": "The pen is blue.",
+      "exampleFa": "خودکار آبی است.",
+      "category": "colors",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_green",
+      "unitId": "unit_01",
+      "wordEn": "green",
+      "meaningFa": "سبز",
+      "pronunciationHintFa": "گرین",
+      "audioAsset": "audio/unit_01_v_green.ogg",
+      "imageKey": "green",
+      "exampleEn": "The eraser is green.",
+      "exampleFa": "پاک‌کن سبز است.",
+      "category": "colors",
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_v_yellow",
+      "unitId": "unit_01",
+      "wordEn": "yellow",
+      "meaningFa": "زرد",
+      "pronunciationHintFa": "یِلو",
+      "audioAsset": "audio/unit_01_v_yellow.ogg",
+      "imageKey": "yellow",
+      "exampleEn": "The pencil is yellow.",
+      "exampleFa": "مداد زرد است.",
+      "category": "colors",
+      "sourceTag": "CORE_CURRICULUM"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "unit_01_g_1",
+      "unitId": "unit_01",
+      "titleEn": "What is it? / It's a...",
+      "titleFa": "پرسیدن درباره یک وسیله",
+      "explanationEn": "Use 'What is it?' for ONE object. Answer with 'It's a...' (or 'It's an eraser').",
+      "explanationFa": "وقتی درباره یک وسیله سؤال می‌پرسیم می‌گوییم What is it? و در جواب می‌گوییم It's a ... (قبل از کلمه‌هایی مثل eraser که با صدای مصوت شروع می‌شوند an می‌آید).",
+      "pattern": "What is it? -> It's a ruler. / It's an eraser.",
+      "examples": [
+        {
+          "en": "What is it? It's a ruler.",
+          "fa": "این چیست؟ یک خط‌کش است."
+        },
+        {
+          "en": "What is it? It's an eraser.",
+          "fa": "این چیست؟ یک پاک‌کن است."
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_g_2",
+      "unitId": "unit_01",
+      "titleEn": "What are they? / They're...",
+      "titleFa": "پرسیدن درباره چند وسیله",
+      "explanationEn": "Use 'What are they?' for TWO OR MORE objects. Answer with 'They're...' and add -s.",
+      "explanationFa": "وقتی چند وسیله داریم می‌پرسیم What are they? و در جواب می‌گوییم They're ... و آخر اسم s جمع می‌گذاریم.",
+      "pattern": "What are they? -> They're crayons.",
+      "examples": [
+        {
+          "en": "What are they? They're crayons.",
+          "fa": "آن‌ها چیستند؟ مداد شمعی هستند."
+        },
+        {
+          "en": "They're green pens.",
+          "fa": "آن‌ها خودکارهای سبز هستند."
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "unit_01_d_1",
+      "unitId": "unit_01",
+      "titleEn": "In My Backpack",
+      "titleFa": "داخل کوله‌پشتی من",
+      "lines": [
+        {
+          "speaker": "Mina",
+          "textEn": "Good morning! What is it?",
+          "textFa": "صبح بخیر! این چیست؟",
+          "audioAsset": "audio/unit_01_d_1_l1.ogg"
+        },
+        {
+          "speaker": "Ali",
+          "textEn": "It's a yellow pencil.",
+          "textFa": "یک مداد زرد است.",
+          "audioAsset": "audio/unit_01_d_1_l2.ogg"
+        },
+        {
+          "speaker": "Mina",
+          "textEn": "And what are they?",
+          "textFa": "و آن‌ها چیستند؟",
+          "audioAsset": "audio/unit_01_d_1_l3.ogg"
+        },
+        {
+          "speaker": "Ali",
+          "textEn": "They're red and blue crayons!",
+          "textFa": "آن‌ها مداد شمعی‌های قرمز و آبی هستند!",
+          "audioAsset": "audio/unit_01_d_1_l4.ogg"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    }
+  ],
+  "phonics": {
+    "sounds": "a, t, p, n",
+    "titleFa": "صداهای a, t, p, n",
+    "explanationFa": "با ترکیب چهار صدای a (/æ/)، t (/t/)، p (/p/) و n (/n/) می‌توانی کلمه‌های کوتاه واقعی بخوانی!",
+    "blendWords": [
+      {
+        "parts": "p-a-t",
+        "word": "pat",
+        "fa": "نوازش آرام"
+      },
+      {
+        "parts": "t-a-p",
+        "word": "tap",
+        "fa": "ضربه زدن / شیر آب"
+      },
+      {
+        "parts": "p-a-n",
+        "word": "pan",
+        "fa": "ماهیتابه"
+      },
+      {
+        "parts": "a-n-t",
+        "word": "ant",
+        "fa": "مورچه"
+      },
+      {
+        "parts": "n-a-p",
+        "word": "nap",
+        "fa": "چرت کوتاه"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Math",
+    "titleEn": "Counting 1 to 10",
+    "titleFa": "ریاضی: شمارش ۱ تا ۱۰",
+    "summaryFa": "بیا وسایل کلاس را از یک (one) تا ده (ten) به انگلیسی بشماریم!",
+    "keyWords": [
+      {
+        "en": "one",
+        "fa": "یک (۱)"
+      },
+      {
+        "en": "two",
+        "fa": "دو (۲)"
+      },
+      {
+        "en": "three",
+        "fa": "سه (۳)"
+      },
+      {
+        "en": "four",
+        "fa": "چهار (۴)"
+      },
+      {
+        "en": "five",
+        "fa": "پنج (۵)"
+      },
+      {
+        "en": "ten",
+        "fa": "ده (۱۰)"
+      }
+    ]
+  },
+  "culture": {
+    "titleEn": "Classrooms Around the World",
+    "titleFa": "کلاس‌های درس در سراسر دنیا",
+    "summaryFa": "کلاس‌های درس در ایران، کنیا، آمریکا و چین شکل‌های متفاوتی دارند، اما در همه آن‌ها دانش‌آموزان کتاب، مداد و میز دارند!"
+  },
+  "values": {
+    "titleEn": "Be Polite",
+    "titleFa": "مؤدب باش",
+    "descriptionFa": "در کلاس همیشه از کلمات زیبا مثل Please (لطفاً)، Thank you (ممنون) و You're welcome (خواهش می‌کنم) استفاده می‌کنیم.",
+    "practicePhraseEn": "Thank you! — You're welcome!",
+    "practicePhraseFa": "ممنونم! — خواهش می‌کنم!"
+  },
+  "story": {
+    "titleEn": "The Colorful Pencil Case",
+    "titleFa": "جامدادی رنگارنگ",
+    "panels": [
+      {
+        "en": "Pip looks on the desk. 'What is it?'",
+        "fa": "پیپ به میز نگاه می‌کند و می‌پرسد: «این چیست؟»"
+      },
+      {
+        "en": "'It's a green ruler and three red crayons!'",
+        "fa": "«این یک خط‌کش سبز و سه مداد شمعی قرمز است!»"
+      },
+      {
+        "en": "Pip says 'Thank you!' to his helpful friend.",
+        "fa": "پیپ به دوست مهربانش می‌گوید: «ممنونم!»"
+      }
+    ],
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "unit_01_l1",
+      "unitId": "unit_01",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "New Words & Pictures",
+      "titleFa": "واژگان جدید و تصویرها",
+      "instructionFa": "با کلمات اصلی درس «صبح بخیر، کلاس!» آشنا شو، تلفظ آمریکایی آن‌ها را بشنو و با تصویر یاد بگیر.",
+      "objectives": [
+        "شناخت و تلفظ واژگان اصلی صبح بخیر، کلاس!"
+      ],
+      "vocabularyIds": [
+        "unit_01_v_backpack",
+        "unit_01_v_book",
+        "unit_01_v_chair",
+        "unit_01_v_crayon",
+        "unit_01_v_desk",
+        "unit_01_v_eraser",
+        "unit_01_v_marker"
+      ],
+      "exerciseIds": [
+        "unit_01_ex_01",
+        "unit_01_ex_02",
+        "unit_01_ex_03",
+        "unit_01_ex_04"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_l2",
+      "unitId": "unit_01",
+      "order": 2,
+      "kind": "VOCABULARY_PLUS",
+      "titleEn": "More Words & Listening",
+      "titleFa": "واژگان بیشتر و تمرین شنیداری",
+      "instructionFa": "بقیه واژگان این واحد را یاد بگیر و با گوش‌دادن، کلمه درست را تشخیص بده.",
+      "objectives": [
+        "تقویت مهارت شنیداری و یادآوری واژگان"
+      ],
+      "vocabularyIds": [
+        "unit_01_v_pen",
+        "unit_01_v_pencil",
+        "unit_01_v_ruler",
+        "unit_01_v_red",
+        "unit_01_v_blue",
+        "unit_01_v_green",
+        "unit_01_v_yellow"
+      ],
+      "exerciseIds": [
+        "unit_01_ex_05",
+        "unit_01_ex_06",
+        "unit_01_ex_07",
+        "unit_01_ex_08"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_l3",
+      "unitId": "unit_01",
+      "order": 3,
+      "kind": "GRAMMAR",
+      "titleEn": "Sentence Patterns",
+      "titleFa": "الگوهای جمله و گرامر ساده",
+      "instructionFa": "یاد بگیر چطور با کلمات جدید سؤال بپرسی و جمله‌های درست بسازی.",
+      "objectives": [
+        "ساخت جمله‌های کوتاه و کاربردی"
+      ],
+      "vocabularyIds": [
+        "unit_01_v_backpack",
+        "unit_01_v_book",
+        "unit_01_v_chair",
+        "unit_01_v_crayon",
+        "unit_01_v_desk",
+        "unit_01_v_eraser"
+      ],
+      "exerciseIds": [
+        "unit_01_ex_09",
+        "unit_01_ex_10",
+        "unit_01_ex_11",
+        "unit_01_ex_12"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_l4",
+      "unitId": "unit_01",
+      "order": 4,
+      "kind": "DIALOGUE",
+      "titleEn": "Speak & Story Time",
+      "titleFa": "مکالمه و داستان تعاملی",
+      "instructionFa": "به مکالمه گوش بده، نقش یکی از شخصیت‌ها را تمرین کن و داستان را کامل کن.",
+      "objectives": [
+        "تمرین گفت‌وگو و خواندن داستان کوتاه"
+      ],
+      "vocabularyIds": [
+        "unit_01_v_backpack",
+        "unit_01_v_book",
+        "unit_01_v_chair",
+        "unit_01_v_crayon",
+        "unit_01_v_desk",
+        "unit_01_v_eraser"
+      ],
+      "exerciseIds": [
+        "unit_01_ex_13",
+        "unit_01_ex_14",
+        "unit_01_ex_15"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_l5",
+      "unitId": "unit_01",
+      "order": 5,
+      "kind": "PHONICS_CLIL",
+      "titleEn": "Phonics (a, t, p, n) & World",
+      "titleFa": "فونیکس (a, t, p, n)، علم و فرهنگ",
+      "instructionFa": "صداهای a, t, p, n را ترکیب کن، نکته علمی (ریاضی: شمارش ۱ تا ۱۰) و ارزش اخلاقی (مؤدب باش) را یاد بگیر.",
+      "objectives": [
+        "ترکیب صداهای a, t, p, n",
+        "ریاضی: شمارش ۱ تا ۱۰",
+        "مؤدب باش"
+      ],
+      "vocabularyIds": [
+        "unit_01_v_red",
+        "unit_01_v_blue",
+        "unit_01_v_green",
+        "unit_01_v_yellow"
+      ],
+      "exerciseIds": [
+        "unit_01_ex_16",
+        "unit_01_ex_17",
+        "unit_01_ex_18"
+      ],
+      "sourceTag": "CORE_CURRICULUM"
+    },
+    {
+      "id": "unit_01_l6",
+      "unitId": "unit_01",
+      "order": 6,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Unit Review & Mini Challenge",
+      "titleFa": "مرور کامل و چالش پایان واحد",
+      "instructionFa": "تمام مهارت‌های شنیداری، خواندن، نوشتن و جمله‌سازی این واحد را با هم محک بزن!",
+      "objectives": [
+        "ارزیابی نهایی و تثبیت یادگیری واحد"
+      ],
+      "vocabularyIds": [
+        "unit_01_v_backpack",
+        "unit_01_v_book",
+        "unit_01_v_chair",
+        "unit_01_v_crayon",
+        "unit_01_v_desk",
+        "unit_01_v_eraser",
+        "unit_01_v_marker",
+        "unit_01_v_pen",
+        "unit_01_v_pencil",
+        "unit_01_v_ruler",
+        "unit_01_v_red",
+        "unit_01_v_blue",
+        "unit_01_v_green",
+        "unit_01_v_yellow"
+      ],
+      "exerciseIds": [
+        "unit_01_ex_19",
+        "unit_01_ex_20"
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "unit_01_ex_01",
+      "unitId": "unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "What does \"backpack\" mean in Persian?",
+      "promptFa": "معنی فارسی واژه «backpack» چیست؟",
+      "options": [
+        "کوله‌پشتی",
+        "کتاب",
+        "صندلی",
+        "مداد شمعی"
+      ],
+      "correctAnswer": "کوله‌پشتی",
+      "explanationFa": "«backpack» یعنی «کوله‌پشتی». مثال: My backpack is blue.",
+      "hintFa": "به تصویر دقت کن! تلفظ تقریبی: بَک‌پَک",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_backpack.ogg",
+      "imageKey": "backpack",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_backpack"
+    },
+    {
+      "id": "unit_01_ex_02",
+      "unitId": "unit_01",
+      "type": "PICTURE_MATCHING",
+      "promptEn": "Look at the picture and pick the matching English word.",
+      "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
+      "options": [
+        "book",
+        "backpack",
+        "chair",
+        "crayon"
+      ],
+      "correctAnswer": "book",
+      "explanationFa": "آفرین! این تصویر «book» (کتاب) است.",
+      "hintFa": "این کلمه به معنی «کتاب» است.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_book.ogg",
+      "imageKey": "book",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_book"
+    },
+    {
+      "id": "unit_01_ex_03",
+      "unitId": "unit_01",
+      "type": "WORD_MATCHING",
+      "promptEn": "Match each English word with its Persian meaning.",
+      "promptFa": "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
+      "options": [
+        "backpack",
+        "book",
+        "chair",
+        "crayon"
+      ],
+      "correctAnswer": "backpack=کوله‌پشتی|book=کتاب|chair=صندلی|crayon=مداد شمعی",
+      "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
+      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "backpack",
+          "right": "کوله‌پشتی",
+          "imageKey": "backpack"
+        },
+        {
+          "left": "book",
+          "right": "کتاب",
+          "imageKey": "book"
+        },
+        {
+          "left": "chair",
+          "right": "صندلی",
+          "imageKey": "chair"
+        },
+        {
+          "left": "crayon",
+          "right": "مداد شمعی",
+          "imageKey": "crayon"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_04",
+      "unitId": "unit_01",
+      "type": "LISTENING_QUIZ",
+      "promptEn": "Listen carefully and choose the word you hear.",
+      "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
+      "options": [
+        "chair",
+        "backpack",
+        "book",
+        "crayon"
+      ],
+      "correctAnswer": "chair",
+      "explanationFa": "در فایل صوتی کلمه «chair» به معنی «صندلی» گفته شد.",
+      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_chair.ogg",
+      "imageKey": "chair",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_chair"
+    },
+    {
+      "id": "unit_01_ex_05",
+      "unitId": "unit_01",
+      "type": "TRUE_OR_FALSE",
+      "promptEn": "True or False: \"crayon\" means \"مداد شمعی\".",
+      "promptFa": "درست یا غلط: آیا «crayon» به معنی «مداد شمعی» است؟",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correctAnswer": "True",
+      "explanationFa": "بله، کاملاً درست است! crayon یعنی مداد شمعی.",
+      "hintFa": "به تصویر مداد شمعی نگاه کن.",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_crayon.ogg",
+      "imageKey": "crayon",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_crayon"
+    },
+    {
+      "id": "unit_01_ex_06",
+      "unitId": "unit_01",
+      "type": "WORD_ORDERING",
+      "promptEn": "Put the letters in order to spell: کتاب",
+      "promptFa": "حروف را به ترتیب درست بچین تا کلمه «کتاب» ساخته شود.",
+      "options": [
+        "b",
+        "k",
+        "o",
+        "o"
+      ],
+      "correctAnswer": "book",
+      "explanationFa": "املای درست: book (کتاب).",
+      "hintFa": "حرف اول این کلمه «B» است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_01_v_book.ogg",
+      "imageKey": "book",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_book"
+    },
+    {
+      "id": "unit_01_ex_07",
+      "unitId": "unit_01",
+      "type": "SPELLING_PRACTICE",
+      "promptEn": "Type the English spelling for \"صندلی\".",
+      "promptFa": "املای انگلیسی کلمه «صندلی» را بنویس.",
+      "options": [
+        "chair"
+      ],
+      "correctAnswer": "chair",
+      "explanationFa": "آفرین! املای دقیق آن «chair» است.",
+      "hintFa": "این کلمه 5 حرف دارد و با «c» شروع می‌شود.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_01_v_chair.ogg",
+      "imageKey": "chair",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_chair"
+    },
+    {
+      "id": "unit_01_ex_08",
+      "unitId": "unit_01",
+      "type": "ODD_ONE_OUT",
+      "promptEn": "Which word does NOT belong to this unit's topic?",
+      "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
+      "options": [
+        "desk",
+        "eraser",
+        "marker",
+        "elephant"
+      ],
+      "correctAnswer": "elephant",
+      "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
+      "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_09",
+      "unitId": "unit_01",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Fill in the blank: What is it? It's a _____.",
+      "promptFa": "جای خالی را کامل کن: (این چیست؟ یک خط‌کش است.)",
+      "options": [
+        "ruler",
+        "backpack",
+        "book",
+        "chair"
+      ],
+      "correctAnswer": "ruler",
+      "explanationFa": "جمله کامل: «What is it? It's a ruler.» یعنی «این چیست؟ یک خط‌کش است.».",
+      "hintFa": "به ترجمه فارسی دقت کن: این چیست؟ یک خط‌کش است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": "backpack",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_10",
+      "unitId": "unit_01",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Tap the words in the right order to build the sentence.",
+      "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «این یک خط‌کش آبی است.»",
+      "options": [
+        "a",
+        "blue",
+        "is",
+        "It",
+        "ruler."
+      ],
+      "correctAnswer": "It is a blue ruler.",
+      "explanationFa": "جمله صحیح: It is a blue ruler. (این یک خط‌کش آبی است.).",
+      "hintFa": "جمله با کلمه «It» شروع می‌شود.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_11",
+      "unitId": "unit_01",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the English sentence from the tiles.",
+      "promptFa": "جمله انگلیسی را بساز: «آن‌ها چیستند؟»",
+      "options": [
+        "are",
+        "What",
+        "they?"
+      ],
+      "correctAnswer": "What are they?",
+      "explanationFa": "آفرین! جمله کامل: What are they?",
+      "hintFa": "اولین کلمه «What» است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_12",
+      "unitId": "unit_01",
+      "type": "PICTURE_DESCRIPTION",
+      "promptEn": "Choose the sentence that best describes the picture.",
+      "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
+      "options": [
+        "It is a red pen.",
+        "My backpack is blue.",
+        "It is a yellow chair."
+      ],
+      "correctAnswer": "It is a red pen.",
+      "explanationFa": "درست است! «It is a red pen.» یعنی «این یک خودکار قرمز است.».",
+      "hintFa": "در تصویر «خودکار» را می‌بینی.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_01_v_pen.ogg",
+      "imageKey": "pen",
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": "unit_01_v_pen"
+    },
+    {
+      "id": "unit_01_ex_13",
+      "unitId": "unit_01",
+      "type": "DIALOGUE_COMPLETION",
+      "promptEn": "Mina: \"Good morning! What is it?\"\nHow should Ali reply?",
+      "promptFa": "مکالمه را کامل کن! Mina گفت: «صبح بخیر! این چیست؟». پاسخ درست چیست؟",
+      "options": [
+        "It's a yellow pencil.",
+        "They're red and blue crayons!",
+        "I don't know."
+      ],
+      "correctAnswer": "It's a yellow pencil.",
+      "explanationFa": "پاسخ درست: «It's a yellow pencil.» (یک مداد زرد است.).",
+      "hintFa": "پاسخ باید به این معنی باشد: یک مداد زرد است.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_01_d_1_l1.ogg",
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_14",
+      "unitId": "unit_01",
+      "type": "INTERACTIVE_STORY",
+      "promptEn": "Pip's Mini Story: Pip opens his bright classroom backpack. What does Pip point to? (مداد)",
+      "promptFa": "داستان کوچک پیپ: پیپ کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند. پیپ به «مداد» اشاره می‌کند. کلمه درست کدام است؟",
+      "options": [
+        "pencil",
+        "backpack",
+        "book",
+        "chair"
+      ],
+      "correctAnswer": "pencil",
+      "explanationFa": "پیپ خیلی خوشحال شد! «pencil» داستان را کامل کرد.",
+      "hintFa": "به معنی فارسی «مداد» دقت کن.",
+      "difficulty": "MEDIUM",
+      "audioAsset": "audio/unit_01_v_pencil.ogg",
+      "imageKey": "pencil",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "unit_01_v_pencil"
+    },
+    {
+      "id": "unit_01_ex_15",
+      "unitId": "unit_01",
+      "type": "MEMORY_CARDS",
+      "promptEn": "Flip and match all 3 word-meaning pairs!",
+      "promptFa": "کارت‌ها را برگردان و هر ۳ جفت کلمه و معنی را پیدا کن!",
+      "options": [
+        "crayon",
+        "desk",
+        "eraser"
+      ],
+      "correctAnswer": "crayon=مداد شمعی|desk=میز تحریر|eraser=پاک‌کن",
+      "explanationFa": "حافظه فوق‌العاده‌ای داری! همه جفت‌ها پیدا شدند.",
+      "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
+      "difficulty": "EASY",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "crayon",
+          "right": "مداد شمعی",
+          "imageKey": "crayon"
+        },
+        {
+          "left": "desk",
+          "right": "میز تحریر",
+          "imageKey": "desk"
+        },
+        {
+          "left": "eraser",
+          "right": "پاک‌کن",
+          "imageKey": "eraser"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_16",
+      "unitId": "unit_01",
+      "type": "WORD_PUZZLE",
+      "promptEn": "Phonics Puzzle (a, t, p, n): Blend the sounds to make \"نوازش آرام\".",
+      "promptFa": "پازل فونیکس (a, t, p, n): صداها را کنار هم بگذار تا کلمه «نوازش آرام» ساخته شود.",
+      "options": [
+        "a",
+        "p",
+        "t"
+      ],
+      "correctAnswer": "pat",
+      "explanationFa": "آفرین! ترکیب صداهای «p-a-t» می‌شود «pat» (نوازش آرام).",
+      "hintFa": "صداهای جداشده: p-a-t",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_17",
+      "unitId": "unit_01",
+      "type": "DRAG_AND_DROP",
+      "promptEn": "Place each Counting 1 to 10 word into its matching slot.",
+      "promptFa": "هر کلمه از بخش «ریاضی: شمارش ۱ تا ۱۰» را در جای درست خودش قرار بده.",
+      "options": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ],
+      "correctAnswer": "one=یک (۱)|two=دو (۲)|three=سه (۳)|four=چهار (۴)",
+      "explanationFa": "عالی! مفاهیم ریاضی: شمارش ۱ تا ۱۰ را خیلی خوب یاد گرفتی.",
+      "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
+      "difficulty": "MEDIUM",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [
+        {
+          "left": "one",
+          "right": "یک (۱)",
+          "imageKey": "one"
+        },
+        {
+          "left": "two",
+          "right": "دو (۲)",
+          "imageKey": "two"
+        },
+        {
+          "left": "three",
+          "right": "سه (۳)",
+          "imageKey": "three"
+        },
+        {
+          "left": "four",
+          "right": "چهار (۴)",
+          "imageKey": "four"
+        }
+      ],
+      "sourceTag": "CORE_CURRICULUM",
+      "targetVocabId": null
+    },
+    {
+      "id": "unit_01_ex_18",
+      "unitId": "unit_01",
+      "type": "DICTATION",
+      "promptEn": "Listen to the word and type what you hear.",
+      "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
+      "options": [
+        "crayon"
+      ],
+      "correctAnswer": "crayon",
+      "explanationFa": "دیکته عالی! کلمه درست «crayon» (مداد شمعی) بود.",
+      "hintFa": "معنی این کلمه «مداد شمعی» است و 6 حرف دارد.",
+      "difficulty": "HARD",
+      "audioAsset": "audio/unit_01_v_crayon.ogg",
+      "imageKey": "crayon",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "unit_01_v_crayon"
+    },
+    {
+      "id": "unit_01_ex_19",
+      "unitId": "unit_01",
+      "type": "QUICK_QUIZ",
+      "promptEn": "Quick Quiz: Which English word means \"خط‌کش\"?",
+      "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «خط‌کش» است؟",
+      "options": [
+        "ruler",
+        "backpack",
+        "book",
+        "chair"
+      ],
+      "correctAnswer": "ruler",
+      "explanationFa": "آفرین! «ruler» یعنی «خط‌کش».",
+      "hintFa": "تلفظ تقریبی: رولِر",
+      "difficulty": "EASY",
+      "audioAsset": "audio/unit_01_v_ruler.ogg",
+      "imageKey": "ruler",
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "unit_01_v_ruler"
+    },
+    {
+      "id": "unit_01_ex_20",
+      "unitId": "unit_01",
+      "type": "CHALLENGE_MODE",
+      "promptEn": "Unit Challenge! Put every word in the right place.",
+      "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «آن‌ها مدادهای سبز هستند.»",
+      "options": [
+        "They",
+        "pencils.",
+        "green",
+        "are"
+      ],
+      "correctAnswer": "They are green pencils.",
+      "explanationFa": "فوق‌العاده! جمله «They are green pencils.» را مثل یک قهرمان ساختی!",
+      "hintFa": "کلمه اول: They — کلمه آخر: pencils.",
+      "difficulty": "HARD",
+      "audioAsset": null,
+      "imageKey": null,
+      "pairs": [],
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": null
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "memory_match",
+    "picture_detective",
+    "listen_and_catch",
+    "sentence_builder",
+    "spelling_race",
+    "vocab_bingo",
+    "mystery_box",
+    "dialogue_theater",
+    "unit_challenge"
+  ]
+}

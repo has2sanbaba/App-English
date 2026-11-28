@@ -1,0 +1,87 @@
+package app.petalspeak.kids.domain.gamification
+
+import app.petalspeak.kids.data.database.AssessmentResultEntity
+import app.petalspeak.kids.data.database.LessonProgressEntity
+import app.petalspeak.kids.data.database.WordMasteryState
+import app.petalspeak.kids.data.database.WordProgressEntity
+
+data class BadgeDefinition(
+    val id: String,
+    val titleEn: String,
+    val titleFa: String,
+    val descriptionFa: String,
+    val iconName: String,
+    val accentColorHex: Long,
+)
+
+object GamificationEngine {
+
+    val allBadges: List<BadgeDefinition> = listOf(
+        BadgeDefinition("first_step", "First Sprout", "اولین جوانه", "اولین درس خودت را کامل کردی!", "spa", 0xFF22C55E),
+        BadgeDefinition("word_collector_10", "Word Explorer", "کاوشگر ۱۰ واژه", "۱۰ کلمه انگلیسی یاد گرفتی!", "auto_stories", 0xFF0EA5E9),
+        BadgeDefinition("word_master_30", "Word Champion", "قهرمان ۳۰ واژه", "۳۰ کلمه انگلیسی را تمرین کردی!", "workspace_premium", 0xFF7C3AED),
+        BadgeDefinition("game_player", "Playful Learner", "بازیکن باهوش", "اولین بازی آموزشی را با موفقیت تمام کردی!", "sports_esports", 0xFFF59E0B),
+        BadgeDefinition("game_explorer_5", "Game Master", "استاد ۵ بازی", "۵ نوبت بازی آموزشی انجام دادی!", "emoji_events", 0xFFEA580C),
+        BadgeDefinition("checkpoint_1", "Checkpoint 1 Star", "ستاره ارزیابی اول", "ارزیابی واحدهای ۱ تا ۳ را تکمیل کردی!", "verified", 0xFF0D9488),
+        BadgeDefinition("checkpoint_2", "Checkpoint 2 Star", "ستاره ارزیابی دوم", "ارزیابی واحدهای ۴ تا ۶ را تکمیل کردی!", "verified", 0xFF2563EB),
+        BadgeDefinition("checkpoint_3", "Checkpoint 3 Star", "ستاره ارزیابی سوم", "ارزیابی واحدهای ۷ تا ۹ را تکمیل کردی!", "verified", 0xFFDB2777),
+        BadgeDefinition("starters_shield", "Starters Hero", "قهرمان استارترز", "در تمرین کمبریج استارترز شرکت کردی!", "shield", 0xFF4F46E5),
+        BadgeDefinition("star_50", "Star Collector", "کلکسیونر ۵۰ ستاره", "به ۵۰ ستاره درخشان رسیدی!", "star", 0xFFEAB308),
+        BadgeDefinition("streak_3", "Steady Sprout", "سه روز پیاپی", "۳ روز پشت‌سرهم تمرین کردی!", "local_fire_department", 0xFFF97316),
+        BadgeDefinition("favorite_keeper", "Word Keeper", "نگهدارنده واژگان", "۵ کلمه را به علاقه‌مندی‌ها اضافه کردی!", "favorite", 0xFFEC4899),
+    )
+
+    fun evaluateUnlockedBadgeIds(
+        totalStars: Int,
+        streakDays: Int,
+        lessons: List<LessonProgressEntity>,
+        words: List<WordProgressEntity>,
+        assessments: List<AssessmentResultEntity>,
+    ): Set<String> {
+        val unlocked = mutableSetOf<String>()
+
+        if (lessons.any { it.completed }) unlocked.add("first_step")
+        val learnedWords = words.count { it.stateEnum() != WordMasteryState.NEW }
+        if (learnedWords >= 10) unlocked.add("word_collector_10")
+        if (learnedWords >= 30) unlocked.add("word_master_30")
+
+        val gamesCompleted = assessments.count { it.assessmentType == "GAME" }
+        if (gamesCompleted >= 1) unlocked.add("game_player")
+        if (gamesCompleted >= 5) unlocked.add("game_explorer_5")
+
+        if (assessments.any { it.assessmentId == "checkpoint_01" }) unlocked.add("checkpoint_1")
+        if (assessments.any { it.assessmentId == "checkpoint_02" }) unlocked.add("checkpoint_2")
+        if (assessments.any { it.assessmentId == "checkpoint_03" }) unlocked.add("checkpoint_3")
+        if (assessments.any { it.assessmentType == "STARTERS" }) unlocked.add("starters_shield")
+
+        if (totalStars >= 50) unlocked.add("star_50")
+        if (streakDays >= 3) unlocked.add("streak_3")
+        if (words.count { it.isFavorite } >= 5) unlocked.add("favorite_keeper")
+
+        return unlocked
+    }
+
+    fun calculateUpdatedStreak(
+        currentStreak: Int,
+        lastActiveDayEpoch: Long,
+        todayDayEpoch: Long,
+    ): Int {
+        return when {
+            lastActiveDayEpoch == 0L -> 1
+            todayDayEpoch == lastActiveDayEpoch -> currentStreak.coerceAtLeast(1)
+            todayDayEpoch == lastActiveDayEpoch + 1L -> currentStreak + 1
+            else -> 1 // Gentle fresh start without guilt!
+        }
+    }
+
+    fun computeLearnerLevel(totalStars: Int): Pair<Int, String> {
+        return when {
+            totalStars >= 200 -> 6 to "جوانه طلایی (Golden Bloom)"
+            totalStars >= 130 -> 5 to "کاوشگر ستاره‌ها (Star Explorer)"
+            totalStars >= 80 -> 4 to "دوست دانا (Clever Sprout)"
+            totalStars >= 40 -> 3 to "کشف‌کننده واژگان (Word Finder)"
+            totalStars >= 15 -> 2 to "جوانه شاد (Happy Bud)"
+            else -> 1 to "دانه کنجکاو (Curious Seed)"
+        }
+    }
+}

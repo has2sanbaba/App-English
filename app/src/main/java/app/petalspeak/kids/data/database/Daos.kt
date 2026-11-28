@@ -1,0 +1,101 @@
+package app.petalspeak.kids.data.database
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface ProfileDao {
+    @Query("SELECT * FROM learner_profiles ORDER BY id ASC")
+    fun observeAll(): Flow<List<LearnerProfileEntity>>
+
+    @Query("SELECT * FROM learner_profiles WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): LearnerProfileEntity?
+
+    @Query("SELECT * FROM learner_profiles ORDER BY id ASC LIMIT 1")
+    suspend fun getFirst(): LearnerProfileEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(profile: LearnerProfileEntity): Long
+
+    @Update
+    suspend fun update(profile: LearnerProfileEntity)
+
+    @Query("DELETE FROM learner_profiles WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM learner_profiles")
+    suspend fun clearAll()
+}
+
+@Dao
+interface WordProgressDao {
+    @Query("SELECT * FROM word_progress WHERE profileId = :profileId")
+    fun observeForProfile(profileId: Long): Flow<List<WordProgressEntity>>
+
+    @Query("SELECT * FROM word_progress WHERE profileId = :profileId AND wordId = :wordId LIMIT 1")
+    suspend fun get(profileId: Long, wordId: String): WordProgressEntity?
+
+    @Query("SELECT * FROM word_progress WHERE profileId = :profileId")
+    suspend fun getAllForProfile(profileId: Long): List<WordProgressEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(item: WordProgressEntity)
+
+    @Query("DELETE FROM word_progress WHERE profileId = :profileId")
+    suspend fun clearForProfile(profileId: Long)
+
+    @Query("DELETE FROM word_progress")
+    suspend fun clearAll()
+}
+
+@Dao
+interface LessonProgressDao {
+    @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId")
+    fun observeForProfile(profileId: Long): Flow<List<LessonProgressEntity>>
+
+    @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId AND lessonId = :lessonId LIMIT 1")
+    suspend fun get(profileId: Long, lessonId: String): LessonProgressEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(item: LessonProgressEntity)
+
+    @Query("DELETE FROM lesson_progress WHERE profileId = :profileId")
+    suspend fun clearForProfile(profileId: Long)
+
+    @Query("DELETE FROM lesson_progress")
+    suspend fun clearAll()
+}
+
+@Dao
+interface AssessmentDao {
+    @Query("SELECT * FROM assessment_results WHERE profileId = :profileId ORDER BY completedAtMs DESC")
+    fun observeForProfile(profileId: Long): Flow<List<AssessmentResultEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(result: AssessmentResultEntity): Long
+
+    @Query("DELETE FROM assessment_results WHERE profileId = :profileId")
+    suspend fun clearForProfile(profileId: Long)
+
+    @Query("DELETE FROM assessment_results")
+    suspend fun clearAll()
+}
+
+@Dao
+interface AchievementDao {
+    @Query("SELECT * FROM achievements WHERE profileId = :profileId ORDER BY unlockedAtMs DESC")
+    fun observeForProfile(profileId: Long): Flow<List<AchievementEntity>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert(achievement: AchievementEntity)
+
+    @Query("DELETE FROM achievements WHERE profileId = :profileId")
+    suspend fun clearForProfile(profileId: Long)
+
+    @Query("DELETE FROM achievements")
+    suspend fun clearAll()
+}

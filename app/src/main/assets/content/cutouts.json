@@ -1,0 +1,141 @@
+{
+  "id": "cutouts_catalog",
+  "titleEn": "Cutouts & Printable A4 Activities",
+  "titleFa": "کارت‌های بریدنی و برگه‌های چاپی (A4)",
+  "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی جوانه‌زبان و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
+  "items": [
+    {
+      "id": "cutout_01",
+      "titleEn": "Unit 1 — Classroom Flashcards",
+      "titleFa": "فلش‌کارت‌های وسایل کلاس (واحد ۱)",
+      "category": "Flashcards",
+      "unitRef": "unit_01",
+      "pdfAsset": "printables/cutout_01_classroom_flashcards.pdf",
+      "descriptionFa": "کارت‌های قابل برش وسایل مدرسه با کلمه انگلیسی، تلفظ فارسی و جای رنگ‌آمیزی.",
+      "cards": [
+        "backpack",
+        "book",
+        "chair",
+        "crayon",
+        "desk",
+        "eraser",
+        "marker",
+        "pen",
+        "pencil",
+        "ruler"
+      ]
+    },
+    {
+      "id": "cutout_02",
+      "titleEn": "Units 2–3 — Family & Body Matching Sheet",
+      "titleFa": "برگه تطبیق خانواده و اعضای بدن (واحدهای ۲ و ۳)",
+      "category": "Matching Sheet",
+      "unitRef": "unit_02",
+      "pdfAsset": "printables/cutout_02_family_body_matching.pdf",
+      "descriptionFa": "برگه وصل‌کردنی و کارت‌های بریدنی اعضای خانواده و اعضای بدن با فعالیت حواس.",
+      "cards": [
+        "mother",
+        "father",
+        "brother",
+        "sister",
+        "head",
+        "eye",
+        "ear",
+        "nose",
+        "hand",
+        "foot"
+      ]
+    },
+    {
+      "id": "cutout_03",
+      "titleEn": "Unit 4 — Clothes & Colors Word Cards",
+      "titleFa": "کارت‌های لباس و رنگ‌ها (واحد ۴)",
+      "category": "Word Cards",
+      "unitRef": "unit_04",
+      "pdfAsset": "printables/cutout_03_clothes_dressup_cards.pdf",
+      "descriptionFa": "کارت‌های لباس برای بازی «امروز چه پوشیده‌ای؟» و تمرین آب‌وهوا.",
+      "cards": [
+        "hat",
+        "shirt",
+        "jacket",
+        "pants",
+        "dress",
+        "shoes",
+        "boots",
+        "gloves"
+      ]
+    },
+    {
+      "id": "cutout_04",
+      "titleEn": "Units 5–6 — Home & Farm Worksheets",
+      "titleFa": "کاربرگ خانه و حیوانات مزرعه (واحدهای ۵ و ۶)",
+      "category": "Worksheet",
+      "unitRef": "unit_05",
+      "pdfAsset": "printables/cutout_04_home_farm_worksheets.pdf",
+      "descriptionFa": "کاربرگ تمرین اتاق‌های خانه، شکل‌های هندسی و حیوانات مزرعه.",
+      "cards": [
+        "kitchen",
+        "bedroom",
+        "living room",
+        "cow",
+        "duck",
+        "frog",
+        "goat",
+        "horse"
+      ]
+    },
+    {
+      "id": "cutout_05",
+      "titleEn": "Units 7–8 — Party Food & Toys Cards",
+      "titleFa": "کارت‌های جشن تولد و اسباب‌بازی‌ها (واحدهای ۷ و ۸)",
+      "category": "Picture Cards",
+      "unitRef": "unit_07",
+      "pdfAsset": "printables/cutout_05_party_toys_wordcards.pdf",
+      "descriptionFa": "کارت‌های غذاهای جشن، روزهای هفته و اسباب‌بازی‌ها برای بازی حافظه روی میز.",
+      "cards": [
+        "cake",
+        "pizza",
+        "apple",
+        "salad",
+        "ball",
+        "bike",
+        "doll",
+        "train"
+      ]
+    },
+    {
+      "id": "cutout_06",
+      "titleEn": "Unit 9 — PetalSpeak Garden Board Game",
+      "titleFa": "بازی رومیزی باغ جوانه‌زبان (کل دوره)",
+      "category": "Board Game",
+      "unitRef": "unit_09",
+      "pdfAsset": "printables/cutout_06_playtime_boardgame.pdf",
+      "descriptionFa": "صفحه بازی رومیزی A4 قابل چاپ با ۲۴ خانه آموزشی از شروع تا قهرمانی!",
+      "cards": [
+        "catching",
+        "dancing",
+        "jumping",
+        "kicking",
+        "riding",
+        "running",
+        "singing",
+        "throwing"
+      ]
+    },
+    {
+      "id": "cutout_07",
+      "titleEn": "Pre A1 Starters Practice Sheet",
+      "titleFa": "برگه تمرین آزمون کمبریج استارترز",
+      "category": "Practice Sheet",
+      "unitRef": "starters",
+      "pdfAsset": "printables/cutout_07_starters_practice_sheet.pdf",
+      "descriptionFa": "برگه تمرین نوشتاری، املا و جدول خودارزیابی سپرهای افتخار Pre A1 Starters.",
+      "cards": [
+        "listening",
+        "reading",
+        "writing",
+        "speaking"
+      ]
+    }
+  ]
+}
