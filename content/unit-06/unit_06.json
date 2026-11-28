@@ -328,27 +328,32 @@
       {
         "parts": "r-e-d",
         "word": "red",
-        "fa": "قرمز"
+        "fa": "قرمز",
+        "audioAsset": "audio/unit_06_ph_1.ogg"
       },
       {
         "parts": "h-e-n",
         "word": "hen",
-        "fa": "مرغ"
+        "fa": "مرغ",
+        "audioAsset": "audio/unit_06_ph_2.ogg"
       },
       {
         "parts": "j-e-t",
         "word": "jet",
-        "fa": "هواپیمای جت"
+        "fa": "هواپیمای جت",
+        "audioAsset": "audio/unit_06_ph_3.ogg"
       },
       {
         "parts": "h-u-t",
         "word": "hut",
-        "fa": "کلبه"
+        "fa": "کلبه",
+        "audioAsset": "audio/unit_06_ph_4.ogg"
       },
       {
         "parts": "j-a-m",
         "word": "jam",
-        "fa": "مربا"
+        "fa": "مربا",
+        "audioAsset": "audio/unit_06_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_06_ph.ogg"
@@ -410,7 +415,8 @@
         "audioAsset": "audio/unit_06_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_06_story_full.ogg"
   },
   "lessons": [
     {

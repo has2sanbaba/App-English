@@ -109,6 +109,7 @@ data class PhonicsBlendWord(
     val parts: String,
     val word: String,
     val fa: String,
+    val audioAsset: String? = null,
 )
 
 @Serializable
@@ -151,6 +152,7 @@ data class StorySection(
     val titleEn: String,
     val titleFa: String,
     val panels: List<BilingualItem> = emptyList(),
+    val audioAsset: String? = null,
     val sourceTag: SourceTag = SourceTag.EXTRA_PRACTICE,
 )
 
@@ -256,6 +258,7 @@ data class StartersSpeakingPrompt(
     val modelAnswerEn: String,
     val modelAnswerFa: String,
     val audioAsset: String? = null,
+    val modelAnswerAudioAsset: String? = null,
 )
 
 @Serializable

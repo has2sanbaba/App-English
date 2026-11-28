@@ -264,18 +264,24 @@ def collect_speech_targets() -> dict[str, str]:
             for ln in d.get("lines", []):
                 add(ln.get("audioAsset"), ln.get("textEn"))
 
-        # 4. Mini-story panels
+        # 4. Mini-story full narration + panels
         story = data.get("story")
         if isinstance(story, dict):
-            for panel in story.get("panels", []):
+            panels = story.get("panels", [])
+            if story.get("audioAsset") and panels:
+                add(story.get("audioAsset"), " ".join(p.get("en", "").strip() for p in panels if p.get("en")))
+            for panel in panels:
                 add(panel.get("audioAsset"), panel.get("en"))
 
-        # 5. Phonics blend drills
+        # 5. Phonics blend drills + individual blend words
         phonics = data.get("phonics")
-        if isinstance(phonics, dict) and phonics.get("audioAsset"):
-            words = [bw["word"] for bw in phonics.get("blendWords", []) if bw.get("word")]
-            if words:
+        if isinstance(phonics, dict):
+            blend_words = phonics.get("blendWords", [])
+            words = [bw["word"] for bw in blend_words if bw.get("word")]
+            if phonics.get("audioAsset") and words:
                 add(phonics.get("audioAsset"), ". ".join(words) + ".")
+            for bw in blend_words:
+                add(bw.get("audioAsset"), bw.get("word"))
 
         # 6. Values practice phrase
         values = data.get("values")
@@ -287,17 +293,15 @@ def collect_speech_targets() -> dict[str, str]:
             add(e.get("audioAsset"), e.get("audioTextEn"))
             add(e.get("answerAudioAsset"), e.get("answerAudioTextEn"))
 
-        # 8. Starters papers & speaking prompts
+        # 8. Starters papers & speaking prompts (examiner prompt + model answer separately!)
         for paper in data.get("papers", []):
             for e in paper.get("exercises", []):
                 add(e.get("audioAsset"), e.get("audioTextEn"))
                 add(e.get("answerAudioAsset"), e.get("answerAudioTextEn"))
 
         for sp in data.get("speakingPrompts", []):
-            examiner = sp.get("examinerPromptEn", "").strip()
-            answer = sp.get("modelAnswerEn", "").strip()
-            combined = f"{examiner} {answer}".strip()
-            add(sp.get("audioAsset"), combined)
+            add(sp.get("audioAsset"), sp.get("examinerPromptEn"))
+            add(sp.get("modelAnswerAudioAsset"), sp.get("modelAnswerEn"))
 
     return targets
 

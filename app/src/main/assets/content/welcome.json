@@ -287,17 +287,20 @@
       {
         "parts": "h-i",
         "word": "hi",
-        "fa": "سلام"
+        "fa": "سلام",
+        "audioAsset": "audio/welcome_ph_1.ogg"
       },
       {
         "parts": "m-e",
         "word": "me",
-        "fa": "من"
+        "fa": "من",
+        "audioAsset": "audio/welcome_ph_2.ogg"
       },
       {
         "parts": "g-o",
         "word": "go",
-        "fa": "برو"
+        "fa": "برو",
+        "audioAsset": "audio/welcome_ph_3.ogg"
       }
     ],
     "audioAsset": "audio/welcome_ph.ogg"
@@ -359,7 +362,8 @@
         "audioAsset": "audio/welcome_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/welcome_story_full.ogg"
   },
   "lessons": [
     {

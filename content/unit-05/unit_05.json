@@ -342,27 +342,32 @@
       {
         "parts": "r-u-n",
         "word": "run",
-        "fa": "دویدن"
+        "fa": "دویدن",
+        "audioAsset": "audio/unit_05_ph_1.ogg"
       },
       {
         "parts": "s-u-n",
         "word": "sun",
-        "fa": "خورشید"
+        "fa": "خورشید",
+        "audioAsset": "audio/unit_05_ph_2.ogg"
       },
       {
         "parts": "f-u-n",
         "word": "fun",
-        "fa": "سرگرمی / خوش‌گذرانی"
+        "fa": "سرگرمی / خوش‌گذرانی",
+        "audioAsset": "audio/unit_05_ph_3.ogg"
       },
       {
         "parts": "o-ff",
         "word": "off",
-        "fa": "خاموش / جدا"
+        "fa": "خاموش / جدا",
+        "audioAsset": "audio/unit_05_ph_4.ogg"
       },
       {
         "parts": "f-o-g",
         "word": "fog",
-        "fa": "مه"
+        "fa": "مه",
+        "audioAsset": "audio/unit_05_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_05_ph.ogg"
@@ -424,7 +429,8 @@
         "audioAsset": "audio/unit_05_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_05_story_full.ogg"
   },
   "lessons": [
     {

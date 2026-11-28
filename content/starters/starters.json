@@ -453,7 +453,8 @@
       "examinerPromptFa": "سلام! اسمت چیست؟ به این تصویر نگاه کن. کوله‌پشتی قرمز کجاست؟",
       "modelAnswerEn": "Hello! My name is Sara. Here is the red backpack!",
       "modelAnswerFa": "سلام! اسم من سارا است. کوله‌پشتی قرمز اینجاست!",
-      "audioAsset": "audio/starters_sp_1.ogg"
+      "audioAsset": "audio/starters_sp_1_q.ogg",
+      "modelAnswerAudioAsset": "audio/starters_sp_1_a.ogg"
     },
     {
       "part": 2,
@@ -463,7 +464,8 @@
       "examinerPromptFa": "به توپ نگاه کن. توپ را زیر میز بگذار. این چیست؟",
       "modelAnswerEn": "It's a ball. Now the ball is under the table.",
       "modelAnswerFa": "این یک توپ است. حالا توپ زیر میز است.",
-      "audioAsset": "audio/starters_sp_2.ogg"
+      "audioAsset": "audio/starters_sp_2_q.ogg",
+      "modelAnswerAudioAsset": "audio/starters_sp_2_a.ogg"
     },
     {
       "part": 3,
@@ -473,7 +475,8 @@
       "examinerPromptFa": "دختر چه لباسی پوشیده؟ اردک چه کار می‌کند؟",
       "modelAnswerEn": "She is wearing a blue dress. The duck is swimming.",
       "modelAnswerFa": "او یک پیراهن آبی پوشیده است. اردک دارد شنا می‌کند.",
-      "audioAsset": "audio/starters_sp_3.ogg"
+      "audioAsset": "audio/starters_sp_3_q.ogg",
+      "modelAnswerAudioAsset": "audio/starters_sp_3_a.ogg"
     },
     {
       "part": 4,
@@ -483,7 +486,8 @@
       "examinerPromptFa": "چند سالت است؟ غذای مورد علاقه‌ات چیست؟ چه بازی‌هایی دوست داری؟",
       "modelAnswerEn": "I am nine. My favorite food is pizza. I like riding my bike!",
       "modelAnswerFa": "من نه سالم است. غذای مورد علاقه‌ام پیتزا است. دوچرخه‌سواری دوست دارم!",
-      "audioAsset": "audio/starters_sp_4.ogg"
+      "audioAsset": "audio/starters_sp_4_q.ogg",
+      "modelAnswerAudioAsset": "audio/starters_sp_4_a.ogg"
     }
   ]
 }

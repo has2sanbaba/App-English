@@ -2137,20 +2137,26 @@ def build_cutouts():
 
 
 def enrich_audio_assets(units, starters):
-    """Attaches bundled .ogg audio paths to EVERY story panel, phonics drill, value phrase, and Starters speaking prompt."""
+    """Attaches bundled .ogg audio paths to EVERY story, phonics word/drill, value phrase, and Starters speaking prompt/answer."""
     for u in units:
         uid = u["id"]
-        # Story panels
-        for p_idx, panel in enumerate(u["story"].get("panels", [])):
+        # Full story + individual story panels
+        panels = u["story"].get("panels", [])
+        if panels:
+            u["story"]["audioAsset"] = f"audio/{uid}_story_full.ogg"
+        for p_idx, panel in enumerate(panels):
             panel["audioAsset"] = f"audio/{uid}_st_{p_idx+1}.ogg"
-        # Phonics audio
+        # Phonics full drill + every individual phonics blend word
         u["phonics"]["audioAsset"] = f"audio/{uid}_ph.ogg"
+        for b_idx, bw in enumerate(u["phonics"].get("blendWords", [])):
+            bw["audioAsset"] = f"audio/{uid}_ph_{b_idx+1}.ogg"
         # Value practice phrase audio
         u["values"]["audioAsset"] = f"audio/{uid}_val.ogg"
 
     for sp in starters.get("speakingPrompts", []):
         part = sp["part"]
-        sp["audioAsset"] = f"audio/starters_sp_{part}.ogg"
+        sp["audioAsset"] = f"audio/starters_sp_{part}_q.ogg"
+        sp["modelAnswerAudioAsset"] = f"audio/starters_sp_{part}_a.ogg"
 
 
 def validate_all(units, checkpoints, starters, cutouts):

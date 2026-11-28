@@ -300,27 +300,32 @@
       {
         "parts": "z-i-p",
         "word": "zip",
-        "fa": "زیپ"
+        "fa": "زیپ",
+        "audioAsset": "audio/unit_09_ph_1.ogg"
       },
       {
         "parts": "b-u-zz",
         "word": "buzz",
-        "fa": "وزوز زنبور"
+        "fa": "وزوز زنبور",
+        "audioAsset": "audio/unit_09_ph_2.ogg"
       },
       {
         "parts": "f-i-zz",
         "word": "fizz",
-        "fa": "گاز نوشیدنی"
+        "fa": "گاز نوشیدنی",
+        "audioAsset": "audio/unit_09_ph_3.ogg"
       },
       {
         "parts": "m-i-ss",
         "word": "miss",
-        "fa": "از دست دادن / دلتنگ شدن"
+        "fa": "از دست دادن / دلتنگ شدن",
+        "audioAsset": "audio/unit_09_ph_4.ogg"
       },
       {
         "parts": "z-a-p",
         "word": "zap",
-        "fa": "جرقه سریع"
+        "fa": "جرقه سریع",
+        "audioAsset": "audio/unit_09_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_09_ph.ogg"
@@ -382,7 +387,8 @@
         "audioAsset": "audio/unit_09_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_09_story_full.ogg"
   },
   "lessons": [
     {

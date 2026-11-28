@@ -347,27 +347,32 @@
       {
         "parts": "p-e-t",
         "word": "pet",
-        "fa": "حیوان خانگی"
+        "fa": "حیوان خانگی",
+        "audioAsset": "audio/unit_03_ph_1.ogg"
       },
       {
         "parts": "c-a-t",
         "word": "cat",
-        "fa": "گربه"
+        "fa": "گربه",
+        "audioAsset": "audio/unit_03_ph_2.ogg"
       },
       {
         "parts": "m-a-t",
         "word": "mat",
-        "fa": "زیرانداز"
+        "fa": "زیرانداز",
+        "audioAsset": "audio/unit_03_ph_3.ogg"
       },
       {
         "parts": "c-a-p",
         "word": "cap",
-        "fa": "کلاه لبه‌دار"
+        "fa": "کلاه لبه‌دار",
+        "audioAsset": "audio/unit_03_ph_4.ogg"
       },
       {
         "parts": "m-a-p",
         "word": "map",
-        "fa": "نقشه"
+        "fa": "نقشه",
+        "audioAsset": "audio/unit_03_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_03_ph.ogg"
@@ -429,7 +434,8 @@
         "audioAsset": "audio/unit_03_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_03_story_full.ogg"
   },
   "lessons": [
     {

@@ -308,27 +308,32 @@
       {
         "parts": "p-o-t",
         "word": "pot",
-        "fa": "قابلمه / گلدان"
+        "fa": "قابلمه / گلدان",
+        "audioAsset": "audio/unit_04_ph_1.ogg"
       },
       {
         "parts": "k-i-d",
         "word": "kid",
-        "fa": "کودک"
+        "fa": "کودک",
+        "audioAsset": "audio/unit_04_ph_2.ogg"
       },
       {
         "parts": "s-o-ck",
         "word": "sock",
-        "fa": "جوراب"
+        "fa": "جوراب",
+        "audioAsset": "audio/unit_04_ph_3.ogg"
       },
       {
         "parts": "k-i-ck",
         "word": "kick",
-        "fa": "شوت زدن"
+        "fa": "شوت زدن",
+        "audioAsset": "audio/unit_04_ph_4.ogg"
       },
       {
         "parts": "n-e-ck",
         "word": "neck",
-        "fa": "گردن"
+        "fa": "گردن",
+        "audioAsset": "audio/unit_04_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_04_ph.ogg"
@@ -390,7 +395,8 @@
         "audioAsset": "audio/unit_04_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_04_story_full.ogg"
   },
   "lessons": [
     {

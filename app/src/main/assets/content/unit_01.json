@@ -314,27 +314,32 @@
       {
         "parts": "p-a-t",
         "word": "pat",
-        "fa": "نوازش آرام"
+        "fa": "نوازش آرام",
+        "audioAsset": "audio/unit_01_ph_1.ogg"
       },
       {
         "parts": "t-a-p",
         "word": "tap",
-        "fa": "ضربه زدن / شیر آب"
+        "fa": "ضربه زدن / شیر آب",
+        "audioAsset": "audio/unit_01_ph_2.ogg"
       },
       {
         "parts": "p-a-n",
         "word": "pan",
-        "fa": "ماهیتابه"
+        "fa": "ماهیتابه",
+        "audioAsset": "audio/unit_01_ph_3.ogg"
       },
       {
         "parts": "a-n-t",
         "word": "ant",
-        "fa": "مورچه"
+        "fa": "مورچه",
+        "audioAsset": "audio/unit_01_ph_4.ogg"
       },
       {
         "parts": "n-a-p",
         "word": "nap",
-        "fa": "چرت کوتاه"
+        "fa": "چرت کوتاه",
+        "audioAsset": "audio/unit_01_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_01_ph.ogg"
@@ -404,7 +409,8 @@
         "audioAsset": "audio/unit_01_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_01_story_full.ogg"
   },
   "lessons": [
     {

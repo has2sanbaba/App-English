@@ -342,27 +342,32 @@
       {
         "parts": "b-o-x",
         "word": "box",
-        "fa": "جعبه"
+        "fa": "جعبه",
+        "audioAsset": "audio/unit_08_ph_1.ogg"
       },
       {
         "parts": "f-o-x",
         "word": "fox",
-        "fa": "روباه"
+        "fa": "روباه",
+        "audioAsset": "audio/unit_08_ph_2.ogg"
       },
       {
         "parts": "s-i-x",
         "word": "six",
-        "fa": "عدد شش"
+        "fa": "عدد شش",
+        "audioAsset": "audio/unit_08_ph_3.ogg"
       },
       {
         "parts": "y-e-s",
         "word": "yes",
-        "fa": "بله"
+        "fa": "بله",
+        "audioAsset": "audio/unit_08_ph_4.ogg"
       },
       {
         "parts": "qu-i-ck",
         "word": "quick",
-        "fa": "سریع"
+        "fa": "سریع",
+        "audioAsset": "audio/unit_08_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_08_ph.ogg"
@@ -424,7 +429,8 @@
         "audioAsset": "audio/unit_08_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_08_story_full.ogg"
   },
   "lessons": [
     {

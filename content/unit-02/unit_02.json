@@ -291,27 +291,32 @@
       {
         "parts": "s-i-t",
         "word": "sit",
-        "fa": "نشستن"
+        "fa": "نشستن",
+        "audioAsset": "audio/unit_02_ph_1.ogg"
       },
       {
         "parts": "p-i-n",
         "word": "pin",
-        "fa": "سنجاق"
+        "fa": "سنجاق",
+        "audioAsset": "audio/unit_02_ph_2.ogg"
       },
       {
         "parts": "d-a-d",
         "word": "dad",
-        "fa": "بابا"
+        "fa": "بابا",
+        "audioAsset": "audio/unit_02_ph_3.ogg"
       },
       {
         "parts": "s-a-d",
         "word": "sad",
-        "fa": "ناراحت"
+        "fa": "ناراحت",
+        "audioAsset": "audio/unit_02_ph_4.ogg"
       },
       {
         "parts": "b-a-t",
         "word": "bat",
-        "fa": "چوب بازی / خفاش"
+        "fa": "چوب بازی / خفاش",
+        "audioAsset": "audio/unit_02_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_02_ph.ogg"
@@ -373,7 +378,8 @@
         "audioAsset": "audio/unit_02_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_02_story_full.ogg"
   },
   "lessons": [
     {

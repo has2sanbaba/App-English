@@ -322,27 +322,32 @@
       {
         "parts": "b-e-ll",
         "word": "bell",
-        "fa": "زنگ"
+        "fa": "زنگ",
+        "audioAsset": "audio/unit_07_ph_1.ogg"
       },
       {
         "parts": "v-e-t",
         "word": "vet",
-        "fa": "دامپزشک"
+        "fa": "دامپزشک",
+        "audioAsset": "audio/unit_07_ph_2.ogg"
       },
       {
         "parts": "w-i-n",
         "word": "win",
-        "fa": "برنده شدن"
+        "fa": "برنده شدن",
+        "audioAsset": "audio/unit_07_ph_3.ogg"
       },
       {
         "parts": "v-a-n",
         "word": "van",
-        "fa": "ون"
+        "fa": "ون",
+        "audioAsset": "audio/unit_07_ph_4.ogg"
       },
       {
         "parts": "t-a-ll",
         "word": "tall",
-        "fa": "قدبلند"
+        "fa": "قدبلند",
+        "audioAsset": "audio/unit_07_ph_5.ogg"
       }
     ],
     "audioAsset": "audio/unit_07_ph.ogg"
@@ -404,7 +409,8 @@
         "audioAsset": "audio/unit_07_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_07_story_full.ogg"
   },
   "lessons": [
     {
