@@ -118,13 +118,29 @@ fun CheckpointScreen(
                 }
 
                 item(key = "cp_card") {
-                    PetalCard(borderColor = PetalColors.SunnyGold.copy(alpha = 0.45f)) {
+                    val coveredNums = active.coveredUnitIds.mapNotNull { id ->
+                        id.removePrefix("unit_").toIntOrNull()
+                    }
+                    val coveredLabelFa = if (coveredNums.isNotEmpty()) {
+                        coveredNums.joinToString("، ") { "یونیت $it" }
+                    } else {
+                        active.coveredUnitIds.joinToString("، ")
+                    }
+                    val coveredLabelEn = if (coveredNums.isNotEmpty()) {
+                        coveredNums.joinToString(", ") { "Unit $it" }
+                    } else {
+                        active.coveredUnitIds.joinToString(", ")
+                    }
+                    PetalCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        borderColor = PetalColors.SunnyGold.copy(alpha = 0.45f),
+                    ) {
                         Text(tr(active.titleFa, active.titleEn), style = MaterialTheme.typography.headlineSmall)
                         Spacer(Modifier.height(6.dp))
                         Text(
                             text = tr(
-                                "پوشش یونیت‌ها: ${active.coveredUnitIds.joinToString("، ")} • ${active.exercises.size} سوال ترکیبی",
-                                "Covers: ${active.coveredUnitIds.joinToString(", ")} • ${active.exercises.size} mixed questions",
+                                "پوشش بخش‌ها: $coveredLabelFa • ${active.exercises.size} سؤال ترکیبی",
+                                "Covers: $coveredLabelEn • ${active.exercises.size} mixed questions",
                             ),
                             style = MaterialTheme.typography.bodyMedium,
                         )

@@ -2,6 +2,8 @@ package app.petalspeak.kids.ui.features.cutouts
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,6 +41,7 @@ import app.petalspeak.kids.ui.components.SecondaryPillButton
 import app.petalspeak.kids.ui.components.TagPill
 import kotlinx.coroutines.launch
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CutoutsPrintablesScreen(
     catalog: CutoutsCatalog?,
@@ -98,7 +101,7 @@ fun CutoutsPrintablesScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         kit.cards.take(4).forEach { w ->
                             TagPill(text = w, color = MaterialTheme.colorScheme.primary)
                         }

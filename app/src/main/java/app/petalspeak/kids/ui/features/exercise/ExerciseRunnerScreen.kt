@@ -248,10 +248,11 @@ fun ExerciseRunnerScreen(
                     }
                     if (!current.imageKey.isNullOrBlank()) {
                         Spacer(Modifier.height(10.dp))
+                        val clueWord = current.imageKey.removePrefix("img_").replace("_", " ")
                         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                             WordIllustration(
                                 visualTag = current.imageKey,
-                                wordEn = current.correctAnswer,
+                                wordEn = clueWord,
                                 size = 84.dp,
                             )
                         }

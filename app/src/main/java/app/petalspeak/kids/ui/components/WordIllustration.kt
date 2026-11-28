@@ -37,6 +37,7 @@ fun WordIllustration(
 ) {
     val tag = visualTag.lowercase()
     val w = wordEn.lowercase()
+    val combined = "$tag $w"
 
     Box(
         modifier = modifier
@@ -47,18 +48,18 @@ fun WordIllustration(
     ) {
         when {
             // Colors (Welcome unit)
-            tag.contains("color") || w in setOf("red", "blue", "yellow", "green", "orange", "purple", "pink", "brown", "black", "white") -> {
-                val swatch = when (w) {
-                    "red" -> Color(0xFFEF4444)
-                    "blue" -> Color(0xFF3B82F6)
-                    "yellow" -> Color(0xFFEAB308)
-                    "green" -> Color(0xFF22C55E)
-                    "orange" -> Color(0xFFF97316)
-                    "purple" -> Color(0xFF9333EA)
-                    "pink" -> Color(0xFFEC4899)
-                    "brown" -> Color(0xFF92400E)
-                    "black" -> Color(0xFF1E293B)
-                    "white" -> Color(0xFFF8FAFC)
+            tag.contains("color") || combined.split(" ", "_").any { it in setOf("red", "blue", "yellow", "green", "orange", "purple", "pink", "brown", "black", "white") } -> {
+                val swatch = when {
+                    combined.contains("red") -> Color(0xFFEF4444)
+                    combined.contains("blue") -> Color(0xFF3B82F6)
+                    combined.contains("yellow") -> Color(0xFFEAB308)
+                    combined.contains("green") -> Color(0xFF22C55E)
+                    combined.contains("orange") -> Color(0xFFF97316)
+                    combined.contains("purple") -> Color(0xFF9333EA)
+                    combined.contains("pink") -> Color(0xFFEC4899)
+                    combined.contains("brown") -> Color(0xFF92400E)
+                    combined.contains("black") -> Color(0xFF1E293B)
+                    combined.contains("white") -> Color(0xFFF8FAFC)
                     else -> accentColor
                 }
                 Canvas(modifier = Modifier.size(size * 0.72f)) {
@@ -69,10 +70,12 @@ fun WordIllustration(
             }
 
             // Numbers
-            tag.contains("number") || w in setOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten") -> {
-                val num = when (w) {
-                    "one" -> "1"; "two" -> "2"; "three" -> "3"; "four" -> "4"; "five" -> "5"
-                    "six" -> "6"; "seven" -> "7"; "eight" -> "8"; "nine" -> "9"; "ten" -> "10"
+            tag.contains("number") || combined.split(" ", "_").any { it in setOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten") } -> {
+                val num = when {
+                    combined.contains("one") -> "1"; combined.contains("two") -> "2"; combined.contains("three") -> "3"
+                    combined.contains("four") -> "4"; combined.contains("five") -> "5"; combined.contains("six") -> "6"
+                    combined.contains("seven") -> "7"; combined.contains("eight") -> "8"; combined.contains("nine") -> "9"
+                    combined.contains("ten") -> "10"
                     else -> wordEn.take(2)
                 }
                 EnglishText(
@@ -84,12 +87,12 @@ fun WordIllustration(
             }
 
             // Classroom objects (Unit 1)
-            tag.contains("classroom") || tag.contains("book") || tag.contains("pencil") || w in setOf("backpack", "book", "chair", "crayon", "desk", "eraser", "marker", "pen", "pencil", "ruler") -> {
+            combined.contains("classroom") || combined.contains("book") || combined.contains("pencil") || combined.contains("backpack") || combined.contains("chair") || combined.contains("crayon") || combined.contains("desk") || combined.contains("eraser") || combined.contains("marker") || combined.contains("pen") || combined.contains("ruler") -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
                     when {
-                        w.contains("pencil") || w.contains("crayon") || w.contains("pen") || w.contains("marker") -> {
+                        combined.contains("pencil") || combined.contains("crayon") || combined.contains("pen") || combined.contains("marker") -> {
                             drawRoundRect(PetalColors.SunnyGold, Offset(sw * 0.16f, sh * 0.36f), Size(sw * 0.56f, sh * 0.28f), CornerRadius(6f, 6f))
                             drawRoundRect(PetalColors.BerryPink, Offset(sw * 0.08f, sh * 0.36f), Size(sw * 0.12f, sh * 0.28f), CornerRadius(6f, 6f))
                             val tip = Path().apply {
@@ -100,7 +103,7 @@ fun WordIllustration(
                             }
                             drawPath(tip, Color(0xFFFDE68A))
                         }
-                        w.contains("backpack") -> {
+                        combined.contains("backpack") -> {
                             drawRoundRect(accentColor, Offset(sw * 0.22f, sh * 0.20f), Size(sw * 0.56f, sh * 0.66f), CornerRadius(14f, 14f))
                             drawRoundRect(Color.White.copy(alpha = 0.7f), Offset(sw * 0.30f, sh * 0.54f), Size(sw * 0.40f, sh * 0.22f), CornerRadius(8f, 8f))
                             drawArc(accentColor, 180f, 180f, false, Offset(sw * 0.36f, sh * 0.08f), Size(sw * 0.28f, sh * 0.22f), style = Stroke(5f))
@@ -117,7 +120,7 @@ fun WordIllustration(
             }
 
             // Family & People (Unit 2)
-            tag.contains("family") || tag.contains("person") || w in setOf("mom", "dad", "brother", "sister", "baby", "grandma", "grandpa", "parents", "family") -> {
+            combined.contains("family") || combined.contains("person") || combined.contains("mother") || combined.contains("father") || combined.contains("mom") || combined.contains("dad") || combined.contains("brother") || combined.contains("sister") || combined.contains("baby") || combined.contains("grand") -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -131,7 +134,7 @@ fun WordIllustration(
             }
 
             // Body parts (Unit 3)
-            tag.contains("body") -> {
+            combined.contains("body") || listOf("head", "face", "eye", "ear", "nose", "mouth", "hair", "hand", "arm", "leg", "foot", "feet", "finger", "toe", "big", "small", "long", "short").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -145,7 +148,7 @@ fun WordIllustration(
             }
 
             // Clothes (Unit 4)
-            tag.contains("clothes") || tag.contains("wear") -> {
+            combined.contains("clothes") || combined.contains("wear") || listOf("shirt", "pants", "dress", "hat", "shoe", "sock", "coat", "jacket", "skirt", "boot", "short", "blouse", "cap", "sweater", "gloves").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -168,7 +171,7 @@ fun WordIllustration(
             }
 
             // Home & Rooms (Unit 5)
-            tag.contains("home") || tag.contains("room") || tag.contains("action") -> {
+            combined.contains("home") || combined.contains("room") || combined.contains("action") || listOf("kitchen", "bed", "bath", "living", "dining", "sofa", "table", "lamp", "garden", "house", "door", "window", "reading", "eating", "sleeping", "cooking", "washing", "brushing").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -185,7 +188,7 @@ fun WordIllustration(
             }
 
             // Farm Animals (Unit 6)
-            tag.contains("animal") || tag.contains("farm") -> {
+            combined.contains("animal") || combined.contains("farm") || listOf("cat", "dog", "cow", "duck", "goat", "horse", "sheep", "chicken", "hen", "frog", "turtle", "bird", "rabbit", "pig", "mouse", "fish").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -200,7 +203,7 @@ fun WordIllustration(
             }
 
             // Party Food (Unit 7)
-            tag.contains("food") || tag.contains("party") || tag.contains("fruit") -> {
+            combined.contains("food") || combined.contains("party") || combined.contains("fruit") || listOf("apple", "banana", "cake", "pizza", "milk", "juice", "water", "bread", "cheese", "egg", "cookie", "ice", "salad", "chicken", "sandwich", "orange", "grape", "pear").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -212,7 +215,7 @@ fun WordIllustration(
             }
 
             // Toys & Games (Unit 8)
-            tag.contains("toy") || tag.contains("game") -> {
+            combined.contains("toy") || combined.contains("game") || listOf("ball", "bike", "car", "doll", "kite", "train", "robot", "plane", "block", "puzzle", "teddy", "truck", "boat", "drum", "action_figure").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -223,7 +226,7 @@ fun WordIllustration(
             }
 
             // Playground & Play Time (Unit 9)
-            tag.contains("play") || tag.contains("park") || tag.contains("sport") -> {
+            combined.contains("play") || combined.contains("park") || combined.contains("sport") || listOf("slide", "swing", "climb", "jump", "kick", "throw", "catch", "ride", "run", "swim", "dance", "sing", "sandbox", "seesaw").any { combined.contains(it) } -> {
                 Canvas(modifier = Modifier.size(size * 0.74f)) {
                     val sw = this.size.width
                     val sh = this.size.height
@@ -234,14 +237,27 @@ fun WordIllustration(
                 }
             }
 
-            // Default friendly badge with stylized initial + star
+            // Default friendly visual badge (never leaks localized answer text)
             else -> {
-                EnglishText(
-                    text = wordEn.take(2).uppercase(),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = accentColor,
-                    fontWeight = FontWeight.ExtraBold,
-                )
+                Canvas(modifier = Modifier.size(size * 0.72f)) {
+                    val sw = this.size.width
+                    val sh = this.size.height
+                    drawCircle(accentColor.copy(alpha = 0.22f), sw * 0.42f, Offset(sw * 0.5f, sh * 0.5f))
+                    val star = Path().apply {
+                        moveTo(sw * 0.50f, sh * 0.14f)
+                        lineTo(sw * 0.60f, sh * 0.38f)
+                        lineTo(sw * 0.86f, sh * 0.40f)
+                        lineTo(sw * 0.66f, sh * 0.57f)
+                        lineTo(sw * 0.72f, sh * 0.84f)
+                        lineTo(sw * 0.50f, sh * 0.70f)
+                        lineTo(sw * 0.28f, sh * 0.84f)
+                        lineTo(sw * 0.34f, sh * 0.57f)
+                        lineTo(sw * 0.14f, sh * 0.40f)
+                        lineTo(sw * 0.40f, sh * 0.38f)
+                        close()
+                    }
+                    drawPath(star, accentColor)
+                }
             }
         }
     }

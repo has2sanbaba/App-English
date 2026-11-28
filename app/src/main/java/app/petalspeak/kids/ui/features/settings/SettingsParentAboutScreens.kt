@@ -3,6 +3,8 @@ package app.petalspeak.kids.ui.features.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +62,7 @@ import app.petalspeak.kids.ui.components.TagPill
 import app.petalspeak.kids.ui.state.AppUiState
 import kotlin.math.abs
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(
     state: AppUiState,
@@ -125,10 +128,10 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "set_lang") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("زبان رابط کاربری", "Interface Language"), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         FilterChip(
                             selected = settings.language == UiLanguage.PERSIAN,
                             onClick = { onSetLanguage(UiLanguage.PERSIAN) },
@@ -144,10 +147,10 @@ fun SettingsScreen(
             }
 
             item(key = "set_theme") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("تم ظاهری برنامه", "Theme Appearance"), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         FilterChip(
                             selected = settings.themeMode == ThemeMode.LIGHT,
                             onClick = { onSetTheme(ThemeMode.LIGHT) },
@@ -168,10 +171,10 @@ fun SettingsScreen(
             }
 
             item(key = "set_text") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("اندازه متن و خوانایی", "Text Size"), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         FilterChip(
                             selected = abs(settings.textScaleMultiplier - 1.0f) < 0.05f,
                             onClick = { onSetTextScale(1.0f) },
@@ -192,7 +195,7 @@ fun SettingsScreen(
             }
 
             item(key = "set_toggles") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     SettingSwitchRow(
                         title = tr("پخش تلفظ و افکت‌های صوتی", "Speech & Sound Effects"),
                         checked = settings.soundEffectsEnabled,
@@ -212,10 +215,10 @@ fun SettingsScreen(
             }
 
             item(key = "set_goal") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("هدف یادگیری روزانه", "Daily Practice Goal"), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         listOf(10, 15, 20, 30).forEach { mins ->
                             FilterChip(
                                 selected = settings.dailyGoalMinutes == mins,
@@ -491,6 +494,7 @@ fun AboutScreen(
 
             item(key = "about_authors") {
                 PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
                     containerColor = PetalColors.SkyBlueLight.copy(alpha = 0.6f),
                     borderColor = PetalColors.SkyBlue.copy(alpha = 0.4f),
                 ) {
@@ -510,7 +514,7 @@ fun AboutScreen(
             }
 
             item(key = "about_disclaimer") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = tr("سلب مسئولیت و استقلال حقوقی", "Independence & Copyright Notice"),
                         style = MaterialTheme.typography.titleMedium,
@@ -527,18 +531,19 @@ fun AboutScreen(
             }
 
             item(key = "about_licenses") {
-                PetalCard {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
                         text = tr("فونت‌ها و کتابخانه‌های متن‌باز", "Open-Source Fonts & Libraries"),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Text(
+                    EnglishText(
                         text = "• Vazirmatn Font — SIL Open Font License 1.1 (Saber Rastikerdar)\n" +
                             "• Nunito Font — SIL Open Font License 1.1 (Vernon Adams et al.)\n" +
                             "• Jetpack Compose, Material 3, Room, DataStore, Navigation — Apache License 2.0\n" +
                             "• Kotlin & Kotlinx Serialization — Apache License 2.0",
                         style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.fillMaxWidth(),
                     )
                 }
             }

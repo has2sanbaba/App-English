@@ -167,7 +167,7 @@ fun OnboardingScreen(
             }
 
             // Language picker (Persian default)
-            PetalCard {
+            PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = tr("زبان رابط برنامه", "App Interface Language"),
                     style = MaterialTheme.typography.titleMedium,
@@ -194,7 +194,7 @@ fun OnboardingScreen(
             }
 
             // Name & Age
-            PetalCard {
+            PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = tr("اسمت چیه؟", "What is your name?"),
                     style = MaterialTheme.typography.titleMedium,
@@ -230,7 +230,7 @@ fun OnboardingScreen(
             }
 
             // Avatar color picker
-            PetalCard {
+            PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = tr("آواتار خودت رو انتخاب کن", "Choose your avatar color"),
                     style = MaterialTheme.typography.titleMedium,

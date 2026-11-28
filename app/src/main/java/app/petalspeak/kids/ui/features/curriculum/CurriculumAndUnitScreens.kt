@@ -320,7 +320,10 @@ fun UnitOverviewScreen(
 
             // Objectives Card
             item(key = "objectives") {
-                PetalCard(borderColor = accent.copy(alpha = 0.3f)) {
+                PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    borderColor = accent.copy(alpha = 0.3f),
+                ) {
                     Text(
                         text = tr("اهداف یادگیری این بخش", "What You Will Learn"),
                         style = MaterialTheme.typography.titleMedium,
