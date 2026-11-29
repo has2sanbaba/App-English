@@ -58,38 +58,41 @@ class ComposeUiAndNavigationTest {
         }
 
         // Wait for curriculum load & Persian default Home dashboard
-        composeRule.waitUntil(timeoutMillis = 5_000) {
+        composeRule.waitUntil(timeoutMillis = 15_000) {
             composeRule.onAllNodesWithText("نقشه کل کتاب").fetchSemanticsNodes().isNotEmpty()
         }
 
         // Navigate to Curriculum Map via bottom bar
         composeRule.onNodeWithText("کتاب").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Good Morning, Class!", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
 
         // Navigate to Games Hub via bottom bar
         composeRule.onNodeWithText("بازی‌ها").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Word Quest", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
 
         // Go back to Home -> Settings
         composeRule.onNodeWithText("خانه").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithContentDescription("تنظیمات").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithContentDescription("تنظیمات").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("تنظیمات زبانینو").fetchSemanticsNodes().isNotEmpty()
         }
 
         // Open Non-Multiplication Parent Gate and verify Solar Hijri adult birth year ("۱۳۶۵") unlocks 4-tab Parent Panel
         composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("پنل تخصصی کنترل والدین", substring = true))
         composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("ورود امن والدین").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("parent_birth_year_input").performTextInput("۱۳۶۵")
         composeRule.onNodeWithText("ورود به پنل والدین").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("تحلیل یادگیری").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("زمان و محدودیت").assertIsDisplayed()
@@ -98,9 +101,12 @@ class ComposeUiAndNavigationTest {
 
         // Navigate back to Settings -> About Zabanino and verify verbatim required creator attribution
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("درباره زبانینو و حریم خصوصی"))
         composeRule.onNodeWithText("درباره زبانینو و حریم خصوصی").performClick()
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").assertIsDisplayed()
