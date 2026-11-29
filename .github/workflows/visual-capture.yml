@@ -1,9 +1,6 @@
 name: Visual Capture & Verification Snapshot (Manual Only)
 
 on:
-  push:
-    branches:
-      - "arena/**"
   workflow_dispatch:
     inputs:
       commit_screenshots:
@@ -48,21 +45,10 @@ jobs:
       - name: Run Tests, JaCoCo Coverage, Roborazzi Screenshots, Lint & APK Builds
         run: |
           chmod +x gradlew
-          set -o pipefail
-          (
-            ./gradlew testDebugUnitTest jacocoTestReport --stacktrace &&
-            ./gradlew recordRoborazziDebug --stacktrace &&
-            ./gradlew lintDebug --stacktrace &&
-            ./gradlew assembleDebug assembleRelease --stacktrace
-          ) 2>&1 | tee /tmp/gradle_run.log || {
-            if [ -f app/build/reports/lint-results-debug.xml ]; then
-              python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("app/build/reports/lint-results-debug.xml").getroot(); [print(f"::error::LINT [{i.attrib.get(\"id\")}] {i.attrib.get(\"message\")}") for i in r.findall("issue") if i.attrib.get("severity") in ("Error","Fatal")][:10]'
-            fi
-            grep -E "(^e: |Unresolved|Type mismatch|No value passed|Too many arguments|None of the following|Cannot infer|Overload resolution|FAILED|AssertionError|Caused by:)" /tmp/gradle_run.log | head -n 10 | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-            exit 1
-          }
+          ./gradlew testDebugUnitTest jacocoTestReport --stacktrace
+          ./gradlew recordRoborazziDebug --stacktrace
+          ./gradlew lintDebug --stacktrace
+          ./gradlew assembleDebug assembleRelease --stacktrace
 
       - name: Export Screenshots & Generate Factual CI Verification Report
         run: |
@@ -143,7 +129,7 @@ jobs:
           PY
 
       - name: Commit Real Screenshots & Verification Report to Active Branch
-        if: github.event_name == 'push' || inputs.commit_screenshots == true
+        if: inputs.commit_screenshots == true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
