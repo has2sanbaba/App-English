@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -43,8 +44,8 @@ import app.petalspeak.kids.core.theme.LocalReduceMotion
 import app.petalspeak.kids.core.theme.PetalColors
 
 /**
- * 10 distinct emotional states for Pip the Little Owl (پیپ),
- * our original PetalSpeak Kids mascot.
+ * 10 distinct joyful emotional states for Pipo the Joyful Songbird (پیپو),
+ * the official JoyWord Kids (شادزبان) mascot matching the app launcher icon.
  */
 enum class PipEmotion {
     HAPPY,           // 1. خوشحال
@@ -69,33 +70,33 @@ fun PipMascot(
     val bobOffset = if (reduceMotion) {
         0f
     } else {
-        val transition = rememberInfiniteTransition(label = "pipBob")
+        val transition = rememberInfiniteTransition(label = "pipoBob")
         val value by transition.animateFloat(
             initialValue = -2.5f,
             targetValue = 2.5f,
             animationSpec = infiniteRepeatable(
-                animation = tween(1400, easing = FastOutSlowInEasing),
+                animation = tween(1350, easing = FastOutSlowInEasing),
                 repeatMode = RepeatMode.Reverse,
             ),
-            label = "pipY",
+            label = "pipoY",
         )
         value
     }
 
     val desc = tr(
         fa = when (emotion) {
-            PipEmotion.HAPPY -> "پیپ، جغد کوچولو خوشحال است"
-            PipEmotion.EXCITED -> "پیپ هیجان‌زده است"
-            PipEmotion.THINKING -> "پیپ در حال فکر کردن است"
-            PipEmotion.TEACHING -> "پیپ در حال آموزش دادن است"
-            PipEmotion.LISTENING -> "پیپ با دقت گوش می‌دهد"
-            PipEmotion.SURPRISED -> "پیپ شگفت‌زده است"
-            PipEmotion.ENCOURAGING -> "پیپ تو را تشویق می‌کند"
-            PipEmotion.CELEBRATING -> "پیپ موفقیتت را جشن می‌گیرد"
-            PipEmotion.FRIENDLY_HINT -> "پیپ یک راهنمایی دوستانه دارد"
-            PipEmotion.CONGRATULATIONS -> "پیپ به تو تبریک می‌گوید"
+            PipEmotion.HAPPY -> "پیپو، پرنده شاد شادزبان خوشحال است"
+            PipEmotion.EXCITED -> "پیپو هیجان‌زده است"
+            PipEmotion.THINKING -> "پیپو در حال فکر کردن است"
+            PipEmotion.TEACHING -> "پیپو در حال آموزش دادن است"
+            PipEmotion.LISTENING -> "پیپو با دقت گوش می‌دهد"
+            PipEmotion.SURPRISED -> "پیپو شگفت‌زده است"
+            PipEmotion.ENCOURAGING -> "پیپو تو را تشویق می‌کند"
+            PipEmotion.CELEBRATING -> "پیپو موفقیتت را جشن می‌گیرد"
+            PipEmotion.FRIENDLY_HINT -> "پیپو یک راهنمایی دوستانه دارد"
+            PipEmotion.CONGRATULATIONS -> "پیپو به تو تبریک می‌گوید"
         },
-        en = "Pip the little owl is ${emotion.name.lowercase().replace('_', ' ')}",
+        en = "Pipo the joyful songbird is ${emotion.name.lowercase().replace('_', ' ')}",
     )
 
     Canvas(
@@ -108,135 +109,175 @@ fun PipMascot(
     ) {
         val w = this.size.width
         val h = this.size.height
-        val cx = w / 2f
-        val cy = h * 0.54f
-        val bodyR = w * 0.34f
+        val cx = w * 0.50f
+        val cy = h * 0.56f
+        val bodyR = w * 0.33f
 
-        val bodyColor = Color(0xFF8B5CF6)
-        val wingColor = Color(0xFF6D28D9)
-        val bellyColor = Color(0xFFEDE9FE)
-        val beakColor = Color(0xFFF59E0B)
-        val leafGreen = Color(0xFF22C55E)
-        val leafDark = Color(0xFF16A34A)
-        val cheekPink = Color(0xFFF472B6).copy(alpha = 0.55f)
+        val goldOuter = Color(0xFFF59E0B)
+        val goldBody = Color(0xFFFBBF24)
+        val goldShine = Color(0xFFFEF08A).copy(alpha = 0.45f)
+        val creamBelly = Color(0xFFFFFBEB)
+        val wingDark = Color(0xFF0EA5E9)
+        val wingLight = Color(0xFF38BDF8)
+        val beakDark = Color(0xFFEA580C)
+        val beakLight = Color(0xFFFB923C)
+        val crestMint = Color(0xFF34D399)
+        val crestCoral = Color(0xFFFB7185)
+        val crestOrange = Color(0xFFF97316)
+        val cheekPink = Color(0xFFFB7185).copy(alpha = 0.52f)
         val inkColor = Color(0xFF1E1B4B)
 
-        // Soft aura behind Pip for celebratory states
+        // Radiant celebration halo
         if (emotion in listOf(PipEmotion.CELEBRATING, PipEmotion.CONGRATULATIONS, PipEmotion.EXCITED)) {
             drawCircle(
-                color = PetalColors.SunnyGold.copy(alpha = 0.22f),
-                radius = w * 0.46f,
+                color = Color(0xFF38BDF8).copy(alpha = 0.20f),
+                radius = w * 0.47f,
+                center = Offset(cx, cy),
+            )
+            drawCircle(
+                color = PetalColors.SunnyGold.copy(alpha = 0.16f),
+                radius = w * 0.39f,
                 center = Offset(cx, cy),
             )
         }
 
-        // Little feet
+        // Cute little orange feet
         drawOval(
-            color = beakColor,
-            topLeft = Offset(cx - bodyR * 0.55f, cy + bodyR * 0.85f),
-            size = Size(bodyR * 0.42f, bodyR * 0.22f),
+            color = beakDark,
+            topLeft = Offset(cx - bodyR * 0.52f, cy + bodyR * 0.84f),
+            size = Size(bodyR * 0.38f, bodyR * 0.20f),
         )
         drawOval(
-            color = beakColor,
-            topLeft = Offset(cx + bodyR * 0.13f, cy + bodyR * 0.85f),
-            size = Size(bodyR * 0.42f, bodyR * 0.22f),
-        )
-
-        // Wings (pose changes with emotion!)
-        val leftWingUp = emotion in listOf(PipEmotion.EXCITED, PipEmotion.CELEBRATING, PipEmotion.CONGRATULATIONS, PipEmotion.SURPRISED)
-        val rightWingPointer = emotion in listOf(PipEmotion.TEACHING, PipEmotion.FRIENDLY_HINT, PipEmotion.EXCITED, PipEmotion.CELEBRATING, PipEmotion.CONGRATULATIONS)
-
-        drawOval(
-            color = wingColor,
-            topLeft = Offset(
-                cx - bodyR * 1.24f,
-                if (leftWingUp) cy - bodyR * 0.55f else cy - bodyR * 0.12f,
-            ),
-            size = Size(bodyR * 0.52f, bodyR * 0.88f),
-        )
-        drawOval(
-            color = wingColor,
-            topLeft = Offset(
-                cx + bodyR * 0.72f,
-                if (rightWingPointer) cy - bodyR * 0.55f else cy - bodyR * 0.12f,
-            ),
-            size = Size(bodyR * 0.52f, bodyR * 0.88f),
+            color = beakDark,
+            topLeft = Offset(cx + bodyR * 0.14f, cy + bodyR * 0.84f),
+            size = Size(bodyR * 0.38f, bodyR * 0.20f),
         )
 
-        // Owl ear tufts
-        val leftTuft = Path().apply {
-            moveTo(cx - bodyR * 0.68f, cy - bodyR * 0.55f)
-            lineTo(cx - bodyR * 0.90f, cy - bodyR * 1.10f)
-            lineTo(cx - bodyR * 0.22f, cy - bodyR * 0.82f)
-            close()
+        // Joyful rainbow 3-feather crest on head
+        rotate(degrees = -26f, pivot = Offset(cx - bodyR * 0.34f, cy - bodyR * 1.05f)) {
+            drawOval(
+                color = crestMint,
+                topLeft = Offset(cx - bodyR * 0.52f, cy - bodyR * 1.38f),
+                size = Size(bodyR * 0.36f, bodyR * 0.62f),
+            )
         }
-        val rightTuft = Path().apply {
-            moveTo(cx + bodyR * 0.68f, cy - bodyR * 0.55f)
-            lineTo(cx + bodyR * 0.90f, cy - bodyR * 1.10f)
-            lineTo(cx + bodyR * 0.22f, cy - bodyR * 0.82f)
-            close()
+        rotate(degrees = -2f, pivot = Offset(cx, cy - bodyR * 1.15f)) {
+            drawOval(
+                color = crestCoral,
+                topLeft = Offset(cx - bodyR * 0.20f, cy - bodyR * 1.50f),
+                size = Size(bodyR * 0.40f, bodyR * 0.72f),
+            )
         }
-        drawPath(leftTuft, color = wingColor)
-        drawPath(rightTuft, color = wingColor)
+        rotate(degrees = 24f, pivot = Offset(cx + bodyR * 0.32f, cy - bodyR * 1.05f)) {
+            drawOval(
+                color = crestOrange,
+                topLeft = Offset(cx + bodyR * 0.14f, cy - bodyR * 1.38f),
+                size = Size(bodyR * 0.36f, bodyR * 0.64f),
+            )
+        }
 
-        // Main owl body
-        drawOval(
-            color = bodyColor,
-            topLeft = Offset(cx - bodyR, cy - bodyR * 0.96f),
-            size = Size(bodyR * 2f, bodyR * 1.96f),
+        // Fluttering turquoise wings (pose animates by emotion!)
+        val leftWingUp = emotion in listOf(
+            PipEmotion.EXCITED,
+            PipEmotion.CELEBRATING,
+            PipEmotion.CONGRATULATIONS,
+            PipEmotion.SURPRISED,
+        )
+        val rightWingUp = emotion in listOf(
+            PipEmotion.TEACHING,
+            PipEmotion.FRIENDLY_HINT,
+            PipEmotion.EXCITED,
+            PipEmotion.CELEBRATING,
+            PipEmotion.CONGRATULATIONS,
         )
 
-        // Soft lavender belly
+        rotate(degrees = if (leftWingUp) 38f else 16f, pivot = Offset(cx - bodyR * 0.95f, cy)) {
+            drawOval(
+                color = wingDark,
+                topLeft = Offset(cx - bodyR * 1.34f, if (leftWingUp) cy - bodyR * 0.58f else cy - bodyR * 0.26f),
+                size = Size(bodyR * 0.62f, bodyR * 0.92f),
+            )
+            drawOval(
+                color = wingLight,
+                topLeft = Offset(cx - bodyR * 1.24f, if (leftWingUp) cy - bodyR * 0.46f else cy - bodyR * 0.14f),
+                size = Size(bodyR * 0.42f, bodyR * 0.66f),
+            )
+        }
+        rotate(degrees = if (rightWingUp) -38f else -16f, pivot = Offset(cx + bodyR * 0.95f, cy)) {
+            drawOval(
+                color = wingDark,
+                topLeft = Offset(cx + bodyR * 0.72f, if (rightWingUp) cy - bodyR * 0.58f else cy - bodyR * 0.26f),
+                size = Size(bodyR * 0.62f, bodyR * 0.92f),
+            )
+            drawOval(
+                color = wingLight,
+                topLeft = Offset(cx + bodyR * 0.82f, if (rightWingUp) cy - bodyR * 0.46f else cy - bodyR * 0.14f),
+                size = Size(bodyR * 0.42f, bodyR * 0.66f),
+            )
+        }
+
+        // Plump sunny-gold songbird body
         drawOval(
-            color = bellyColor,
-            topLeft = Offset(cx - bodyR * 0.68f, cy - bodyR * 0.10f),
-            size = Size(bodyR * 1.36f, bodyR * 1.02f),
+            color = goldOuter,
+            topLeft = Offset(cx - bodyR * 1.03f, cy - bodyR * 0.96f),
+            size = Size(bodyR * 2.06f, bodyR * 1.92f),
+        )
+        drawOval(
+            color = goldBody,
+            topLeft = Offset(cx - bodyR * 0.96f, cy - bodyR * 0.93f),
+            size = Size(bodyR * 1.92f, bodyR * 1.80f),
+        )
+        // Soft sunlit forehead sheen
+        drawOval(
+            color = goldShine,
+            topLeft = Offset(cx - bodyR * 0.72f, cy - bodyR * 0.86f),
+            size = Size(bodyR * 1.44f, bodyR * 0.90f),
         )
 
-        // Sprouting green leaves on top of Pip's head (PetalSpeak brand emblem!)
+        // Warm cream belly
         drawOval(
-            color = leafGreen,
-            topLeft = Offset(cx - bodyR * 0.42f, cy - bodyR * 1.34f),
-            size = Size(bodyR * 0.42f, bodyR * 0.28f),
-        )
-        drawOval(
-            color = leafDark,
-            topLeft = Offset(cx, cy - bodyR * 1.38f),
-            size = Size(bodyR * 0.44f, bodyR * 0.30f),
+            color = creamBelly,
+            topLeft = Offset(cx - bodyR * 0.64f, cy - bodyR * 0.04f),
+            size = Size(bodyR * 1.28f, bodyR * 0.92f),
         )
 
-        // White eye patches
-        val eyeY = cy - bodyR * 0.28f
+        // Rosy peach cheeks
+        drawOval(
+            color = cheekPink,
+            topLeft = Offset(cx - bodyR * 0.84f, cy + bodyR * 0.02f),
+            size = Size(bodyR * 0.34f, bodyR * 0.20f),
+        )
+        drawOval(
+            color = cheekPink,
+            topLeft = Offset(cx + bodyR * 0.50f, cy + bodyR * 0.02f),
+            size = Size(bodyR * 0.34f, bodyR * 0.20f),
+        )
+
+        // Big friendly eyes
+        val eyeY = cy - bodyR * 0.22f
         val eyeOffset = bodyR * 0.36f
-        val eyeWhiteR = bodyR * 0.32f
+        val eyeWhiteR = bodyR * 0.31f
         drawCircle(Color.White, radius = eyeWhiteR, center = Offset(cx - eyeOffset, eyeY))
         drawCircle(Color.White, radius = eyeWhiteR, center = Offset(cx + eyeOffset, eyeY))
 
-        // Eyes by emotion
         val pupilR = when (emotion) {
-            PipEmotion.SURPRISED -> eyeWhiteR * 0.42f
-            PipEmotion.EXCITED, PipEmotion.CELEBRATING -> eyeWhiteR * 0.60f
-            else -> eyeWhiteR * 0.52f
+            PipEmotion.SURPRISED -> eyeWhiteR * 0.44f
+            PipEmotion.EXCITED, PipEmotion.CELEBRATING -> eyeWhiteR * 0.62f
+            else -> eyeWhiteR * 0.56f
         }
-        val pupilShiftX = if (emotion == PipEmotion.THINKING) eyeWhiteR * 0.22f else 0f
-        val pupilShiftY = if (emotion == PipEmotion.THINKING) -eyeWhiteR * 0.18f else 0f
+        val pupilShiftX = if (emotion == PipEmotion.THINKING) eyeWhiteR * 0.20f else 0f
+        val pupilShiftY = if (emotion == PipEmotion.THINKING) -eyeWhiteR * 0.16f else 0f
 
-        if (emotion == PipEmotion.HAPPY || emotion == PipEmotion.CONGRATULATIONS || emotion == PipEmotion.ENCOURAGING) {
-            // Warm smiling eyes
-            drawCircle(inkColor, radius = pupilR, center = Offset(cx - eyeOffset, eyeY))
-            drawCircle(inkColor, radius = pupilR, center = Offset(cx + eyeOffset, eyeY))
-            drawCircle(Color.White, radius = pupilR * 0.34f, center = Offset(cx - eyeOffset - pupilR * 0.25f, eyeY - pupilR * 0.25f))
-            drawCircle(Color.White, radius = pupilR * 0.34f, center = Offset(cx + eyeOffset - pupilR * 0.25f, eyeY - pupilR * 0.25f))
-        } else if (emotion == PipEmotion.CELEBRATING) {
-            // Joyful arched happy eyes ^ ^
-            val stroke = Stroke(width = w * 0.045f, cap = StrokeCap.Round)
+        if (emotion == PipEmotion.CELEBRATING) {
+            // Joyful arched eyes ^ ^
+            val stroke = Stroke(width = w * 0.046f, cap = StrokeCap.Round)
             drawArc(
                 color = inkColor,
                 startAngle = 200f,
                 sweepAngle = 140f,
                 useCenter = false,
-                topLeft = Offset(cx - eyeOffset - pupilR, eyeY - pupilR * 0.6f),
-                size = Size(pupilR * 2f, pupilR * 1.6f),
+                topLeft = Offset(cx - eyeOffset - pupilR, eyeY - pupilR * 0.55f),
+                size = Size(pupilR * 2f, pupilR * 1.5f),
                 style = stroke,
             )
             drawArc(
@@ -244,85 +285,76 @@ fun PipMascot(
                 startAngle = 200f,
                 sweepAngle = 140f,
                 useCenter = false,
-                topLeft = Offset(cx + eyeOffset - pupilR, eyeY - pupilR * 0.6f),
-                size = Size(pupilR * 2f, pupilR * 1.6f),
+                topLeft = Offset(cx + eyeOffset - pupilR, eyeY - pupilR * 0.55f),
+                size = Size(pupilR * 2f, pupilR * 1.5f),
                 style = stroke,
             )
         } else {
             drawCircle(inkColor, radius = pupilR, center = Offset(cx - eyeOffset + pupilShiftX, eyeY + pupilShiftY))
             drawCircle(inkColor, radius = pupilR, center = Offset(cx + eyeOffset + pupilShiftX, eyeY + pupilShiftY))
-            drawCircle(Color.White, radius = pupilR * 0.35f, center = Offset(cx - eyeOffset + pupilShiftX - pupilR * 0.2f, eyeY + pupilShiftY - pupilR * 0.2f))
-            drawCircle(Color.White, radius = pupilR * 0.35f, center = Offset(cx + eyeOffset + pupilShiftX - pupilR * 0.2f, eyeY + pupilShiftY - pupilR * 0.2f))
+            // Primary & secondary specular catchlights
+            drawCircle(Color.White, radius = pupilR * 0.34f, center = Offset(cx - eyeOffset + pupilShiftX + pupilR * 0.26f, eyeY + pupilShiftY - pupilR * 0.26f))
+            drawCircle(Color.White, radius = pupilR * 0.34f, center = Offset(cx + eyeOffset + pupilShiftX + pupilR * 0.26f, eyeY + pupilShiftY - pupilR * 0.26f))
+            drawCircle(Color.White.copy(alpha = 0.85f), radius = pupilR * 0.16f, center = Offset(cx - eyeOffset + pupilShiftX - pupilR * 0.28f, eyeY + pupilShiftY + pupilR * 0.26f))
+            drawCircle(Color.White.copy(alpha = 0.85f), radius = pupilR * 0.16f, center = Offset(cx + eyeOffset + pupilShiftX - pupilR * 0.28f, eyeY + pupilShiftY + pupilR * 0.26f))
         }
 
-        // Rosy cheeks
-        drawOval(
-            color = cheekPink,
-            topLeft = Offset(cx - bodyR * 0.78f, cy + bodyR * 0.02f),
-            size = Size(bodyR * 0.28f, bodyR * 0.16f),
-        )
-        drawOval(
-            color = cheekPink,
-            topLeft = Offset(cx + bodyR * 0.50f, cy + bodyR * 0.02f),
-            size = Size(bodyR * 0.28f, bodyR * 0.16f),
-        )
-
-        // Cute golden beak
+        // Cheerful golden-orange smiling beak
         val beak = Path().apply {
-            moveTo(cx - bodyR * 0.16f, cy - bodyR * 0.04f)
-            lineTo(cx + bodyR * 0.16f, cy - bodyR * 0.04f)
-            lineTo(cx, cy + bodyR * 0.22f)
+            moveTo(cx - bodyR * 0.20f, cy + bodyR * 0.01f)
+            lineTo(cx + bodyR * 0.20f, cy + bodyR * 0.01f)
+            lineTo(cx, cy + bodyR * 0.34f)
             close()
         }
-        drawPath(beak, color = beakColor)
+        drawPath(beak, color = beakDark)
+        val upperBeak = Path().apply {
+            moveTo(cx - bodyR * 0.14f, cy + bodyR * 0.03f)
+            lineTo(cx + bodyR * 0.14f, cy + bodyR * 0.03f)
+            lineTo(cx, cy + bodyR * 0.18f)
+            close()
+        }
+        drawPath(upperBeak, color = beakLight)
 
         // Emotion props!
         when (emotion) {
             PipEmotion.TEACHING -> {
-                // Tiny round glasses
-                val glassStroke = Stroke(width = w * 0.026f)
-                drawCircle(Color(0xFF0284C7), radius = eyeWhiteR * 1.05f, center = Offset(cx - eyeOffset, eyeY), style = glassStroke)
-                drawCircle(Color(0xFF0284C7), radius = eyeWhiteR * 1.05f, center = Offset(cx + eyeOffset, eyeY), style = glassStroke)
-                drawLine(Color(0xFF0284C7), Offset(cx - eyeOffset + eyeWhiteR, eyeY), Offset(cx + eyeOffset - eyeWhiteR, eyeY), strokeWidth = w * 0.026f)
+                val glassStroke = Stroke(width = w * 0.028f)
+                drawCircle(Color(0xFF2563EB), radius = eyeWhiteR * 1.08f, center = Offset(cx - eyeOffset, eyeY), style = glassStroke)
+                drawCircle(Color(0xFF2563EB), radius = eyeWhiteR * 1.08f, center = Offset(cx + eyeOffset, eyeY), style = glassStroke)
+                drawLine(Color(0xFF2563EB), Offset(cx - eyeOffset + eyeWhiteR, eyeY), Offset(cx + eyeOffset - eyeWhiteR, eyeY), strokeWidth = w * 0.028f)
             }
             PipEmotion.LISTENING -> {
-                // Sound wave arcs on the right
-                val waveStroke = Stroke(width = w * 0.028f, cap = StrokeCap.Round)
-                drawArc(PetalColors.SkyBlue, -40f, 80f, false, Offset(cx + bodyR * 0.85f, eyeY - bodyR * 0.3f), Size(bodyR * 0.45f, bodyR * 0.6f), style = waveStroke)
-                drawArc(PetalColors.Teal, -45f, 90f, false, Offset(cx + bodyR * 1.02f, eyeY - bodyR * 0.45f), Size(bodyR * 0.55f, bodyR * 0.9f), style = waveStroke)
+                val waveStroke = Stroke(width = w * 0.030f, cap = StrokeCap.Round)
+                drawArc(PetalColors.SkyBlue, -40f, 80f, false, Offset(cx + bodyR * 0.88f, eyeY - bodyR * 0.30f), Size(bodyR * 0.44f, bodyR * 0.60f), style = waveStroke)
+                drawArc(PetalColors.Teal, -45f, 90f, false, Offset(cx + bodyR * 1.06f, eyeY - bodyR * 0.44f), Size(bodyR * 0.54f, bodyR * 0.88f), style = waveStroke)
             }
             PipEmotion.THINKING -> {
-                // Thought bubbles
-                drawCircle(PetalColors.SkyBlueLight, radius = w * 0.035f, center = Offset(cx + bodyR * 0.92f, cy - bodyR * 0.72f))
-                drawCircle(PetalColors.SkyBlue, radius = w * 0.055f, center = Offset(cx + bodyR * 1.12f, cy - bodyR * 1.02f))
+                drawCircle(PetalColors.SkyBlueLight, radius = w * 0.038f, center = Offset(cx + bodyR * 0.92f, cy - bodyR * 0.72f))
+                drawCircle(PetalColors.SkyBlue, radius = w * 0.058f, center = Offset(cx + bodyR * 1.12f, cy - bodyR * 1.02f))
             }
             PipEmotion.FRIENDLY_HINT -> {
-                // Glowing golden lightbulb spark
-                drawCircle(PetalColors.SunnyGold, radius = w * 0.075f, center = Offset(cx + bodyR * 0.95f, cy - bodyR * 0.92f))
-                drawCircle(Color.White, radius = w * 0.03f, center = Offset(cx + bodyR * 0.93f, cy - bodyR * 0.94f))
+                drawCircle(Color(0xFFFDE047), radius = w * 0.085f, center = Offset(cx + bodyR * 0.96f, cy - bodyR * 0.90f))
+                drawCircle(Color.White, radius = w * 0.034f, center = Offset(cx + bodyR * 0.94f, cy - bodyR * 0.93f))
             }
             PipEmotion.CONGRATULATIONS -> {
-                // Little golden crown
                 val crown = Path().apply {
-                    moveTo(cx - bodyR * 0.45f, cy - bodyR * 0.92f)
-                    lineTo(cx - bodyR * 0.35f, cy - bodyR * 1.32f)
+                    moveTo(cx - bodyR * 0.42f, cy - bodyR * 0.92f)
+                    lineTo(cx - bodyR * 0.34f, cy - bodyR * 1.32f)
                     lineTo(cx - bodyR * 0.12f, cy - bodyR * 1.08f)
                     lineTo(cx, cy - bodyR * 1.40f)
                     lineTo(cx + bodyR * 0.12f, cy - bodyR * 1.08f)
-                    lineTo(cx + bodyR * 0.35f, cy - bodyR * 1.32f)
-                    lineTo(cx + bodyR * 0.45f, cy - bodyR * 0.92f)
+                    lineTo(cx + bodyR * 0.34f, cy - bodyR * 1.32f)
+                    lineTo(cx + bodyR * 0.42f, cy - bodyR * 0.92f)
                     close()
                 }
-                drawPath(crown, color = PetalColors.SunnyGold)
+                drawPath(crown, color = Color(0xFFFACC15))
             }
             PipEmotion.CELEBRATING, PipEmotion.EXCITED -> {
-                // Confetti dots
-                drawCircle(PetalColors.SunnyGold, radius = w * 0.04f, center = Offset(cx - bodyR * 1.1f, cy - bodyR * 0.95f))
-                drawCircle(PetalColors.BerryPink, radius = w * 0.035f, center = Offset(cx + bodyR * 1.12f, cy - bodyR * 0.85f))
-                drawCircle(PetalColors.Teal, radius = w * 0.03f, center = Offset(cx + bodyR * 0.98f, cy - bodyR * 1.25f))
+                drawCircle(Color(0xFFFDE047), radius = w * 0.042f, center = Offset(cx - bodyR * 1.12f, cy - bodyR * 0.92f))
+                drawCircle(PetalColors.BerryPink, radius = w * 0.038f, center = Offset(cx + bodyR * 1.12f, cy - bodyR * 0.85f))
+                drawCircle(PetalColors.Teal, radius = w * 0.032f, center = Offset(cx + bodyR * 0.96f, cy - bodyR * 1.24f))
             }
             PipEmotion.ENCOURAGING -> {
-                // Little caring heart badge
                 drawRoundRect(
                     color = PetalColors.BerryPink,
                     topLeft = Offset(cx + bodyR * 0.82f, cy - bodyR * 0.95f),
@@ -331,7 +363,6 @@ fun PipMascot(
                 )
             }
             PipEmotion.SURPRISED -> {
-                // Little exclamation spark
                 drawLine(PetalColors.WarmOrange, Offset(cx + bodyR * 1.0f, cy - bodyR * 1.25f), Offset(cx + bodyR * 1.0f, cy - bodyR * 0.92f), strokeWidth = w * 0.045f, cap = StrokeCap.Round)
                 drawCircle(PetalColors.WarmOrange, radius = w * 0.026f, center = Offset(cx + bodyR * 1.0f, cy - bodyR * 0.78f))
             }

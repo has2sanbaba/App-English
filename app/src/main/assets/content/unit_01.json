@@ -35,6 +35,7 @@
       "meaningFa": "کوله‌پشتی",
       "pronunciationHintFa": "بَک‌پَک",
       "audioAsset": "audio/unit_01_v_backpack.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_backpack.ogg",
       "imageKey": "backpack",
       "exampleEn": "My backpack is blue.",
       "exampleFa": "کوله‌پشتی من آبی است.",
@@ -48,6 +49,7 @@
       "meaningFa": "کتاب",
       "pronunciationHintFa": "بوک",
       "audioAsset": "audio/unit_01_v_book.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_book.ogg",
       "imageKey": "book",
       "exampleEn": "It is a green book.",
       "exampleFa": "این یک کتاب سبز است.",
@@ -61,6 +63,7 @@
       "meaningFa": "صندلی",
       "pronunciationHintFa": "چِر",
       "audioAsset": "audio/unit_01_v_chair.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_chair.ogg",
       "imageKey": "chair",
       "exampleEn": "It is a yellow chair.",
       "exampleFa": "این یک صندلی زرد است.",
@@ -74,6 +77,7 @@
       "meaningFa": "مداد شمعی",
       "pronunciationHintFa": "کرِیان",
       "audioAsset": "audio/unit_01_v_crayon.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_crayon.ogg",
       "imageKey": "crayon",
       "exampleEn": "They are red crayons.",
       "exampleFa": "آن‌ها مداد شمعی‌های قرمز هستند.",
@@ -87,6 +91,7 @@
       "meaningFa": "میز تحریر",
       "pronunciationHintFa": "دِسک",
       "audioAsset": "audio/unit_01_v_desk.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_desk.ogg",
       "imageKey": "desk",
       "exampleEn": "My book is on the desk.",
       "exampleFa": "کتاب من روی میز است.",
@@ -100,6 +105,7 @@
       "meaningFa": "پاک‌کن",
       "pronunciationHintFa": "ایرِیسر",
       "audioAsset": "audio/unit_01_v_eraser.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_eraser.ogg",
       "imageKey": "eraser",
       "exampleEn": "It is a white eraser.",
       "exampleFa": "این یک پاک‌کن سفید است.",
@@ -113,6 +119,7 @@
       "meaningFa": "ماژیک",
       "pronunciationHintFa": "مارکر",
       "audioAsset": "audio/unit_01_v_marker.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_marker.ogg",
       "imageKey": "marker",
       "exampleEn": "It is a blue marker.",
       "exampleFa": "این یک ماژیک آبی است.",
@@ -126,6 +133,7 @@
       "meaningFa": "خودکار",
       "pronunciationHintFa": "پِن",
       "audioAsset": "audio/unit_01_v_pen.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_pen.ogg",
       "imageKey": "pen",
       "exampleEn": "It is a red pen.",
       "exampleFa": "این یک خودکار قرمز است.",
@@ -139,6 +147,7 @@
       "meaningFa": "مداد",
       "pronunciationHintFa": "پِنسل",
       "audioAsset": "audio/unit_01_v_pencil.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_pencil.ogg",
       "imageKey": "pencil",
       "exampleEn": "I have two yellow pencils.",
       "exampleFa": "من دو مداد زرد دارم.",
@@ -152,6 +161,7 @@
       "meaningFa": "خط‌کش",
       "pronunciationHintFa": "رولِر",
       "audioAsset": "audio/unit_01_v_ruler.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_ruler.ogg",
       "imageKey": "ruler",
       "exampleEn": "What is it? It is a ruler.",
       "exampleFa": "این چیست؟ این یک خط‌کش است.",
@@ -165,6 +175,7 @@
       "meaningFa": "قرمز",
       "pronunciationHintFa": "رِد",
       "audioAsset": "audio/unit_01_v_red.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_red.ogg",
       "imageKey": "red",
       "exampleEn": "The crayon is red.",
       "exampleFa": "مداد شمعی قرمز است.",
@@ -178,6 +189,7 @@
       "meaningFa": "آبی",
       "pronunciationHintFa": "بلو",
       "audioAsset": "audio/unit_01_v_blue.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_blue.ogg",
       "imageKey": "blue",
       "exampleEn": "The pen is blue.",
       "exampleFa": "خودکار آبی است.",
@@ -191,6 +203,7 @@
       "meaningFa": "سبز",
       "pronunciationHintFa": "گرین",
       "audioAsset": "audio/unit_01_v_green.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_green.ogg",
       "imageKey": "green",
       "exampleEn": "The eraser is green.",
       "exampleFa": "پاک‌کن سبز است.",
@@ -204,6 +217,7 @@
       "meaningFa": "زرد",
       "pronunciationHintFa": "یِلو",
       "audioAsset": "audio/unit_01_v_yellow.ogg",
+      "exampleAudioAsset": "audio/unit_01_ex_yellow.ogg",
       "imageKey": "yellow",
       "exampleEn": "The pencil is yellow.",
       "exampleFa": "مداد زرد است.",
@@ -223,11 +237,13 @@
       "examples": [
         {
           "en": "What is it? It's a ruler.",
-          "fa": "این چیست؟ یک خط‌کش است."
+          "fa": "این چیست؟ یک خط‌کش است.",
+          "audioAsset": "audio/unit_01_gr_1_e1.ogg"
         },
         {
           "en": "What is it? It's an eraser.",
-          "fa": "این چیست؟ یک پاک‌کن است."
+          "fa": "این چیست؟ یک پاک‌کن است.",
+          "audioAsset": "audio/unit_01_gr_1_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -243,11 +259,13 @@
       "examples": [
         {
           "en": "What are they? They're crayons.",
-          "fa": "آن‌ها چیستند؟ مداد شمعی هستند."
+          "fa": "آن‌ها چیستند؟ مداد شمعی هستند.",
+          "audioAsset": "audio/unit_01_gr_2_e1.ogg"
         },
         {
           "en": "They're green pens.",
-          "fa": "آن‌ها خودکارهای سبز هستند."
+          "fa": "آن‌ها خودکارهای سبز هستند.",
+          "audioAsset": "audio/unit_01_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -296,29 +314,35 @@
       {
         "parts": "p-a-t",
         "word": "pat",
-        "fa": "نوازش آرام"
+        "fa": "نوازش آرام",
+        "audioAsset": "audio/unit_01_ph_1.ogg"
       },
       {
         "parts": "t-a-p",
         "word": "tap",
-        "fa": "ضربه زدن / شیر آب"
+        "fa": "ضربه زدن / شیر آب",
+        "audioAsset": "audio/unit_01_ph_2.ogg"
       },
       {
         "parts": "p-a-n",
         "word": "pan",
-        "fa": "ماهیتابه"
+        "fa": "ماهیتابه",
+        "audioAsset": "audio/unit_01_ph_3.ogg"
       },
       {
         "parts": "a-n-t",
         "word": "ant",
-        "fa": "مورچه"
+        "fa": "مورچه",
+        "audioAsset": "audio/unit_01_ph_4.ogg"
       },
       {
         "parts": "n-a-p",
         "word": "nap",
-        "fa": "چرت کوتاه"
+        "fa": "چرت کوتاه",
+        "audioAsset": "audio/unit_01_ph_5.ogg"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_01_ph.ogg"
   },
   "clil": {
     "area": "Math",
@@ -362,26 +386,31 @@
     "titleFa": "مؤدب باش",
     "descriptionFa": "در کلاس همیشه از کلمات زیبا مثل Please (لطفاً)، Thank you (ممنون) و You're welcome (خواهش می‌کنم) استفاده می‌کنیم.",
     "practicePhraseEn": "Thank you! — You're welcome!",
-    "practicePhraseFa": "ممنونم! — خواهش می‌کنم!"
+    "practicePhraseFa": "ممنونم! — خواهش می‌کنم!",
+    "audioAsset": "audio/unit_01_val.ogg"
   },
   "story": {
     "titleEn": "The Colorful Pencil Case",
     "titleFa": "جامدادی رنگارنگ",
     "panels": [
       {
-        "en": "Pip looks on the desk. 'What is it?'",
-        "fa": "پیپ به میز نگاه می‌کند و می‌پرسد: «این چیست؟»"
+        "en": "Pipo looks on the desk. 'What is it?'",
+        "fa": "پیپو به میز نگاه می‌کند و می‌پرسد: «این چیست؟»",
+        "audioAsset": "audio/unit_01_st_1.ogg"
       },
       {
         "en": "'It's a green ruler and three red crayons!'",
-        "fa": "«این یک خط‌کش سبز و سه مداد شمعی قرمز است!»"
+        "fa": "«این یک خط‌کش سبز و سه مداد شمعی قرمز است!»",
+        "audioAsset": "audio/unit_01_st_2.ogg"
       },
       {
-        "en": "Pip says 'Thank you!' to his helpful friend.",
-        "fa": "پیپ به دوست مهربانش می‌گوید: «ممنونم!»"
+        "en": "Pipo says 'Thank you!' to his helpful friend.",
+        "fa": "پیپو به دوست مهربانش می‌گوید: «ممنونم!»",
+        "audioAsset": "audio/unit_01_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_01_story_full.ogg"
   },
   "lessons": [
     {
@@ -561,16 +590,19 @@
       "promptEn": "What does \"backpack\" mean in Persian?",
       "promptFa": "معنی فارسی واژه «backpack» چیست؟",
       "options": [
-        "کوله‌پشتی",
+        "مداد شمعی",
         "کتاب",
-        "صندلی",
-        "مداد شمعی"
+        "کوله‌پشتی",
+        "صندلی"
       ],
       "correctAnswer": "کوله‌پشتی",
       "explanationFa": "«backpack» یعنی «کوله‌پشتی». مثال: My backpack is blue.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: بَک‌پَک",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_01_v_backpack.ogg",
+      "audioTextEn": "backpack",
+      "answerAudioAsset": "audio/unit_01_ex_backpack.ogg",
+      "answerAudioTextEn": "My backpack is blue.",
       "imageKey": "backpack",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -592,7 +624,10 @@
       "explanationFa": "آفرین! این تصویر «book» (کتاب) است.",
       "hintFa": "این کلمه به معنی «کتاب» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_01_v_book.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_v_book.ogg",
+      "answerAudioTextEn": "book",
       "imageKey": "book",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -612,9 +647,12 @@
       ],
       "correctAnswer": "backpack=کوله‌پشتی|book=کتاب|chair=صندلی|crayon=مداد شمعی",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -650,15 +688,18 @@
       "options": [
         "chair",
         "backpack",
-        "book",
-        "crayon"
+        "crayon",
+        "book"
       ],
       "correctAnswer": "chair",
       "explanationFa": "در فایل صوتی کلمه «chair» به معنی «صندلی» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «صندلی».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_01_v_chair.ogg",
-      "imageKey": "chair",
+      "audioTextEn": "chair",
+      "answerAudioAsset": "audio/unit_01_ex_chair.ogg",
+      "answerAudioTextEn": "It is a yellow chair.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_01_v_chair"
@@ -674,10 +715,13 @@
         "False"
       ],
       "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! crayon یعنی مداد شمعی.",
-      "hintFa": "به تصویر مداد شمعی نگاه کن.",
+      "explanationFa": "«crayon» به معنی «مداد شمعی» است.",
+      "hintFa": "به تصویر و تلفظ «crayon» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_01_v_crayon.ogg",
+      "audioTextEn": "crayon",
+      "answerAudioAsset": "audio/unit_01_ex_crayon.ogg",
+      "answerAudioTextEn": "They are red crayons.",
       "imageKey": "crayon",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -687,19 +731,22 @@
       "id": "unit_01_ex_06",
       "unitId": "unit_01",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: کتاب",
+      "promptEn": "Put the letters in order to spell: \"کتاب\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «کتاب» ساخته شود.",
       "options": [
-        "b",
         "k",
         "o",
-        "o"
+        "o",
+        "b"
       ],
       "correctAnswer": "book",
       "explanationFa": "املای درست: book (کتاب).",
       "hintFa": "حرف اول این کلمه «B» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_01_v_book.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_v_book.ogg",
+      "answerAudioTextEn": "book",
       "imageKey": "book",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -709,16 +756,23 @@
       "id": "unit_01_ex_07",
       "unitId": "unit_01",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"صندلی\".",
-      "promptFa": "املای انگلیسی کلمه «صندلی» را بنویس.",
+      "promptEn": "Spell the English word for \"صندلی\".",
+      "promptFa": "املای انگلیسی کلمه «صندلی» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "chair"
+        "c",
+        "r",
+        "h",
+        "a",
+        "i"
       ],
       "correctAnswer": "chair",
       "explanationFa": "آفرین! املای دقیق آن «chair» است.",
-      "hintFa": "این کلمه 5 حرف دارد و با «c» شروع می‌شود.",
+      "hintFa": "این کلمه 5 حرف دارد و با «C» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_01_v_chair.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_v_chair.ogg",
+      "answerAudioTextEn": "chair",
       "imageKey": "chair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -731,16 +785,19 @@
       "promptEn": "Which word does NOT belong to this unit's topic?",
       "promptFa": "کدام کلمه با موضوع این درس هم‌خانواده نیست؟",
       "options": [
-        "desk",
-        "eraser",
         "marker",
-        "elephant"
+        "elephant",
+        "eraser",
+        "desk"
       ],
       "correctAnswer": "elephant",
       "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -753,16 +810,19 @@
       "promptEn": "Fill in the blank: What is it? It's a _____.",
       "promptFa": "جای خالی را کامل کن: (این چیست؟ یک خط‌کش است.)",
       "options": [
+        "chair",
         "ruler",
         "backpack",
-        "book",
-        "chair"
+        "book"
       ],
       "correctAnswer": "ruler",
       "explanationFa": "جمله کامل: «What is it? It's a ruler.» یعنی «این چیست؟ یک خط‌کش است.».",
       "hintFa": "به ترجمه فارسی دقت کن: این چیست؟ یک خط‌کش است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_gr_1_e1.ogg",
+      "answerAudioTextEn": "What is it? It's a ruler.",
       "imageKey": "backpack",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -775,17 +835,20 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «این یک خط‌کش آبی است.»",
       "options": [
-        "a",
         "blue",
-        "is",
         "It",
-        "ruler."
+        "ruler.",
+        "is",
+        "a"
       ],
       "correctAnswer": "It is a blue ruler.",
       "explanationFa": "جمله صحیح: It is a blue ruler. (این یک خط‌کش آبی است.).",
       "hintFa": "جمله با کلمه «It» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_ex_10_ans.ogg",
+      "answerAudioTextEn": "It is a blue ruler.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -798,15 +861,18 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «آن‌ها چیستند؟»",
       "options": [
-        "are",
+        "they?",
         "What",
-        "they?"
+        "are"
       ],
       "correctAnswer": "What are they?",
       "explanationFa": "آفرین! جمله کامل: What are they?",
       "hintFa": "اولین کلمه «What» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_ex_11_ans.ogg",
+      "answerAudioTextEn": "What are they?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -819,15 +885,18 @@
       "promptEn": "Choose the sentence that best describes the picture.",
       "promptFa": "جمله‌ای را انتخاب کن که تصویر را بهتر توصیف می‌کند.",
       "options": [
-        "It is a red pen.",
+        "It is a yellow chair.",
         "My backpack is blue.",
-        "It is a yellow chair."
+        "It is a red pen."
       ],
       "correctAnswer": "It is a red pen.",
       "explanationFa": "درست است! «It is a red pen.» یعنی «این یک خودکار قرمز است.».",
       "hintFa": "در تصویر «خودکار» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_01_v_pen.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_ex_pen.ogg",
+      "answerAudioTextEn": "It is a red pen.",
       "imageKey": "pen",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -840,15 +909,18 @@
       "promptEn": "Mina: \"Good morning! What is it?\"\nHow should Ali reply?",
       "promptFa": "مکالمه را کامل کن! Mina گفت: «صبح بخیر! این چیست؟». پاسخ درست چیست؟",
       "options": [
-        "It's a yellow pencil.",
         "They're red and blue crayons!",
-        "I don't know."
+        "I don't know.",
+        "It's a yellow pencil."
       ],
       "correctAnswer": "It's a yellow pencil.",
       "explanationFa": "پاسخ درست: «It's a yellow pencil.» (یک مداد زرد است.).",
       "hintFa": "پاسخ باید به این معنی باشد: یک مداد زرد است.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_01_d_1_l1.ogg",
+      "audioTextEn": "Good morning! What is it?",
+      "answerAudioAsset": "audio/unit_01_d_1_l2.ogg",
+      "answerAudioTextEn": "It's a yellow pencil.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -858,19 +930,22 @@
       "id": "unit_01_ex_14",
       "unitId": "unit_01",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip opens his bright classroom backpack. What does Pip point to? (مداد)",
-      "promptFa": "داستان کوچک پیپ: پیپ کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند. پیپ به «مداد» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo opens his bright classroom backpack. What does Pipo point to? (مداد)",
+      "promptFa": "داستان کوچک پیپو: پیپو کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند. پیپو به «مداد» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
-        "pencil",
+        "chair",
         "backpack",
         "book",
-        "chair"
+        "pencil"
       ],
       "correctAnswer": "pencil",
-      "explanationFa": "پیپ خیلی خوشحال شد! «pencil» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «pencil» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «مداد» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_01_v_pencil.ogg",
+      "audioAsset": "audio/unit_01_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo opens his bright classroom backpack.",
+      "answerAudioAsset": "audio/unit_01_v_pencil.ogg",
+      "answerAudioTextEn": "pencil",
       "imageKey": "pencil",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -892,6 +967,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -920,15 +998,18 @@
       "promptEn": "Phonics Puzzle (a, t, p, n): Blend the sounds to make \"نوازش آرام\".",
       "promptFa": "پازل فونیکس (a, t, p, n): صداها را کنار هم بگذار تا کلمه «نوازش آرام» ساخته شود.",
       "options": [
-        "a",
         "p",
-        "t"
+        "t",
+        "a"
       ],
       "correctAnswer": "pat",
       "explanationFa": "آفرین! ترکیب صداهای «p-a-t» می‌شود «pat» (نوازش آرام).",
       "hintFa": "صداهای جداشده: p-a-t",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_ex_16_ans.ogg",
+      "answerAudioTextEn": "pat",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -951,6 +1032,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -983,15 +1067,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "crayon"
-      ],
+      "options": [],
       "correctAnswer": "crayon",
       "explanationFa": "دیکته عالی! کلمه درست «crayon» (مداد شمعی) بود.",
       "hintFa": "معنی این کلمه «مداد شمعی» است و 6 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_01_v_crayon.ogg",
-      "imageKey": "crayon",
+      "audioTextEn": "crayon",
+      "answerAudioAsset": "audio/unit_01_ex_crayon.ogg",
+      "answerAudioTextEn": "They are red crayons.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_01_v_crayon"
@@ -1003,16 +1088,19 @@
       "promptEn": "Quick Quiz: Which English word means \"خط‌کش\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «خط‌کش» است؟",
       "options": [
-        "ruler",
-        "backpack",
+        "chair",
         "book",
-        "chair"
+        "ruler",
+        "backpack"
       ],
       "correctAnswer": "ruler",
       "explanationFa": "آفرین! «ruler» یعنی «خط‌کش».",
       "hintFa": "تلفظ تقریبی: رولِر",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_01_v_ruler.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_v_ruler.ogg",
+      "answerAudioTextEn": "ruler",
       "imageKey": "ruler",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1026,15 +1114,18 @@
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «آن‌ها مدادهای سبز هستند.»",
       "options": [
         "They",
-        "pencils.",
         "green",
-        "are"
+        "are",
+        "pencils."
       ],
       "correctAnswer": "They are green pencils.",
       "explanationFa": "فوق‌العاده! جمله «They are green pencils.» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: They — کلمه آخر: pencils.",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_01_ex_20_ans.ogg",
+      "answerAudioTextEn": "They are green pencils.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

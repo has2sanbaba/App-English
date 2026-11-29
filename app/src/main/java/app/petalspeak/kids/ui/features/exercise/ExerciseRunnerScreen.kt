@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.petalspeak.kids.core.adaptive.currentAdaptiveInfo
 import app.petalspeak.kids.core.audio.SfxKind
 import app.petalspeak.kids.core.localization.EnglishText
 import app.petalspeak.kids.core.localization.tr
@@ -194,12 +196,14 @@ fun ExerciseRunnerScreen(
             return@Scaffold
         }
 
+        val adaptive = currentAdaptiveInfo()
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
+                .imePadding()
                 .background(MaterialTheme.colorScheme.background)
-                .padding(16.dp),
+                .padding(horizontal = adaptive.horizontalPadding, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ProgressPillBar(progress = (index + 1).toFloat() / exercises.size.toFloat())
@@ -210,10 +214,10 @@ fun ExerciseRunnerScreen(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     TagPill(
                         text = exerciseTypeLabelFaEn(current.type),
@@ -239,11 +243,14 @@ fun ExerciseRunnerScreen(
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    if (!current.audioAsset.isNullOrBlank() || current.type in setOf(ExerciseType.LISTENING_QUIZ, ExerciseType.DICTATION)) {
+                    // ZERO-SPOILER AUDIO: only play explicit pre-answer prompt audio (audioAsset / audioTextEn),
+                    // NEVER falling back to current.correctAnswer!
+                    val promptAudioText = current.audioTextEn?.takeIf { it.isNotBlank() }
+                    if (!current.audioAsset.isNullOrBlank() || promptAudioText != null) {
                         Spacer(Modifier.height(10.dp))
                         AudioActionRow(
-                            onPlayNormal = { onPlayAudio(current.audioAsset, current.correctAnswer, false) },
-                            onPlaySlow = { onPlayAudio(current.audioAsset, current.correctAnswer, true) },
+                            onPlayNormal = { onPlayAudio(current.audioAsset, promptAudioText ?: "", false) },
+                            onPlaySlow = { onPlayAudio(current.audioAsset, promptAudioText ?: "", true) },
                         )
                     }
                     if (!current.imageKey.isNullOrBlank()) {
@@ -284,7 +291,7 @@ fun ExerciseRunnerScreen(
                                                 .defaultMinSize(minHeight = 48.dp)
                                                 .border(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), RoundedCornerShape(14.dp)),
                                         ) {
-                                            Box(modifier = Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
+                                            Box(modifier = Modifier.padding(10.dp), contentAlignment = Alignment.Center) {
                                                 EnglishText(p.left, style = MaterialTheme.typography.titleSmall)
                                             }
                                         }
@@ -309,12 +316,23 @@ fun ExerciseRunnerScreen(
                                                 .defaultMinSize(minHeight = 48.dp)
                                                 .border(1.5.dp, MaterialTheme.colorScheme.secondary.copy(alpha = 0.35f), RoundedCornerShape(14.dp)),
                                         ) {
-                                            Box(modifier = Modifier.padding(12.dp), contentAlignment = Alignment.Center) {
+                                            Box(modifier = Modifier.padding(10.dp), contentAlignment = Alignment.Center) {
                                                 Text(rightVal, style = MaterialTheme.typography.bodyMedium)
                                             }
                                         }
                                     }
                                 }
+                            }
+                            if (matchedPairs.isNotEmpty() && !submitted) {
+                                SecondaryPillButton(
+                                    text = tr("پاک کردن انتخاب‌ها", "Reset Pairs"),
+                                    icon = Icons.Rounded.Refresh,
+                                    onClick = {
+                                        matchedPairs.clear()
+                                        selectedLeft = null
+                                        selectedOption = ""
+                                    },
+                                )
                             }
                         } else {
                             OptionButtonList(
@@ -330,15 +348,41 @@ fun ExerciseRunnerScreen(
                     ExerciseType.SENTENCE_BUILDER, ExerciseType.WORD_ORDERING, ExerciseType.SPELLING_PRACTICE, ExerciseType.WORD_PUZZLE -> {
                         val isLetterMode = current.type in setOf(ExerciseType.WORD_ORDERING, ExerciseType.SPELLING_PRACTICE, ExerciseType.WORD_PUZZLE)
                         val tiles = remember(current.id) {
-                            if (current.options.isNotEmpty()) current.options
-                            else if (isLetterMode) current.correctAnswer.replace(" ", "").map { it.toString() }.shuffled()
-                            else current.correctAnswer.split(" ").shuffled()
+                            if (current.options.isNotEmpty()) {
+                                current.options
+                            } else if (isLetterMode) {
+                                val orig = current.correctAnswer.replace(" ", "").map { it.toString() }
+                                val sh = orig.shuffled()
+                                if (sh == orig && orig.size > 1) orig.reversed() else sh
+                            } else {
+                                val orig = current.correctAnswer.split(" ").filter { it.isNotBlank() }
+                                val sh = orig.shuffled()
+                                if (sh == orig && orig.size > 1) orig.reversed() else sh
+                            }
                         }
                         val assembled = selectedTiles.mapNotNull { tiles.getOrNull(it) }
                             .joinToString(if (isLetterMode) "" else " ")
 
                         PetalCard(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)) {
-                            Text(tr("پاسخ ساخته‌شده:", "Your answer:"), style = MaterialTheme.typography.labelMedium)
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(tr("پاسخ ساخته‌شده:", "Your answer:"), style = MaterialTheme.typography.labelMedium)
+                                if (selectedTiles.isNotEmpty() && !submitted) {
+                                    Text(
+                                        text = tr("پاک کردن", "Clear"),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.error,
+                                        fontWeight = FontWeight.Bold,
+                                        modifier = Modifier.clickable {
+                                            selectedTiles.clear()
+                                            selectedOption = ""
+                                        },
+                                    )
+                                }
+                            }
                             Spacer(Modifier.height(6.dp))
                             EnglishText(
                                 text = assembled.ifBlank { "..." },
@@ -375,7 +419,23 @@ fun ExerciseRunnerScreen(
                         }
                     }
 
-                    ExerciseType.DICTATION, ExerciseType.FILL_IN_BLANKS -> {
+                    ExerciseType.DICTATION -> {
+                        OutlinedTextField(
+                            value = typedAnswer,
+                            onValueChange = {
+                                if (!submitted) {
+                                    typedAnswer = it
+                                    selectedOption = it
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            placeholder = { EnglishText("Type the word you heard...") },
+                            shape = RoundedCornerShape(16.dp),
+                        )
+                    }
+
+                    ExerciseType.FILL_IN_BLANKS -> {
                         if (current.options.isNotEmpty()) {
                             OptionButtonList(
                                 options = current.options,
@@ -434,8 +494,17 @@ fun ExerciseRunnerScreen(
                         } else {
                             "Nice try! Correct answer: ${current.correctAnswer}"
                         },
-                        englishSubtitle = current.correctAnswer.take(48),
+                        englishSubtitle = current.correctAnswer.take(54),
                     )
+                    val ansAudioText = current.answerAudioTextEn?.takeIf { it.isNotBlank() }
+                    if (!current.answerAudioAsset.isNullOrBlank() || ansAudioText != null) {
+                        AudioActionRow(
+                            onPlayNormal = { onPlayAudio(current.answerAudioAsset, ansAudioText ?: "", false) },
+                            onPlaySlow = { onPlayAudio(current.answerAudioAsset, ansAudioText ?: "", true) },
+                            normalLabelFa = "بشنو پاسخ درست",
+                            normalLabelEn = "Listen Answer",
+                        )
+                    }
                 }
             }
 

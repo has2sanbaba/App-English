@@ -1,6 +1,6 @@
-# راهنمای امضای دیجیتال و انتشار نسخه رسمی (Release) — جوانه‌زبان
+# راهنمای امضای دیجیتال و انتشار نسخه رسمی (Release) — شادزبان
 
-انتشار عمومی **جوانه‌زبان (PetalSpeak Kids)** منحصراً از طریق **GitHub Releases** و توسط پایپ‌لاین خودکار `.github/workflows/android-release.yml` انجام می‌شود (بدون انتشار در Google Play یا App Store).
+انتشار عمومی **شادزبان (JoyWord Kids)** منحصراً از طریق **GitHub Releases** و توسط پایپ‌لاین خودکار `.github/workflows/android-release.yml` انجام می‌شود (بدون انتشار در Google Play یا App Store).
 
 > **سیاست امنیتی انتشار**: هیچ فایل Keystore، رمز عبور یا گواهی خصوصی هرگز نباید در مخزن Git ذخیره شود. همچنین پایپ‌لاین انتشار از ساخت و انتشار Release رسمیِ بدون امضای معتبر جلوگیری می‌کند.
 
@@ -38,10 +38,10 @@ base64 -w 0 petalspeak-release.jks > keystore.b64
 پس از ثبت ۴ Secret بالا، یکی از این دو کار را انجام دهید:
 1. ثبت و Push یک تگ معنایی (Semantic Tag):
    ```bash
-   git tag v1.0.0
-   git push origin v1.0.0
+   git tag v2.0.0
+   git push origin v2.0.0
    ```
-2. یا اجرای دستی ورک‌فلو از تب **Actions → Android Release — Signed APK & GitHub Release → Run workflow** و وارد کردن تگ (مثلاً `v1.0.0`).
+2. یا اجرای دستی ورک‌فلو از تب **Actions → Android Release — Signed APK & GitHub Release → Run workflow** و وارد کردن تگ (مثلاً `v2.0.0`).
 
 ## پایپ‌لاین انتشار چه کارهایی انجام می‌دهد؟
 1. وجود هر ۴ Secret امضا را بررسی می‌کند (در صورت نبود، از انتشار نسخه نامعتبر جلوگیری می‌کند).

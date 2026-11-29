@@ -2,7 +2,7 @@
   "id": "cutouts_catalog",
   "titleEn": "Cutouts & Printable A4 Activities",
   "titleFa": "کارت‌های بریدنی و برگه‌های چاپی (A4)",
-  "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی جوانه‌زبان و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
+  "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی شادزبان (JoyWord Kids) و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
   "items": [
     {
       "id": "cutout_01",
@@ -105,8 +105,8 @@
     },
     {
       "id": "cutout_06",
-      "titleEn": "Unit 9 — PetalSpeak Garden Board Game",
-      "titleFa": "بازی رومیزی باغ جوانه‌زبان (کل دوره)",
+      "titleEn": "Unit 9 — JoyWord Adventure Board Game",
+      "titleFa": "بازی رومیزی ماجراجویی شادزبان (کل دوره)",
       "category": "Board Game",
       "unitRef": "unit_09",
       "pdfAsset": "printables/cutout_06_playtime_boardgame.pdf",

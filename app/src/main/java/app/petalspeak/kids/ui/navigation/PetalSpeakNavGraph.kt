@@ -291,16 +291,25 @@ private fun PetalSpeakNavHost(
         }
 
         composable(Routes.HOME) {
+            fun openTopTab(route: String) {
+                navController.navigate(route) {
+                    popUpTo(navController.graph.findStartDestination().id) {
+                        saveState = true
+                    }
+                    launchSingleTop = true
+                    restoreState = true
+                }
+            }
             HomeDashboardScreen(
                 state = state,
                 onOpenUnit = { navController.navigate(Routes.unit(it)) },
-                onOpenCurriculum = { navController.navigate(Routes.CURRICULUM) },
-                onOpenGames = { navController.navigate(Routes.GAMES) },
-                onOpenReview = { navController.navigate(Routes.REVIEW) },
+                onOpenCurriculum = { openTopTab(Routes.CURRICULUM) },
+                onOpenGames = { openTopTab(Routes.GAMES) },
+                onOpenReview = { openTopTab(Routes.REVIEW) },
                 onOpenListeningStudio = { navController.navigate(Routes.listening()) },
                 onOpenStarters = { navController.navigate(Routes.STARTERS) },
                 onOpenCutouts = { navController.navigate(Routes.CUTOUTS) },
-                onOpenProgress = { navController.navigate(Routes.PROGRESS) },
+                onOpenProgress = { openTopTab(Routes.PROGRESS) },
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenCheckpoint = { navController.navigate(Routes.checkpoint(it)) },
             )
@@ -417,7 +426,7 @@ private fun PetalSpeakNavHost(
             if (unit != null) {
                 val list = remember(unit.id, extra) {
                     if (extra) {
-                        CustomExerciseGenerator.generateExtraDrill(unit = unit, count = 8, seed = 42L)
+                        CustomExerciseGenerator.generateExtraDrill(unit = unit, count = 8, seed = kotlin.random.Random.nextLong())
                     } else {
                         unit.exercises
                     }
@@ -528,6 +537,7 @@ private fun PetalSpeakNavHost(
                 onSetTheme = viewModel::setThemeMode,
                 onSetSound = viewModel::setSoundEnabled,
                 onSetMusic = viewModel::setMusicEnabled,
+                onSetSlowSpeech = viewModel::setSlowSpeechDefault,
                 onSetReduceMotion = viewModel::setReduceMotion,
                 onSetTextScale = viewModel::setTextScale,
                 onSetDailyGoal = viewModel::setDailyGoalMinutes,

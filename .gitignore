@@ -12,6 +12,7 @@ captures/
 
 # Generated runtime speech audio (synthesized cleanly in CI before APK packaging)
 app/src/main/assets/audio/*.ogg
+!app/src/main/assets/audio/bgm_joyful_loop.ogg
 
 # Never commit keystores or signing credentials
 *.jks
@@ -23,3 +24,7 @@ keystore.properties
 # Roborazzi local temporary diffs
 app/build/outputs/roborazzi/
 app/src/test/snapshots/
+
+# Python bytecode
+__pycache__/
+*.pyc

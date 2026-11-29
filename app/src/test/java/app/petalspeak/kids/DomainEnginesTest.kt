@@ -168,5 +168,9 @@ class DomainEnginesTest {
         assertEquals(5, generated.size)
         assertTrue(generated.all { it.sourceTag == SourceTag.EXTRA_PRACTICE })
         assertTrue(generated.all { it.correctAnswer.isNotBlank() && it.promptFa.isNotBlank() })
+        generated.filter { it.type == ExerciseType.WORD_ORDERING }.forEach { ex ->
+            assertTrue("WORD_ORDERING should not leak pre-answer audio", ex.audioAsset == null && ex.audioTextEn == null)
+            assertFalse("Scrambled tiles should differ from answer", ex.options.joinToString("") == ex.correctAnswer)
+        }
     }
 }

@@ -35,6 +35,7 @@
       "meaningFa": "سیب",
       "pronunciationHintFa": "اَپِل",
       "audioAsset": "audio/unit_07_v_apple.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_apple.ogg",
       "imageKey": "apple",
       "exampleEn": "I have a red apple.",
       "exampleFa": "من یک سیب قرمز دارم.",
@@ -48,6 +49,7 @@
       "meaningFa": "کیک",
       "pronunciationHintFa": "کِیک",
       "audioAsset": "audio/unit_07_v_cake.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_cake.ogg",
       "imageKey": "cake",
       "exampleEn": "We have birthday cake!",
       "exampleFa": "ما کیک تولد داریم!",
@@ -61,6 +63,7 @@
       "meaningFa": "میوه",
       "pronunciationHintFa": "فروت",
       "audioAsset": "audio/unit_07_v_fruit.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_fruit.ogg",
       "imageKey": "fruit",
       "exampleEn": "Fruit is healthy and sweet.",
       "exampleFa": "میوه سالم و شیرین است.",
@@ -74,6 +77,7 @@
       "meaningFa": "انگور",
       "pronunciationHintFa": "گرِیپس",
       "audioAsset": "audio/unit_07_v_grapes.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_grapes.ogg",
       "imageKey": "grapes",
       "exampleEn": "She has green grapes.",
       "exampleFa": "او انگور سبز دارد.",
@@ -87,6 +91,7 @@
       "meaningFa": "همبرگر",
       "pronunciationHintFa": "هَمبرگِر",
       "audioAsset": "audio/unit_07_v_hamburger.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_hamburger.ogg",
       "imageKey": "hamburger",
       "exampleEn": "He has a hamburger.",
       "exampleFa": "او یک همبرگر دارد.",
@@ -100,6 +105,7 @@
       "meaningFa": "هات‌داگ",
       "pronunciationHintFa": "هات داگ",
       "audioAsset": "audio/unit_07_v_hot_dog.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_hot_dog.ogg",
       "imageKey": "hot_dog",
       "exampleEn": "I have a hot dog.",
       "exampleFa": "من یک هات‌داگ دارم.",
@@ -113,6 +119,7 @@
       "meaningFa": "بستنی",
       "pronunciationHintFa": "آیس کریم",
       "audioAsset": "audio/unit_07_v_ice_cream.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_ice_cream.ogg",
       "imageKey": "ice_cream",
       "exampleEn": "I like cold ice cream.",
       "exampleFa": "من بستنی خنک دوست دارم.",
@@ -126,6 +133,7 @@
       "meaningFa": "آبمیوه",
       "pronunciationHintFa": "جوس",
       "audioAsset": "audio/unit_07_v_juice.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_juice.ogg",
       "imageKey": "juice",
       "exampleEn": "She has orange juice.",
       "exampleFa": "او آب‌پرتقال دارد.",
@@ -139,6 +147,7 @@
       "meaningFa": "شیر",
       "pronunciationHintFa": "میلک",
       "audioAsset": "audio/unit_07_v_milk.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_milk.ogg",
       "imageKey": "milk",
       "exampleEn": "He has fresh milk.",
       "exampleFa": "او شیر تازه دارد.",
@@ -152,6 +161,7 @@
       "meaningFa": "پرتقال",
       "pronunciationHintFa": "اورِنج",
       "audioAsset": "audio/unit_07_v_orange.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_orange.ogg",
       "imageKey": "orange",
       "exampleEn": "It is a sweet orange.",
       "exampleFa": "این یک پرتقال شیرین است.",
@@ -165,6 +175,7 @@
       "meaningFa": "پیتزا",
       "pronunciationHintFa": "پیتزا",
       "audioAsset": "audio/unit_07_v_pizza.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_pizza.ogg",
       "imageKey": "pizza",
       "exampleEn": "We have pizza on Friday.",
       "exampleFa": "روز جمعه پیتزا داریم.",
@@ -178,6 +189,7 @@
       "meaningFa": "سالاد",
       "pronunciationHintFa": "سَلَد",
       "audioAsset": "audio/unit_07_v_salad.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_salad.ogg",
       "imageKey": "salad",
       "exampleEn": "I have a fresh salad.",
       "exampleFa": "من یک سالاد تازه دارم.",
@@ -191,6 +203,7 @@
       "meaningFa": "ساندویچ",
       "pronunciationHintFa": "سَندویچ",
       "audioAsset": "audio/unit_07_v_sandwich.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_sandwich.ogg",
       "imageKey": "sandwich",
       "exampleEn": "He has a cheese sandwich.",
       "exampleFa": "او یک ساندویچ پنیر دارد.",
@@ -204,6 +217,7 @@
       "meaningFa": "شنبه",
       "pronunciationHintFa": "سَتِردِی",
       "audioAsset": "audio/unit_07_v_saturday.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_saturday.ogg",
       "imageKey": "saturday",
       "exampleEn": "My party is on Saturday!",
       "exampleFa": "جشن من روز شنبه است!",
@@ -217,6 +231,7 @@
       "meaningFa": "دوشنبه",
       "pronunciationHintFa": "ماندِی",
       "audioAsset": "audio/unit_07_v_monday.ogg",
+      "exampleAudioAsset": "audio/unit_07_ex_monday.ogg",
       "imageKey": "monday",
       "exampleEn": "On Monday, I have fruit.",
       "exampleFa": "دوشنبه میوه دارم.",
@@ -236,11 +251,13 @@
       "examples": [
         {
           "en": "What do you have?",
-          "fa": "تو چه خوراکی داری؟"
+          "fa": "تو چه خوراکی داری؟",
+          "audioAsset": "audio/unit_07_gr_1_e1.ogg"
         },
         {
           "en": "I have salad.",
-          "fa": "من سالاد دارم."
+          "fa": "من سالاد دارم.",
+          "audioAsset": "audio/unit_07_gr_1_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -256,11 +273,13 @@
       "examples": [
         {
           "en": "What does she have? She has milk.",
-          "fa": "او چه دارد؟ شیر دارد."
+          "fa": "او چه دارد؟ شیر دارد.",
+          "audioAsset": "audio/unit_07_gr_2_e1.ogg"
         },
         {
           "en": "What does he have? He has pizza.",
-          "fa": "او چه دارد؟ پیتزا دارد."
+          "fa": "او چه دارد؟ پیتزا دارد.",
+          "audioAsset": "audio/unit_07_gr_2_e2.ogg"
         }
       ],
       "sourceTag": "CORE_CURRICULUM"
@@ -303,29 +322,35 @@
       {
         "parts": "b-e-ll",
         "word": "bell",
-        "fa": "زنگ"
+        "fa": "زنگ",
+        "audioAsset": "audio/unit_07_ph_1.ogg"
       },
       {
         "parts": "v-e-t",
         "word": "vet",
-        "fa": "دامپزشک"
+        "fa": "دامپزشک",
+        "audioAsset": "audio/unit_07_ph_2.ogg"
       },
       {
         "parts": "w-i-n",
         "word": "win",
-        "fa": "برنده شدن"
+        "fa": "برنده شدن",
+        "audioAsset": "audio/unit_07_ph_3.ogg"
       },
       {
         "parts": "v-a-n",
         "word": "van",
-        "fa": "ون"
+        "fa": "ون",
+        "audioAsset": "audio/unit_07_ph_4.ogg"
       },
       {
         "parts": "t-a-ll",
         "word": "tall",
-        "fa": "قدبلند"
+        "fa": "قدبلند",
+        "audioAsset": "audio/unit_07_ph_5.ogg"
       }
-    ]
+    ],
+    "audioAsset": "audio/unit_07_ph.ogg"
   },
   "clil": {
     "area": "Life Science",
@@ -361,26 +386,31 @@
     "titleFa": "با هم جشن بگیریم",
     "descriptionFa": "جشن گرفتن با خانواده و دوستان و تشکر کردن برای هدیه‌ها لحظه‌های قشنگی می‌سازد.",
     "practicePhraseEn": "Happy birthday! Thanks for coming!",
-    "practicePhraseFa": "تولدت مبارک! ممنون که آمدی!"
+    "practicePhraseFa": "تولدت مبارک! ممنون که آمدی!",
+    "audioAsset": "audio/unit_07_val.ogg"
   },
   "story": {
-    "titleEn": "Pip's Saturday Picnic Party",
-    "titleFa": "جشن شنبه پیپ",
+    "titleEn": "Pipo's Saturday Picnic Party",
+    "titleFa": "جشن شنبه پیپو",
     "panels": [
       {
-        "en": "Today is Saturday! Pip's friends arrive.",
-        "fa": "امروز شنبه است! دوستان پیپ می‌رسند."
+        "en": "Today is Saturday! Pipo's friends arrive.",
+        "fa": "امروز شنبه است! دوستان پیپو می‌رسند.",
+        "audioAsset": "audio/unit_07_st_1.ogg"
       },
       {
         "en": "They enjoy apples, salad, pizza, and orange juice.",
-        "fa": "آن‌ها از سیب، سالاد، پیتزا و آب‌پرتقال لذت می‌برند."
+        "fa": "آن‌ها از سیب، سالاد، پیتزا و آب‌پرتقال لذت می‌برند.",
+        "audioAsset": "audio/unit_07_st_2.ogg"
       },
       {
-        "en": "'What a wonderful celebration!' cheers Pip.",
-        "fa": "پیپ با خوشحالی می‌گوید: «چه جشن فوق‌العاده‌ای!»"
+        "en": "'What a wonderful celebration!' cheers Pipo.",
+        "fa": "پیپو با خوشحالی می‌گوید: «چه جشن فوق‌العاده‌ای!»",
+        "audioAsset": "audio/unit_07_st_3.ogg"
       }
     ],
-    "sourceTag": "EXTRA_PRACTICE"
+    "sourceTag": "EXTRA_PRACTICE",
+    "audioAsset": "audio/unit_07_story_full.ogg"
   },
   "lessons": [
     {
@@ -563,15 +593,18 @@
       "promptFa": "معنی فارسی واژه «apple» چیست؟",
       "options": [
         "سیب",
-        "کیک",
+        "انگور",
         "میوه",
-        "انگور"
+        "کیک"
       ],
       "correctAnswer": "سیب",
       "explanationFa": "«apple» یعنی «سیب». مثال: I have a red apple.",
       "hintFa": "به تصویر دقت کن! تلفظ تقریبی: اَپِل",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_07_v_apple.ogg",
+      "audioTextEn": "apple",
+      "answerAudioAsset": "audio/unit_07_ex_apple.ogg",
+      "answerAudioTextEn": "I have a red apple.",
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -584,16 +617,19 @@
       "promptEn": "Look at the picture and pick the matching English word.",
       "promptFa": "به تصویر نگاه کن و کلمه انگلیسی درست آن را انتخاب کن.",
       "options": [
-        "cake",
         "apple",
-        "fruit",
-        "grapes"
+        "cake",
+        "grapes",
+        "fruit"
       ],
       "correctAnswer": "cake",
       "explanationFa": "آفرین! این تصویر «cake» (کیک) است.",
       "hintFa": "این کلمه به معنی «کیک» است.",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_07_v_cake.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_v_cake.ogg",
+      "answerAudioTextEn": "cake",
       "imageKey": "cake",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -613,9 +649,12 @@
       ],
       "correctAnswer": "apple=سیب|cake=کیک|fruit=میوه|grapes=انگور",
       "explanationFa": "عالی! تمام جفت‌های انگلیسی و فارسی را درست تطبیق دادی.",
-      "hintFa": "اگر شک داری، روی هر کلمه بزن تا تلفظش را بشنوی.",
+      "hintFa": "روی کلمه انگلیسی بزن و سپس معنی فارسی درست آن را انتخاب کن.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -649,17 +688,20 @@
       "promptEn": "Listen carefully and choose the word you hear.",
       "promptFa": "با دقت گوش بده و کلمه‌ای که می‌شنوی انتخاب کن.",
       "options": [
-        "fruit",
-        "apple",
         "cake",
+        "apple",
+        "fruit",
         "grapes"
       ],
       "correctAnswer": "fruit",
       "explanationFa": "در فایل صوتی کلمه «fruit» به معنی «میوه» گفته شد.",
-      "hintFa": "می‌توانی دکمه پخش آرام (حلزون) را بزنی تا دوباره آهسته‌تر بشنوی.",
+      "hintFa": "می‌توانی دکمه پخش آرام را بزنی تا دوباره آهسته‌تر بشنوی. معنی: «میوه».",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_07_v_fruit.ogg",
-      "imageKey": "fruit",
+      "audioTextEn": "fruit",
+      "answerAudioAsset": "audio/unit_07_ex_fruit.ogg",
+      "answerAudioTextEn": "Fruit is healthy and sweet.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
       "targetVocabId": "unit_07_v_fruit"
@@ -675,10 +717,13 @@
         "False"
       ],
       "correctAnswer": "True",
-      "explanationFa": "بله، کاملاً درست است! grapes یعنی انگور.",
-      "hintFa": "به تصویر انگور نگاه کن.",
+      "explanationFa": "«grapes» به معنی «انگور» است.",
+      "hintFa": "به تصویر و تلفظ «grapes» دقت کن.",
       "difficulty": "EASY",
       "audioAsset": "audio/unit_07_v_grapes.ogg",
+      "audioTextEn": "grapes",
+      "answerAudioAsset": "audio/unit_07_ex_grapes.ogg",
+      "answerAudioTextEn": "She has green grapes.",
       "imageKey": "grapes",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -688,20 +733,23 @@
       "id": "unit_07_ex_06",
       "unitId": "unit_07",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: سیب",
+      "promptEn": "Put the letters in order to spell: \"سیب\"",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «سیب» ساخته شود.",
       "options": [
         "a",
-        "e",
-        "l",
         "p",
-        "p"
+        "p",
+        "e",
+        "l"
       ],
       "correctAnswer": "apple",
       "explanationFa": "املای درست: apple (سیب).",
       "hintFa": "حرف اول این کلمه «A» است.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_07_v_apple.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_v_apple.ogg",
+      "answerAudioTextEn": "apple",
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -711,16 +759,22 @@
       "id": "unit_07_ex_07",
       "unitId": "unit_07",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Type the English spelling for \"کیک\".",
-      "promptFa": "املای انگلیسی کلمه «کیک» را بنویس.",
+      "promptEn": "Spell the English word for \"کیک\".",
+      "promptFa": "املای انگلیسی کلمه «کیک» را با مرتب‌کردن حروف بساز.",
       "options": [
-        "cake"
+        "a",
+        "k",
+        "e",
+        "c"
       ],
       "correctAnswer": "cake",
       "explanationFa": "آفرین! املای دقیق آن «cake» است.",
-      "hintFa": "این کلمه 4 حرف دارد و با «c» شروع می‌شود.",
+      "hintFa": "این کلمه 4 حرف دارد و با «C» شروع می‌شود.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_07_v_cake.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_v_cake.ogg",
+      "answerAudioTextEn": "cake",
       "imageKey": "cake",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -735,14 +789,17 @@
       "options": [
         "hamburger",
         "hot dog",
-        "ice cream",
-        "elephant"
+        "elephant",
+        "ice cream"
       ],
       "correctAnswer": "elephant",
       "explanationFa": "کلمه «elephant» (فیل) به این گروه تعلق ندارد.",
       "hintFa": "سه کلمه دیگر از واژگان همین درس هستند!",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -755,16 +812,19 @@
       "promptEn": "Fill in the blank: What do you _____?",
       "promptFa": "جای خالی را کامل کن: (تو چه خوراکی داری؟)",
       "options": [
-        "have",
         "apple",
-        "cake",
-        "fruit"
+        "have",
+        "fruit",
+        "cake"
       ],
       "correctAnswer": "have",
       "explanationFa": "جمله کامل: «What do you have?» یعنی «تو چه خوراکی داری؟».",
       "hintFa": "به ترجمه فارسی دقت کن: تو چه خوراکی داری؟",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_gr_1_e1.ogg",
+      "answerAudioTextEn": "What do you have?",
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -777,17 +837,20 @@
       "promptEn": "Tap the words in the right order to build the sentence.",
       "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «من سالاد و آبمیوه دارم.»",
       "options": [
-        "and",
         "have",
+        "and",
+        "salad",
         "I",
-        "juice.",
-        "salad"
+        "juice."
       ],
       "correctAnswer": "I have salad and juice.",
       "explanationFa": "جمله صحیح: I have salad and juice. (من سالاد و آبمیوه دارم.).",
       "hintFa": "جمله با کلمه «I» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_ex_10_ans.ogg",
+      "answerAudioTextEn": "I have salad and juice.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -800,17 +863,20 @@
       "promptEn": "Build the English sentence from the tiles.",
       "promptFa": "جمله انگلیسی را بساز: «او شیر و کیک دارد.»",
       "options": [
-        "She",
-        "has",
-        "and",
+        "cake.",
         "milk",
-        "cake."
+        "and",
+        "She",
+        "has"
       ],
       "correctAnswer": "She has milk and cake.",
       "explanationFa": "آفرین! جمله کامل: She has milk and cake.",
       "hintFa": "اولین کلمه «She» است.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_ex_11_ans.ogg",
+      "answerAudioTextEn": "She has milk and cake.",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -831,7 +897,10 @@
       "explanationFa": "درست است! «She has orange juice.» یعنی «او آب‌پرتقال دارد.».",
       "hintFa": "در تصویر «آبمیوه» را می‌بینی.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_07_v_juice.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_ex_juice.ogg",
+      "answerAudioTextEn": "She has orange juice.",
       "imageKey": "juice",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -853,6 +922,9 @@
       "hintFa": "پاسخ باید به این معنی باشد: من پیتزا و سالاد دارم! علی چه دارد؟",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_07_d_1_l1.ogg",
+      "audioTextEn": "Happy birthday! What do you have on your plate?",
+      "answerAudioAsset": "audio/unit_07_d_1_l2.ogg",
+      "answerAudioTextEn": "I have pizza and salad! What does Ali have?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -862,19 +934,22 @@
       "id": "unit_07_ex_14",
       "unitId": "unit_07",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pip's Mini Story: Pip decorates the bright birthday party table. What does Pip point to? (شیر)",
-      "promptFa": "داستان کوچک پیپ: پیپ میز جشن تولد رنگارنگ را تزئین می‌کند. پیپ به «شیر» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Pipo's Mini Story: Pipo decorates the bright birthday party table. What does Pipo point to? (شیر)",
+      "promptFa": "داستان کوچک پیپو: پیپو میز جشن تولد رنگارنگ را تزئین می‌کند. پیپو به «شیر» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "milk",
-        "apple",
         "cake",
+        "apple",
         "fruit"
       ],
       "correctAnswer": "milk",
-      "explanationFa": "پیپ خیلی خوشحال شد! «milk» داستان را کامل کرد.",
+      "explanationFa": "پیپو خیلی خوشحال شد! «milk» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «شیر» دقت کن.",
       "difficulty": "MEDIUM",
-      "audioAsset": "audio/unit_07_v_milk.ogg",
+      "audioAsset": "audio/unit_07_ex_14_prompt.ogg",
+      "audioTextEn": "Pipo decorates the bright birthday party table.",
+      "answerAudioAsset": "audio/unit_07_v_milk.ogg",
+      "answerAudioTextEn": "milk",
       "imageKey": "milk",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -896,6 +971,9 @@
       "hintFa": "جای کارت‌هایی را که می‌بینی به خاطر بسپار.",
       "difficulty": "EASY",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -924,16 +1002,19 @@
       "promptEn": "Phonics Puzzle (l, ll, v, w): Blend the sounds to make \"زنگ\".",
       "promptFa": "پازل فونیکس (l, ll, v, w): صداها را کنار هم بگذار تا کلمه «زنگ» ساخته شود.",
       "options": [
-        "b",
+        "l",
         "e",
         "l",
-        "l"
+        "b"
       ],
       "correctAnswer": "bell",
       "explanationFa": "آفرین! ترکیب صداهای «b-e-ll» می‌شود «bell» (زنگ).",
       "hintFa": "صداهای جداشده: b-e-ll",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_ex_16_ans.ogg",
+      "answerAudioTextEn": "bell",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
@@ -956,6 +1037,9 @@
       "hintFa": "روی کلمه بزن و سپس روی معنی فارسی آن ضربه بزن تا جابه‌جا شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": null,
+      "answerAudioTextEn": null,
       "imageKey": null,
       "pairs": [
         {
@@ -988,15 +1072,16 @@
       "type": "DICTATION",
       "promptEn": "Listen to the word and type what you hear.",
       "promptFa": "به تلفظ کلمه گوش بده و آن را به انگلیسی بنویس.",
-      "options": [
-        "fruit"
-      ],
+      "options": [],
       "correctAnswer": "fruit",
       "explanationFa": "دیکته عالی! کلمه درست «fruit» (میوه) بود.",
       "hintFa": "معنی این کلمه «میوه» است و 5 حرف دارد.",
       "difficulty": "HARD",
       "audioAsset": "audio/unit_07_v_fruit.ogg",
-      "imageKey": "fruit",
+      "audioTextEn": "fruit",
+      "answerAudioAsset": "audio/unit_07_ex_fruit.ogg",
+      "answerAudioTextEn": "Fruit is healthy and sweet.",
+      "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
       "targetVocabId": "unit_07_v_fruit"
@@ -1008,16 +1093,19 @@
       "promptEn": "Quick Quiz: Which English word means \"پرتقال\"?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «پرتقال» است؟",
       "options": [
+        "fruit",
         "orange",
-        "apple",
         "cake",
-        "fruit"
+        "apple"
       ],
       "correctAnswer": "orange",
       "explanationFa": "آفرین! «orange» یعنی «پرتقال».",
       "hintFa": "تلفظ تقریبی: اورِنج",
       "difficulty": "EASY",
-      "audioAsset": "audio/unit_07_v_orange.ogg",
+      "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_v_orange.ogg",
+      "answerAudioTextEn": "orange",
       "imageKey": "orange",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
@@ -1030,17 +1118,20 @@
       "promptEn": "Unit Challenge! Put every word in the right place.",
       "promptFa": "چالش نهایی واحد! این جمله را کامل و بدون اشتباه بساز: «او امروز چه خوراکی دارد؟»",
       "options": [
-        "What",
-        "today?",
-        "he",
+        "does",
         "have",
-        "does"
+        "he",
+        "today?",
+        "What"
       ],
       "correctAnswer": "What does he have today?",
       "explanationFa": "فوق‌العاده! جمله «What does he have today?» را مثل یک قهرمان ساختی!",
       "hintFa": "کلمه اول: What — کلمه آخر: today?",
       "difficulty": "HARD",
       "audioAsset": null,
+      "audioTextEn": null,
+      "answerAudioAsset": "audio/unit_07_ex_20_ans.ogg",
+      "answerAudioTextEn": "What does he have today?",
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",

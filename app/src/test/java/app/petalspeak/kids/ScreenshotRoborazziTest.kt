@@ -191,14 +191,30 @@ class ScreenshotRoborazziTest {
     @Config(qualifiers = "w610dp-h500dp-mdpi")
     fun capture_23_foldable_medium_home() = captureScreen("23_foldable_610x500_fa.png", Routes.HOME, widthDp = 610.dp, heightDp = 500.dp)
 
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xhdpi")
+    fun capture_24_narrow_360dp_onboarding() = captureScreen("24_narrow_360dp_onboarding_fa.png", Routes.ONBOARDING, widthDp = 360.dp, heightDp = 780.dp)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xhdpi")
+    fun capture_25_narrow_360dp_home() = captureScreen("25_narrow_360dp_home_fa.png", Routes.HOME, widthDp = 360.dp, heightDp = 780.dp)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xhdpi")
+    fun capture_26_narrow_360dp_vocab() = captureScreen("26_narrow_360dp_vocab_fa.png", Routes.vocab("unit_01"), widthDp = 360.dp, heightDp = 780.dp)
+
+    @Test
+    @Config(qualifiers = "w360dp-h780dp-xhdpi")
+    fun capture_27_narrow_360dp_lesson() = captureScreen("27_narrow_360dp_lesson_fa.png", Routes.lesson("unit_01", "unit_01_l1"), widthDp = 360.dp, heightDp = 780.dp)
+
     /**
-     * Verifies all 9 required responsive window sizes (Section 21.2):
-     * widths (400, 610, 900) x heights (400, 500, 1000) dp render cleanly with zero exceptions.
+     * Verifies all required responsive window sizes (including 360dp narrow phones + 9-size matrix):
+     * widths (360, 400, 610, 900) x heights (400, 500, 1000) dp render cleanly with zero exceptions.
      */
     @Test
     @Config(qualifiers = "w900dp-h1000dp-mdpi")
     fun verify_all_nine_window_size_matrix_configurations() {
-        val widths = listOf(400.dp, 610.dp, 900.dp)
+        val widths = listOf(360.dp, 400.dp, 610.dp, 900.dp)
         val heights = listOf(400.dp, 500.dp, 1000.dp)
         val state = sampleState()
         val windowSize = mutableStateOf(400.dp to 400.dp)

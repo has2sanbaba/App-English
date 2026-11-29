@@ -3,6 +3,8 @@ package app.petalspeak.kids.ui.features.progress
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -163,6 +165,7 @@ fun ProgressAndAchievementsScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReviewCenterScreen(
     state: AppUiState,
@@ -177,11 +180,11 @@ fun ReviewCenterScreen(
 
     if (runningSmartReview) {
         val sample = dueVocab.take(8).ifEmpty { state.allVocab.take(8) }
-        val generated = remember(sample) {
+        val generated = remember(runningSmartReview, sample) {
             CustomExerciseGenerator.generateReviewSession(
                 dueVocab = sample,
                 allVocab = state.allVocab.ifEmpty { sample },
-                seed = 42L,
+                seed = kotlin.random.Random.nextLong(),
             )
         }
         ExerciseRunnerScreen(
@@ -261,22 +264,30 @@ fun ReviewCenterScreen(
                     WordMasteryState.MASTERED -> 1.0f
                 }
                 PetalCard {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(modifier = Modifier.fillMaxWidth()) {
                             EnglishText(item.wordEn, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                             PersianText(item.meaningFa, style = MaterialTheme.typography.bodySmall)
                         }
-                        AudioActionRow(
-                            onPlayNormal = { onPlayAudio(item.audioAsset, item.wordEn, false) },
-                            onPlaySlow = { onPlayAudio(item.audioAsset, item.wordEn, true) },
-                        )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            AudioActionRow(
+                                onPlayNormal = { onPlayAudio(item.audioAsset, item.wordEn, false) },
+                                onPlaySlow = { onPlayAudio(item.audioAsset, item.wordEn, true) },
+                                normalLabelFa = "واژه",
+                                normalLabelEn = "Word",
+                            )
+                            AudioActionRow(
+                                onPlayNormal = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, false) },
+                                onPlaySlow = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, true) },
+                                normalLabelFa = "جمله",
+                                normalLabelEn = "Sentence",
+                            )
+                        }
+                        ProgressPillBar(progress = fraction, color = PetalColors.Teal)
                     }
-                    Spacer(Modifier.height(6.dp))
-                    ProgressPillBar(progress = fraction, color = PetalColors.Teal)
                 }
             }
         }

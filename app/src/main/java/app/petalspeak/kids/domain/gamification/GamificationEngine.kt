@@ -17,7 +17,7 @@ data class BadgeDefinition(
 object GamificationEngine {
 
     val allBadges: List<BadgeDefinition> = listOf(
-        BadgeDefinition("first_step", "First Sprout", "اولین جوانه", "اولین درس خودت را کامل کردی!", "spa", 0xFF22C55E),
+        BadgeDefinition("first_step", "First Spark", "اولین گام شاد", "اولین درس خودت را کامل کردی!", "auto_awesome", 0xFF22C55E),
         BadgeDefinition("word_collector_10", "Word Explorer", "کاوشگر ۱۰ واژه", "۱۰ کلمه انگلیسی یاد گرفتی!", "auto_stories", 0xFF0EA5E9),
         BadgeDefinition("word_master_30", "Word Champion", "قهرمان ۳۰ واژه", "۳۰ کلمه انگلیسی را تمرین کردی!", "workspace_premium", 0xFF7C3AED),
         BadgeDefinition("game_player", "Playful Learner", "بازیکن باهوش", "اولین بازی آموزشی را با موفقیت تمام کردی!", "sports_esports", 0xFFF59E0B),
@@ -27,7 +27,7 @@ object GamificationEngine {
         BadgeDefinition("checkpoint_3", "Checkpoint 3 Star", "ستاره ارزیابی سوم", "ارزیابی واحدهای ۷ تا ۹ را تکمیل کردی!", "verified", 0xFFDB2777),
         BadgeDefinition("starters_shield", "Starters Hero", "قهرمان استارترز", "در تمرین کمبریج استارترز شرکت کردی!", "shield", 0xFF4F46E5),
         BadgeDefinition("star_50", "Star Collector", "کلکسیونر ۵۰ ستاره", "به ۵۰ ستاره درخشان رسیدی!", "star", 0xFFEAB308),
-        BadgeDefinition("streak_3", "Steady Sprout", "سه روز پیاپی", "۳ روز پشت‌سرهم تمرین کردی!", "local_fire_department", 0xFFF97316),
+        BadgeDefinition("streak_3", "Sunny Streak", "سه روز پیاپی", "۳ روز پشت‌سرهم تمرین کردی!", "local_fire_department", 0xFFF97316),
         BadgeDefinition("favorite_keeper", "Word Keeper", "نگهدارنده واژگان", "۵ کلمه را به علاقه‌مندی‌ها اضافه کردی!", "favorite", 0xFFEC4899),
     )
 
@@ -76,12 +76,12 @@ object GamificationEngine {
 
     fun computeLearnerLevel(totalStars: Int): Pair<Int, String> {
         return when {
-            totalStars >= 200 -> 6 to "جوانه طلایی (Golden Bloom)"
+            totalStars >= 200 -> 6 to "قهرمان طلایی شادزبان (Golden Star)"
             totalStars >= 130 -> 5 to "کاوشگر ستاره‌ها (Star Explorer)"
-            totalStars >= 80 -> 4 to "دوست دانا (Clever Sprout)"
+            totalStars >= 80 -> 4 to "سخن‌گوی باهوش (Clever Speaker)"
             totalStars >= 40 -> 3 to "کشف‌کننده واژگان (Word Finder)"
-            totalStars >= 15 -> 2 to "جوانه شاد (Happy Bud)"
-            else -> 1 to "دانه کنجکاو (Curious Seed)"
+            totalStars >= 15 -> 2 to "پرنده شاد (Happy Songbird)"
+            else -> 1 to "آغازگر کنجکاو (Curious Explorer)"
         }
     }
 }

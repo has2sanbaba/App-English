@@ -1,7 +1,7 @@
-# معماری فنی — جوانه‌زبان (PetalSpeak Kids)
+# معماری فنی — شادزبان (JoyWord Kids)
 
 ## نمای کلی معماری
-اپلیکیشن **جوانه‌زبان** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و بدون وابستگی به سرور بیرونی (100% Offline-First) ساخته شده است:
+اپلیکیشن **شادزبان** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و بدون وابستگی به سرور بیرونی (100% Offline-First) ساخته شده است:
 
 ```
 app/src/main/java/app/petalspeak/kids/

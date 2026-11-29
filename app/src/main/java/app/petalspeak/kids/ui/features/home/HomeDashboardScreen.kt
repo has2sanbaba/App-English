@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.petalspeak.kids.core.adaptive.currentAdaptiveInfo
 import app.petalspeak.kids.core.localization.EnglishText
@@ -176,41 +177,46 @@ fun HomeDashboardScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(adaptive.horizontalPadding),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Header row with profile + stars + settings
+        // Header row with profile + stars + settings (weight-safe on 320dp/360dp narrow phones!)
         item(key = "header", span = { GridItemSpan(maxLineSpan) }, contentType = "header") {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     ChildAvatarCircle(
                         avatarId = profile?.avatarId ?: 0,
-                        name = profile?.nickname ?: "پ",
+                        name = profile?.nickname ?: "",
                         sizeDp = 48,
                     )
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = tr("سلام ${profile?.nickname ?: "دوست خوبم"}!", "Hi ${profile?.nickname ?: "Friend"}!"),
                             style = MaterialTheme.typography.titleLarge,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                         Text(
-                            text = tr("آماده یادگیری انگلیسی هستی؟", "Ready for today's English adventure?"),
+                            text = tr("آماده یادگیری شاد هستی؟", "Ready for today's English adventure?"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     StarCounterChip(stars = profile?.totalStars ?: 0)
                     IconButton(onClick = onOpenSettings) {
@@ -281,42 +287,51 @@ fun HomeDashboardScreen(
         item(key = "stats", span = { GridItemSpan(maxLineSpan) }, contentType = "stats") {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 PetalCard(modifier = Modifier.weight(1f)) {
                     Text(
                         text = state.totalMasteredWords().toString(),
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = PetalColors.Teal,
+                        fontWeight = FontWeight.ExtraBold,
                     )
                     Text(
-                        text = tr("واژه مسلط‌شده", "Mastered Words"),
-                        style = MaterialTheme.typography.labelMedium,
+                        text = tr("واژه مسلط", "Mastered"),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 PetalCard(modifier = Modifier.weight(1f)) {
                     Text(
                         text = state.totalCompletedLessons().toString(),
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = PetalColors.Purple,
+                        fontWeight = FontWeight.ExtraBold,
                     )
                     Text(
-                        text = tr("درس کامل‌شده", "Lessons Done"),
-                        style = MaterialTheme.typography.labelMedium,
+                        text = tr("درس کامل", "Lessons"),
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 PetalCard(modifier = Modifier.weight(1f)) {
                     Text(
                         text = "${state.settings.dailyGoalMinutes}m",
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineSmall,
                         color = PetalColors.WarmOrange,
+                        fontWeight = FontWeight.ExtraBold,
                     )
                     Text(
                         text = tr("هدف روزانه", "Daily Goal"),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }

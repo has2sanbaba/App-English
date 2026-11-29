@@ -4,9 +4,13 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import java.util.Locale
+import java.util.UUID
 
 enum class SfxKind(val assetPath: String) {
     CORRECT("audio/sfx_correct.wav"),
@@ -16,107 +20,241 @@ enum class SfxKind(val assetPath: String) {
 }
 
 interface OfflineAudioEngine {
-    fun playWordOrText(assetPath: String?, fallbackTextEn: String, slow: Boolean = false)
+    fun playWordOrText(assetPath: String?, fallbackEnglishText: String, slow: Boolean = false)
     fun playSfx(kind: SfxKind)
     fun setSoundEnabled(enabled: Boolean)
-    fun stop()
+    fun setMusicEnabled(enabled: Boolean)
+    fun onAppBackgrounded()
+    fun onAppForegrounded()
+    fun stopAll()
     fun release()
 }
 
-class NoOpAudioEngine : OfflineAudioEngine {
-    override fun playWordOrText(assetPath: String?, fallbackTextEn: String, slow: Boolean) = Unit
-    override fun playSfx(kind: SfxKind) = Unit
-    override fun setSoundEnabled(enabled: Boolean) = Unit
-    override fun stop() = Unit
-    override fun release() = Unit
-}
-
 /**
- * 100% Offline-First Audio Engine:
- * 1. First plays bundled OGG/WAV assets from assets/audio/ via MediaPlayer (zero internet!).
- * 2. Falls back to Android's on-device offline TextToSpeech (Locale.US) for extra sentences.
- * 3. Supports child-friendly slow mode (0.75x) on API 23+ and graceful fallback on API 21-22.
+ * 100% offline audio engine for JoyWord Kids (شادزبان):
+ * 1. Plays bundled American English OGG clips for every word, sentence, dialogue, story, phonics & Starters audio.
+ * 2. Automatically falls back to on-device Android TextToSpeech (Locale.US) if a clip is absent.
+ * 3. Plays gentle, seamless-looping offline background music (`audio/bgm_joyful_loop.ogg`) with
+ *    automatic speech ducking and clean Activity lifecycle pause/resume.
+ * 4. Plays soft kid-friendly WAV sound effects with safe MediaPlayer cleanup.
  */
-class AndroidOfflineAudioEngine(
-    private val context: Context,
-) : OfflineAudioEngine {
+class AndroidOfflineAudioEngine(private val context: Context) : OfflineAudioEngine {
 
-    @Volatile
-    private var soundEnabled: Boolean = true
-
-    @Volatile
-    private var ttsReady: Boolean = false
-
-    private var tts: TextToSpeech? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var speechPlayer: MediaPlayer? = null
     private var sfxPlayer: MediaPlayer? = null
+    private var musicPlayer: MediaPlayer? = null
+
+    private var tts: TextToSpeech? = null
+
+    @Volatile
+    private var ttsReady = false
+
+    @Volatile
+    private var soundEnabled = true
+
+    @Volatile
+    private var musicEnabled = false
+
+    @Volatile
+    private var isBackgrounded = false
+
+    private val restoreMusicVolumeRunnable = Runnable {
+        setMusicVolume(BGM_NORMAL_VOLUME)
+    }
 
     init {
+        initTts()
+    }
+
+    private fun initTts() {
         runCatching {
             tts = TextToSpeech(context.applicationContext) { status ->
                 if (status == TextToSpeech.SUCCESS) {
                     val res = tts?.setLanguage(Locale.US)
-                    ttsReady = res != TextToSpeech.LANG_MISSING_DATA &&
-                        res != TextToSpeech.LANG_NOT_SUPPORTED
+                    ttsReady = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
+                    tts?.setOnUtteranceProgressListener(
+                        object : UtteranceProgressListener() {
+                            override fun onStart(utteranceId: String?) {
+                                duckMusicForSpeech()
+                            }
+
+                            override fun onDone(utteranceId: String?) {
+                                scheduleRestoreMusicVolume()
+                            }
+
+                            @Deprecated("Deprecated in Java")
+                            override fun onError(utteranceId: String?) {
+                                scheduleRestoreMusicVolume()
+                            }
+                        },
+                    )
                 }
             }
-        }.onFailure {
-            Log.w(TAG, "Offline TTS init skipped on this environment: ${it.message}")
         }
     }
 
     override fun setSoundEnabled(enabled: Boolean) {
         soundEnabled = enabled
-        if (!enabled) stop()
+        if (!enabled) {
+            stopSpeechAndSfx()
+        }
     }
 
-    override fun playWordOrText(assetPath: String?, fallbackTextEn: String, slow: Boolean) {
-        if (!soundEnabled) return
+    override fun setMusicEnabled(enabled: Boolean) {
+        val changed = musicEnabled != enabled
+        musicEnabled = enabled
+        if (!enabled) {
+            stopAndReleaseMusic()
+        } else if (!isBackgrounded && (changed || musicPlayer == null || musicPlayer?.isPlaying == false)) {
+            startOrResumeMusic()
+        }
+    }
 
-        // Try bundled offline audio asset first
-        if (!assetPath.isNullOrBlank() && playAsset(assetPath, slow)) {
+    override fun onAppBackgrounded() {
+        isBackgrounded = true
+        runCatching {
+            if (musicPlayer?.isPlaying == true) {
+                musicPlayer?.pause()
+            }
+        }
+        stopSpeechAndSfx()
+    }
+
+    override fun onAppForegrounded() {
+        isBackgrounded = false
+        if (musicEnabled) {
+            startOrResumeMusic()
+        }
+    }
+
+    override fun playWordOrText(assetPath: String?, fallbackEnglishText: String, slow: Boolean) {
+        if (!soundEnabled) return
+        val cleanText = fallbackEnglishText.trim()
+        stopSpeechOnly()
+
+        if (!assetPath.isNullOrBlank() && tryPlayAsset(assetPath, slow)) {
             return
         }
-
-        // Fallback to offline Android TextToSpeech (Locale.US)
-        if (ttsReady && fallbackTextEn.isNotBlank()) {
-            runCatching {
-                tts?.setSpeechRate(if (slow) 0.72f else 0.92f)
-                tts?.setPitch(1.05f)
-                tts?.speak(fallbackTextEn, TextToSpeech.QUEUE_FLUSH, null, "ps_${fallbackTextEn.hashCode()}")
-            }
+        if (cleanText.isNotEmpty()) {
+            speakTts(cleanText, slow)
         }
     }
 
     override fun playSfx(kind: SfxKind) {
         if (!soundEnabled) return
         runCatching {
-            sfxPlayer?.release()
+            releaseSfxPlayer()
             val afd = context.assets.openFd(kind.assetPath)
-            sfxPlayer = MediaPlayer().apply {
+            val mp = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_GAME)
+                        .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
                         .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
                         .build(),
                 )
                 setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 afd.close()
-                setOnCompletionListener { it.release() }
+                setOnCompletionListener { player ->
+                    if (sfxPlayer === player) sfxPlayer = null
+                    runCatching { player.release() }
+                }
+                setOnErrorListener { player, _, _ ->
+                    if (sfxPlayer === player) sfxPlayer = null
+                    runCatching { player.release() }
+                    true
+                }
                 prepare()
                 start()
             }
+            sfxPlayer = mp
+        }.onFailure {
+            Log.d(TAG, "SFX playback skipped: ${it.message}")
         }
     }
 
-    private fun playAsset(assetPath: String, slow: Boolean): Boolean {
-        return try {
-            speechPlayer?.let {
-                runCatching { if (it.isPlaying) it.stop() }
-                runCatching { it.release() }
+    override fun stopAll() {
+        stopSpeechAndSfx()
+        stopAndReleaseMusic()
+    }
+
+    override fun release() {
+        mainHandler.removeCallbacks(restoreMusicVolumeRunnable)
+        stopAll()
+        runCatching { tts?.shutdown() }
+        tts = null
+        ttsReady = false
+    }
+
+    private fun startOrResumeMusic() {
+        if (!musicEnabled || isBackgrounded) return
+        runCatching {
+            val existing = musicPlayer
+            if (existing != null) {
+                if (!existing.isPlaying) {
+                    setMusicVolume(BGM_NORMAL_VOLUME)
+                    existing.start()
+                }
+                return
             }
+            val afd = context.assets.openFd(BGM_ASSET_PATH)
+            val mp = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .build(),
+                )
+                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                isLooping = true
+                setVolume(BGM_NORMAL_VOLUME, BGM_NORMAL_VOLUME)
+                setOnErrorListener { player, _, _ ->
+                    if (musicPlayer === player) musicPlayer = null
+                    runCatching { player.release() }
+                    true
+                }
+                prepare()
+                start()
+            }
+            musicPlayer = mp
+        }.onFailure { err ->
+            Log.w(TAG, "Background music unavailable: ${err.message}")
+        }
+    }
+
+    private fun stopAndReleaseMusic() {
+        mainHandler.removeCallbacks(restoreMusicVolumeRunnable)
+        val mp = musicPlayer
+        musicPlayer = null
+        if (mp != null) {
+            runCatching {
+                if (mp.isPlaying) mp.stop()
+            }
+            runCatching { mp.release() }
+        }
+    }
+
+    private fun duckMusicForSpeech() {
+        mainHandler.removeCallbacks(restoreMusicVolumeRunnable)
+        setMusicVolume(BGM_DUCKED_VOLUME)
+    }
+
+    private fun scheduleRestoreMusicVolume() {
+        mainHandler.removeCallbacks(restoreMusicVolumeRunnable)
+        mainHandler.postDelayed(restoreMusicVolumeRunnable, 280L)
+    }
+
+    private fun setMusicVolume(vol: Float) {
+        runCatching {
+            musicPlayer?.setVolume(vol, vol)
+        }
+    }
+
+    private fun tryPlayAsset(assetPath: String, slow: Boolean): Boolean {
+        return runCatching {
             val afd = context.assets.openFd(assetPath)
-            speechPlayer = MediaPlayer().apply {
+            val mp = MediaPlayer().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -125,40 +263,88 @@ class AndroidOfflineAudioEngine(
                 )
                 setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 afd.close()
+                setOnCompletionListener { player ->
+                    if (speechPlayer === player) speechPlayer = null
+                    runCatching { player.release() }
+                    scheduleRestoreMusicVolume()
+                }
+                setOnErrorListener { player, _, _ ->
+                    if (speechPlayer === player) speechPlayer = null
+                    runCatching { player.release() }
+                    scheduleRestoreMusicVolume()
+                    true
+                }
                 prepare()
+                duckMusicForSpeech()
                 if (slow && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                     runCatching {
-                        playbackParams = playbackParams.setSpeed(0.75f)
+                        val params = playbackParams
+                        params.speed = 0.74f
+                        playbackParams = params
                     }
                 }
-                setOnCompletionListener { mp ->
-                    runCatching { mp.release() }
-                    if (speechPlayer === mp) speechPlayer = null
+                if (!isPlaying) {
+                    start()
                 }
-                start()
             }
+            speechPlayer = mp
             true
-        } catch (_: Exception) {
+        }.getOrElse {
+            Log.d(TAG, "Asset '$assetPath' not found or failed, using TTS fallback")
             false
         }
     }
 
-    override fun stop() {
-        runCatching { speechPlayer?.stop() }
-        runCatching { speechPlayer?.release() }
-        speechPlayer = null
-        runCatching { tts?.stop() }
+    private fun speakTts(text: String, slow: Boolean) {
+        if (!ttsReady) return
+        runCatching {
+            duckMusicForSpeech()
+            tts?.setSpeechRate(if (slow) 0.68f else 0.94f)
+            tts?.setPitch(1.04f)
+            tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "joyword_${UUID.randomUUID()}")
+        }
     }
 
-    override fun release() {
-        stop()
-        runCatching { sfxPlayer?.release() }
+    private fun stopSpeechOnly() {
+        val sp = speechPlayer
+        speechPlayer = null
+        if (sp != null) {
+            runCatching { if (sp.isPlaying) sp.stop() }
+            runCatching { sp.release() }
+        }
+        runCatching { tts?.stop() }
+        scheduleRestoreMusicVolume()
+    }
+
+    private fun releaseSfxPlayer() {
+        val sfx = sfxPlayer
         sfxPlayer = null
-        runCatching { tts?.shutdown() }
-        tts = null
+        if (sfx != null) {
+            runCatching { if (sfx.isPlaying) sfx.stop() }
+            runCatching { sfx.release() }
+        }
+    }
+
+    private fun stopSpeechAndSfx() {
+        stopSpeechOnly()
+        releaseSfxPlayer()
     }
 
     companion object {
         private const val TAG = "OfflineAudioEngine"
+        const val BGM_ASSET_PATH = "audio/bgm_joyful_loop.ogg"
+        private const val BGM_NORMAL_VOLUME = 0.24f
+        private const val BGM_DUCKED_VOLUME = 0.05f
     }
+}
+
+class NoOpAudioEngine : OfflineAudioEngine {
+    override fun playWordOrText(assetPath: String?, fallbackEnglishText: String, slow: Boolean) = Unit
+    override fun playSfx(kind: SfxKind) = Unit
+    override fun setSoundEnabled(enabled: Boolean) = Unit
+    override fun setMusicEnabled(enabled: Boolean) = Unit
+    override fun onAppBackgrounded() = Unit
+    override fun onAppForegrounded() = Unit
+    override fun stopAll() = Unit
+    override fun release() = Unit
 }

@@ -5,6 +5,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.CheckCircle
@@ -27,6 +30,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -40,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import app.petalspeak.kids.core.adaptive.currentAdaptiveInfo
 import app.petalspeak.kids.core.localization.EnglishText
 import app.petalspeak.kids.core.localization.PersianText
 import app.petalspeak.kids.core.localization.tr
@@ -61,6 +66,7 @@ import app.petalspeak.kids.ui.components.TagPill
 import app.petalspeak.kids.ui.components.WordIllustration
 import app.petalspeak.kids.ui.state.AppUiState
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LessonScreen(
     unit: UnitContent,
@@ -70,6 +76,7 @@ fun LessonScreen(
     onCompleteLesson: (scorePercent: Int) -> Unit,
     onGoToExercises: () -> Unit,
 ) {
+    val adaptive = currentAdaptiveInfo()
     val accent = parseHexColor(unit.themeColorHex)
     var step by rememberSaveable { mutableIntStateOf(0) }
     val totalSteps = 5
@@ -89,7 +96,7 @@ fun LessonScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
-                .padding(16.dp),
+                .padding(horizontal = adaptive.horizontalPadding, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             ProgressPillBar(progress = (step + 1).toFloat() / totalSteps.toFloat(), color = accent)
@@ -100,7 +107,7 @@ fun LessonScreen(
                 contentPadding = PaddingValues(bottom = 12.dp),
             ) {
                 when (step) {
-                    // Step 0: Warmup & Key Vocabulary
+                    // Step 0: Warmup & Key Vocabulary (Word + Example Sentence Audio!)
                     0 -> {
                         item(key = "s0_intro") {
                             PipSpeechCard(
@@ -145,28 +152,47 @@ fun LessonScreen(
                                     }
                                 }
                                 Spacer(Modifier.height(8.dp))
-                                EnglishText(text = item.exampleEn, style = MaterialTheme.typography.bodyMedium)
-                                PersianText(
-                                    text = item.exampleFa,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                                Spacer(Modifier.height(8.dp))
                                 AudioActionRow(
                                     onPlayNormal = { onPlayAudio(item.audioAsset, item.wordEn, false) },
                                     onPlaySlow = { onPlayAudio(item.audioAsset, item.wordEn, true) },
+                                    normalLabelFa = "بشنو واژه",
+                                    normalLabelEn = "Word",
                                 )
+                                Spacer(Modifier.height(8.dp))
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(14.dp))
+                                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.50f))
+                                        .padding(10.dp),
+                                ) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                        EnglishText(text = item.exampleEn, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                        PersianText(
+                                            text = item.exampleFa,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                        Spacer(Modifier.height(4.dp))
+                                        AudioActionRow(
+                                            onPlayNormal = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, false) },
+                                            onPlaySlow = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, true) },
+                                            normalLabelFa = "بشنو جمله",
+                                            normalLabelEn = "Sentence",
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
 
-                    // Step 1: Child-friendly Grammar Patterns
+                    // Step 1: Child-friendly Grammar Patterns (Audio on EVERY example!)
                     1 -> {
                         item(key = "s1_intro") {
                             PipSpeechCard(
                                 emotion = PipEmotion.FRIENDLY_HINT,
-                                messageFa = "بیایید الگوهای جمله‌سازی ساده این بخش را یاد بگیریم!",
-                                messageEn = "Let's learn the simple sentence patterns for this unit!",
+                                messageFa = "بیایید الگوهای جمله‌سازی ساده این بخش را یاد بگیریم و با صدای انگلیسی گوش دهیم!",
+                                messageEn = "Let's learn and listen to the simple sentence patterns for this unit!",
                             )
                         }
                         items(items = unit.grammarPatterns, key = { it.id }) { g ->
@@ -192,22 +218,23 @@ fun LessonScreen(
                                             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
                                             .padding(10.dp),
                                     ) {
-                                        Column {
+                                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                             EnglishText(text = ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
                                             PersianText(text = ex.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            AudioActionRow(
+                                                onPlayNormal = { onPlayAudio(ex.audioAsset, ex.en, false) },
+                                                onPlaySlow = { onPlayAudio(ex.audioAsset, ex.en, true) },
+                                                normalLabelFa = "بشنو جمله",
+                                                normalLabelEn = "Listen",
+                                            )
                                         }
                                     }
                                 }
-                                Spacer(Modifier.height(6.dp))
-                                AudioActionRow(
-                                    onPlayNormal = { onPlayAudio(null, g.examples.firstOrNull()?.en ?: g.pattern, false) },
-                                    onPlaySlow = { onPlayAudio(null, g.examples.firstOrNull()?.en ?: g.pattern, true) },
-                                )
                             }
                         }
                     }
 
-                    // Step 2: Story & Interactive Dialogue
+                    // Step 2: Story & Interactive Dialogue (Full Native Audio!)
                     2 -> {
                         val primaryDialogue = unit.dialogues.firstOrNull()
                         item(key = "s2_story_header") {
@@ -221,17 +248,7 @@ fun LessonScreen(
                         if (primaryDialogue != null) {
                             items(items = primaryDialogue.lines, key = { "${it.speaker}_${it.textEn}" }) { line ->
                                 PetalCard {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        TagPill(text = line.speaker, color = accent)
-                                        AudioActionRow(
-                                            onPlayNormal = { onPlayAudio(line.audioAsset, line.textEn, false) },
-                                            onPlaySlow = { onPlayAudio(line.audioAsset, line.textEn, true) },
-                                        )
-                                    }
+                                    TagPill(text = line.speaker, color = accent)
                                     Spacer(Modifier.height(8.dp))
                                     EnglishText(
                                         text = line.textEn,
@@ -243,27 +260,57 @@ fun LessonScreen(
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
+                                    Spacer(Modifier.height(8.dp))
+                                    AudioActionRow(
+                                        onPlayNormal = { onPlayAudio(line.audioAsset, line.textEn, false) },
+                                        onPlaySlow = { onPlayAudio(line.audioAsset, line.textEn, true) },
+                                    )
                                 }
                             }
                         }
                         if (unit.story.panels.isNotEmpty()) {
                             item(key = "s2_story_card") {
                                 PetalCard(borderColor = PetalColors.Purple.copy(alpha = 0.3f)) {
-                                    TagPill(text = tr("داستانک مکمل (Extra Practice)", "Mini Story (Extra Practice)"), color = PetalColors.Purple)
+                                    TagPill(text = tr("داستانک شنیداری (Mini Story)", "Mini Story"), color = PetalColors.Purple)
                                     Spacer(Modifier.height(6.dp))
                                     Text(tr(unit.story.titleFa, unit.story.titleEn), style = MaterialTheme.typography.titleMedium)
-                                    Spacer(Modifier.height(6.dp))
+                                    Spacer(Modifier.height(8.dp))
                                     unit.story.panels.forEach { panel ->
-                                        EnglishText(panel.en, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                                        PersianText(panel.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                        Spacer(Modifier.height(6.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(vertical = 4.dp)
+                                                .clip(RoundedCornerShape(14.dp))
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+                                                .padding(10.dp),
+                                        ) {
+                                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                EnglishText(panel.en, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                                PersianText(panel.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                Spacer(Modifier.height(2.dp))
+                                                AudioActionRow(
+                                                    onPlayNormal = { onPlayAudio(panel.audioAsset, panel.en, false) },
+                                                    onPlaySlow = { onPlayAudio(panel.audioAsset, panel.en, true) },
+                                                    normalLabelFa = "بشنو جمله",
+                                                    normalLabelEn = "Listen",
+                                                )
+                                            }
+                                        }
                                     }
+                                    Spacer(Modifier.height(8.dp))
+                                    val fullStoryEn = unit.story.panels.joinToString(" ") { it.en }
+                                    AudioActionRow(
+                                        onPlayNormal = { onPlayAudio(unit.story.audioAsset, fullStoryEn, false) },
+                                        onPlaySlow = { onPlayAudio(unit.story.audioAsset, fullStoryEn, true) },
+                                        normalLabelFa = "پخش کل داستان",
+                                        normalLabelEn = "Full Story",
+                                    )
                                 }
                             }
                         }
                     }
 
-                    // Step 3: Phonics + CLIL + Culture + Values
+                    // Step 3: Phonics (Tap any word to hear!) + CLIL + Culture + Values (with motto audio!)
                     3 -> {
                         item(key = "s3_phonics") {
                             PetalCard(borderColor = PetalColors.Purple.copy(alpha = 0.35f)) {
@@ -273,16 +320,43 @@ fun LessonScreen(
                                 Spacer(Modifier.height(4.dp))
                                 Text(unit.phonics.explanationFa, style = MaterialTheme.typography.bodyMedium)
                                 Spacer(Modifier.height(8.dp))
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    unit.phonics.blendWords.take(4).forEach { bw ->
-                                        TagPill(text = bw.word, color = accent)
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    unit.phonics.blendWords.forEach { bw ->
+                                        Surface(
+                                            onClick = { onPlayAudio(bw.audioAsset, bw.word, false) },
+                                            shape = RoundedCornerShape(14.dp),
+                                            color = accent.copy(alpha = 0.14f),
+                                        ) {
+                                            Row(
+                                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                            ) {
+                                                Icon(
+                                                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                                                    contentDescription = bw.word,
+                                                    tint = accent,
+                                                )
+                                                EnglishText(
+                                                    text = bw.word,
+                                                    style = MaterialTheme.typography.titleSmall,
+                                                    color = accent,
+                                                    fontWeight = FontWeight.Bold,
+                                                )
+                                            }
+                                        }
                                     }
                                 }
-                                Spacer(Modifier.height(8.dp))
+                                Spacer(Modifier.height(10.dp))
                                 val sampleText = unit.phonics.blendWords.joinToString(", ") { it.word }
                                 AudioActionRow(
-                                    onPlayNormal = { onPlayAudio(null, sampleText, false) },
-                                    onPlaySlow = { onPlayAudio(null, sampleText, true) },
+                                    onPlayNormal = { onPlayAudio(unit.phonics.audioAsset, sampleText, false) },
+                                    onPlaySlow = { onPlayAudio(unit.phonics.audioAsset, sampleText, true) },
+                                    normalLabelFa = "بشنو همه آواها",
+                                    normalLabelEn = "All Sounds",
                                 )
                             }
                         }
@@ -304,8 +378,15 @@ fun LessonScreen(
                                 Spacer(Modifier.height(8.dp))
                                 Text(tr("ارزش اخلاقی: ${unit.values.titleFa}", "Value: ${unit.values.titleEn}"), style = MaterialTheme.typography.titleSmall, color = PetalColors.MeadowGreen)
                                 Text(unit.values.descriptionFa, style = MaterialTheme.typography.bodySmall)
-                                Spacer(Modifier.height(4.dp))
+                                Spacer(Modifier.height(6.dp))
                                 EnglishText(unit.values.practicePhraseEn, style = MaterialTheme.typography.bodyMedium, color = PetalColors.MeadowGreen, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.height(6.dp))
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(unit.values.audioAsset, unit.values.practicePhraseEn, false) },
+                                    onPlaySlow = { onPlayAudio(unit.values.audioAsset, unit.values.practicePhraseEn, true) },
+                                    normalLabelFa = "بشنو جمله",
+                                    normalLabelEn = "Listen",
+                                )
                             }
                         }
                     }
@@ -377,6 +458,7 @@ fun LessonScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun VocabularyExplorerScreen(
     unit: UnitContent,
@@ -386,6 +468,7 @@ fun VocabularyExplorerScreen(
     onToggleFavorite: (vocabId: String) -> Unit,
     onMarkReview: (vocabId: String, known: Boolean) -> Unit,
 ) {
+    val adaptive = currentAdaptiveInfo()
     val accent = parseHexColor(unit.themeColorHex)
     var filterMode by rememberSaveable { mutableIntStateOf(0) } // 0=All, 1=Favorites, 2=Needs Practice
     var currentIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -417,24 +500,27 @@ fun VocabularyExplorerScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background)
-                .padding(16.dp),
+                .padding(horizontal = adaptive.horizontalPadding, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 FilterChip(
                     selected = filterMode == 0,
                     onClick = { filterMode = 0; currentIndex = 0; isFlipped = false },
-                    label = { Text(tr("همه (${unit.vocabulary.size})", "All")) },
+                    label = { Text(tr("همه (${unit.vocabulary.size})", "All (${unit.vocabulary.size})"), maxLines = 1, softWrap = false) },
                 )
                 FilterChip(
                     selected = filterMode == 1,
                     onClick = { filterMode = 1; currentIndex = 0; isFlipped = false },
-                    label = { Text(tr("نشان‌شده‌ها", "Favorites")) },
+                    label = { Text(tr("نشان‌شده‌ها", "Favorites"), maxLines = 1, softWrap = false) },
                 )
                 FilterChip(
                     selected = filterMode == 2,
                     onClick = { filterMode = 2; currentIndex = 0; isFlipped = false },
-                    label = { Text(tr("نیاز به تمرین", "Practice")) },
+                    label = { Text(tr("نیاز به تمرین", "Practice"), maxLines = 1, softWrap = false) },
                 )
             }
 
@@ -487,13 +573,13 @@ fun VocabularyExplorerScreen(
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             WordIllustration(
                                 visualTag = activeItem.imageKey.ifBlank { activeItem.category },
                                 wordEn = activeItem.wordEn,
                                 accentColor = accent,
-                                size = 104.dp,
+                                size = if (adaptive.isNarrowPhone) 86.dp else 104.dp,
                             )
                             if (!isFlipped) {
                                 EnglishText(
@@ -514,6 +600,13 @@ fun VocabularyExplorerScreen(
                                     text = tr("برای دیدن معنی و مثال، روی کارت ضربه بزن", "Tap card to flip for meaning & example"),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    textAlign = TextAlign.Center,
+                                )
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(activeItem.audioAsset, activeItem.wordEn, false) },
+                                    onPlaySlow = { onPlayAudio(activeItem.audioAsset, activeItem.wordEn, true) },
+                                    normalLabelFa = "بشنو واژه",
+                                    normalLabelEn = "Word",
                                 )
                             } else {
                                 PersianText(
@@ -533,11 +626,13 @@ fun VocabularyExplorerScreen(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center,
                                 )
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(activeItem.exampleAudioAsset, activeItem.exampleEn, false) },
+                                    onPlaySlow = { onPlayAudio(activeItem.exampleAudioAsset, activeItem.exampleEn, true) },
+                                    normalLabelFa = "بشنو جمله",
+                                    normalLabelEn = "Sentence",
+                                )
                             }
-                            AudioActionRow(
-                                onPlayNormal = { onPlayAudio(activeItem.audioAsset, activeItem.wordEn, false) },
-                                onPlaySlow = { onPlayAudio(activeItem.audioAsset, activeItem.wordEn, true) },
-                            )
                         }
                     }
                 }

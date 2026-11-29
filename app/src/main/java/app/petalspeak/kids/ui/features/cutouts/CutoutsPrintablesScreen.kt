@@ -83,13 +83,23 @@ fun CutoutsPrintablesScreen(
             }
 
             items(items = catalog.items, key = { it.id }) { kit ->
+                val unitLabel = when {
+                    kit.unitRef.equals("all", ignoreCase = true) -> tr("همه یونیت‌ها", "All Units")
+                    kit.unitRef.equals("welcome", ignoreCase = true) -> tr("خوش‌آمدگویی", "Welcome")
+                    kit.unitRef.startsWith("unit_") -> {
+                        val num = kit.unitRef.removePrefix("unit_").toIntOrNull()
+                        if (num != null) tr("یونیت $num", "Unit $num") else kit.unitRef
+                    }
+                    else -> kit.unitRef
+                }
                 PetalCard(borderColor = PetalColors.MeadowGreen.copy(alpha = 0.35f)) {
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         TagPill(text = kit.category, color = PetalColors.MeadowGreen)
-                        TagPill(text = "${kit.unitRef} • A4 PDF", color = PetalColors.SkyBlue)
+                        TagPill(text = "$unitLabel • A4 PDF", color = PetalColors.SkyBlue)
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(tr(kit.titleFa, kit.titleEn), style = MaterialTheme.typography.titleMedium)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates 7 original, print-ready A4 PDFs for PetalSpeak Kids (جوانه‌زبان) Cutouts & Printables.
+Generates 7 original, print-ready A4 PDFs for JoyWord Kids (شادزبان) Cutouts & Printables.
 Uses SIL OFL fonts (Vazirmatn + Nunito) and custom vector shapes — zero copyrighted scans.
 """
 
@@ -39,7 +39,7 @@ def draw_header(c: canvas.Canvas, title_en: str, title_fa: str, subtitle_fa: str
     c.roundRect(36, H - 108, W - 72, 72, 14, fill=1, stroke=0)
     c.setFillColor(colors.white)
     c.setFont("NunitoBold", 18)
-    c.drawString(54, H - 64, f"PetalSpeak Kids  |  {title_en}")
+    c.drawString(54, H - 64, f"JoyWord Kids  |  {title_en}")
     c.setFont("VazirBold", 13)
     c.drawRightString(W - 54, H - 64, fa(title_fa))
     c.setFont("Vazir", 10)
@@ -50,9 +50,9 @@ def draw_header(c: canvas.Canvas, title_en: str, title_fa: str, subtitle_fa: str
     c.line(36, 44, W - 36, 44)
     c.setFillColor(colors.HexColor("#64748B"))
     c.setFont("Nunito", 8.5)
-    c.drawString(36, 28, "PetalSpeak Kids (Independent Educational Companion - A4 Printable)")
+    c.drawString(36, 28, "JoyWord Kids (Independent Educational Companion - A4 Printable)")
     c.setFont("Vazir", 8.5)
-    c.drawRightString(W - 36, 28, fa("جوانه‌زبان — برگه تمرین اختصاصی A4"))
+    c.drawRightString(W - 36, 28, fa("شادزبان — برگه تمرین اختصاصی A4"))
 
 
 def load_unit_vocab(unit_id: str):
@@ -161,8 +161,8 @@ def make_boardgame_pdf(filename):
     c = canvas.Canvas(str(primary), pagesize=A4)
     draw_header(
         c,
-        "Garden Board Game (All Units)",
-        "بازی رومیزی باغ جوانه‌زبان",
+        "JoyWord Adventure Board Game (All Units)",
+        "بازی رومیزی ماجراجویی شادزبان",
         "تاس بریز، مهره را حرکت بده و کلمه یا جمله انگلیسی هر خانه را بلند بگو!",
         "#0D9488",
     )

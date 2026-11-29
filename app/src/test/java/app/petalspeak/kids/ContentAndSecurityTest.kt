@@ -10,6 +10,7 @@ import app.petalspeak.kids.core.security.IntentValidator
 import app.petalspeak.kids.data.content.AssetContentDataSource
 import app.petalspeak.kids.data.content.ContentDataSource
 import app.petalspeak.kids.data.content.ContentRepository
+import app.petalspeak.kids.data.model.ExerciseType
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -52,6 +53,28 @@ class ContentAndSecurityTest {
                 val header = ByteArray(4)
                 stream.read(header)
                 assertEquals("%PDF", String(header))
+            }
+        }
+
+        // Verify v2 seamless looping BGM really exists inside assets/audio/
+        context.assets.open("audio/bgm_joyful_loop.ogg").use { stream ->
+            val header = ByteArray(4)
+            stream.read(header)
+            assertEquals("OggS", String(header))
+        }
+
+        // Verify v2 audio coverage & zero pre-answer audio spoilers
+        bundle.units.forEach { unit ->
+            unit.vocabulary.forEach { v ->
+                assertFalse("Missing exampleAudioAsset on ${v.id}", v.exampleAudioAsset.isNullOrBlank())
+            }
+            unit.exercises.forEach { ex ->
+                if (ex.type !in setOf(ExerciseType.LISTENING_QUIZ, ExerciseType.DICTATION)) {
+                    assertFalse(
+                        "Pre-answer spoiler detected in ${ex.id}",
+                        !ex.audioTextEn.isNullOrBlank() && ex.audioTextEn.equals(ex.correctAnswer, ignoreCase = true),
+                    )
+                }
             }
         }
     }

@@ -3,6 +3,8 @@ package app.petalspeak.kids.ui.features.assessments
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -50,6 +52,7 @@ import app.petalspeak.kids.ui.components.PrimaryPillButton
 import app.petalspeak.kids.ui.components.TagPill
 import app.petalspeak.kids.ui.features.exercise.ExerciseRunnerScreen
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CheckpointScreen(
     checkpoints: List<CheckpointContent>,
@@ -96,12 +99,15 @@ fun CheckpointScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "cp_tabs") {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     checkpoints.forEachIndexed { i, cp ->
                         FilterChip(
                             selected = cp.id == active?.id,
                             onClick = { selectedId = cp.id },
-                            label = { Text(tr("ارزیابی ${i + 1}", "Checkpoint ${i + 1}")) },
+                            label = { Text(tr("ارزیابی ${i + 1}", "Checkpoint ${i + 1}"), maxLines = 1, softWrap = false) },
                         )
                     }
                 }
@@ -167,6 +173,7 @@ fun CheckpointScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CambridgeStartersScreen(
     content: StartersContent?,
@@ -295,16 +302,23 @@ fun CambridgeStartersScreen(
                     EnglishText("${tr("نمونه پاسخ:", "Model answer:")} ${prompt.modelAnswerEn}", style = MaterialTheme.typography.bodyMedium)
                     PersianText(prompt.modelAnswerFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(8.dp))
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         AudioActionRow(
-                            onPlayNormal = { onPlayAudio(null, "${prompt.examinerPromptEn} ${prompt.modelAnswerEn}", false) },
-                            onPlaySlow = { onPlayAudio(null, "${prompt.examinerPromptEn} ${prompt.modelAnswerEn}", true) },
+                            onPlayNormal = { onPlayAudio(prompt.audioAsset, prompt.examinerPromptEn, false) },
+                            onPlaySlow = { onPlayAudio(prompt.audioAsset, prompt.examinerPromptEn, true) },
+                            normalLabelFa = "بشنو سوال",
+                            normalLabelEn = "Question",
                         )
-                        Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = PetalColors.MeadowGreen)
+                        AudioActionRow(
+                            onPlayNormal = { onPlayAudio(prompt.modelAnswerAudioAsset, prompt.modelAnswerEn, false) },
+                            onPlaySlow = { onPlayAudio(prompt.modelAnswerAudioAsset, prompt.modelAnswerEn, true) },
+                            normalLabelFa = "بشنو پاسخ",
+                            normalLabelEn = "Answer",
+                        )
                     }
                 }
             }

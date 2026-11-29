@@ -6,6 +6,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import app.petalspeak.kids.core.security.IntentValidator
 import app.petalspeak.kids.ui.navigation.PetalSpeakAppRoot
 import app.petalspeak.kids.ui.state.AppViewModel
@@ -17,15 +20,13 @@ class MainActivity : ComponentActivity() {
         AppViewModel.Factory(app.container)
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
-        super.onCreate(savedInstanceState)
+    private var deepLinkUnitId by mutableStateOf<String?>(null)
 
-        val deepLinkUnitId = if (IntentValidator.isSafeLaunchIntent(intent)) {
-            IntentValidator.sanitizeUnitDeepLink(intent)
-        } else {
-            null
-        }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
+        deepLinkUnitId = IntentValidator.sanitizeUnitDeepLink(intent)
 
         setContent {
             PetalSpeakAppRoot(
@@ -37,8 +38,17 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        if (IntentValidator.isSafeLaunchIntent(intent)) {
-            setIntent(intent)
-        }
+        setIntent(intent)
+        deepLinkUnitId = IntentValidator.sanitizeUnitDeepLink(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (application as? PetalSpeakApplication)?.container?.audioEngine?.onAppForegrounded()
+    }
+
+    override fun onPause() {
+        (application as? PetalSpeakApplication)?.container?.audioEngine?.onAppBackgrounded()
+        super.onPause()
     }
 }

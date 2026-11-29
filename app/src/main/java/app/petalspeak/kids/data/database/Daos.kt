@@ -57,6 +57,9 @@ interface LessonProgressDao {
     @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId")
     fun observeForProfile(profileId: Long): Flow<List<LessonProgressEntity>>
 
+    @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId")
+    suspend fun getAllForProfile(profileId: Long): List<LessonProgressEntity>
+
     @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId AND lessonId = :lessonId LIMIT 1")
     suspend fun get(profileId: Long, lessonId: String): LessonProgressEntity?
 
@@ -75,6 +78,9 @@ interface AssessmentDao {
     @Query("SELECT * FROM assessment_results WHERE profileId = :profileId ORDER BY completedAtMs DESC")
     fun observeForProfile(profileId: Long): Flow<List<AssessmentResultEntity>>
 
+    @Query("SELECT * FROM assessment_results WHERE profileId = :profileId ORDER BY completedAtMs DESC")
+    suspend fun getAllForProfile(profileId: Long): List<AssessmentResultEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(result: AssessmentResultEntity): Long
 
@@ -89,6 +95,9 @@ interface AssessmentDao {
 interface AchievementDao {
     @Query("SELECT * FROM achievements WHERE profileId = :profileId ORDER BY unlockedAtMs DESC")
     fun observeForProfile(profileId: Long): Flow<List<AchievementEntity>>
+
+    @Query("SELECT * FROM achievements WHERE profileId = :profileId ORDER BY unlockedAtMs DESC")
+    suspend fun getAllForProfile(profileId: Long): List<AchievementEntity>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert(achievement: AchievementEntity)
