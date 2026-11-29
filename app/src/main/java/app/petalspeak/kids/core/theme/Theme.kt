@@ -34,10 +34,13 @@ object PetalColors {
     val WarmOrangeLight = Color(0xFFFFEDD5)
     val BerryPink = Color(0xFFF43F5E)
     val BerryPinkLight = Color(0xFFFFE4E6)
+    val Coral = Color(0xFFEF4444)
+    val CoralLight = Color(0xFFFEE2E2)
     val CloudBg = Color(0xFFF7FBFD)
     val CardWhite = Color(0xFFFFFFFF)
     val InkDark = Color(0xFF0F172A)
     val InkMuted = Color(0xFF475569)
+    val TextSecondary = Color(0xFF64748B)
     val BorderSoft = Color(0xFFE2E8F0)
 }
 

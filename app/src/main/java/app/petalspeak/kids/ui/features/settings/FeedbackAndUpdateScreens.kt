@@ -641,7 +641,7 @@ private fun UpdateAvailableCard(
             TagPill(text = info.tagName, color = PetalColors.Purple)
         }
         Spacer(Modifier.height(4.dp))
-        val sizeMb = if (info.apkSizeBytes > 0) String.format("%.1f MB", info.apkSizeBytes / (1024.0 * 1024.0)) else ""
+        val sizeMb = if (info.apkSizeBytes > 0) String.format(java.util.Locale.US, "%.1f MB", info.apkSizeBytes / (1024.0 * 1024.0)) else ""
         Text(
             text = "${info.releaseTitle}${if (sizeMb.isNotBlank()) " • $sizeMb" else ""}",
             style = MaterialTheme.typography.bodySmall,
@@ -668,8 +668,8 @@ private fun UpdateAvailableCard(
                 color = PetalColors.Teal,
             )
             Spacer(Modifier.height(4.dp))
-            val curMb = String.format("%.1f", downloadedBytes / (1024.0 * 1024.0))
-            val totMb = String.format("%.1f", totalBytes / (1024.0 * 1024.0))
+            val curMb = String.format(java.util.Locale.US, "%.1f", downloadedBytes / (1024.0 * 1024.0))
+            val totMb = String.format(java.util.Locale.US, "%.1f", totalBytes / (1024.0 * 1024.0))
             Text(
                 text = tr("در حال دانلود و بررسی امنیتی... $curMb / $totMb مگابایت", "Downloading & verifying... $curMb / $totMb MB"),
                 style = MaterialTheme.typography.labelSmall,

@@ -132,6 +132,10 @@ object WordIllustrationRegistry {
     fun hasDedicatedIllustration(visualTag: String, wordEn: String = ""): Boolean {
         return normalizeKey(visualTag, wordEn) in allSupportedKeys
     }
+
+    fun hasIllustration(visualTag: String, wordEn: String = ""): Boolean {
+        return hasDedicatedIllustration(visualTag, wordEn)
+    }
 }
 
 /**

@@ -271,7 +271,9 @@ object AppUpdateManager {
                         "Download failed with HTTP ${conn.responseCode}.",
                     )
                 }
-                val total = conn.contentLengthLong.takeIf { it > 0 } ?: info.apkSizeBytes
+                val total = conn.getHeaderField("Content-Length")?.toLongOrNull()?.takeIf { it > 0 }
+                    ?: conn.contentLength.toLong().takeIf { it > 0 }
+                    ?: info.apkSizeBytes
                 var downloaded = 0L
                 conn.inputStream.use { input ->
                     FileOutputStream(destFile).use { output ->
