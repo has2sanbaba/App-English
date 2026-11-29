@@ -4,18 +4,20 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- JoyWord Kids (شادزبان) Monochrome Themed Icon (Pipo Songbird + Star Bubble + Open Book) -->
-    <path
-        android:fillColor="#FF000000"
-        android:pathData="M74,23.5 L75.9,27.8 L80.5,28.3 L77,31.3 L78,35.8 L74,33.4 L70,35.8 L71,31.3 L67.5,28.3 L72.1,27.8 Z" />
-    <path
-        android:fillColor="#FF000000"
-        android:pathData="M48,36 C44,29 47,23 52,25 C53,29 52,34 48,36 Z M53,35 C53,26 59,22 63,26 C62,31 58,35 53,35 Z" />
+
+    <!-- Speech bubble outer silhouette -->
     <path
         android:fillColor="#FF000000"
         android:fillType="evenOdd"
-        android:pathData="M52,35 C64.2,35 73,43.8 73,55.5 C73,66.8 64.2,74 52,74 C39.8,74 31,66.8 31,55.5 C31,43.8 39.8,35 52,35 Z M44.5,46 A5.5,5.5 0 1,0 44.5,57 A5.5,5.5 0 1,0 44.5,46 Z M59.5,46 A5.5,5.5 0 1,0 59.5,57 A5.5,5.5 0 1,0 59.5,46 Z" />
+        android:pathData="M54,23 C71.5,23 85,35.6 85,52 C85,68.4 71.5,81 54,81 C47.5,81 41.5,79.2 36.6,76.2 L25.5,80.5 L29.2,69.5 C25.2,64.6 23,58.6 23,52 C23,35.6 36.5,23 54,23 Z M54,29 C40.5,29 29.5,39.3 29.5,52 C29.5,64.7 40.5,75 54,75 C67.5,75 78.5,64.7 78.5,52 C78.5,39.3 67.5,29 54,29 Z" />
+
+    <!-- Zino bird silhouette inside bubble -->
     <path
         android:fillColor="#FF000000"
-        android:pathData="M26,72 L51,75 L51,86 L26,83 Z M78,72 L53,75 L53,86 L78,83 Z" />
+        android:pathData="M54,36 C63.5,36 71,43.5 71,53 C71,62.5 63.5,70 54,70 C44.5,70 37,62.5 37,53 C37,43.5 44.5,36 54,36 Z M46.5,48.5 A3.5,3.5 0 1,0 46.5,55.5 A3.5,3.5 0 1,0 46.5,48.5 Z M61.5,48.5 A3.5,3.5 0 1,0 61.5,55.5 A3.5,3.5 0 1,0 61.5,48.5 Z M50.5,55 L57.5,55 L54,60.5 Z" />
+
+    <!-- Discovery star -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M81,22 L83.1,26.8 L88.3,27.3 L84.3,30.7 L85.5,35.8 L81,33.1 L76.5,35.8 L77.7,30.7 L73.7,27.3 L78.9,26.8 Z" />
 </vector>

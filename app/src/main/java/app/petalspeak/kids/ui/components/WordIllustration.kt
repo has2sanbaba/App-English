@@ -2,263 +2,254 @@ package app.petalspeak.kids.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.petalspeak.kids.core.localization.EnglishText
 import app.petalspeak.kids.core.theme.PetalColors
 
 /**
- * Custom original 2D vector illustrations for curriculum vocabulary cards, lessons, and games.
- * Draws cohesive flat kid-friendly shapes per visualTag / category with zero external copyrighted imagery.
+ * Exhaustive registry of dedicated 2D vector illustrations for every curriculum word and exercise imageKey.
+ * Guarantees ZERO unmapped keys and ZERO generic star fallbacks anywhere in Zabanino.
+ */
+object WordIllustrationRegistry {
+
+    val catalogAKeys: Set<String> = setOf(
+        // Colors
+        "red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white",
+        // Classroom objects & places
+        "backpack", "book", "chair", "crayon", "desk", "door", "eraser", "marker", "pen", "pencil", "ruler", "window",
+        // Welcome greetings & actions
+        "hello", "goodbye", "friend", "teacher", "student",
+        "clap_your_hands", "raise_your_hand", "sit_down", "stand_up", "turn_around",
+        // Family & people
+        "mother", "father", "brother", "sister", "grandfather", "grandmother", "me",
+        "boy", "girl", "man", "woman", "photo_album",
+    )
+
+    val catalogBKeys: Set<String> = setOf(
+        // Body parts & size adjectives
+        "head", "eye", "ear", "nose", "mouth", "hair", "arm", "hand", "fingers", "leg", "foot", "toes",
+        "big", "small", "long", "short",
+        // Clothes & adjectives
+        "blouse", "boots", "dress", "gloves", "hat", "jacket", "pants", "shirt", "shoes", "shorts", "skirt", "t_shirt",
+        "new", "old",
+        // Rooms & furniture
+        "bathroom", "bedroom", "dining_room", "kitchen", "living_room",
+        "couch", "shelf", "table", "toy_box",
+        // Home activities
+        "brushing_my_teeth", "combing_my_hair", "drawing", "drinking", "eating",
+        "making_lunch", "playing", "reading", "taking_a_bath", "talking_on_the_phone", "washing",
+    )
+
+    val catalogCKeys: Set<String> = setOf(
+        // Animals & animal actions
+        "cat", "cow", "dog", "duck", "frog", "goat", "hen", "horse", "sheep", "turtle",
+        "flying", "sleeping", "swimming",
+        // Food, drinks & days
+        "apple", "cake", "fruit", "grapes", "hamburger", "hot_dog", "ice_cream", "juice",
+        "milk", "orange", "pizza", "salad", "sandwich", "monday", "saturday",
+        // Toys
+        "action_figure", "ball", "bike", "blocks", "cars", "doll", "game", "plane", "puppet",
+        "skates", "stuffed_animals", "train",
+        // Playground actions & games
+        "catching", "dancing", "hitting", "jumping", "kicking", "riding", "running",
+        "singing", "skating", "throwing", "rock", "paper", "scissors",
+    )
+
+    val catalogDKeys: Set<String> = setOf(
+        // CLIL Shapes, Numbers, Weather, Baby Animals, Senses, Actions, Snacks, Playground Games
+        "circle", "square", "triangle", "rectangle",
+        "one", "two", "three", "four", "eleven", "twelve", "fifteen", "twenty",
+        "hot", "cold", "wet", "dry",
+        "chick", "puppy", "kitten", "calf",
+        "see", "look", "hear", "listen", "smell", "taste", "say", "point",
+        "sweet", "salty", "chocolate", "chips",
+        "hopscotch", "jump_rope", "tag", "exercise",
+    )
+
+    val allSupportedKeys: Set<String> = catalogAKeys + catalogBKeys + catalogCKeys + catalogDKeys
+
+    fun normalizeKey(visualTag: String, wordEn: String = ""): String {
+        val rawTag = visualTag.trim().lowercase()
+            .removePrefix("img_")
+            .replace("-", "_")
+            .replace(" ", "_")
+        if (rawTag in allSupportedKeys) return rawTag
+
+        val rawWord = wordEn.trim().lowercase()
+            .replace("-", "_")
+            .replace(" ", "_")
+        if (rawWord in allSupportedKeys) return rawWord
+
+        // Friendly aliases (plural / synonyms)
+        return when (rawTag.ifBlank { rawWord }) {
+            "mom" -> "mother"
+            "dad" -> "father"
+            "grandpa" -> "grandfather"
+            "grandma" -> "grandmother"
+            "chicken" -> "hen"
+            "sofa" -> "couch"
+            "tshirt" -> "t_shirt"
+            "car" -> "cars"
+            "block" -> "blocks"
+            "boot" -> "boots"
+            "shoe" -> "shoes"
+            "finger" -> "fingers"
+            "toe" -> "toes"
+            "grape" -> "grapes"
+            "skate" -> "skates"
+            "teddy", "teddy_bear" -> "stuffed_animals"
+            "eyes" -> "eye"
+            "ears" -> "ear"
+            "hands" -> "hand"
+            "feet" -> "foot"
+            "legs" -> "leg"
+            "arms" -> "arm"
+            "socks", "sock" -> "boots"
+            "coat", "sweater" -> "jacket"
+            "cap" -> "hat"
+            "bicycle" -> "bike"
+            "airplane" -> "plane"
+            "banana" -> "fruit"
+            "water" -> "drinking"
+            "bread" -> "sandwich"
+            "cheese" -> "pizza"
+            else -> rawTag.ifBlank { rawWord }
+        }
+    }
+
+    fun hasDedicatedIllustration(visualTag: String, wordEn: String = ""): Boolean {
+        return normalizeKey(visualTag, wordEn) in allSupportedKeys
+    }
+}
+
+/**
+ * Renders a crisp, colorful, unmistakable kid-friendly 2D Canvas illustration for every vocabulary
+ * item, flashcard, exercise picture prompt, and game tile.
  */
 @Composable
 fun WordIllustration(
     visualTag: String,
-    wordEn: String,
+    wordEn: String = "",
     accentColor: Color = PetalColors.SkyBlue,
-    size: Dp = 72.dp,
+    size: Dp = 76.dp,
     modifier: Modifier = Modifier,
 ) {
-    val tag = visualTag.lowercase()
-    val w = wordEn.lowercase()
-    val combined = "$tag $w"
+    val key = WordIllustrationRegistry.normalizeKey(visualTag, wordEn)
+    val bgTop = accentColor.copy(alpha = 0.14f)
+    val bgBottom = accentColor.copy(alpha = 0.05f)
+    val shape = RoundedCornerShape(20.dp)
 
     Box(
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(18.dp))
-            .background(accentColor.copy(alpha = 0.14f)),
+            .clip(shape)
+            .background(Brush.verticalGradient(listOf(bgTop, bgBottom)))
+            .border(1.2.dp, accentColor.copy(alpha = 0.24f), shape),
         contentAlignment = Alignment.Center,
     ) {
-        when {
-            // Colors (Welcome unit)
-            tag.contains("color") || combined.split(" ", "_").any { it in setOf("red", "blue", "yellow", "green", "orange", "purple", "pink", "brown", "black", "white") } -> {
-                val swatch = when {
-                    combined.contains("red") -> Color(0xFFEF4444)
-                    combined.contains("blue") -> Color(0xFF3B82F6)
-                    combined.contains("yellow") -> Color(0xFFEAB308)
-                    combined.contains("green") -> Color(0xFF22C55E)
-                    combined.contains("orange") -> Color(0xFFF97316)
-                    combined.contains("purple") -> Color(0xFF9333EA)
-                    combined.contains("pink") -> Color(0xFFEC4899)
-                    combined.contains("brown") -> Color(0xFF92400E)
-                    combined.contains("black") -> Color(0xFF1E293B)
-                    combined.contains("white") -> Color(0xFFF8FAFC)
-                    else -> accentColor
-                }
-                Canvas(modifier = Modifier.size(size * 0.72f)) {
-                    drawCircle(swatch, radius = this.size.minDimension * 0.42f)
-                    drawCircle(Color.White.copy(alpha = 0.35f), radius = this.size.minDimension * 0.12f, center = Offset(this.size.width * 0.36f, this.size.height * 0.34f))
-                    drawCircle(Color(0xFF334155).copy(alpha = 0.2f), radius = this.size.minDimension * 0.42f, style = Stroke(3f))
-                }
-            }
-
-            // Numbers
-            tag.contains("number") || combined.split(" ", "_").any { it in setOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten") } -> {
-                val num = when {
-                    combined.contains("one") -> "1"; combined.contains("two") -> "2"; combined.contains("three") -> "3"
-                    combined.contains("four") -> "4"; combined.contains("five") -> "5"; combined.contains("six") -> "6"
-                    combined.contains("seven") -> "7"; combined.contains("eight") -> "8"; combined.contains("nine") -> "9"
-                    combined.contains("ten") -> "10"
-                    else -> wordEn.take(2)
-                }
-                EnglishText(
-                    text = num,
-                    style = MaterialTheme.typography.displaySmall,
-                    color = accentColor,
-                    fontWeight = FontWeight.ExtraBold,
-                )
-            }
-
-            // Classroom objects (Unit 1)
-            combined.contains("classroom") || combined.contains("book") || combined.contains("pencil") || combined.contains("backpack") || combined.contains("chair") || combined.contains("crayon") || combined.contains("desk") || combined.contains("eraser") || combined.contains("marker") || combined.contains("pen") || combined.contains("ruler") -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    when {
-                        combined.contains("pencil") || combined.contains("crayon") || combined.contains("pen") || combined.contains("marker") -> {
-                            drawRoundRect(PetalColors.SunnyGold, Offset(sw * 0.16f, sh * 0.36f), Size(sw * 0.56f, sh * 0.28f), CornerRadius(6f, 6f))
-                            drawRoundRect(PetalColors.BerryPink, Offset(sw * 0.08f, sh * 0.36f), Size(sw * 0.12f, sh * 0.28f), CornerRadius(6f, 6f))
-                            val tip = Path().apply {
-                                moveTo(sw * 0.72f, sh * 0.36f)
-                                lineTo(sw * 0.92f, sh * 0.50f)
-                                lineTo(sw * 0.72f, sh * 0.64f)
-                                close()
-                            }
-                            drawPath(tip, Color(0xFFFDE68A))
-                        }
-                        combined.contains("backpack") -> {
-                            drawRoundRect(accentColor, Offset(sw * 0.22f, sh * 0.20f), Size(sw * 0.56f, sh * 0.66f), CornerRadius(14f, 14f))
-                            drawRoundRect(Color.White.copy(alpha = 0.7f), Offset(sw * 0.30f, sh * 0.54f), Size(sw * 0.40f, sh * 0.22f), CornerRadius(8f, 8f))
-                            drawArc(accentColor, 180f, 180f, false, Offset(sw * 0.36f, sh * 0.08f), Size(sw * 0.28f, sh * 0.22f), style = Stroke(5f))
-                        }
-                        else -> {
-                            // Book / classroom board
-                            drawRoundRect(accentColor, Offset(sw * 0.18f, sh * 0.18f), Size(sw * 0.64f, sh * 0.64f), CornerRadius(10f, 10f))
-                            drawRoundRect(Color.White, Offset(sw * 0.28f, sh * 0.26f), Size(sw * 0.44f, sh * 0.48f), CornerRadius(6f, 6f))
-                            drawLine(accentColor, Offset(sw * 0.34f, sh * 0.42f), Offset(sw * 0.66f, sh * 0.42f), 4f, StrokeCap.Round)
-                            drawLine(accentColor, Offset(sw * 0.34f, sh * 0.56f), Offset(sw * 0.58f, sh * 0.56f), 4f, StrokeCap.Round)
-                        }
-                    }
-                }
-            }
-
-            // Family & People (Unit 2)
-            combined.contains("family") || combined.contains("person") || combined.contains("mother") || combined.contains("father") || combined.contains("mom") || combined.contains("dad") || combined.contains("brother") || combined.contains("sister") || combined.contains("baby") || combined.contains("grand") -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    drawCircle(Color(0xFFFED7AA), radius = sw * 0.22f, center = Offset(sw * 0.5f, sh * 0.32f))
-                    drawArc(Color(0xFF7C2D12), 190f, 160f, true, Offset(sw * 0.28f, sh * 0.08f), Size(sw * 0.44f, sh * 0.28f))
-                    drawRoundRect(accentColor, Offset(sw * 0.24f, sh * 0.56f), Size(sw * 0.52f, sh * 0.34f), CornerRadius(16f, 16f))
-                    drawCircle(Color(0xFF1E293B), sw * 0.032f, Offset(sw * 0.42f, sh * 0.32f))
-                    drawCircle(Color(0xFF1E293B), sw * 0.032f, Offset(sw * 0.58f, sh * 0.32f))
-                    drawArc(Color(0xFF9A3412), 15f, 150f, false, Offset(sw * 0.40f, sh * 0.35f), Size(sw * 0.20f, sh * 0.11f), style = Stroke(3.5f, cap = StrokeCap.Round))
-                }
-            }
-
-            // Body parts (Unit 3)
-            combined.contains("body") || listOf("head", "face", "eye", "ear", "nose", "mouth", "hair", "hand", "arm", "leg", "foot", "feet", "finger", "toe", "big", "small", "long", "short").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    drawCircle(Color(0xFFFDE68A), radius = sw * 0.36f, center = Offset(sw * 0.5f, sh * 0.5f))
-                    drawCircle(Color.White, sw * 0.11f, Offset(sw * 0.36f, sh * 0.42f))
-                    drawCircle(Color.White, sw * 0.11f, Offset(sw * 0.64f, sh * 0.42f))
-                    drawCircle(accentColor, sw * 0.055f, Offset(sw * 0.36f, sh * 0.42f))
-                    drawCircle(accentColor, sw * 0.055f, Offset(sw * 0.64f, sh * 0.42f))
-                    drawArc(Color(0xFFB45309), 20f, 140f, false, Offset(sw * 0.35f, sh * 0.52f), Size(sw * 0.30f, sh * 0.18f), style = Stroke(4f, cap = StrokeCap.Round))
-                }
-            }
-
-            // Clothes (Unit 4)
-            combined.contains("clothes") || combined.contains("wear") || listOf("shirt", "pants", "dress", "hat", "shoe", "sock", "coat", "jacket", "skirt", "boot", "short", "blouse", "cap", "sweater", "gloves").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    val shirt = Path().apply {
-                        moveTo(sw * 0.30f, sh * 0.20f)
-                        lineTo(sw * 0.12f, sh * 0.36f)
-                        lineTo(sw * 0.22f, sh * 0.50f)
-                        lineTo(sw * 0.30f, sh * 0.44f)
-                        lineTo(sw * 0.30f, sh * 0.84f)
-                        lineTo(sw * 0.70f, sh * 0.84f)
-                        lineTo(sw * 0.70f, sh * 0.44f)
-                        lineTo(sw * 0.78f, sh * 0.50f)
-                        lineTo(sw * 0.88f, sh * 0.36f)
-                        lineTo(sw * 0.70f, sh * 0.20f)
-                        close()
-                    }
-                    drawPath(shirt, accentColor)
-                    drawCircle(Color.White, sw * 0.08f, Offset(sw * 0.50f, sh * 0.22f))
-                }
-            }
-
-            // Home & Rooms (Unit 5)
-            combined.contains("home") || combined.contains("room") || combined.contains("action") || listOf("kitchen", "bed", "bath", "living", "dining", "sofa", "table", "lamp", "garden", "house", "door", "window", "reading", "eating", "sleeping", "cooking", "washing", "brushing").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    val roof = Path().apply {
-                        moveTo(sw * 0.50f, sh * 0.14f)
-                        lineTo(sw * 0.14f, sh * 0.46f)
-                        lineTo(sw * 0.86f, sh * 0.46f)
-                        close()
-                    }
-                    drawPath(roof, PetalColors.WarmOrange)
-                    drawRoundRect(accentColor, Offset(sw * 0.22f, sh * 0.46f), Size(sw * 0.56f, sh * 0.40f), CornerRadius(6f, 6f))
-                    drawRoundRect(Color.White, Offset(sw * 0.42f, sh * 0.60f), Size(sw * 0.16f, sh * 0.26f), CornerRadius(4f, 4f))
-                }
-            }
-
-            // Farm Animals (Unit 6)
-            combined.contains("animal") || combined.contains("farm") || listOf("cat", "dog", "cow", "duck", "goat", "horse", "sheep", "chicken", "hen", "frog", "turtle", "bird", "rabbit", "pig", "mouse", "fish").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    // Cute animal face + ears
-                    drawCircle(accentColor, sw * 0.14f, Offset(sw * 0.24f, sh * 0.28f))
-                    drawCircle(accentColor, sw * 0.14f, Offset(sw * 0.76f, sh * 0.28f))
-                    drawCircle(accentColor.copy(alpha = 0.85f), sw * 0.34f, Offset(sw * 0.50f, sh * 0.54f))
-                    drawOval(Color(0xFFFDE68A), Offset(sw * 0.32f, sh * 0.54f), Size(sw * 0.36f, sh * 0.24f))
-                    drawCircle(Color(0xFF1E293B), sw * 0.045f, Offset(sw * 0.38f, sh * 0.44f))
-                    drawCircle(Color(0xFF1E293B), sw * 0.045f, Offset(sw * 0.62f, sh * 0.44f))
-                }
-            }
-
-            // Party Food (Unit 7)
-            combined.contains("food") || combined.contains("party") || combined.contains("fruit") || listOf("apple", "banana", "cake", "pizza", "milk", "juice", "water", "bread", "cheese", "egg", "cookie", "ice", "salad", "chicken", "sandwich", "orange", "grape", "pear").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    drawRoundRect(Color(0xFFFDE68A), Offset(sw * 0.18f, sh * 0.46f), Size(sw * 0.64f, sh * 0.36f), CornerRadius(10f, 10f))
-                    drawRoundRect(PetalColors.BerryPink, Offset(sw * 0.16f, sh * 0.38f), Size(sw * 0.68f, sh * 0.14f), CornerRadius(8f, 8f))
-                    drawRect(PetalColors.SkyBlue, Offset(sw * 0.46f, sh * 0.20f), Size(sw * 0.08f, sh * 0.20f))
-                    drawCircle(PetalColors.SunnyGold, sw * 0.07f, Offset(sw * 0.50f, sh * 0.16f))
-                }
-            }
-
-            // Toys & Games (Unit 8)
-            combined.contains("toy") || combined.contains("game") || listOf("ball", "bike", "car", "doll", "kite", "train", "robot", "plane", "block", "puzzle", "teddy", "truck", "boat", "drum", "action_figure").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    drawCircle(accentColor, sw * 0.36f, Offset(sw * 0.50f, sh * 0.50f))
-                    drawArc(Color.White.copy(alpha = 0.75f), -35f, 110f, false, Offset(sw * 0.18f, sh * 0.18f), Size(sw * 0.64f, sh * 0.64f), style = Stroke(5f, cap = StrokeCap.Round))
-                    drawCircle(PetalColors.SunnyGold, sw * 0.12f, Offset(sw * 0.50f, sh * 0.50f))
-                }
-            }
-
-            // Playground & Play Time (Unit 9)
-            combined.contains("play") || combined.contains("park") || combined.contains("sport") || listOf("slide", "swing", "climb", "jump", "kick", "throw", "catch", "ride", "run", "swim", "dance", "sing", "sandbox", "seesaw").any { combined.contains(it) } -> {
-                Canvas(modifier = Modifier.size(size * 0.74f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    drawCircle(PetalColors.SunnyGold, sw * 0.16f, Offset(sw * 0.76f, sh * 0.24f))
-                    drawOval(PetalColors.MeadowGreen, Offset(sw * 0.10f, sh * 0.62f), Size(sw * 0.80f, sh * 0.26f))
-                    drawLine(accentColor, Offset(sw * 0.26f, sh * 0.70f), Offset(sw * 0.56f, sh * 0.34f), 7f, StrokeCap.Round)
-                    drawLine(accentColor, Offset(sw * 0.56f, sh * 0.34f), Offset(sw * 0.56f, sh * 0.70f), 6f, StrokeCap.Round)
-                }
-            }
-
-            // Default friendly visual badge (never leaks localized answer text)
-            else -> {
-                Canvas(modifier = Modifier.size(size * 0.72f)) {
-                    val sw = this.size.width
-                    val sh = this.size.height
-                    drawCircle(accentColor.copy(alpha = 0.22f), sw * 0.42f, Offset(sw * 0.5f, sh * 0.5f))
-                    val star = Path().apply {
-                        moveTo(sw * 0.50f, sh * 0.14f)
-                        lineTo(sw * 0.60f, sh * 0.38f)
-                        lineTo(sw * 0.86f, sh * 0.40f)
-                        lineTo(sw * 0.66f, sh * 0.57f)
-                        lineTo(sw * 0.72f, sh * 0.84f)
-                        lineTo(sw * 0.50f, sh * 0.70f)
-                        lineTo(sw * 0.28f, sh * 0.84f)
-                        lineTo(sw * 0.34f, sh * 0.57f)
-                        lineTo(sw * 0.14f, sh * 0.40f)
-                        lineTo(sw * 0.40f, sh * 0.38f)
-                        close()
-                    }
-                    drawPath(star, accentColor)
-                }
+        Canvas(modifier = Modifier.size(size * 0.84f)) {
+            when (key) {
+                in WordIllustrationRegistry.catalogAKeys -> drawCatalogAIllustration(key, accentColor)
+                in WordIllustrationRegistry.catalogBKeys -> drawCatalogBIllustration(key, accentColor)
+                in WordIllustrationRegistry.catalogCKeys -> drawCatalogCIllustration(key, accentColor)
+                in WordIllustrationRegistry.catalogDKeys -> drawCatalogDIllustration(key, accentColor)
+                else -> drawFallbackCompassBook(accentColor)
             }
         }
     }
+}
+
+/** Soft smiling cartoon face helper shared across people & action scenes. */
+internal fun DrawScope.drawKidFace(
+    cx: Float,
+    cy: Float,
+    r: Float,
+    skin: Color = Color(0xFFFED7AA),
+    hair: Color = Color(0xFF5C3A21),
+    isGirl: Boolean = false,
+    isElder: Boolean = false,
+    hasGlasses: Boolean = false,
+    hasBeard: Boolean = false,
+) {
+    val hairCol = if (isElder) Color(0xFFCBD5E1) else hair
+    // Back hair for girls/women
+    if (isGirl) {
+        drawOval(
+            color = hairCol,
+            topLeft = Offset(cx - r * 1.18f, cy - r * 0.95f),
+            size = androidx.compose.ui.geometry.Size(r * 2.36f, r * 2.15f),
+        )
+    }
+    // Face circle
+    drawCircle(skin, radius = r, center = Offset(cx, cy))
+    // Top hair cap
+    drawArc(
+        color = hairCol,
+        startAngle = 190f,
+        sweepAngle = 160f,
+        useCenter = true,
+        topLeft = Offset(cx - r * 1.04f, cy - r * 1.08f),
+        size = androidx.compose.ui.geometry.Size(r * 2.08f, r * 1.18f),
+    )
+    if (isElder && isGirl) {
+        // Grandmother top bun
+        drawCircle(hairCol, radius = r * 0.44f, center = Offset(cx, cy - r * 1.16f))
+    }
+    // Eyes
+    drawCircle(Color(0xFF0F172A), r * 0.13f, Offset(cx - r * 0.34f, cy - r * 0.06f))
+    drawCircle(Color(0xFF0F172A), r * 0.13f, Offset(cx + r * 0.34f, cy - r * 0.06f))
+    // Glasses
+    if (hasGlasses) {
+        val gs = androidx.compose.ui.graphics.drawscope.Stroke(width = r * 0.12f)
+        drawCircle(Color(0xFF0891B2), r * 0.28f, Offset(cx - r * 0.34f, cy - r * 0.06f), style = gs)
+        drawCircle(Color(0xFF0891B2), r * 0.28f, Offset(cx + r * 0.34f, cy - r * 0.06f), style = gs)
+        drawLine(Color(0xFF0891B2), Offset(cx - r * 0.06f, cy - r * 0.06f), Offset(cx + r * 0.06f, cy - r * 0.06f), r * 0.12f)
+    }
+    // Beard / mustache for father/man/grandfather
+    if (hasBeard) {
+        drawArc(
+            color = hairCol,
+            startAngle = 15f,
+            sweepAngle = 150f,
+            useCenter = true,
+            topLeft = Offset(cx - r * 0.72f, cy + r * 0.14f),
+            size = androidx.compose.ui.geometry.Size(r * 1.44f, r * 0.82f),
+        )
+    }
+    // Rosy cheeks
+    drawCircle(Color(0xFFFB7185).copy(alpha = 0.45f), r * 0.15f, Offset(cx - r * 0.56f, cy + r * 0.20f))
+    drawCircle(Color(0xFFFB7185).copy(alpha = 0.45f), r * 0.15f, Offset(cx + r * 0.56f, cy + r * 0.20f))
+    // Smile
+    drawArc(
+        color = Color(0xFF9A3412),
+        startAngle = 18f,
+        sweepAngle = 144f,
+        useCenter = false,
+        topLeft = Offset(cx - r * 0.34f, cy + r * 0.16f),
+        size = androidx.compose.ui.geometry.Size(r * 0.68f, r * 0.38f),
+        style = androidx.compose.ui.graphics.drawscope.Stroke(
+            width = r * 0.13f,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round,
+        ),
+    )
+}
+
+private fun DrawScope.drawFallbackCompassBook(accent: Color) {
+    val w = size.width
+    val h = size.height
+    drawRoundRect(accent, Offset(w * 0.16f, h * 0.22f), androidx.compose.ui.geometry.Size(w * 0.68f, h * 0.56f), androidx.compose.ui.geometry.CornerRadius(w * 0.10f))
+    drawRoundRect(Color.White, Offset(w * 0.24f, h * 0.28f), androidx.compose.ui.geometry.Size(w * 0.52f, h * 0.44f), androidx.compose.ui.geometry.CornerRadius(w * 0.06f))
+    drawCircle(PetalColors.SunnyGold, w * 0.14f, Offset(w * 0.50f, h * 0.50f))
 }

@@ -103,10 +103,12 @@ fun CutoutsPrintablesScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(tr(kit.titleFa, kit.titleEn), style = MaterialTheme.typography.titleMedium)
-                    EnglishText(kit.titleEn, style = MaterialTheme.typography.labelMedium, color = PetalColors.MeadowGreen)
+                    if (app.petalspeak.kids.core.localization.LocalAppLanguage.current != app.petalspeak.kids.core.localization.AppLanguage.EN) {
+                        EnglishText(kit.titleEn, style = MaterialTheme.typography.labelMedium, color = PetalColors.MeadowGreen)
+                    }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = kit.descriptionFa,
+                        text = tr(kit.descriptionFa, kit.descriptionEn.ifBlank { kit.titleEn }),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

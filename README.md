@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="design/brand/joyword_logo.png" alt="JoyWord Kids — شادزبان Logo" width="380" />
+  <img src="design/brand/zabanino_logo.png" alt="Zabanino — زبانینو Logo" width="420" />
 </p>
 
-<h1 align="center">JoyWord Kids — شادزبان (v2.0.0)</h1>
+<h1 align="center">زبانینو — Zabanino (v3.0.0)</h1>
 
 <p align="center">
-  <strong>100% Offline, Musical, Kid-Safe Native Android English Learning App for Persian-Speaking Children (Ages 8–10)</strong><br/>
-  Kotlin • Jetpack Compose • Material 3 • Room • DataStore • API 21–35 • Zero Ads • Zero Internet Permission
+  <strong>زبان یاد بگیر، دنیای تازه کشف کن! • Learn a Language, Discover a New World!</strong><br/>
+  Kotlin • Jetpack Compose • Material 3 • Room v2 • DataStore • API 21–35 • 100% Offline Core Learning • Zero Ads
 </p>
 
 <p align="center">
@@ -14,6 +14,7 @@
   <a href="docs/installation-fa.md">Installation (FA)</a> •
   <a href="docs/architecture-fa.md">Architecture (FA)</a> •
   <a href="docs/testing-fa.md">Testing (FA)</a> •
+  <a href="docs/private-feedback-setup-fa.md">Private Feedback Setup (FA)</a> •
   <a href="docs/release-fa.md">Signed Release Guide (FA)</a>
 </p>
 
@@ -21,19 +22,20 @@
 
 ## Overview
 
-**JoyWord Kids (شادزبان)** is a complete, offline-first native Android application crafted for Persian-speaking young learners (ages 8–10) studying beginner American English (CEFR Pre-A1, independently aligned with Level 1 themes of *Big English 1 – Second Edition* plus original *Pre A1 Starters* practice and 7 printable A4 Cutouts PDFs).
+**زبانینو (Zabanino)** is a complete, offline-first, child-safe native Android English learning app crafted for young learners (ages 8–11) mastering beginner American English (CEFR Pre-A1, independently aligned with Level 1 themes of *Big English 1 – Second Edition* plus original *Pre A1 Starters* practice and 7 printable A4 Cutouts PDFs).
 
-- **Default UI**: Persian (RTL, `Vazirmatn` OFL font), switchable anytime to English (LTR, `Nunito` OFL font). English educational content is always rendered cleanly LTR.
-- **Creators**: `ساخته شده توسط سید مهراد و مرصاد حسینی` (displayed verbatim on the About screen).
-- **Independence Disclaimer**: JoyWord Kids is an independent educational Learning Companion and is **not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment**. All exercises, stories, dialogues, vector illustrations, animal avatars, background music, printable A4 PDFs, and bundled offline audio clips are original works.
+- **Bilingual Zero-Leak Modes**: Default UI is Persian (RTL, `Vazirmatn` font), switchable anytime to **100% Full-Immersion English (LTR, `Nunito` font)** with **zero Persian text leakage** across all 252 exercises, 10 games, flashcards, stories, phonics, and Starters exams.
+- **Creators**: `ساخته شده توسط سید مهراد و مرصاد حسینی` (displayed verbatim on the About screen & A4 printables).
+- **Independence Disclaimer**: Zabanino is an independent educational Learning Companion and is **not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment**.
 
-## What's New in v2.0.0
+## What's New in v3.0.0
 
-- **Brand-New Identity & Launcher Icon**: **شادزبان / JoyWord Kids** featuring **Pipo the Joyful Songbird (پیپو)** in 10 emotional states plus custom adaptive & monochrome Android launcher icons.
-- **6 Illustrated Animal Child Avatars**: Foxy, Bunny, Panda, Leo, Kitty, and Teddy in a spacious 3×2 responsive grid during Onboarding and in the Parent multi-profile creator.
-- **Complete Sentence & Word Offline Audio (482 Native Clips)**: Dedicated `.ogg` American English audio for all 143 words AND every example sentence, grammar sentence, dialogue line, story panel, phonics word, values motto, post-answer clip, and Starters speaking prompt.
-- **Seamless Looping Background Music (`bgm_joyful_loop.ogg`)**: Gentle marimba-and-chime melody that automatically ducks during English speech playback and pauses cleanly when backgrounded.
-- **Zero-Spoiler Exercises & Games + Persian Numeral Gate**: Eliminated pre-answer audio spoilers across all 252 exercises and 10 games, added post-answer listening buttons, fixed Persian numeral input (`۲۸`) on the Parent Math Gate, and hardened narrow `360dp` phone layouts across every screen.
+- **All-New Brand Identity (`زبانینو / Zabanino`) & Persian-Turquoise Theme**: Redesigned app icon (`design/icons/zabanino_icon_512.png`), bilingual brand banner (`design/brand/zabanino_logo.png`), explorer mascot **Zino (زینو)** with Persian-turquoise scarf (`#0891B2`), and 7 refreshed A4 printable PDFs.
+- **177/177 Dedicated Hand-Crafted Canvas Illustrations**: Replaced generic star placeholders with 177 unique, colorful 2D Compose Canvas illustrations covering every single vocabulary word, CLIL pair, exercise, and game card — verified 100% by automated tests.
+- **Pedagogical Overhaul & Smart Hints**: Working 2-level Hint & Smart Assist system across all exercises & games, clear `✓` / `✗` visual option feedback, educational wrong-vs-right Vocabulary Spotlight card explaining *why* an answer is right, combo streak & XP celebrations, and a Mistakes Retry Queue.
+- **Specialized Parental Control Center (Zero Multiplication Gate!)**: Replaced multiplication questions with a **salted SHA-256 4-digit Parent PIN** + Solar Hijri/Gregorian adult birth-year & 1.5s hold-shield verification, unlocking a 4-tab Parent Dashboard (Weak-Word Analytics & Unit Breakdown, Screen-Time Limit + Quiet Hours + Study-First Game Lock + Unit Access Cap, Multi-Child Profiles, PIN Security).
+- **Private In-App Bug Report & Feature Suggestions**: Offline-first Room v2 outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
+- **Security-Hardened In-App Self-Updater**: User/parent-triggered check against GitHub Releases (`has2sanbaba/App-English`) with SemVer comparison, ABI APK selection, live streaming **SHA-256 checksum verification** against `SHA256SUMS.txt`, package ID & versionCode verification, and `FileProvider` install handoff.
 
 ## Build & Verify Locally
 
@@ -45,7 +47,7 @@ python3 scripts/generate_offline_audio.py
 
 ## Distribution
 
-Public distribution is via **GitHub Releases** built by `.github/workflows/android-release.yml` (universal + ABI-split signed APKs with `SHA256SUMS.txt` and build provenance attestation). Keeping `applicationId = "app.petalspeak.kids"` ensures seamless v1 → v2 in-place upgrades. See [docs/release-fa.md](docs/release-fa.md) for signing instructions.
+Public distribution is via **GitHub Releases** built by `.github/workflows/android-release.yml` (universal + ABI-split signed APKs with `SHA256SUMS.txt` and build provenance attestation). Keeping `applicationId = "app.petalspeak.kids"` and Room `MIGRATION_1_2` ensures seamless v2 → v3 in-place upgrades with zero progress loss.
 
 ## License
 

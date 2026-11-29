@@ -342,7 +342,9 @@
         "audioAsset": "audio/unit_01_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_01_ph.ogg"
+    "audioAsset": "audio/unit_01_ph.ogg",
+    "titleEn": "Short Vowel /a/ & Consonants p, b, c",
+    "explanationEn": "Practice blending crisp starting sounds like /p/ in pen and /b/ in book so reading feels easy and playful."
   },
   "clil": {
     "area": "Math",
@@ -374,12 +376,14 @@
         "en": "ten",
         "fa": "ده (۱۰)"
       }
-    ]
+    ],
+    "summaryEn": "Group classroom objects by shape, size, and how we use them for art and writing."
   },
   "culture": {
     "titleEn": "Classrooms Around the World",
     "titleFa": "کلاس‌های درس در سراسر دنیا",
-    "summaryFa": "کلاس‌های درس در ایران، کنیا، آمریکا و چین شکل‌های متفاوتی دارند، اما در همه آن‌ها دانش‌آموزان کتاب، مداد و میز دارند!"
+    "summaryFa": "کلاس‌های درس در ایران، کنیا، آمریکا و چین شکل‌های متفاوتی دارند، اما در همه آن‌ها دانش‌آموزان کتاب، مداد و میز دارند!",
+    "summaryEn": "Around the world, students keep their pencils, crayons, and notebooks ready inside colorful school backpacks."
   },
   "values": {
     "titleEn": "Be Polite",
@@ -387,15 +391,16 @@
     "descriptionFa": "در کلاس همیشه از کلمات زیبا مثل Please (لطفاً)، Thank you (ممنون) و You're welcome (خواهش می‌کنم) استفاده می‌کنیم.",
     "practicePhraseEn": "Thank you! — You're welcome!",
     "practicePhraseFa": "ممنونم! — خواهش می‌کنم!",
-    "audioAsset": "audio/unit_01_val.ogg"
+    "audioAsset": "audio/unit_01_val.ogg",
+    "descriptionEn": "Take good care of your school supplies, keep your desk tidy, and share crayons with friends."
   },
   "story": {
     "titleEn": "The Colorful Pencil Case",
     "titleFa": "جامدادی رنگارنگ",
     "panels": [
       {
-        "en": "Pipo looks on the desk. 'What is it?'",
-        "fa": "پیپو به میز نگاه می‌کند و می‌پرسد: «این چیست؟»",
+        "en": "Zino looks on the desk. 'What is it?'",
+        "fa": "زینو به میز نگاه می‌کند و می‌پرسد: «این چیست؟»",
         "audioAsset": "audio/unit_01_st_1.ogg"
       },
       {
@@ -404,8 +409,8 @@
         "audioAsset": "audio/unit_01_st_2.ogg"
       },
       {
-        "en": "Pipo says 'Thank you!' to his helpful friend.",
-        "fa": "پیپو به دوست مهربانش می‌گوید: «ممنونم!»",
+        "en": "Zino says 'Thank you!' to his helpful friend.",
+        "fa": "زینو به دوست مهربانش می‌گوید: «ممنونم!»",
         "audioAsset": "audio/unit_01_st_3.ogg"
       }
     ],
@@ -439,7 +444,8 @@
         "unit_01_ex_03",
         "unit_01_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_01_l2",
@@ -467,7 +473,8 @@
         "unit_01_ex_07",
         "unit_01_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_01_l3",
@@ -494,7 +501,8 @@
         "unit_01_ex_11",
         "unit_01_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_01_l4",
@@ -520,7 +528,8 @@
         "unit_01_ex_14",
         "unit_01_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_01_l5",
@@ -546,7 +555,8 @@
         "unit_01_ex_17",
         "unit_01_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_01_l6",
@@ -579,7 +589,8 @@
         "unit_01_ex_19",
         "unit_01_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -587,7 +598,7 @@
       "id": "unit_01_ex_01",
       "unitId": "unit_01",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"backpack\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «backpack» چیست؟",
       "options": [
         "مداد شمعی",
@@ -606,7 +617,17 @@
       "imageKey": "backpack",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_backpack"
+      "targetVocabId": "unit_01_v_backpack",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "backpack",
+        "book",
+        "chair",
+        "crayon"
+      ],
+      "correctAnswerEn": "backpack",
+      "hintEn": "Clue: Fits \"My ___ is blue.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"backpack\". Example: \"My backpack is blue.\""
     },
     {
       "id": "unit_01_ex_02",
@@ -631,7 +652,9 @@
       "imageKey": "book",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_book"
+      "targetVocabId": "unit_01_v_book",
+      "hintEn": "Clue: Fits \"It is a green ___.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"book\". Example: \"It is a green book.\""
     },
     {
       "id": "unit_01_ex_03",
@@ -677,7 +700,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (backpack, book, chair, crayon)."
     },
     {
       "id": "unit_01_ex_04",
@@ -702,13 +727,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_chair"
+      "targetVocabId": "unit_01_v_chair",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'C'.",
+      "explanationEn": "Great job! The right answer is \"chair\". Example: \"It is a yellow chair.\""
     },
     {
       "id": "unit_01_ex_05",
       "unitId": "unit_01",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"crayon\" means \"مداد شمعی\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"crayon\".",
       "promptFa": "درست یا غلط: آیا «crayon» به معنی «مداد شمعی» است؟",
       "options": [
         "True",
@@ -725,13 +752,16 @@
       "imageKey": "crayon",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_crayon"
+      "targetVocabId": "unit_01_v_crayon",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"crayon\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"True\". Example: \"They are red crayons.\""
     },
     {
       "id": "unit_01_ex_06",
       "unitId": "unit_01",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"کتاب\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «کتاب» ساخته شود.",
       "options": [
         "k",
@@ -750,13 +780,16 @@
       "imageKey": "book",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_book"
+      "targetVocabId": "unit_01_v_book",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'B' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"book\". Example: \"It is a green book.\""
     },
     {
       "id": "unit_01_ex_07",
       "unitId": "unit_01",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"صندلی\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «صندلی» را با مرتب‌کردن حروف بساز.",
       "options": [
         "c",
@@ -776,7 +809,10 @@
       "imageKey": "chair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_chair"
+      "targetVocabId": "unit_01_v_chair",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'C', ends with 'R', and has 5 letters.",
+      "explanationEn": "Great job! The right answer is \"chair\". Example: \"It is a yellow chair.\""
     },
     {
       "id": "unit_01_ex_08",
@@ -801,7 +837,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_01_ex_09",
@@ -826,7 +864,9 @@
       "imageKey": "backpack",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'R'.",
+      "explanationEn": "Great job! The right answer is \"ruler\". Example: \"What is it? It is a ruler.\""
     },
     {
       "id": "unit_01_ex_10",
@@ -852,7 +892,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"It is ...\" and check each word.",
+      "explanationEn": "The correct answer is \"It is a blue ruler.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_01_ex_11",
@@ -876,7 +918,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"What are ...\" and check each word.",
+      "explanationEn": "The correct answer is \"What are they?\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_01_ex_12",
@@ -900,7 +944,9 @@
       "imageKey": "pen",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_01_v_pen"
+      "targetVocabId": "unit_01_v_pen",
+      "hintEn": "Clue: Fits \"It is a red ___.\" (starts with \"I\").",
+      "explanationEn": "Great job! The right answer is \"It is a red pen.\". Example: \"It is a red pen.\""
     },
     {
       "id": "unit_01_ex_13",
@@ -924,14 +970,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'I'.",
+      "explanationEn": "The correct answer is \"It's a yellow pencil.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_01_ex_14",
       "unitId": "unit_01",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo opens his bright classroom backpack. What does Pipo point to? (مداد)",
-      "promptFa": "داستان کوچک پیپو: پیپو کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند. پیپو به «مداد» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino opens his bright classroom backpack. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو کوله‌پشتی رنگی کلاسی‌اش را باز می‌کند. زینو به «مداد» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "chair",
         "backpack",
@@ -939,7 +987,7 @@
         "pencil"
       ],
       "correctAnswer": "pencil",
-      "explanationFa": "پیپو خیلی خوشحال شد! «pencil» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «pencil» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «مداد» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_01_ex_14_prompt.ogg",
@@ -949,7 +997,10 @@
       "imageKey": "pencil",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_01_v_pencil"
+      "targetVocabId": "unit_01_v_pencil",
+      "promptEnOnly": "Zino's Mini Story: Zino opens his bright classroom backpack. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"I have two yellow ___s.\" (starts with \"P\").",
+      "explanationEn": "Great job! The right answer is \"pencil\". Example: \"I have two yellow pencils.\""
     },
     {
       "id": "unit_01_ex_15",
@@ -989,13 +1040,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (crayon, desk, eraser)."
     },
     {
       "id": "unit_01_ex_16",
       "unitId": "unit_01",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (a, t, p, n): Blend the sounds to make \"نوازش آرام\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (p - a - t) to build the English word!",
       "promptFa": "پازل فونیکس (a, t, p, n): صداها را کنار هم بگذار تا کلمه «نوازش آرام» ساخته شود.",
       "options": [
         "p",
@@ -1013,7 +1066,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (p - a - t) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 3 letters and starts with 'P'.",
+      "explanationEn": "The correct answer is \"pat\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_01_ex_17",
@@ -1059,7 +1115,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (one, two, three, four)."
     },
     {
       "id": "unit_01_ex_18",
@@ -1079,13 +1137,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_01_v_crayon"
+      "targetVocabId": "unit_01_v_crayon",
+      "hintEn": "Clue: Fits \"They are red ___s.\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"crayon\". Example: \"They are red crayons.\""
     },
     {
       "id": "unit_01_ex_19",
       "unitId": "unit_01",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"خط‌کش\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «خط‌کش» است؟",
       "options": [
         "chair",
@@ -1104,7 +1164,10 @@
       "imageKey": "ruler",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_01_v_ruler"
+      "targetVocabId": "unit_01_v_ruler",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"What is it? It is a ___.\" (starts with \"R\").",
+      "explanationEn": "Great job! The right answer is \"ruler\". Example: \"What is it? It is a ruler.\""
     },
     {
       "id": "unit_01_ex_20",
@@ -1129,7 +1192,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'T'.",
+      "explanationEn": "The correct answer is \"They are green pencils.\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1143,5 +1208,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Everyday school supplies and classroom items"
 }

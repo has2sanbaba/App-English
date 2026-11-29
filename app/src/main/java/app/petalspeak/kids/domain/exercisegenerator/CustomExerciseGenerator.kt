@@ -10,9 +10,8 @@ import app.petalspeak.kids.data.model.VocabularyItem
 import kotlin.random.Random
 
 /**
- * Rule-based, pedagogically grounded Custom Exercise Generator (Section 9.20).
- * Never generates nonsense sentences — every item is derived deterministically
- * from verified unit vocabulary, translations, and examples.
+ * Rule-based, pedagogically grounded Custom Exercise Generator.
+ * Generates 100% bilingual exercises (clean English mode with zero Persian leaks + rich Persian mode).
  */
 object CustomExerciseGenerator {
 
@@ -67,17 +66,23 @@ object CustomExerciseGenerator {
         distractors: List<VocabularyItem>,
         rng: Random,
     ): Exercise {
-        val options = (listOf(target.meaningFa) + distractors.map { it.meaningFa }).shuffled(rng)
+        val optionsFa = (listOf(target.meaningFa) + distractors.map { it.meaningFa }).shuffled(rng)
+        val optionsEn = (listOf(target.wordEn) + distractors.map { it.wordEn }).shuffled(rng)
         return Exercise(
             id = "${unitId}_gen_mc_$idx",
             unitId = unitId,
             type = ExerciseType.MULTIPLE_CHOICE,
-            promptEn = "Choose the Persian meaning of \"${target.wordEn}\":",
+            promptEn = "Look at the picture and pick the matching English word!",
+            promptEnOnly = "Look at the picture and pick the matching English word!",
             promptFa = "معنی فارسی واژه «${target.wordEn}» را انتخاب کن:",
-            options = options,
+            options = optionsFa,
+            optionsEn = optionsEn,
             correctAnswer = target.meaningFa,
+            correctAnswerEn = target.wordEn,
             explanationFa = "«${target.wordEn}» یعنی «${target.meaningFa}». مثال: ${target.exampleEn}",
+            explanationEn = "The matching word is \"${target.wordEn}\". Example: ${target.exampleEn}",
             hintFa = "تلفظ تقریبی: ${target.pronunciationHintFa}",
+            hintEn = "Look closely at the picture — the word starts with '${target.wordEn.take(1).uppercase()}'.",
             difficulty = Difficulty.EASY,
             audioAsset = target.audioAsset,
             audioTextEn = target.wordEn,
@@ -102,11 +107,14 @@ object CustomExerciseGenerator {
             unitId = unitId,
             type = ExerciseType.LISTENING_QUIZ,
             promptEn = "Listen and tap the English word you hear.",
+            promptEnOnly = "Listen and tap the English word you hear.",
             promptFa = "گوش بده و کلمه انگلیسی که می‌شنوی انتخاب کن.",
             options = options,
             correctAnswer = target.wordEn,
             explanationFa = "تلفظ پخش‌شده مربوط به «${target.wordEn}» (${target.meaningFa}) بود.",
+            explanationEn = "You heard \"${target.wordEn}\". Example: ${target.exampleEn}",
             hintFa = "معنی این کلمه «${target.meaningFa}» است.",
+            hintEn = "Listen closely — it starts with the letter '${target.wordEn.take(1).uppercase()}' (${target.wordEn.length} letters).",
             difficulty = Difficulty.EASY,
             audioAsset = target.audioAsset,
             audioTextEn = target.wordEn,
@@ -127,23 +135,27 @@ object CustomExerciseGenerator {
     ): Exercise {
         val makeTrue = rng.nextBoolean()
         val shownFa = if (makeTrue) target.meaningFa else other.meaningFa
+        val shownImg = if (makeTrue) target.imageKey else other.imageKey
         val answer = if (makeTrue) "True" else "False"
         return Exercise(
             id = "${unitId}_gen_tf_$idx",
             unitId = unitId,
             type = ExerciseType.TRUE_OR_FALSE,
-            promptEn = "True or False: \"${target.wordEn}\" means \"$shownFa\".",
+            promptEn = "Look at the picture! True or False: This shows \"${target.wordEn}\".",
+            promptEnOnly = "Look at the picture! True or False: This shows \"${target.wordEn}\".",
             promptFa = "درست یا غلط: آیا «${target.wordEn}» یعنی «$shownFa»؟",
             options = listOf("True", "False"),
             correctAnswer = answer,
             explanationFa = "معنی دقیق «${target.wordEn}» برابر با «${target.meaningFa}» است.",
+            explanationEn = if (makeTrue) "Yes! The picture shows \"${target.wordEn}\"." else "No! The picture actually shows \"${other.wordEn}\", not \"${target.wordEn}\".",
             hintFa = "به تصویر و تلفظ کلمه دقت کن.",
+            hintEn = "Compare the word in quotes with the illustration carefully.",
             difficulty = Difficulty.EASY,
             audioAsset = target.audioAsset,
             audioTextEn = target.wordEn,
             answerAudioAsset = target.exampleAudioAsset,
             answerAudioTextEn = target.exampleEn,
-            imageKey = target.imageKey,
+            imageKey = shownImg,
             sourceTag = SourceTag.EXTRA_PRACTICE,
             targetVocabId = target.id,
         )
@@ -164,12 +176,15 @@ object CustomExerciseGenerator {
                 id = "${unitId}_gen_order_$idx",
                 unitId = unitId,
                 type = ExerciseType.WORD_ORDERING,
-                promptEn = "Arrange the letters to spell \"${target.meaningFa}\".",
+                promptEn = "Look at the picture and arrange the letters to spell the word!",
+                promptEnOnly = "Look at the picture and arrange the letters to spell the word!",
                 promptFa = "حروف را مرتب کن تا املای «${target.meaningFa}» ساخته شود.",
                 options = letters,
                 correctAnswer = clean.lowercase(),
                 explanationFa = "املای درست «${target.wordEn}» است.",
+                explanationEn = "The right spelling is \"${target.wordEn}\".",
                 hintFa = "با حرف «${clean.first().uppercaseChar()}» شروع می‌شود.",
+                hintEn = "Starts with '${clean.first().uppercaseChar()}' and ends with '${clean.last().uppercaseChar()}'.",
                 difficulty = Difficulty.MEDIUM,
                 audioAsset = null,
                 audioTextEn = null,
@@ -187,12 +202,15 @@ object CustomExerciseGenerator {
                 id = "${unitId}_gen_sent_$idx",
                 unitId = unitId,
                 type = ExerciseType.SENTENCE_BUILDER,
-                promptEn = "Build the sentence: \"${target.exampleFa}\"",
+                promptEn = "Arrange the words to build a complete English sentence!",
+                promptEnOnly = "Arrange the words to build a complete English sentence!",
                 promptFa = "جمله را بساز: «${target.exampleFa}»",
                 options = shuffledWords,
                 correctAnswer = target.exampleEn,
                 explanationFa = "جمله کامل: ${target.exampleEn}",
+                explanationEn = "Full sentence: \"${target.exampleEn}\"",
                 hintFa = "اولین کلمه «${words.firstOrNull().orEmpty()}» است.",
+                hintEn = "Start the sentence with \"${words.take(2).joinToString(" ")} ...\".",
                 difficulty = Difficulty.MEDIUM,
                 audioAsset = null,
                 audioTextEn = null,
@@ -214,12 +232,15 @@ object CustomExerciseGenerator {
             id = "${unitId}_gen_match_$idx",
             unitId = unitId,
             type = ExerciseType.WORD_MATCHING,
-            promptEn = "Match each English word to its Persian meaning.",
+            promptEn = "Match each English word to its matching picture!",
+            promptEnOnly = "Match each English word to its matching picture!",
             promptFa = "هر کلمه انگلیسی را به معنی فارسی آن وصل کن.",
             options = items.map { it.wordEn },
             correctAnswer = items.joinToString("|") { "${it.wordEn}=${it.meaningFa}" },
             explanationFa = "آفرین! تمام واژگان را به‌درستی تطبیق دادی.",
-            hintFa = "اگر شک داری، به تلفظ کلمه گوش بده.",
+            explanationEn = "Awesome! You matched all word pairs accurately!",
+            hintFa = "اگر شک داری، به اولین جفت آشنا شروع کن.",
+            hintEn = "Start by matching the picture and word you know best!",
             difficulty = Difficulty.MEDIUM,
             pairs = items.map { ExercisePair(left = it.wordEn, right = it.meaningFa, imageKey = it.imageKey) },
             sourceTag = SourceTag.EXTRA_PRACTICE,

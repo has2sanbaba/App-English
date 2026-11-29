@@ -87,3 +87,31 @@ data class AchievementEntity(
     val badgeId: String,
     val unlockedAtMs: Long = System.currentTimeMillis(),
 )
+
+enum class FeedbackCategory {
+    BUG_REPORT,
+    FEATURE_SUGGESTION,
+    CONTENT_CORRECTION,
+    UI_IMPROVEMENT,
+}
+
+enum class FeedbackSyncStatus {
+    QUEUED_OFFLINE,
+    SENT_PRIVATE,
+    FAILED_RETRY,
+}
+
+@Entity(tableName = "feedback_reports")
+data class FeedbackReportEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+    val category: String = FeedbackCategory.BUG_REPORT.name,
+    val title: String,
+    val description: String,
+    val screenContext: String = "",
+    val appVersion: String = "",
+    val deviceSummary: String = "",
+    val status: String = FeedbackSyncStatus.QUEUED_OFFLINE.name,
+    val remoteReference: String = "",
+    val createdAtMs: Long = System.currentTimeMillis(),
+)
+

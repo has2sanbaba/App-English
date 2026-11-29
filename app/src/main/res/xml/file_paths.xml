@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Strictly scoped subpath (never root /) per Android Permissions Security skill -->
+    <!-- Strictly scoped cache subpaths (never root /) -->
     <cache-path
         name="printables"
         path="printables/" />
+    <cache-path
+        name="updates"
+        path="updates/" />
 </paths>

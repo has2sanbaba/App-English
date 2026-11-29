@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="body" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="110" cy="100" r="150" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="430" cy="435" r="130" fill="#FDE047" fill-opacity="0.15"/>
+  <path d="M256 88 C354 88 430 158 430 250 C430 342 354 412 256 412 C220 412 186 402 158 385 L94 418 L116 354 C94 326 82 290 82 250 C82 158 158 88 256 88 Z" fill="#FFFFFF"/>
+  <circle cx="256" cy="250" r="144" fill="#ECFEFF"/>
+  <ellipse cx="220" cy="140" rx="18" ry="38" fill="#10B981"/>
+  <ellipse cx="256" cy="130" rx="20" ry="44" fill="#F43F5E"/>
+  <ellipse cx="292" cy="140" rx="18" ry="38" fill="#F59E0B"/>
+  <ellipse cx="144" cy="272" rx="34" ry="42" fill="#06B6D4"/>
+  <ellipse cx="368" cy="272" rx="34" ry="42" fill="#06B6D4"/>
+  <ellipse cx="256" cy="264" rx="114" ry="110" fill="url(#body)"/>
+  <ellipse cx="256" cy="306" rx="76" ry="58" fill="#FFFBEB"/>
+  <path d="M158 312 Q256 352 354 312 L346 340 Q256 380 166 340 Z" fill="#0891B2"/>
+  <polygon points="292,334 328,324 344,378 308,388" fill="#22D3EE"/>
+  <circle cx="308" cy="338" r="12" fill="#FDE047"/>
+  <circle cx="208" cy="238" r="36" fill="#FFFFFF"/>
+  <circle cx="304" cy="238" r="36" fill="#FFFFFF"/>
+  <circle cx="212" cy="240" r="24" fill="#0F172A"/>
+  <circle cx="300" cy="240" r="24" fill="#0F172A"/>
+  <circle cx="203" cy="230" r="9" fill="#FFFFFF"/>
+  <circle cx="291" cy="230" r="9" fill="#FFFFFF"/>
+  <ellipse cx="170" cy="272" rx="20" ry="12" fill="#FB7185" fill-opacity="0.55"/>
+  <ellipse cx="342" cy="272" rx="20" ry="12" fill="#FB7185" fill-opacity="0.55"/>
+  <polygon points="232,262 280,262 256,298" fill="#EA580C"/>
+  <polygon points="240,265 272,265 256,286" fill="#FB923C"/>
+  <polygon points="412,72 424,100 455,103 431,123 438,153 412,137 386,153 393,123 369,103 400,100" fill="#FACC15"/>
+  <polygon points="412,92 418,105 433,107 421,117 425,131 412,123 399,131 403,117 391,107 406,105" fill="#FFFFFF"/>
+</svg>

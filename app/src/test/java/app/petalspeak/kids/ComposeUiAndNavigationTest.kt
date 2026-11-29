@@ -1,17 +1,29 @@
 package app.petalspeak.kids
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
+import app.petalspeak.kids.data.content.AssetContentDataSource
+import app.petalspeak.kids.data.content.ContentRepository
+import app.petalspeak.kids.data.database.LearnerProfileEntity
+import app.petalspeak.kids.data.settings.AppSettings
+import app.petalspeak.kids.data.settings.UiLanguage
 import app.petalspeak.kids.ui.navigation.PetalSpeakAppRoot
+import app.petalspeak.kids.ui.navigation.PetalSpeakAppShell
 import app.petalspeak.kids.ui.navigation.Routes
 import app.petalspeak.kids.ui.state.AppContainer
+import app.petalspeak.kids.ui.state.AppUiState
 import app.petalspeak.kids.ui.state.AppViewModel
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -31,7 +43,7 @@ class ComposeUiAndNavigationTest {
     }
 
     @Test
-    fun homeNavigation_visitsCurriculumGamesSettingsParentGateAndAboutWithRequiredAttribution() {
+    fun homeNavigation_visitsCurriculumGamesSettingsNonMathParentGateAndAboutZabanino() {
         val vm = createTestViewModel()
         composeRule.setContent {
             PetalSpeakAppRoot(
@@ -58,27 +70,72 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithText("Word Quest", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Go back to Home -> Settings -> About and verify verbatim required creator attribution
+        // Go back to Home -> Settings
         composeRule.onNodeWithText("خانه").performClick()
         composeRule.onNodeWithContentDescription("تنظیمات").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
-            composeRule.onAllNodesWithText("تنظیمات برنامه").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("تنظیمات زبانینو").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Open Parent Gate and verify Persian numeral ("۲۸") unlock works cleanly
-        composeRule.onNodeWithText("بخش والدین و معلمان", substring = true).performClick()
-        composeRule.onNodeWithText("پاسخ عددی", substring = true).performTextInput("۲۸")
-        composeRule.onNodeWithText("ورود به بخش والدین").performClick()
+        // Open Non-Multiplication Parent Gate and verify Solar Hijri adult birth year ("۱۳۶۵") unlocks 4-tab Parent Panel
+        composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
-            composeRule.onAllNodesWithText("پروفایل‌های کودکان", substring = true).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("ورود امن والدین").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithText("مثلاً ۱۳۶۸", substring = true).performTextInput("۱۳۶۵")
+        composeRule.onNodeWithText("ورود به پنل والدین").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) {
+            composeRule.onAllNodesWithText("تحلیل یادگیری").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("زمان و محدودیت").assertIsDisplayed()
+        composeRule.onNodeWithText("پروفایل‌ها").assertIsDisplayed()
+        composeRule.onNodeWithText("امنیت و رمز").assertIsDisplayed()
 
-        // Navigate back to Settings -> About screen
+        // Navigate back to Settings -> About Zabanino and verify verbatim required creator attribution
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
-        composeRule.onNodeWithText("درباره شادزبان و مجوزها").performClick()
+        composeRule.onNodeWithText("درباره زبانینو و حریم خصوصی").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").assertIsDisplayed()
+    }
+
+    @Test
+    fun englishImmersionMode_exerciseRunnerHasZeroPersianTextInSemanticsTree() {
+        val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val bundle = runBlocking { ContentRepository(AssetContentDataSource(ctx)).loadCurriculum() }
+        val vm = createTestViewModel()
+        val profile = LearnerProfileEntity(id = 1L, nickname = "Aria", avatarId = 1, totalStars = 12, streakDays = 2)
+        val enState = AppUiState(
+            isLoading = false,
+            curriculum = bundle,
+            settings = AppSettings(language = UiLanguage.ENGLISH, onboardingCompleted = true, reduceMotion = true),
+            profiles = listOf(profile),
+            activeProfile = profile,
+        )
+
+        composeRule.setContent {
+            PetalSpeakAppShell(
+                state = enState,
+                viewModel = vm,
+                navController = rememberNavController(),
+                initialRoute = Routes.exercises("unit_01", false),
+                autoNavigateSplash = false,
+            )
+        }
+        composeRule.waitForIdle()
+
+        // Recursively collect every rendered text string in the Compose semantics tree
+        val leakedTexts = mutableListOf<String>()
+        fun walk(node: androidx.compose.ui.semantics.SemanticsNode) {
+            node.config.getOrNull(SemanticsProperties.Text)?.forEach { annotated ->
+                if (annotated.text.any { it in '\u0600'..'\u06FF' }) {
+                    leakedTexts += annotated.text
+                }
+            }
+            node.children.forEach { walk(it) }
+        }
+        walk(composeRule.onRoot().fetchSemanticsNode())
+        assertTrue("Persian text leaked into English-mode Exercise Runner: $leakedTexts", leakedTexts.isEmpty())
     }
 }

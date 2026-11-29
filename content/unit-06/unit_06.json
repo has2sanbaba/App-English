@@ -356,7 +356,9 @@
         "audioAsset": "audio/unit_06_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_06_ph.ogg"
+    "audioAsset": "audio/unit_06_ph.ogg",
+    "titleEn": "Blends fr, fl, sw & Animal Sounds",
+    "explanationEn": "Practice smooth two-letter blends like /fr/ in frog, /fl/ in flying, and /sw/ in swimming."
   },
   "clil": {
     "area": "Social Science",
@@ -380,12 +382,14 @@
         "en": "calf",
         "fa": "گوساله"
       }
-    ]
+    ],
+    "summaryEn": "Sort animals by where they live (land or water) and how they move (flying, swimming, or walking)."
   },
   "culture": {
     "titleEn": "Pets Around the World",
     "titleFa": "حیوانات خانگی در سراسر دنیا",
-    "summaryFa": "کودکان در کشورهای گوناگون از حیوانات خانگی مثل گربه، سگ، پرنده و لاک‌پشت مراقبت می‌کنند."
+    "summaryFa": "کودکان در کشورهای گوناگون از حیوانات خانگی مثل گربه، سگ، پرنده و لاک‌پشت مراقبت می‌کنند.",
+    "summaryEn": "Children everywhere enjoy visiting farms and nature parks to learn how animals live and eat."
   },
   "values": {
     "titleEn": "Be Nice to Animals",
@@ -393,11 +397,12 @@
     "descriptionFa": "به حیوانات غذا می‌دهیم، آب تمیز می‌گذاریم و با لطافت از آن‌ها مراقبت می‌کنیم.",
     "practicePhraseEn": "I am feeding the little chicks.",
     "practicePhraseFa": "من به جوجه‌های کوچک غذا می‌دهم.",
-    "audioAsset": "audio/unit_06_val.ogg"
+    "audioAsset": "audio/unit_06_val.ogg",
+    "descriptionEn": "Be gentle and kind to all animals, big and small, and protect their natural habitats."
   },
   "story": {
-    "titleEn": "Pipo Feeds the Chicks",
-    "titleFa": "پیپو به جوجه‌ها دانه می‌دهد",
+    "titleEn": "Zino Feeds the Chicks",
+    "titleFa": "زینو به جوجه‌ها دانه می‌دهد",
     "panels": [
       {
         "en": "Five yellow chicks run across the farmyard.",
@@ -405,13 +410,13 @@
         "audioAsset": "audio/unit_06_st_1.ogg"
       },
       {
-        "en": "Pipo gently gives them clean water and seeds.",
-        "fa": "پیپو با مهربانی به آن‌ها آب تمیز و دانه می‌دهد.",
+        "en": "Zino gently gives them clean water and seeds.",
+        "fa": "زینو با مهربانی به آن‌ها آب تمیز و دانه می‌دهد.",
         "audioAsset": "audio/unit_06_st_2.ogg"
       },
       {
-        "en": "Cheep, cheep! The happy chicks thank Pipo.",
-        "fa": "جیک‌جیک! جوجه‌های شاد از پیپو تشکر می‌کنند.",
+        "en": "Cheep, cheep! The happy chicks thank Zino.",
+        "fa": "جیک‌جیک! جوجه‌های شاد از زینو تشکر می‌کنند.",
         "audioAsset": "audio/unit_06_st_3.ogg"
       }
     ],
@@ -445,7 +450,8 @@
         "unit_06_ex_03",
         "unit_06_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_06_l2",
@@ -474,7 +480,8 @@
         "unit_06_ex_07",
         "unit_06_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_06_l3",
@@ -501,7 +508,8 @@
         "unit_06_ex_11",
         "unit_06_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_06_l4",
@@ -527,7 +535,8 @@
         "unit_06_ex_14",
         "unit_06_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_06_l5",
@@ -553,7 +562,8 @@
         "unit_06_ex_17",
         "unit_06_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_06_l6",
@@ -587,7 +597,8 @@
         "unit_06_ex_19",
         "unit_06_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -595,7 +606,7 @@
       "id": "unit_06_ex_01",
       "unitId": "unit_06",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"cat\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «cat» چیست؟",
       "options": [
         "اردک",
@@ -614,7 +625,17 @@
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_cat"
+      "targetVocabId": "unit_06_v_cat",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "cow",
+        "dog",
+        "duck",
+        "cat"
+      ],
+      "correctAnswerEn": "cat",
+      "hintEn": "Clue: Fits \"The ___ is sleeping.\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"cat\". Example: \"The cat is sleeping.\""
     },
     {
       "id": "unit_06_ex_02",
@@ -639,7 +660,9 @@
       "imageKey": "cow",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_cow"
+      "targetVocabId": "unit_06_v_cow",
+      "hintEn": "Clue: Fits \"The ___ is eating grass.\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"cow\". Example: \"The cow is eating grass.\""
     },
     {
       "id": "unit_06_ex_03",
@@ -685,7 +708,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (cat, cow, dog, duck)."
     },
     {
       "id": "unit_06_ex_04",
@@ -710,13 +735,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_dog"
+      "targetVocabId": "unit_06_v_dog",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'D'.",
+      "explanationEn": "Great job! The right answer is \"dog\". Example: \"The dog is running fast.\""
     },
     {
       "id": "unit_06_ex_05",
       "unitId": "unit_06",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"duck\" means \"قورباغه\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"duck\".",
       "promptFa": "درست یا غلط: آیا «duck» به معنی «قورباغه» است؟",
       "options": [
         "True",
@@ -730,16 +757,19 @@
       "audioTextEn": "duck",
       "answerAudioAsset": "audio/unit_06_ex_duck.ogg",
       "answerAudioTextEn": "The duck is swimming.",
-      "imageKey": "duck",
+      "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_duck"
+      "targetVocabId": "unit_06_v_duck",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"duck\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"False\". Example: \"The duck is swimming.\""
     },
     {
       "id": "unit_06_ex_06",
       "unitId": "unit_06",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"گربه\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «گربه» ساخته شود.",
       "options": [
         "a",
@@ -757,13 +787,16 @@
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_cat"
+      "targetVocabId": "unit_06_v_cat",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'C' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"cat\". Example: \"The cat is sleeping.\""
     },
     {
       "id": "unit_06_ex_07",
       "unitId": "unit_06",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"گاو\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «گاو» را با مرتب‌کردن حروف بساز.",
       "options": [
         "o",
@@ -781,7 +814,10 @@
       "imageKey": "cow",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_cow"
+      "targetVocabId": "unit_06_v_cow",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'C', ends with 'W', and has 3 letters.",
+      "explanationEn": "Great job! The right answer is \"cow\". Example: \"The cow is eating grass.\""
     },
     {
       "id": "unit_06_ex_08",
@@ -806,7 +842,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"notebook\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_06_ex_09",
@@ -831,7 +869,9 @@
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'E'.",
+      "explanationEn": "Great job! The right answer is \"eating\". Example: \"We are eating lunch.\""
     },
     {
       "id": "unit_06_ex_10",
@@ -856,7 +896,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"The goat ...\" and check each word.",
+      "explanationEn": "The correct answer is \"The goat is eating.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_06_ex_11",
@@ -881,7 +923,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"The hens ...\" and check each word.",
+      "explanationEn": "The correct answer is \"The hens are running.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_06_ex_12",
@@ -905,7 +949,9 @@
       "imageKey": "horse",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_horse"
+      "targetVocabId": "unit_06_v_horse",
+      "hintEn": "Clue: Fits \"The ___ is jumping.\" (starts with \"T\").",
+      "explanationEn": "Great job! The right answer is \"The horse is jumping.\". Example: \"The horse is jumping.\""
     },
     {
       "id": "unit_06_ex_13",
@@ -929,14 +975,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'I'.",
+      "explanationEn": "The correct answer is \"It's swimming! And look at the green frogs.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_06_ex_14",
       "unitId": "unit_06",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo visits a green sunny farm. What does Pipo point to? (گوسفند)",
-      "promptFa": "داستان کوچک پیپو: پیپو به یک مزرعه سبز و آفتابی می‌رود. پیپو به «گوسفند» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino visits a green sunny farm. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو به یک مزرعه سبز و آفتابی می‌رود. زینو به «گوسفند» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "cat",
         "cow",
@@ -944,7 +992,7 @@
         "sheep"
       ],
       "correctAnswer": "sheep",
-      "explanationFa": "پیپو خیلی خوشحال شد! «sheep» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «sheep» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «گوسفند» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_06_ex_14_prompt.ogg",
@@ -954,7 +1002,10 @@
       "imageKey": "sheep",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_06_v_sheep"
+      "targetVocabId": "unit_06_v_sheep",
+      "promptEnOnly": "Zino's Mini Story: Zino visits a green sunny farm. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"The white ___ is sleeping.\" (starts with \"S\").",
+      "explanationEn": "Great job! The right answer is \"sheep\". Example: \"The white sheep is sleeping.\""
     },
     {
       "id": "unit_06_ex_15",
@@ -994,13 +1045,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (duck, frog, goat)."
     },
     {
       "id": "unit_06_ex_16",
       "unitId": "unit_06",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (r, h, j): Blend the sounds to make \"قرمز\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (r - e - d) to build the English word!",
       "promptFa": "پازل فونیکس (r, h, j): صداها را کنار هم بگذار تا کلمه «قرمز» ساخته شود.",
       "options": [
         "r",
@@ -1018,7 +1071,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (r - e - d) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 3 letters and starts with 'R'.",
+      "explanationEn": "Great job! The right answer is \"red\". Example: \"The crayon is red.\""
     },
     {
       "id": "unit_06_ex_17",
@@ -1064,7 +1120,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (chick, puppy, kitten, calf)."
     },
     {
       "id": "unit_06_ex_18",
@@ -1084,13 +1142,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_06_v_dog"
+      "targetVocabId": "unit_06_v_dog",
+      "hintEn": "Clue: Fits \"The ___ is running fast.\" (starts with \"D\").",
+      "explanationEn": "Great job! The right answer is \"dog\". Example: \"The dog is running fast.\""
     },
     {
       "id": "unit_06_ex_19",
       "unitId": "unit_06",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"لاک‌پشت\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «لاک‌پشت» است؟",
       "options": [
         "dog",
@@ -1109,7 +1169,10 @@
       "imageKey": "turtle",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_06_v_turtle"
+      "targetVocabId": "unit_06_v_turtle",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"The ___ is swimming slowly.\" (starts with \"T\").",
+      "explanationEn": "Great job! The right answer is \"turtle\". Example: \"The turtle is swimming slowly.\""
     },
     {
       "id": "unit_06_ex_20",
@@ -1135,7 +1198,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'W'.",
+      "explanationEn": "The correct answer is \"What is the duck doing?\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1149,5 +1214,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Farm and pond animals and what they are doing"
 }

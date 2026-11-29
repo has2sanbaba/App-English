@@ -66,4 +66,36 @@ class DatabaseDaoTest {
         db.profileDao().deleteById(p2)
         assertEquals(1, db.profileDao().observeAll().first().size)
     }
+
+    @Test
+    fun feedbackReportDao_persistsPrivateOutboxAndStatusTransitions() = runTest {
+        val dao = db.feedbackReportDao()
+        val id = dao.insert(
+            app.petalspeak.kids.data.database.FeedbackReportEntity(
+                category = app.petalspeak.kids.data.database.FeedbackCategory.BUG_REPORT.name,
+                title = "Unit 3 sound check",
+                description = "Audio button works great after retry.",
+                screenContext = "Unit 3",
+                appVersion = "3.0.0",
+                deviceSummary = "Android 14",
+            ),
+        )
+        assertEquals(1, dao.observeAll().first().size)
+        assertEquals(
+            app.petalspeak.kids.data.database.FeedbackSyncStatus.QUEUED_OFFLINE.name,
+            dao.getAll().first().status,
+        )
+
+        dao.updateStatus(
+            id = id,
+            status = app.petalspeak.kids.data.database.FeedbackSyncStatus.SENT_PRIVATE.name,
+            remoteRef = "ZBN-42",
+        )
+        val updated = dao.getAll().first()
+        assertEquals(app.petalspeak.kids.data.database.FeedbackSyncStatus.SENT_PRIVATE.name, updated.status)
+        assertEquals("ZBN-42", updated.remoteReference)
+
+        dao.deleteById(id)
+        assertEquals(0, dao.getAll().size)
+    }
 }

@@ -40,7 +40,7 @@
       "id": "checkpoint_03_ex_01",
       "unitId": "checkpoint_03",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"apple\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «apple» چیست؟",
       "options": [
         "سیب",
@@ -59,7 +59,17 @@
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_apple"
+      "targetVocabId": "unit_07_v_apple",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "fruit",
+        "grapes",
+        "apple",
+        "cake"
+      ],
+      "correctAnswerEn": "apple",
+      "hintEn": "Clue: Fits \"I have a red ___.\" (starts with \"A\").",
+      "explanationEn": "Great job! The right answer is \"apple\". Example: \"I have a red apple.\""
     },
     {
       "id": "checkpoint_03_ex_02",
@@ -84,7 +94,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_fruit"
+      "targetVocabId": "unit_07_v_fruit",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'F'.",
+      "explanationEn": "Great job! The right answer is \"fruit\". Example: \"Fruit is healthy and sweet.\""
     },
     {
       "id": "checkpoint_03_ex_03",
@@ -130,13 +142,15 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (apple, cake, fruit, grapes)."
     },
     {
       "id": "checkpoint_03_ex_04",
       "unitId": "checkpoint_03",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"ball\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «ball» چیست؟",
       "options": [
         "توپ",
@@ -155,7 +169,17 @@
       "imageKey": "ball",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_08_v_ball"
+      "targetVocabId": "unit_08_v_ball",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "apple",
+        "cake",
+        "fruit",
+        "ball"
+      ],
+      "correctAnswerEn": "ball",
+      "hintEn": "Clue: Fits \"The ___ is in the toy box.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"ball\". Example: \"The ball is in the toy box.\""
     },
     {
       "id": "checkpoint_03_ex_05",
@@ -180,7 +204,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_08_v_blocks"
+      "targetVocabId": "unit_08_v_blocks",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'B'.",
+      "explanationEn": "Great job! The right answer is \"blocks\". Example: \"The blocks are under the desk.\""
     },
     {
       "id": "checkpoint_03_ex_06",
@@ -226,13 +252,15 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (ball, bike, blocks, cars)."
     },
     {
       "id": "checkpoint_03_ex_07",
       "unitId": "checkpoint_03",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"catching\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «catching» چیست؟",
       "options": [
         "گرفتن (توپ)",
@@ -251,7 +279,17 @@
       "imageKey": "catching",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_09_v_catching"
+      "targetVocabId": "unit_09_v_catching",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "catching",
+        "apple",
+        "cake",
+        "fruit"
+      ],
+      "correctAnswerEn": "catching",
+      "hintEn": "Clue: Fits \"He is ___ the ball.\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"catching\". Example: \"He is catching the ball.\""
     },
     {
       "id": "checkpoint_03_ex_08",
@@ -276,7 +314,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_09_v_hitting"
+      "targetVocabId": "unit_09_v_hitting",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'H'.",
+      "explanationEn": "Great job! The right answer is \"hitting\". Example: \"She is hitting the ball.\""
     },
     {
       "id": "checkpoint_03_ex_09",
@@ -322,7 +362,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (catching, dancing, hitting, jumping)."
     },
     {
       "id": "checkpoint_03_ex_10",
@@ -362,7 +404,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (apple, ball, catching)."
     },
     {
       "id": "checkpoint_03_ex_11",
@@ -387,13 +431,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Tap Listen again carefully — the answer starts with 'B'.",
+      "explanationEn": "Great job! The right answer is \"blocks\". Example: \"The blocks are under the desk.\""
     },
     {
       "id": "checkpoint_03_ex_12",
       "unitId": "checkpoint_03",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Final Checkpoint Spelling: Spell \"رقصیدن\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "چالش نهایی ارزیابی سوم (واحدهای ۷ تا ۹): حروف کلمه انگلیسی «رقصیدن» را مرتب کن.",
       "options": [
         "i",
@@ -415,7 +461,10 @@
       "imageKey": "dancing",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'D', ends with 'G', and has 7 letters.",
+      "explanationEn": "Great job! The right answer is \"dancing\". Example: \"Are they dancing? Yes, they are.\""
     }
   ]
 }

@@ -1,285 +1,301 @@
 #!/usr/bin/env python3
 """
-Generates high-craft brand icons, Android legacy mipmaps (mdpi..xxxhdpi),
-SVG vector master, and bilingual logo lockup for شادزبان (JoyWord Kids).
-Uses proper RGBA layer compositing with 4x supersampling for crisp anti-aliasing.
+Generates complete high-craft brand assets for زبانینو (Zabanino):
+- design/icons/zabanino_icon.svg (clean standalone SVG emblem)
+- design/icons/zabanino_icon_512.png (512x512 Play Store / README emblem, 4x supersampled)
+- design/brand/zabanino_logo.png (1280x440 bilingual brand banner with tagline)
+- app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png & ic_launcher_round.png
 """
+from __future__ import annotations
 
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-import arabic_reshaper
-from bidi.algorithm import get_display
+
+try:
+    import arabic_reshaper
+    from bidi.algorithm import get_display
+    HAS_BIDI = True
+except Exception:
+    HAS_BIDI = False
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT_DIR = ROOT / "app" / "src" / "main" / "res" / "font"
 RES_DIR = ROOT / "app" / "src" / "main" / "res"
+FONT_DIR = RES_DIR / "font"
 DESIGN_ICONS = ROOT / "design" / "icons"
 DESIGN_BRAND = ROOT / "design" / "brand"
 
 
-def lerp_color(c1, c2, t):
-    return tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(len(c1)))
+def shape_fa(text: str) -> str:
+    if HAS_BIDI:
+        return get_display(arabic_reshaper.reshape(text))
+    return text
 
 
-def composite_shape(base: Image.Image, draw_fn) -> Image.Image:
-    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    draw_fn(ImageDraw.Draw(layer, "RGBA"))
-    return Image.alpha_composite(base, layer)
+def lerp_color(c1, c2, t: float):
+    t = max(0.0, min(1.0, t))
+    return tuple(int(round(a + (b - a) * t)) for a, b in zip(c1, c2))
 
 
-def draw_star(draw, cx, cy, outer_r, inner_r, fill):
-    pts = []
-    for i in range(10):
-        ang = math.radians(-90 + i * 36)
-        r = outer_r if i % 2 == 0 else inner_r
-        pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
-    draw.polygon(pts, fill=fill)
+def composite_layer(base: Image.Image, draw_fn):
+    """Draws translucent shapes onto a clean transparent layer and properly alpha-composites onto base."""
+    overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    odraw = ImageDraw.Draw(overlay, "RGBA")
+    draw_fn(odraw)
+    base.alpha_composite(overlay)
 
 
-def draw_four_sparkle(draw, cx, cy, r, fill):
+def draw_star(draw: ImageDraw.ImageDraw, cx: float, cy: float, r_outer: float, r_inner: float, fill, points: int = 5):
+    coords = []
+    for i in range(points * 2):
+        angle = -math.pi / 2 + i * math.pi / points
+        r = r_outer if i % 2 == 0 else r_inner
+        coords.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
+    draw.polygon(coords, fill=fill)
+
+
+def draw_sparkle4(draw: ImageDraw.ImageDraw, cx: float, cy: float, r: float, fill):
+    ri = r * 0.28
     pts = [
-        (cx, cy - r),
-        (cx + r * 0.28, cy - r * 0.28),
-        (cx + r, cy),
-        (cx + r * 0.28, cy + r * 0.28),
-        (cx, cy + r),
-        (cx - r * 0.28, cy + r * 0.28),
-        (cx - r, cy),
-        (cx - r * 0.28, cy - r * 0.28),
+        (cx, cy - r), (cx + ri, cy - ri),
+        (cx + r, cy), (cx + ri, cy + ri),
+        (cx, cy + r), (cx - ri, cy + ri),
+        (cx - r, cy), (cx - ri, cy - ri),
     ]
     draw.polygon(pts, fill=fill)
 
 
-def draw_tilted_feather(base: Image.Image, cx, cy, rx, ry, angle_deg, fill) -> Image.Image:
-    layer = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer, "RGBA")
-    pts = []
-    rad = math.radians(angle_deg)
-    ca, sa = math.cos(rad), math.sin(rad)
-    for i in range(36):
-        th = 2.0 * math.pi * i / 36.0
-        lx = rx * math.cos(th)
-        ly = ry * math.sin(th)
-        # Slightly taper bottom to look like a real feather tuft
-        if ly > 0:
-            lx *= (1.0 - 0.35 * (ly / ry))
-        gx = cx + lx * ca - ly * sa
-        gy = cy + lx * sa + ly * ca
-        pts.append((gx, gy))
-    d.polygon(pts, fill=fill)
-    return Image.alpha_composite(base, layer)
-
-
-def render_icon(size: int, round_mask: bool = False, rounded_rect: bool = True) -> Image.Image:
+def render_zabanino_icon(size: int, round_mask: bool = False) -> Image.Image:
+    """Renders Zabanino's luminous Persian-turquoise + saffron-gold mascot emblem at 4x supersampling."""
     ss = 4
     S = size * ss
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    px = img.load()
+    draw = ImageDraw.Draw(img, "RGBA")
 
-    # Vibrant sky-to-royal radiant gradient
-    c0 = (56, 189, 248)   # #38BDF8
-    c1 = (2, 132, 199)    # #0284C7
-    c2 = (79, 70, 229)    # #4F46E5
+    # 1. Radiant Persian Turquoise -> Ocean Teal -> Vivid Sky Blue gradient
+    c_top = (34, 211, 238, 255)      # #22D3EE bright Iranian turquoise
+    c_mid = (8, 145, 178, 255)       # #0891B2 Persian turquoise
+    c_bot = (29, 78, 216, 255)       # #1D4ED8 vivid royal sky
     for y in range(S):
-        for x in range(S):
-            t = (x + y) / (2.0 * S)
-            if t < 0.52:
-                rgb = lerp_color(c0, c1, t / 0.52)
-            else:
-                rgb = lerp_color(c1, c2, (t - 0.52) / 0.48)
-            px[x, y] = (*rgb, 255)
+        t = y / max(1, S - 1)
+        col = lerp_color(c_top, c_mid, t / 0.52) if t < 0.52 else lerp_color(c_mid, c_bot, (t - 0.52) / 0.48)
+        draw.line([(0, y), (S, y)], fill=col)
 
-    u = S / 108.0
-
-    # Soft properly alpha-composited background glows
-    img = composite_shape(img, lambda d: d.ellipse([20 * u, 20 * u, 86 * u, 86 * u], fill=(255, 255, 255, 38)))
-    img = composite_shape(img, lambda d: d.ellipse([4 * u, 4 * u, 36 * u, 36 * u], fill=(255, 255, 255, 28)))
-    img = composite_shape(img, lambda d: d.ellipse([66 * u, 68 * u, 110 * u, 112 * u], fill=(253, 224, 71, 32)))
-
-    # Crisp white speech bubble (top-right, cleanly separated from crest!)
-    def draw_bubble(d):
-        d.rounded_rectangle([65 * u, 16 * u, 92 * u, 37 * u], radius=6.5 * u, fill=(255, 255, 255, 255))
-        d.polygon([(69 * u, 35 * u), (76 * u, 35 * u), (66 * u, 43 * u)], fill=(255, 255, 255, 255))
-        draw_star(d, 78.5 * u, 26.5 * u, 6.4 * u, 2.8 * u, (245, 158, 11, 255))
-        draw_four_sparkle(d, 23 * u, 28 * u, 5.2 * u, (253, 224, 71, 255))
-        draw_four_sparkle(d, 17 * u, 40 * u, 2.5 * u, (255, 255, 255, 220))
-    img = composite_shape(img, draw_bubble)
-
-    # Playful sleek 3-feather crest on Pipo's head
-    img = draw_tilted_feather(img, 42.5 * u, 31.5 * u, 4.2 * u, 7.6 * u, -28, (52, 211, 153, 255))   # Mint
-    img = draw_tilted_feather(img, 49.5 * u, 28.0 * u, 4.6 * u, 8.8 * u, -4, (251, 113, 133, 255))   # Coral
-    img = draw_tilted_feather(img, 56.5 * u, 30.5 * u, 4.2 * u, 7.8 * u, 22, (249, 115, 22, 255))    # Tangerine
-
-    # Fluttering turquoise-sky wings (slightly angled joyfully outward)
-    img = draw_tilted_feather(img, 27.5 * u, 56.5 * u, 7.5 * u, 11.5 * u, 18, (14, 165, 233, 255))
-    img = draw_tilted_feather(img, 28.5 * u, 56.5 * u, 5.2 * u, 8.2 * u, 18, (56, 189, 248, 255))
-    img = draw_tilted_feather(img, 73.5 * u, 56.5 * u, 7.5 * u, 11.5 * u, -18, (14, 165, 233, 255))
-    img = draw_tilted_feather(img, 72.5 * u, 56.5 * u, 5.2 * u, 8.2 * u, -18, (56, 189, 248, 255))
-
-    # Plump sunny-gold body (opaque warm amber-gold)
-    def draw_body(d):
-        d.ellipse([28 * u, 34 * u, 73 * u, 77 * u], fill=(245, 158, 11, 255))
-        d.ellipse([29.5 * u, 34.5 * u, 71.5 * u, 74.5 * u], fill=(251, 191, 36, 255))
-    img = composite_shape(img, draw_body)
-
-    # Subtle bright sunny forehead sheen (properly composited over yellow!)
-    img = composite_shape(img, lambda d: d.ellipse([34 * u, 36 * u, 67 * u, 58 * u], fill=(254, 240, 138, 110)))
-
-    # Soft warm-cream belly
-    img = composite_shape(img, lambda d: d.ellipse([37 * u, 55 * u, 64 * u, 75.5 * u], fill=(255, 251, 235, 255)))
-
-    # Soft rosy coral cheeks (properly alpha-composited so they stay warm pink-peach!)
-    img = composite_shape(img, lambda d: (
-        d.ellipse([32 * u, 54.5 * u, 41.5 * u, 60.5 * u], fill=(251, 113, 133, 145)),
-        d.ellipse([59.5 * u, 54.5 * u, 69 * u, 60.5 * u], fill=(251, 113, 133, 145)),
+    # Properly alpha-composited luminous radial glows & sparkles
+    composite_layer(img, lambda d: (
+        d.ellipse([S * -0.14, S * -0.14, S * 0.60, S * 0.60], fill=(255, 255, 255, 42)),
+        d.ellipse([S * 0.52, S * 0.58, S * 1.16, S * 1.22], fill=(253, 224, 71, 40)),
+        draw_sparkle4(d, S * 0.16, S * 0.21, S * 0.044, (254, 240, 138, 220)),
+        draw_sparkle4(d, S * 0.85, S * 0.78, S * 0.036, (255, 255, 255, 195)),
+        d.ellipse([S * 0.13, S * 0.72, S * 0.175, S * 0.765], fill=(255, 255, 255, 130)),
+        d.ellipse([S * 0.23, S * 0.785, S * 0.77, S * 0.875], fill=(12, 74, 110, 62)),
     ))
 
-    # Big expressive bright eyes + cheerful orange beak
-    def draw_face(d):
-        for ex in (42.8, 58.2):
-            d.ellipse([(ex - 6.6) * u, (49.8 - 6.6) * u, (ex + 6.6) * u, (49.8 + 6.6) * u], fill=(255, 255, 255, 255))
-            px_shift = 0.7 if ex < 50 else -0.7
-            d.ellipse([(ex + px_shift - 3.9) * u, (50.3 - 3.9) * u, (ex + px_shift + 3.9) * u, (50.3 + 3.9) * u], fill=(30, 27, 75, 255))
-            d.ellipse([(ex + px_shift + 0.4) * u, (47.5) * u, (ex + px_shift + 3.0) * u, (50.1) * u], fill=(255, 255, 255, 255))
-            d.ellipse([(ex + px_shift - 2.3) * u, (51.5) * u, (ex + px_shift - 0.9) * u, (52.9) * u], fill=(255, 255, 255, 210))
+    draw = ImageDraw.Draw(img, "RGBA")
 
-        # Smiling golden-orange beak
-        d.polygon([(46.0 * u, 55.0 * u), (55.0 * u, 55.0 * u), (50.5 * u, 63.0 * u)], fill=(234, 88, 12, 255))
-        d.polygon([(47.3 * u, 55.3 * u), (53.7 * u, 55.3 * u), (50.5 * u, 59.0 * u)], fill=(251, 146, 60, 255))
+    # 2. Crisp White Speech Bubble Emblem (Language + Discovery)
+    bx0, by0, bx1, by1 = S * 0.165, S * 0.175, S * 0.835, S * 0.815
+    draw.ellipse([bx0, by0, bx1, by1], fill=(255, 255, 255, 255))
+    tail = [(S * 0.275, S * 0.655), (S * 0.185, S * 0.825), (S * 0.395, S * 0.755)]
+    draw.polygon(tail, fill=(255, 255, 255, 255))
 
-        # Open colorful picture book beneath Pipo
-        d.polygon([(21 * u, 70.5 * u), (50.5 * u, 74.5 * u), (50.5 * u, 88.5 * u), (21 * u, 84.5 * u)], fill=(255, 255, 255, 255))
-        d.polygon([(80 * u, 70.5 * u), (50.5 * u, 74.5 * u), (50.5 * u, 88.5 * u), (80 * u, 84.5 * u)], fill=(240, 249, 255, 255))
-        # Coral book cover base
-        d.polygon([
-            (19 * u, 83.6 * u), (50.5 * u, 88.0 * u), (82 * u, 83.6 * u),
-            (82 * u, 87.4 * u), (50.5 * u, 92.0 * u), (19 * u, 87.4 * u),
-        ], fill=(251, 113, 133, 255))
-        # Colorful page bars
-        d.line([(27 * u, 75.4 * u), (44.5 * u, 77.7 * u)], fill=(14, 165, 233, 255), width=max(2, int(2.3 * u)))
-        d.line([(27 * u, 80.0 * u), (41.5 * u, 81.9 * u)], fill=(168, 85, 247, 255), width=max(2, int(2.3 * u)))
-        d.line([(56.5 * u, 77.7 * u), (74 * u, 75.4 * u)], fill=(16, 185, 129, 255), width=max(2, int(2.3 * u)))
-        d.line([(59.5 * u, 81.9 * u), (74 * u, 80.0 * u)], fill=(245, 158, 11, 255), width=max(2, int(2.3 * u)))
-    img = composite_shape(img, draw_face)
+    # Inner fresh sky-mint halo inside speech bubble
+    pad = S * 0.042
+    draw.ellipse([bx0 + pad, by0 + pad, bx1 - pad, by1 - pad], fill=(236, 254, 255, 255))
 
-    # Shape mask
+    cx, cy = S * 0.50, S * 0.515
+
+    # 3. Joyful 3-feather explorer crest (Mint, Coral, Saffron)
+    draw.ellipse([cx - S * 0.105, cy - S * 0.305, cx - S * 0.035, cy - S * 0.155], fill=(16, 185, 129, 255))
+    draw.ellipse([cx - S * 0.040, cy - S * 0.330, cx + S * 0.040, cy - S * 0.160], fill=(244, 63, 94, 255))
+    draw.ellipse([cx + S * 0.035, cy - S * 0.305, cx + S * 0.105, cy - S * 0.155], fill=(245, 158, 11, 255))
+
+    # 4. Fluttering Persian-Turquoise Wings
+    draw.ellipse([cx - S * 0.280, cy - S * 0.045, cx - S * 0.140, cy + S * 0.115], fill=(6, 182, 212, 255))
+    draw.ellipse([cx + S * 0.140, cy - S * 0.045, cx + S * 0.280, cy + S * 0.115], fill=(6, 182, 212, 255))
+
+    # 5. Zino's Radiant Saffron-Gold Body
+    r_body = S * 0.222
+    draw.ellipse([cx - r_body, cy - r_body * 0.96, cx + r_body, cy + r_body * 0.96], fill=(251, 191, 36, 255))
+    # Properly composited sunny top sheen
+    composite_layer(img, lambda d: d.ellipse(
+        [cx - r_body * 0.78, cy - r_body * 0.88, cx + r_body * 0.78, cy + r_body * 0.10],
+        fill=(254, 240, 138, 125),
+    ))
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Warm cream belly
+    draw.ellipse([cx - r_body * 0.66, cy - r_body * 0.06, cx + r_body * 0.66, cy + r_body * 0.86], fill=(255, 251, 235, 255))
+
+    # 6. Signature Persian Turquoise Explorer Scarf around Zino's neck!
+    draw.pieslice(
+        [cx - r_body * 0.95, cy + r_body * 0.14, cx + r_body * 0.95, cy + r_body * 0.86],
+        start=18, end=162, fill=(8, 145, 178, 255),
+    )
+    draw.ellipse([cx - r_body * 0.73, cy + r_body * 0.04, cx + r_body * 0.73, cy + r_body * 0.58], fill=(255, 251, 235, 255))
+    scarf_tail = [
+        (cx + S * 0.064, cy + S * 0.122),
+        (cx + S * 0.144, cy + S * 0.102),
+        (cx + S * 0.176, cy + S * 0.222),
+        (cx + S * 0.098, cy + S * 0.240),
+    ]
+    draw.polygon(scarf_tail, fill=(34, 211, 238, 255))
+    draw.ellipse([cx + S * 0.082, cy + S * 0.118, cx + S * 0.130, cy + S * 0.166], fill=(253, 224, 71, 255))
+
+    # 7. Big Expressive Sparkling Eyes
+    eye_dx = S * 0.094
+    eye_y = cy - S * 0.046
+    eye_r = S * 0.071
+    pupil_r = S * 0.046
+    for sign in (-1, 1):
+        ex = cx + sign * eye_dx
+        draw.ellipse([ex - eye_r, eye_y - eye_r, ex + eye_r, eye_y + eye_r], fill=(255, 255, 255, 255))
+        px = ex - sign * S * 0.008
+        draw.ellipse([px - pupil_r, eye_y - pupil_r + S * 0.004, px + pupil_r, eye_y + pupil_r + S * 0.004], fill=(15, 23, 42, 255))
+        gr1 = S * 0.019
+        draw.ellipse([px - S * 0.028, eye_y - S * 0.028, px - S * 0.028 + 2 * gr1, eye_y - S * 0.028 + 2 * gr1], fill=(255, 255, 255, 255))
+        gr2 = S * 0.009
+        draw.ellipse([px + S * 0.012, eye_y + S * 0.012, px + S * 0.012 + 2 * gr2, eye_y + S * 0.012 + 2 * gr2], fill=(255, 255, 255, 255))
+
+    # 8. Soft Rosy Cheeks (properly alpha-composited!)
+    composite_layer(img, lambda d: (
+        d.ellipse([cx - S * 0.205, cy - S * 0.002, cx - S * 0.125, cy + S * 0.046], fill=(251, 113, 133, 145)),
+        d.ellipse([cx + S * 0.125, cy - S * 0.002, cx + S * 0.205, cy + S * 0.046], fill=(251, 113, 133, 145)),
+    ))
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # 9. Cheerful Smiling Beak
+    beak_outer = [(cx - S * 0.046, cy + S * 0.006), (cx + S * 0.046, cy + S * 0.006), (cx, cy + S * 0.080)]
+    beak_inner = [(cx - S * 0.032, cy + S * 0.012), (cx + S * 0.032, cy + S * 0.012), (cx, cy + S * 0.052)]
+    draw.polygon(beak_outer, fill=(234, 88, 12, 255))
+    draw.polygon(beak_inner, fill=(251, 146, 60, 255))
+
+    # 10. Orbiting Golden Discovery Star (top-right corner of speech bubble)
+    draw_star(draw, S * 0.805, S * 0.215, S * 0.098, S * 0.045, (250, 204, 21, 255))
+    draw_star(draw, S * 0.805, S * 0.215, S * 0.050, S * 0.022, (255, 255, 255, 255))
+
+    # Apply crisp squircle or circular mask
     mask = Image.new("L", (S, S), 0)
-    md = ImageDraw.Draw(mask)
+    mdraw = ImageDraw.Draw(mask)
     if round_mask:
-        md.ellipse([0, 0, S - 1, S - 1], fill=255)
-    elif rounded_rect:
-        md.rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * 0.22), fill=255)
+        mdraw.ellipse([0, 0, S - 1, S - 1], fill=255)
     else:
-        md.rectangle([0, 0, S - 1, S - 1], fill=255)
+        mdraw.rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * 0.22), fill=255)
 
     out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     out.paste(img, (0, 0), mask)
     return out.resize((size, size), Image.Resampling.LANCZOS)
 
 
-def render_brand_logo() -> Image.Image:
-    W, H = 1280, 420
-    img = Image.new("RGBA", (W, H), (240, 249, 255, 255))
-    img = composite_shape(
-        img,
-        lambda d: d.rounded_rectangle([18, 18, W - 18, H - 18], radius=52, fill=(255, 255, 255, 255), outline=(186, 230, 253, 255), width=4),
+def render_brand_banner() -> Image.Image:
+    """Renders crisp 1280x440 Zabanino | زبانینو bilingual brand banner."""
+    W, H = 1280, 440
+    img = Image.new("RGBA", (W, H), (248, 252, 254, 255))
+    draw = ImageDraw.Draw(img, "RGBA")
+
+    # Soft light turquoise-to-warm-cream horizon gradient
+    c_left = (224, 247, 250, 255)
+    c_mid = (248, 252, 255, 255)
+    c_right = (254, 249, 231, 255)
+    for x in range(W):
+        t = x / max(1, W - 1)
+        col = lerp_color(c_left, c_mid, t / 0.5) if t < 0.5 else lerp_color(c_mid, c_right, (t - 0.5) / 0.5)
+        draw.line([(x, 0), (x, H)], fill=col)
+
+    # Soft border & clean decorative sparkles (properly alpha-composited, zero text overlap!)
+    composite_layer(img, lambda d: (
+        d.rounded_rectangle([14, 14, W - 15, H - 15], radius=44, outline=(8, 145, 178, 70), width=4),
+        draw_sparkle4(d, 1188, 86, 22, (245, 158, 11, 180)),
+        draw_sparkle4(d, 1142, 134, 13, (8, 145, 178, 150)),
+        draw_sparkle4(d, 1205, 156, 10, (244, 63, 94, 150)),
+    ))
+
+    # Emblem on the left
+    icon = render_zabanino_icon(304, round_mask=False)
+    img.alpha_composite(icon, (76, 68))
+
+    draw = ImageDraw.Draw(img, "RGBA")
+    fa_bold = ImageFont.truetype(str(FONT_DIR / "vazirmatn_extrabold.ttf"), 92)
+    fa_sub = ImageFont.truetype(str(FONT_DIR / "vazirmatn_bold.ttf"), 34)
+    en_bold = ImageFont.truetype(str(FONT_DIR / "nunito_extrabold.ttf"), 56)
+    en_sub = ImageFont.truetype(str(FONT_DIR / "nunito_bold.ttf"), 25)
+
+    tx = 432
+    # Main Persian Title: زبانینو
+    draw.text((tx, 52), shape_fa("زبانینو"), font=fa_bold, fill=(8, 145, 178, 255))
+
+    # English Brand Name: Zabanino
+    draw.text((tx + 4, 180), "Zabanino", font=en_bold, fill=(124, 58, 237, 255))
+
+    # Soft pastel turquoise pill for Tagline FA (solid crisp pastel fill!)
+    draw.rounded_rectangle(
+        [tx, 266, tx + 640, 334],
+        radius=24,
+        fill=(224, 242, 254, 255),
+        outline=(56, 189, 248, 255),
+        width=2,
     )
-    # Soft pastel decorative accents properly alpha-composited inside card
-    img = composite_shape(img, lambda d: d.ellipse([990, -50, 1290, 250], fill=(224, 242, 254, 155)))
-    img = composite_shape(img, lambda d: d.ellipse([1080, 220, 1270, 410], fill=(254, 243, 199, 150)))
+    draw.text((tx + 34, 274), shape_fa("زبان یاد بگیر، دنیای تازه کشف کن!"), font=fa_sub, fill=(12, 74, 110, 255))
 
-    icon = render_icon(296, round_mask=False, rounded_rect=True)
-    img.paste(icon, (68, (H - 296) // 2), icon)
-
-    vazir_eb = ImageFont.truetype(str(FONT_DIR / "vazirmatn_extrabold.ttf"), 92)
-    vazir_md = ImageFont.truetype(str(FONT_DIR / "vazirmatn_medium.ttf"), 32)
-    nunito_eb = ImageFont.truetype(str(FONT_DIR / "nunito_extrabold.ttf"), 62)
-
-    fa_brand = get_display(arabic_reshaper.reshape("شادزبان"))
-    fa_sub = get_display(arabic_reshaper.reshape("همراه شاد و کاملاً آفلاین یادگیری انگلیسی کودکان"))
-
-    def draw_text(d):
-        d.text((420, 72), fa_brand, font=vazir_eb, fill=(2, 132, 199, 255))
-        d.text((422, 194), "JoyWord Kids", font=nunito_eb, fill=(79, 70, 229, 255))
-        d.text((422, 286), fa_sub, font=vazir_md, fill=(71, 85, 105, 255))
-    img = composite_shape(img, draw_text)
+    # Tagline EN
+    draw.text((tx + 6, 356), "Learn a Language, Discover a New World!  •  Pre-A1 Kids Companion", font=en_sub, fill=(71, 85, 105, 255))
 
     return img
 
 
-def write_master_svg():
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+def write_standalone_svg(path: Path):
+    svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="52%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#4F46E5"/>
+    <linearGradient id="bg" x1="10%" y1="5%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
     </linearGradient>
-    <clipPath id="squircle">
-      <rect x="0" y="0" width="108" height="108" rx="24"/>
-    </clipPath>
+    <linearGradient id="body" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="60%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
   </defs>
-  <g clip-path="url(#squircle)">
-    <rect width="108" height="108" fill="url(#bg)"/>
-    <circle cx="53" cy="53" r="33" fill="#FFFFFF" opacity="0.15"/>
-    <circle cx="20" cy="20" r="16" fill="#FFFFFF" opacity="0.11"/>
-    <circle cx="88" cy="90" r="22" fill="#FDE047" opacity="0.13"/>
-    <!-- Speech bubble -->
-    <path d="M71,16 L86,16 Q92,16 92,22 L92,31 Q92,37 86,37 L76,37 L66,43 L69,37 Q65,37 65,31 L65,22 Q65,16 71,16 Z" fill="#FFFFFF"/>
-    <path d="M78.5,20.1 L80.1,23.9 L84.2,24.3 L81.1,27.0 L82.0,31.1 L78.5,28.9 L75.0,31.1 L75.9,27.0 L72.8,24.3 L76.9,23.9 Z" fill="#F59E0B"/>
-    <path d="M23,22.8 L24.5,26.5 L28.2,28 L24.5,29.5 L23,33.2 L21.5,29.5 L17.8,28 L21.5,26.5 Z" fill="#FDE047"/>
-    <!-- Rainbow feather crest -->
-    <ellipse cx="42.5" cy="31.5" rx="4.2" ry="7.6" transform="rotate(-28 42.5 31.5)" fill="#34D399"/>
-    <ellipse cx="49.5" cy="28" rx="4.6" ry="8.8" transform="rotate(-4 49.5 28)" fill="#FB7185"/>
-    <ellipse cx="56.5" cy="30.5" rx="4.2" ry="7.8" transform="rotate(22 56.5 30.5)" fill="#F97316"/>
-    <!-- Wings -->
-    <ellipse cx="27.5" cy="56.5" rx="7.5" ry="11.5" transform="rotate(18 27.5 56.5)" fill="#0EA5E9"/>
-    <ellipse cx="28.5" cy="56.5" rx="5.2" ry="8.2" transform="rotate(18 28.5 56.5)" fill="#38BDF8"/>
-    <ellipse cx="73.5" cy="56.5" rx="7.5" ry="11.5" transform="rotate(-18 73.5 56.5)" fill="#0EA5E9"/>
-    <ellipse cx="72.5" cy="56.5" rx="5.2" ry="8.2" transform="rotate(-18 72.5 56.5)" fill="#38BDF8"/>
-    <!-- Body & cream belly -->
-    <ellipse cx="50.5" cy="55.5" rx="22.5" ry="21.5" fill="#F59E0B"/>
-    <ellipse cx="50.5" cy="54.5" rx="21.0" ry="20.0" fill="#FBBF24"/>
-    <ellipse cx="50.5" cy="47" rx="16.5" ry="11" fill="#FEF08A" opacity="0.43"/>
-    <ellipse cx="50.5" cy="65.2" rx="13.5" ry="10.2" fill="#FFFBEB"/>
-    <!-- Cheeks & Eyes -->
-    <ellipse cx="36.8" cy="57.5" rx="4.7" ry="3.0" fill="#FB7185" opacity="0.57"/>
-    <ellipse cx="64.2" cy="57.5" rx="4.7" ry="3.0" fill="#FB7185" opacity="0.57"/>
-    <circle cx="42.8" cy="49.8" r="6.6" fill="#FFFFFF"/>
-    <circle cx="58.2" cy="49.8" r="6.6" fill="#FFFFFF"/>
-    <circle cx="43.5" cy="50.3" r="3.9" fill="#1E1B4B"/>
-    <circle cx="57.5" cy="50.3" r="3.9" fill="#1E1B4B"/>
-    <circle cx="45.2" cy="48.8" r="1.3" fill="#FFFFFF"/>
-    <circle cx="59.2" cy="48.8" r="1.3" fill="#FFFFFF"/>
-    <!-- Beak -->
-    <polygon points="46,55 55,55 50.5,63" fill="#EA580C"/>
-    <polygon points="47.3,55.3 53.7,55.3 50.5,59" fill="#FB923C"/>
-    <!-- Open book -->
-    <polygon points="21,70.5 50.5,74.5 50.5,88.5 21,84.5" fill="#FFFFFF"/>
-    <polygon points="80,70.5 50.5,74.5 50.5,88.5 80,84.5" fill="#F0F9FF"/>
-    <polygon points="19,83.6 50.5,88 82,83.6 82,87.4 50.5,92 19,87.4" fill="#FB7185"/>
-    <line x1="27" y1="75.4" x2="44.5" y2="77.7" stroke="#0EA5E9" stroke-width="2.3" stroke-linecap="round"/>
-    <line x1="27" y1="80" x2="41.5" y2="81.9" stroke="#A855F7" stroke-width="2.3" stroke-linecap="round"/>
-    <line x1="56.5" y1="77.7" x2="74" y2="75.4" stroke="#10B981" stroke-width="2.3" stroke-linecap="round"/>
-    <line x1="59.5" y1="81.9" x2="74" y2="80" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="round"/>
-  </g>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="110" cy="100" r="150" fill="#FFFFFF" fill-opacity="0.16"/>
+  <circle cx="430" cy="435" r="130" fill="#FDE047" fill-opacity="0.15"/>
+  <path d="M256 88 C354 88 430 158 430 250 C430 342 354 412 256 412 C220 412 186 402 158 385 L94 418 L116 354 C94 326 82 290 82 250 C82 158 158 88 256 88 Z" fill="#FFFFFF"/>
+  <circle cx="256" cy="250" r="144" fill="#ECFEFF"/>
+  <ellipse cx="220" cy="140" rx="18" ry="38" fill="#10B981"/>
+  <ellipse cx="256" cy="130" rx="20" ry="44" fill="#F43F5E"/>
+  <ellipse cx="292" cy="140" rx="18" ry="38" fill="#F59E0B"/>
+  <ellipse cx="144" cy="272" rx="34" ry="42" fill="#06B6D4"/>
+  <ellipse cx="368" cy="272" rx="34" ry="42" fill="#06B6D4"/>
+  <ellipse cx="256" cy="264" rx="114" ry="110" fill="url(#body)"/>
+  <ellipse cx="256" cy="306" rx="76" ry="58" fill="#FFFBEB"/>
+  <path d="M158 312 Q256 352 354 312 L346 340 Q256 380 166 340 Z" fill="#0891B2"/>
+  <polygon points="292,334 328,324 344,378 308,388" fill="#22D3EE"/>
+  <circle cx="308" cy="338" r="12" fill="#FDE047"/>
+  <circle cx="208" cy="238" r="36" fill="#FFFFFF"/>
+  <circle cx="304" cy="238" r="36" fill="#FFFFFF"/>
+  <circle cx="212" cy="240" r="24" fill="#0F172A"/>
+  <circle cx="300" cy="240" r="24" fill="#0F172A"/>
+  <circle cx="203" cy="230" r="9" fill="#FFFFFF"/>
+  <circle cx="291" cy="230" r="9" fill="#FFFFFF"/>
+  <ellipse cx="170" cy="272" rx="20" ry="12" fill="#FB7185" fill-opacity="0.55"/>
+  <ellipse cx="342" cy="272" rx="20" ry="12" fill="#FB7185" fill-opacity="0.55"/>
+  <polygon points="232,262 280,262 256,298" fill="#EA580C"/>
+  <polygon points="240,265 272,265 256,286" fill="#FB923C"/>
+  <polygon points="412,72 424,100 455,103 431,123 438,153 412,137 386,153 393,123 369,103 400,100" fill="#FACC15"/>
+  <polygon points="412,92 418,105 433,107 421,117 425,131 412,123 399,131 403,117 391,107 406,105" fill="#FFFFFF"/>
 </svg>
 """
-    (DESIGN_ICONS / "joyword_icon.svg").write_text(svg, encoding="utf-8")
+    path.write_text(svg, encoding="utf-8")
 
 
 def main():
     DESIGN_ICONS.mkdir(parents=True, exist_ok=True)
     DESIGN_BRAND.mkdir(parents=True, exist_ok=True)
 
-    for stale in [
-        DESIGN_ICONS / "petalspeak_icon.svg",
-        DESIGN_ICONS / "petalspeak_icon_512.png",
-        DESIGN_BRAND / "petalspeak_logo.png",
-    ]:
-        if stale.exists():
-            stale.unlink()
+    write_standalone_svg(DESIGN_ICONS / "zabanino_icon.svg")
+    render_zabanino_icon(512, round_mask=False).save(DESIGN_ICONS / "zabanino_icon_512.png")
+    render_brand_banner().save(DESIGN_BRAND / "zabanino_logo.png")
 
     densities = {
         "mipmap-mdpi": 48,
@@ -288,16 +304,13 @@ def main():
         "mipmap-xxhdpi": 144,
         "mipmap-xxxhdpi": 192,
     }
-    for folder, px_size in densities.items():
-        d = RES_DIR / folder
-        d.mkdir(parents=True, exist_ok=True)
-        render_icon(px_size, round_mask=False, rounded_rect=True).save(d / "ic_launcher.png")
-        render_icon(px_size, round_mask=True, rounded_rect=False).save(d / "ic_launcher_round.png")
+    for folder, px in densities.items():
+        out_dir = RES_DIR / folder
+        out_dir.mkdir(parents=True, exist_ok=True)
+        render_zabanino_icon(px, round_mask=False).save(out_dir / "ic_launcher.png")
+        render_zabanino_icon(px, round_mask=True).save(out_dir / "ic_launcher_round.png")
 
-    render_icon(512, round_mask=False, rounded_rect=True).save(DESIGN_ICONS / "joyword_icon_512.png")
-    write_master_svg()
-    render_brand_logo().save(DESIGN_BRAND / "joyword_logo.png")
-    print("Regenerated crisp شادزبان (JoyWord Kids) launcher mipmaps, 512px icon, SVG, and brand logo!")
+    print("Successfully regenerated crisp Zabanino (زبانینو) brand assets!")
 
 
 if __name__ == "__main__":

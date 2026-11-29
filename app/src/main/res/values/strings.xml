@@ -1,28 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">شادزبان</string>
-    <string name="app_name_en">JoyWord Kids</string>
-    <string name="app_slogan">انگلیسی یاد بگیر، بازی کن و بدرخش!</string>
-    <string name="nav_home">خانه</string>
-    <string name="nav_map">مسیر یادگیری</string>
-    <string name="nav_games">بازی‌ها</string>
-    <string name="nav_review">مرور هوشمند</string>
-    <string name="nav_progress">پیشرفت</string>
-    <string name="nav_settings">تنظیمات</string>
-    <string name="about_attribution">ساخته شده توسط سید مهراد و مرصاد حسینی</string>
-    <string name="about_disclaimer">شادزبان (JoyWord Kids) یک همراه آموزشی مستقل و غیررسمی است که برای هم‌راستایی با اهداف سطح مبتدی (Big English 1 – Second Edition) و مهارت‌های Pre A1 Starters طراحی شده است و هیچ‌گونه وابستگی، مجوز یا تأیید رسمی از انتشارات Pearson یا Cambridge ندارد.</string>
-    <string name="offline_ready">۱۰۰٪ آفلاین — بدون نیاز به اینترنت و بدون تبلیغات</string>
-    <string name="continue_learning">ادامه درس قبلی</string>
-    <string name="start_learning">شروع یادگیری</string>
-    <string name="daily_practice">تمرین امروز</string>
-    <string name="listen_normal">شنیدن تلفظ</string>
-    <string name="listen_slow">تلفظ آرام</string>
-    <string name="next">بعدی</string>
-    <string name="back">بازگشت</string>
-    <string name="check_answer">بررسی پاسخ</string>
-    <string name="hint">راهنمایی</string>
-    <string name="great_job">آفرین! فوق‌العاده بود!</string>
-    <string name="try_again">اشکالی نداره، دوباره تلاش کن! تو می‌تونی!</string>
-    <string name="parent_area">بخش والدین و معلم</string>
-    <string name="about_title">درباره شادزبان</string>
+    <string name="app_name">زبانینو</string>
+    <string name="app_name_en">Zabanino</string>
+    <string name="app_tagline_fa">زبان یاد بگیر، دنیای تازه کشف کن!</string>
+    <string name="app_tagline_en">Learn a Language, Discover a New World!</string>
+    <string name="app_attribution">ساخته شده توسط سید مهراد و مرصاد حسینی</string>
 </resources>

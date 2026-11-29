@@ -154,7 +154,10 @@ fun ListeningSpeakingScreen(
                         }
                         Spacer(Modifier.height(6.dp))
                         EnglishText(text = activeUnit.phonics.sounds, style = MaterialTheme.typography.titleLarge)
-                        Text(activeUnit.phonics.explanationFa, style = MaterialTheme.typography.bodySmall)
+                        Text(
+                            tr(activeUnit.phonics.explanationFa, activeUnit.phonics.explanationEn.ifBlank { activeUnit.phonics.sounds }),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
                         Spacer(Modifier.height(8.dp))
                         val wordsAudio = activeUnit.phonics.blendWords.joinToString(", ") { it.word }
                         AudioActionRow(
@@ -168,6 +171,7 @@ fun ListeningSpeakingScreen(
 
                 // Listen & Repeat Word Deck (Word + Full Sentence Audio + Responsive Layout!)
                 items(items = activeUnit.vocabulary, key = { it.id }) { item ->
+                    val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                     PetalCard {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -186,14 +190,16 @@ fun ListeningSpeakingScreen(
                                     color = accent,
                                     fontWeight = FontWeight.ExtraBold,
                                 )
-                                if (item.pronunciationHintFa.isNotBlank()) {
-                                    PersianText(
-                                        text = item.pronunciationHintFa,
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
+                                if (!isEn) {
+                                    if (item.pronunciationHintFa.isNotBlank()) {
+                                        PersianText(
+                                            text = item.pronunciationHintFa,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
+                                    PersianText(text = item.meaningFa, style = MaterialTheme.typography.bodySmall)
                                 }
-                                PersianText(text = item.meaningFa, style = MaterialTheme.typography.bodySmall)
                             }
                             TagPill(text = tr("تکرار", "Repeat"), color = accent)
                         }

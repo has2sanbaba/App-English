@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Semantic version tag (e.g. v2.0.0)"
+        description: "Semantic version tag (e.g. v3.0.0)"
         required: true
-        default: "v2.0.0"
+        default: "v3.0.0"
 
 permissions:
   contents: write
@@ -70,6 +70,8 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+          ZABANINO_FEEDBACK_ENDPOINT_URL: ${{ secrets.ZABANINO_FEEDBACK_ENDPOINT_URL }}
+          ZABANINO_FEEDBACK_APP_KEY: ${{ secrets.ZABANINO_FEEDBACK_APP_KEY }}
         run: |
           chmod +x gradlew
           ./gradlew testDebugUnitTest lintRelease assembleRelease --stacktrace
@@ -99,14 +101,21 @@ jobs:
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2.6.1
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-          name: "شادزبان — JoyWord Kids ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}"
+          name: "زبانینو — Zabanino ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}"
           draft: false
           prerelease: false
           files: |
             release_assets/*.apk
             release_assets/SHA256SUMS.txt
           body: |
-            ## شادزبان (JoyWord Kids) — نسخه رسمی امضاشده
+            ## زبانینو (Zabanino) — نسخه رسمی امضاشده (v3.0.0)
+            ساخته شده توسط سید مهراد و مرصاد حسینی
+
+            - برند جدید **زبانینو (Zabanino)** با آیکون و کاراکتر زینو
+            - ۱۷۷ تصویر اختصاصی و دست‌ساز برای تک‌تک واژه‌ها و تمرین‌ها (بدون تکرار ستاره)
+            - سیستم کامل راهنما (Hint)، تحلیل آموزشی پاسخ غلط و درست و حالت انگلیسی ۱۰۰٪ خالص بدون نشت فارسی
+            - پنل تخصصی کنترل والدین با رمز ۴ رقمی امن (بدون سوالات ریاضی ضرب!)
+            - سیستم گزارش خطا و پیشنهاد کاملاً خصوصی + به‌روزرسانی امن درون‌برنامه‌ای با بررسی SHA-256
 
             اپلیکیشن کاملاً آفلاین، موزیکال و امن یادگیری زبان انگلیسی برای کودکان ۸ تا ۱۰ سال (هم‌راستا با سرفصل‌های سطح ۱، به همراه پیپو پرنده شاد و ۶ آواتار تصویری حیوانات).
 

@@ -303,7 +303,9 @@
         "audioAsset": "audio/welcome_ph_3.ogg"
       }
     ],
-    "audioAsset": "audio/welcome_ph.ogg"
+    "audioAsset": "audio/welcome_ph.ogg",
+    "titleEn": "Letter Sounds: A, B, C, D",
+    "explanationEn": "Listen to the starting sounds /a/ (apple), /b/ (book), /c/ (cat), and /d/ (dog), then tap each blend card to repeat aloud."
   },
   "clil": {
     "area": "Classroom Readiness",
@@ -327,12 +329,14 @@
         "en": "point",
         "fa": "اشاره کردن"
       }
-    ]
+    ],
+    "summaryEn": "Count from 1 to 10 and identify primary colors around your classroom."
   },
   "culture": {
     "titleEn": "Saying Hello Around the World",
     "titleFa": "سلام کردن در کشورهای مختلف",
-    "summaryFa": "بچه‌ها در همه دنیا وقتی وارد مدرسه می‌شوند به زبان خودشان با لبخند سلام می‌کنند."
+    "summaryFa": "بچه‌ها در همه دنیا وقتی وارد مدرسه می‌شوند به زبان خودشان با لبخند سلام می‌کنند.",
+    "summaryEn": "Children around the world greet new friends with a friendly smile, wave, and 'Hello!'"
   },
   "values": {
     "titleEn": "Be Ready & Friendly",
@@ -340,15 +344,16 @@
     "descriptionFa": "وقتی وارد کلاس می‌شویم با لبخند سلام می‌کنیم و به دستورهای معلم توجه می‌کنیم.",
     "practicePhraseEn": "Hello, teacher! I am ready.",
     "practicePhraseFa": "سلام معلم! من آماده‌ام.",
-    "audioAsset": "audio/welcome_val.ogg"
+    "audioAsset": "audio/welcome_val.ogg",
+    "descriptionEn": "Greet your teacher and classmates warmly every day and listen politely when others speak."
   },
   "story": {
-    "titleEn": "Pipo's First School Day",
-    "titleFa": "اولین روز مدرسه پیپو",
+    "titleEn": "Zino's First School Day",
+    "titleFa": "اولین روز مدرسه زینو",
     "panels": [
       {
-        "en": "Pipo arrives at the classroom door and smiles.",
-        "fa": "پیپو به در کلاس می‌رسد و لبخند می‌زند.",
+        "en": "Zino arrives at the classroom door and smiles.",
+        "fa": "زینو به در کلاس می‌رسد و لبخند می‌زند.",
         "audioAsset": "audio/welcome_st_1.ogg"
       },
       {
@@ -357,8 +362,8 @@
         "audioAsset": "audio/welcome_st_2.ogg"
       },
       {
-        "en": "'I'm Pipo!' says Pipo happily and sits down.",
-        "fa": "پیپو با خوشحالی می‌گوید: «من پیپو هستم!» و می‌نشیند.",
+        "en": "'I'm Zino!' says Zino happily and sits down.",
+        "fa": "زینو با خوشحالی می‌گوید: «من زینو هستم!» و می‌نشیند.",
         "audioAsset": "audio/welcome_st_3.ogg"
       }
     ],
@@ -391,7 +396,8 @@
         "welcome_ex_03",
         "welcome_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "welcome_l2",
@@ -418,7 +424,8 @@
         "welcome_ex_07",
         "welcome_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "welcome_l3",
@@ -445,7 +452,8 @@
         "welcome_ex_11",
         "welcome_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "welcome_l4",
@@ -471,7 +479,8 @@
         "welcome_ex_14",
         "welcome_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "welcome_l5",
@@ -497,7 +506,8 @@
         "welcome_ex_17",
         "welcome_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "welcome_l6",
@@ -528,7 +538,8 @@
         "welcome_ex_19",
         "welcome_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -536,7 +547,7 @@
       "id": "welcome_ex_01",
       "unitId": "welcome",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"student\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «student» چیست؟",
       "options": [
         "دَر",
@@ -555,7 +566,17 @@
       "imageKey": "student",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_student"
+      "targetVocabId": "welcome_v_student",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "student",
+        "teacher",
+        "door",
+        "window"
+      ],
+      "correctAnswerEn": "student",
+      "hintEn": "Clue: Fits \"I am a ___.\" (starts with \"S\").",
+      "explanationEn": "Great job! The right answer is \"student\". Example: \"I am a student.\""
     },
     {
       "id": "welcome_ex_02",
@@ -580,7 +601,9 @@
       "imageKey": "teacher",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_teacher"
+      "targetVocabId": "welcome_v_teacher",
+      "hintEn": "Clue: Fits \"Hello, ___!\" (starts with \"T\").",
+      "explanationEn": "Great job! The right answer is \"teacher\". Example: \"Hello, teacher!\""
     },
     {
       "id": "welcome_ex_03",
@@ -626,7 +649,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (student, teacher, door, window)."
     },
     {
       "id": "welcome_ex_04",
@@ -651,13 +676,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_door"
+      "targetVocabId": "welcome_v_door",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'D'.",
+      "explanationEn": "Great job! The right answer is \"door\". Example: \"Point to the door.\""
     },
     {
       "id": "welcome_ex_05",
       "unitId": "welcome",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"window\" means \"پنجره\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"window\".",
       "promptFa": "درست یا غلط: آیا «window» به معنی «پنجره» است؟",
       "options": [
         "True",
@@ -674,13 +701,16 @@
       "imageKey": "window",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_window"
+      "targetVocabId": "welcome_v_window",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"window\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"True\". Example: \"Look at the window.\""
     },
     {
       "id": "welcome_ex_06",
       "unitId": "welcome",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"دانش‌آموز\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «دانش‌آموز» ساخته شود.",
       "options": [
         "u",
@@ -702,13 +732,16 @@
       "imageKey": "student",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_student"
+      "targetVocabId": "welcome_v_student",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'S' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"student\". Example: \"I am a student.\""
     },
     {
       "id": "welcome_ex_07",
       "unitId": "welcome",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"معلم\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «معلم» را با مرتب‌کردن حروف بساز.",
       "options": [
         "e",
@@ -730,7 +763,10 @@
       "imageKey": "teacher",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_teacher"
+      "targetVocabId": "welcome_v_teacher",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'T', ends with 'R', and has 7 letters.",
+      "explanationEn": "Great job! The right answer is \"teacher\". Example: \"Hello, teacher!\""
     },
     {
       "id": "welcome_ex_08",
@@ -755,7 +791,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "welcome_ex_09",
@@ -780,14 +818,16 @@
       "imageKey": "student",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'N'.",
+      "explanationEn": "The correct answer is \"name\". Say it aloud once more to lock it in!"
     },
     {
       "id": "welcome_ex_10",
       "unitId": "welcome",
       "type": "SENTENCE_BUILDER",
       "promptEn": "Tap the words in the right order to build the sentence.",
-      "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «سلام! من پیپو هستم.»",
+      "promptFa": "کلمه‌ها را به ترتیب درست بچین تا این جمله ساخته شود: «سلام! من زینو هستم.»",
       "options": [
         "Hello!",
         "am",
@@ -795,7 +835,7 @@
         "Pipo."
       ],
       "correctAnswer": "Hello! I am Pipo.",
-      "explanationFa": "جمله صحیح: Hello! I am Pipo. (سلام! من پیپو هستم.).",
+      "explanationFa": "جمله صحیح: Hello! I am Zino. (سلام! من زینو هستم.).",
       "hintFa": "جمله با کلمه «Hello!» شروع می‌شود.",
       "difficulty": "MEDIUM",
       "audioAsset": null,
@@ -805,7 +845,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"Hello! I ...\" and check each word.",
+      "explanationEn": "The correct answer is \"Hello! I am Pipo.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "welcome_ex_11",
@@ -829,7 +871,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"How are ...\" and check each word.",
+      "explanationEn": "The correct answer is \"How are you?\". Say it aloud once more to lock it in!"
     },
     {
       "id": "welcome_ex_12",
@@ -853,13 +897,15 @@
       "imageKey": "clap_your_hands",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "welcome_v_clap_your_hands"
+      "targetVocabId": "welcome_v_clap_your_hands",
+      "hintEn": "Clue: Fits \"___ twice!\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"Clap your hands twice!\". Example: \"Clap your hands twice!\""
     },
     {
       "id": "welcome_ex_13",
       "unitId": "welcome",
       "type": "DIALOGUE_COMPLETION",
-      "promptEn": "Teacher: \"Hello! What's your name?\"\nHow should Pipo reply?",
+      "promptEn": "Teacher: \"Hello! What's your name?\"\nHow should Zino reply?",
       "promptFa": "مکالمه را کامل کن! Teacher گفت: «سلام! اسم تو چیست؟». پاسخ درست چیست؟",
       "options": [
         "I don't know.",
@@ -867,8 +913,8 @@
         "Thank you! Goodbye!"
       ],
       "correctAnswer": "Hi! I'm Pipo. How are you?",
-      "explanationFa": "پاسخ درست: «Hi! I'm Pipo. How are you?» (سلام! من پیپو هستم. حالتان چطور است؟).",
-      "hintFa": "پاسخ باید به این معنی باشد: سلام! من پیپو هستم. حالتان چطور است؟",
+      "explanationFa": "پاسخ درست: «Hi! I'm Zino. How are you?» (سلام! من زینو هستم. حالتان چطور است؟).",
+      "hintFa": "پاسخ باید به این معنی باشد: سلام! من زینو هستم. حالتان چطور است؟",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/welcome_d_1_l1.ogg",
       "audioTextEn": "Hello! What's your name?",
@@ -877,14 +923,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'H'.",
+      "explanationEn": "The correct answer is \"Hi! I'm Pipo. How are you?\". Say it aloud once more to lock it in!"
     },
     {
       "id": "welcome_ex_14",
       "unitId": "welcome",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo walks into the sunny classroom. What does Pipo point to? (بچرخ)",
-      "promptFa": "داستان کوچک پیپو: پیپو وارد کلاس آفتابی می‌شود. پیپو به «بچرخ» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino walks into the sunny classroom. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو وارد کلاس آفتابی می‌شود. زینو به «بچرخ» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "teacher",
         "door",
@@ -892,7 +940,7 @@
         "turn around"
       ],
       "correctAnswer": "turn around",
-      "explanationFa": "پیپو خیلی خوشحال شد! «turn around» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «turn around» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «بچرخ» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/welcome_ex_14_prompt.ogg",
@@ -902,7 +950,10 @@
       "imageKey": "turn_around",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "welcome_v_turn_around"
+      "targetVocabId": "welcome_v_turn_around",
+      "promptEnOnly": "Zino's Mini Story: Zino walks into the sunny classroom. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"Stand up and ___.\" (starts with \"T\").",
+      "explanationEn": "Great job! The right answer is \"turn around\". Example: \"Stand up and turn around.\""
     },
     {
       "id": "welcome_ex_15",
@@ -942,13 +993,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (window, stand up, sit down)."
     },
     {
       "id": "welcome_ex_16",
       "unitId": "welcome",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (A–Z Basics): Blend the sounds to make \"سلام\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (h - i) to build the English word!",
       "promptFa": "پازل فونیکس (A–Z Basics): صداها را کنار هم بگذار تا کلمه «سلام» ساخته شود.",
       "options": [
         "i",
@@ -965,7 +1018,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (h - i) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 2 letters and starts with 'H'.",
+      "explanationEn": "The correct answer is \"hi\". Say it aloud once more to lock it in!"
     },
     {
       "id": "welcome_ex_17",
@@ -1011,7 +1067,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (listen, look, say, point)."
     },
     {
       "id": "welcome_ex_18",
@@ -1031,13 +1089,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "welcome_v_door"
+      "targetVocabId": "welcome_v_door",
+      "hintEn": "Clue: Fits \"Point to the ___.\" (starts with \"D\").",
+      "explanationEn": "Great job! The right answer is \"door\". Example: \"Point to the door.\""
     },
     {
       "id": "welcome_ex_19",
       "unitId": "welcome",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"سلام\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «سلام» است؟",
       "options": [
         "hello",
@@ -1056,7 +1116,10 @@
       "imageKey": "hello",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "welcome_v_hello"
+      "targetVocabId": "welcome_v_hello",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"___! What is your name?\" (starts with \"H\").",
+      "explanationEn": "Great job! The right answer is \"hello\". Example: \"Hello! What is your name?\""
     },
     {
       "id": "welcome_ex_20",
@@ -1082,7 +1145,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'P'.",
+      "explanationEn": "The correct answer is \"Please sit down and listen.\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1096,5 +1161,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Greetings, colors, numbers 1–10, and classroom actions"
 }

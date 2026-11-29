@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [
@@ -12,8 +14,9 @@ import androidx.room.RoomDatabase
         LessonProgressEntity::class,
         AssessmentResultEntity::class,
         AchievementEntity::class,
+        FeedbackReportEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class PetalSpeakDatabase : RoomDatabase() {
@@ -22,9 +25,31 @@ abstract class PetalSpeakDatabase : RoomDatabase() {
     abstract fun lessonProgressDao(): LessonProgressDao
     abstract fun assessmentDao(): AssessmentDao
     abstract fun achievementDao(): AchievementDao
+    abstract fun feedbackReportDao(): FeedbackReportDao
 
     companion object {
         private const val DB_NAME = "petalspeak_kids_offline.db"
+
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `feedback_reports` (
+                        `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        `category` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `description` TEXT NOT NULL,
+                        `screenContext` TEXT NOT NULL,
+                        `appVersion` TEXT NOT NULL,
+                        `deviceSummary` TEXT NOT NULL,
+                        `status` TEXT NOT NULL,
+                        `remoteReference` TEXT NOT NULL,
+                        `createdAtMs` INTEGER NOT NULL
+                    )
+                    """.trimIndent(),
+                )
+            }
+        }
 
         @Volatile
         private var instance: PetalSpeakDatabase? = null
@@ -35,7 +60,8 @@ abstract class PetalSpeakDatabase : RoomDatabase() {
                     context.applicationContext,
                     PetalSpeakDatabase::class.java,
                     DB_NAME,
-                ).fallbackToDestructiveMigration(dropAllTables = false)
+                ).addMigrations(MIGRATION_1_2)
+                    .fallbackToDestructiveMigration(dropAllTables = false)
                     .build()
                     .also { instance = it }
             }

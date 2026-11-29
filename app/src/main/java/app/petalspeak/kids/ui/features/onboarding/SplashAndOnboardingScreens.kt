@@ -93,22 +93,26 @@ fun SplashScreen(
         ) {
             PipMascot(emotion = PipEmotion.EXCITED, size = 140.dp)
             Text(
-                text = "شادزبان",
+                text = tr("زبانینو", "Zabanino"),
                 style = MaterialTheme.typography.displaySmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center,
             )
-            EnglishText(
-                text = "JoyWord Kids",
-                style = MaterialTheme.typography.headlineSmall,
+            Text(
+                text = tr(
+                    "زبان یاد بگیر، دنیای تازه کشف کن!",
+                    "Learn a Language, Discover a New World!",
+                ),
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.ExtraBold,
+                textAlign = TextAlign.Center,
             )
             Text(
                 text = tr(
-                    "همراه شاد و کاملاً آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۰ سال",
-                    "A joyful 100% offline English learning companion for ages 8–10",
+                    "همراه شاد، ایمن و آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۰ سال",
+                    "A joyful, safe, offline English learning companion for kids ages 8–10",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -158,7 +162,7 @@ fun OnboardingScreen(
                 .padding(horizontal = adaptive.horizontalPadding, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            // Welcome banner with Pipo the Joyful Songbird
+            // Welcome banner with Zino the Explorer Songbird
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -180,15 +184,15 @@ fun OnboardingScreen(
                     PipMascot(emotion = PipEmotion.HAPPY, size = 76.dp)
                     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = tr("سلام دوست خوبم! من پیپو هستم", "Hi friend! I'm Pipo!"),
+                            text = tr("سلام دوست خوبم! من زینو هستم", "Hi friend! I'm Zino!"),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.ExtraBold,
                         )
                         Text(
                             text = tr(
-                                "در «شادزبان» با بازی، داستان، صدا و کارت‌های رنگی انگلیسی یاد می‌گیریم!",
-                                "In JoyWord Kids, let's learn English with games, stories, audio & flashcards!",
+                                "در «زبانینو» با بازی، داستان، صدا و کارت‌های رنگی دنیای تازه کشف می‌کنیم!",
+                                "In Zabanino, learn a language and discover a new world with games, stories & audio!",
                             ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,

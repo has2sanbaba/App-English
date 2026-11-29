@@ -58,7 +58,8 @@ fun ProgressAndAchievementsScreen(
 ) {
     val profile = state.activeProfile
     val totalStars = profile?.totalStars ?: 0
-    val (levelNum, levelLabel) = GamificationEngine.computeLearnerLevel(totalStars)
+    val (levelNum, levelLabelFa) = GamificationEngine.computeLearnerLevel(totalStars)
+    val (_, levelLabelEn) = GamificationEngine.computeLearnerLevelEn(totalStars)
     val badges = GamificationEngine.allBadges
 
     Scaffold(
@@ -81,8 +82,8 @@ fun ProgressAndAchievementsScreen(
             item(key = "prog_hero") {
                 PipSpeechCard(
                     emotion = PipEmotion.CELEBRATING,
-                    messageFa = "سطح فعلی تو: $levelLabel (سطح $levelNum)! تا حالا $totalStars ستاره و ${state.totalMasteredWords()} واژه مسلط جمع کردی!",
-                    messageEn = "Your current rank: $levelLabel (Level $levelNum)! You have $totalStars stars and ${state.totalMasteredWords()} mastered words!",
+                    messageFa = "سطح فعلی تو: $levelLabelFa (سطح $levelNum)! تا حالا $totalStars ستاره و ${state.totalMasteredWords()} واژه مسلط جمع کردی!",
+                    messageEn = "Your current rank: $levelLabelEn (Level $levelNum)! You have $totalStars stars and ${state.totalMasteredWords()} mastered words!",
                     englishSubtitle = "Level $levelNum • $totalStars Stars",
                 )
             }
@@ -129,7 +130,7 @@ fun ProgressAndAchievementsScreen(
                         Column(modifier = Modifier.weight(1f)) {
                             Text(tr(badge.titleFa, badge.titleEn), style = MaterialTheme.typography.titleMedium)
                             Text(
-                                text = badge.descriptionFa,
+                                text = tr(badge.descriptionFa, badge.descriptionEn),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -172,6 +173,7 @@ fun ReviewCenterScreen(
     onBack: (() -> Unit)? = null,
     onPlayAudio: (String?, String, Boolean) -> Unit,
     onPlaySfx: (SfxKind) -> Unit,
+    onAnswerEvaluated: (app.petalspeak.kids.data.model.Exercise, Boolean) -> Unit = { _, _ -> },
     onRecordReviewSession: (correct: Int, total: Int) -> Unit,
 ) {
     val dueVocab = state.dueVocabItems()
@@ -191,9 +193,11 @@ fun ReviewCenterScreen(
             titleFa = "جلسه مرور هوشمند واژگان",
             titleEn = "Smart Spaced Repetition Review",
             exercises = generated,
+            allVocab = state.allVocab,
             onBack = { runningSmartReview = false },
             onPlayAudio = onPlayAudio,
             onPlaySfx = onPlaySfx,
+            onAnswerEvaluated = onAnswerEvaluated,
             onFinished = { correct, total ->
                 onRecordReviewSession(correct, total)
             },
@@ -254,6 +258,7 @@ fun ReviewCenterScreen(
             }
 
             items(items = dueVocab.take(20), key = { it.id }) { item ->
+                val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                 val progress = state.wordProgress[item.id]
                 val fraction = when (progress?.stateEnum() ?: WordMasteryState.NEW) {
                     WordMasteryState.NEW -> 0.05f
@@ -267,7 +272,11 @@ fun ReviewCenterScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EnglishText(item.wordEn, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                            PersianText(item.meaningFa, style = MaterialTheme.typography.bodySmall)
+                            if (!isEn) {
+                                PersianText(item.meaningFa, style = MaterialTheme.typography.bodySmall)
+                            } else if (item.exampleEn.isNotBlank()) {
+                                EnglishText(item.exampleEn, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),

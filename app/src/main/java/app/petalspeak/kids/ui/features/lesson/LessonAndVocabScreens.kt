@@ -117,6 +117,7 @@ fun LessonScreen(
                                 englishSubtitle = lesson.titleEn,
                             )
                         }
+                        val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                         val lessonVocab = unit.vocabulary.filter { it.id in lesson.vocabularyIds }.ifEmpty { unit.vocabulary.take(6) }
                         items(items = lessonVocab, key = { it.id }) { item ->
                             PetalCard {
@@ -137,18 +138,20 @@ fun LessonScreen(
                                             color = accent,
                                             fontWeight = FontWeight.ExtraBold,
                                         )
-                                        if (item.pronunciationHintFa.isNotBlank()) {
+                                        if (!isEn) {
+                                            if (item.pronunciationHintFa.isNotBlank()) {
+                                                PersianText(
+                                                    text = item.pronunciationHintFa,
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
                                             PersianText(
-                                                text = item.pronunciationHintFa,
-                                                style = MaterialTheme.typography.labelMedium,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                text = item.meaningFa,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                                fontWeight = FontWeight.Bold,
                                             )
                                         }
-                                        PersianText(
-                                            text = item.meaningFa,
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            fontWeight = FontWeight.Bold,
-                                        )
                                     }
                                 }
                                 Spacer(Modifier.height(8.dp))
@@ -168,11 +171,13 @@ fun LessonScreen(
                                 ) {
                                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         EnglishText(text = item.exampleEn, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                                        PersianText(
-                                            text = item.exampleFa,
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
+                                        if (!isEn) {
+                                            PersianText(
+                                                text = item.exampleFa,
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
                                         Spacer(Modifier.height(4.dp))
                                         AudioActionRow(
                                             onPlayNormal = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, false) },
@@ -220,7 +225,9 @@ fun LessonScreen(
                                     ) {
                                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                             EnglishText(text = ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
-                                            PersianText(text = ex.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            if (app.petalspeak.kids.core.localization.LocalAppLanguage.current != app.petalspeak.kids.core.localization.AppLanguage.EN) {
+                                                PersianText(text = ex.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            }
                                             AudioActionRow(
                                                 onPlayNormal = { onPlayAudio(ex.audioAsset, ex.en, false) },
                                                 onPlaySlow = { onPlayAudio(ex.audioAsset, ex.en, true) },
@@ -255,11 +262,13 @@ fun LessonScreen(
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                     )
-                                    PersianText(
-                                        text = line.textFa,
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
+                                    if (app.petalspeak.kids.core.localization.LocalAppLanguage.current != app.petalspeak.kids.core.localization.AppLanguage.EN) {
+                                        PersianText(
+                                            text = line.textFa,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        )
+                                    }
                                     Spacer(Modifier.height(8.dp))
                                     AudioActionRow(
                                         onPlayNormal = { onPlayAudio(line.audioAsset, line.textEn, false) },
@@ -286,7 +295,9 @@ fun LessonScreen(
                                         ) {
                                             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                                 EnglishText(panel.en, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                                                PersianText(panel.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                if (app.petalspeak.kids.core.localization.LocalAppLanguage.current != app.petalspeak.kids.core.localization.AppLanguage.EN) {
+                                                    PersianText(panel.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                }
                                                 Spacer(Modifier.height(2.dp))
                                                 AudioActionRow(
                                                     onPlayNormal = { onPlayAudio(panel.audioAsset, panel.en, false) },
@@ -318,7 +329,10 @@ fun LessonScreen(
                                 Spacer(Modifier.height(6.dp))
                                 EnglishText(text = unit.phonics.sounds, style = MaterialTheme.typography.titleLarge, color = PetalColors.Purple)
                                 Spacer(Modifier.height(4.dp))
-                                Text(unit.phonics.explanationFa, style = MaterialTheme.typography.bodyMedium)
+                                Text(
+                                    tr(unit.phonics.explanationFa, unit.phonics.explanationEn.ifBlank { unit.phonics.sounds }),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
                                 Spacer(Modifier.height(8.dp))
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -366,7 +380,10 @@ fun LessonScreen(
                                 Spacer(Modifier.height(6.dp))
                                 Text(tr(unit.clil.titleFa, unit.clil.titleEn), style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.height(4.dp))
-                                Text(unit.clil.summaryFa, style = MaterialTheme.typography.bodySmall)
+                                Text(
+                                    tr(unit.clil.summaryFa, unit.clil.summaryEn.ifBlank { unit.clil.titleEn }),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
                             }
                         }
                         item(key = "s3_culture_value") {
@@ -374,10 +391,16 @@ fun LessonScreen(
                                 TagPill(text = tr("فرهنگ و ارزش‌های خوب", "Culture & Values"), color = PetalColors.WarmOrange)
                                 Spacer(Modifier.height(6.dp))
                                 Text(tr(unit.culture.titleFa, unit.culture.titleEn), style = MaterialTheme.typography.titleMedium)
-                                Text(unit.culture.summaryFa, style = MaterialTheme.typography.bodySmall)
+                                Text(
+                                    tr(unit.culture.summaryFa, unit.culture.summaryEn.ifBlank { unit.culture.titleEn }),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
                                 Spacer(Modifier.height(8.dp))
                                 Text(tr("ارزش اخلاقی: ${unit.values.titleFa}", "Value: ${unit.values.titleEn}"), style = MaterialTheme.typography.titleSmall, color = PetalColors.MeadowGreen)
-                                Text(unit.values.descriptionFa, style = MaterialTheme.typography.bodySmall)
+                                Text(
+                                    tr(unit.values.descriptionFa, unit.values.descriptionEn.ifBlank { unit.values.practicePhraseEn }),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
                                 Spacer(Modifier.height(6.dp))
                                 EnglishText(unit.values.practicePhraseEn, style = MaterialTheme.typography.bodyMedium, color = PetalColors.MeadowGreen, fontWeight = FontWeight.Bold)
                                 Spacer(Modifier.height(6.dp))
@@ -581,6 +604,7 @@ fun VocabularyExplorerScreen(
                                 accentColor = accent,
                                 size = if (adaptive.isNarrowPhone) 86.dp else 104.dp,
                             )
+                            val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                             if (!isFlipped) {
                                 EnglishText(
                                     text = activeItem.wordEn,
@@ -589,7 +613,7 @@ fun VocabularyExplorerScreen(
                                     fontWeight = FontWeight.ExtraBold,
                                     textAlign = TextAlign.Center,
                                 )
-                                if (activeItem.pronunciationHintFa.isNotBlank()) {
+                                if (!isEn && activeItem.pronunciationHintFa.isNotBlank()) {
                                     PersianText(
                                         text = activeItem.pronunciationHintFa,
                                         style = MaterialTheme.typography.titleMedium,
@@ -597,7 +621,7 @@ fun VocabularyExplorerScreen(
                                     )
                                 }
                                 Text(
-                                    text = tr("برای دیدن معنی و مثال، روی کارت ضربه بزن", "Tap card to flip for meaning & example"),
+                                    text = tr("برای دیدن معنی و مثال، روی کارت ضربه بزن", "Tap card to flip for example sentence"),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center,
@@ -609,23 +633,34 @@ fun VocabularyExplorerScreen(
                                     normalLabelEn = "Word",
                                 )
                             } else {
-                                PersianText(
-                                    text = activeItem.meaningFa,
-                                    style = MaterialTheme.typography.headlineMedium,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    textAlign = TextAlign.Center,
-                                )
+                                if (!isEn) {
+                                    PersianText(
+                                        text = activeItem.meaningFa,
+                                        style = MaterialTheme.typography.headlineMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                } else {
+                                    EnglishText(
+                                        text = activeItem.wordEn,
+                                        style = MaterialTheme.typography.headlineMedium,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
                                 EnglishText(
                                     text = activeItem.exampleEn,
                                     style = MaterialTheme.typography.titleMedium,
                                     textAlign = TextAlign.Center,
                                 )
-                                PersianText(
-                                    text = activeItem.exampleFa,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    textAlign = TextAlign.Center,
-                                )
+                                if (!isEn) {
+                                    PersianText(
+                                        text = activeItem.exampleFa,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
                                 AudioActionRow(
                                     onPlayNormal = { onPlayAudio(activeItem.exampleAudioAsset, activeItem.exampleEn, false) },
                                     onPlaySlow = { onPlayAudio(activeItem.exampleAudioAsset, activeItem.exampleEn, true) },

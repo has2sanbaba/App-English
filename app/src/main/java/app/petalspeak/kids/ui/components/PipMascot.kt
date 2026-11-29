@@ -44,20 +44,20 @@ import app.petalspeak.kids.core.theme.LocalReduceMotion
 import app.petalspeak.kids.core.theme.PetalColors
 
 /**
- * 10 distinct joyful emotional states for Pipo the Joyful Songbird (پیپو),
- * the official JoyWord Kids (شادزبان) mascot matching the app launcher icon.
+ * 10 distinct joyful emotional states for Zino the Explorer Songbird (زینو),
+ * the official Zabanino (زبانینو) mascot matching the app launcher icon.
  */
 enum class PipEmotion {
-    HAPPY,           // 1. خوشحال
-    EXCITED,         // 2. هیجان‌زده
-    THINKING,        // 3. در حال فکر کردن
-    TEACHING,        // 4. در حال توضیح دادن
-    LISTENING,       // 5. در حال گوش دادن
-    SURPRISED,       // 6. شگفت‌زده
-    ENCOURAGING,     // 7. تشویق‌کننده بعد از خطا
-    CELEBRATING,     // 8. جشن گرفتن موفقیت
-    FRIENDLY_HINT,   // 9. راهنمایی دوستانه
-    CONGRATULATIONS, // 10. تبریک پایان درس یا آزمون
+    HAPPY,           // 1. Happy
+    EXCITED,         // 2. Excited
+    THINKING,        // 3. Thinking
+    TEACHING,        // 4. Teaching
+    LISTENING,       // 5. Listening
+    SURPRISED,       // 6. Surprised
+    ENCOURAGING,     // 7. Encouraging after mistake
+    CELEBRATING,     // 8. Celebrating success
+    FRIENDLY_HINT,   // 9. Friendly hint
+    CONGRATULATIONS, // 10. Lesson or quiz completion congratulations
 }
 
 @Composable
@@ -85,18 +85,18 @@ fun PipMascot(
 
     val desc = tr(
         fa = when (emotion) {
-            PipEmotion.HAPPY -> "پیپو، پرنده شاد شادزبان خوشحال است"
-            PipEmotion.EXCITED -> "پیپو هیجان‌زده است"
-            PipEmotion.THINKING -> "پیپو در حال فکر کردن است"
-            PipEmotion.TEACHING -> "پیپو در حال آموزش دادن است"
-            PipEmotion.LISTENING -> "پیپو با دقت گوش می‌دهد"
-            PipEmotion.SURPRISED -> "پیپو شگفت‌زده است"
-            PipEmotion.ENCOURAGING -> "پیپو تو را تشویق می‌کند"
-            PipEmotion.CELEBRATING -> "پیپو موفقیتت را جشن می‌گیرد"
-            PipEmotion.FRIENDLY_HINT -> "پیپو یک راهنمایی دوستانه دارد"
-            PipEmotion.CONGRATULATIONS -> "پیپو به تو تبریک می‌گوید"
+            PipEmotion.HAPPY -> "زینو، پرنده کاوشگر زبانینو خوشحال است"
+            PipEmotion.EXCITED -> "زینو هیجان‌زده است"
+            PipEmotion.THINKING -> "زینو در حال فکر کردن است"
+            PipEmotion.TEACHING -> "زینو در حال آموزش دادن است"
+            PipEmotion.LISTENING -> "زینو با دقت گوش می‌دهد"
+            PipEmotion.SURPRISED -> "زینو شگفت‌زده است"
+            PipEmotion.ENCOURAGING -> "زینو تو را تشویق می‌کند"
+            PipEmotion.CELEBRATING -> "زینو موفقیتت را جشن می‌گیرد"
+            PipEmotion.FRIENDLY_HINT -> "زینو یک راهنمایی دوستانه دارد"
+            PipEmotion.CONGRATULATIONS -> "زینو به تو تبریک می‌گوید"
         },
-        en = "Pipo the joyful songbird is ${emotion.name.lowercase().replace('_', ' ')}",
+        en = "Zino the explorer songbird is ${emotion.name.lowercase().replace('_', ' ')}",
     )
 
     Canvas(
@@ -239,6 +239,29 @@ fun PipMascot(
             color = creamBelly,
             topLeft = Offset(cx - bodyR * 0.64f, cy - bodyR * 0.04f),
             size = Size(bodyR * 1.28f, bodyR * 0.92f),
+        )
+
+        // Zino's signature Persian-Turquoise Explorer Scarf + golden pin!
+        val scarfBand = Path().apply {
+            moveTo(cx - bodyR * 0.82f, cy + bodyR * 0.44f)
+            quadraticTo(cx, cy + bodyR * 0.78f, cx + bodyR * 0.82f, cy + bodyR * 0.44f)
+            lineTo(cx + bodyR * 0.72f, cy + bodyR * 0.70f)
+            quadraticTo(cx, cy + bodyR * 1.00f, cx - bodyR * 0.72f, cy + bodyR * 0.70f)
+            close()
+        }
+        drawPath(scarfBand, color = Color(0xFF0891B2))
+        val scarfTail = Path().apply {
+            moveTo(cx + bodyR * 0.28f, cy + bodyR * 0.62f)
+            lineTo(cx + bodyR * 0.62f, cy + bodyR * 0.54f)
+            lineTo(cx + bodyR * 0.74f, cy + bodyR * 1.04f)
+            lineTo(cx + bodyR * 0.40f, cy + bodyR * 1.10f)
+            close()
+        }
+        drawPath(scarfTail, color = Color(0xFF22D3EE))
+        drawCircle(
+            color = Color(0xFFFDE047),
+            radius = bodyR * 0.10f,
+            center = Offset(cx + bodyR * 0.44f, cy + bodyR * 0.66f),
         )
 
         // Rosy peach cheeks

@@ -336,7 +336,9 @@
         "audioAsset": "audio/unit_04_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_04_ph.ogg"
+    "audioAsset": "audio/unit_04_ph.ogg",
+    "titleEn": "Short Vowel /o/ & Digraph sh",
+    "explanationEn": "Listen to the cozy /sh/ sound in shirt, shoes, and shorts and blend short /o/ words aloud."
   },
   "clil": {
     "area": "Social Science",
@@ -360,12 +362,14 @@
         "en": "dry",
         "fa": "خشک"
       }
-    ]
+    ],
+    "summaryEn": "Choose the right clothing for sunny, rainy, and snowy weather around the year."
   },
   "culture": {
     "titleEn": "Traditional Clothes Around the World",
     "titleFa": "لباس‌های سنتی در سراسر دنیا",
-    "summaryFa": "از لباس‌های رنگارنگ محلی ایران تا گواتمالا، کنیا و فیلیپین، هر فرهنگ طرح و رنگ زیبای خودش را دارد."
+    "summaryFa": "از لباس‌های رنگارنگ محلی ایران تا گواتمالا، کنیا و فیلیپین، هر فرهنگ طرح و رنگ زیبای خودش را دارد.",
+    "summaryEn": "People in different countries wear colorful hats, scarves, and outfits inspired by their climate and traditions."
   },
   "values": {
     "titleEn": "Respect All Cultures",
@@ -373,7 +377,8 @@
     "descriptionFa": "مردم فرهنگ‌های مختلف لباس‌های سنتی زیبا و رنگارنگ دارند که به همه آن‌ها احترام می‌گذاریم.",
     "practicePhraseEn": "Traditional clothes are beautiful!",
     "practicePhraseFa": "لباس‌های محلی خیلی زیبا هستند!",
-    "audioAsset": "audio/unit_04_val.ogg"
+    "audioAsset": "audio/unit_04_val.ogg",
+    "descriptionEn": "Fold your clothes neatly, put your shoes away, and help choose what to wear each morning."
   },
   "story": {
     "titleEn": "The Rainy Day Boots",
@@ -385,13 +390,13 @@
         "audioAsset": "audio/unit_04_st_1.ogg"
       },
       {
-        "en": "Pipo puts on his yellow boots and blue jacket.",
-        "fa": "پیپو چکمه‌های زرد و کاپشن آبی‌اش را می‌پوشد.",
+        "en": "Zino puts on his yellow boots and blue jacket.",
+        "fa": "زینو چکمه‌های زرد و کاپشن آبی‌اش را می‌پوشد.",
         "audioAsset": "audio/unit_04_st_2.ogg"
       },
       {
-        "en": "Splash! Pipo stays dry and happy.",
-        "fa": "پیپو خشک و خوشحال می‌ماند!",
+        "en": "Splash! Zino stays dry and happy.",
+        "fa": "زینو خشک و خوشحال می‌ماند!",
         "audioAsset": "audio/unit_04_st_3.ogg"
       }
     ],
@@ -425,7 +430,8 @@
         "unit_04_ex_03",
         "unit_04_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_04_l2",
@@ -453,7 +459,8 @@
         "unit_04_ex_07",
         "unit_04_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_04_l3",
@@ -480,7 +487,8 @@
         "unit_04_ex_11",
         "unit_04_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_04_l4",
@@ -506,7 +514,8 @@
         "unit_04_ex_14",
         "unit_04_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_04_l5",
@@ -532,7 +541,8 @@
         "unit_04_ex_17",
         "unit_04_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_04_l6",
@@ -565,7 +575,8 @@
         "unit_04_ex_19",
         "unit_04_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -573,7 +584,7 @@
       "id": "unit_04_ex_01",
       "unitId": "unit_04",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"hat\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «hat» چیست؟",
       "options": [
         "پیراهن",
@@ -592,7 +603,17 @@
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_hat"
+      "targetVocabId": "unit_04_v_hat",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "blouse",
+        "hat",
+        "shirt",
+        "T-shirt"
+      ],
+      "correctAnswerEn": "hat",
+      "hintEn": "Clue: Fits \"I am wearing a green ___.\" (starts with \"H\").",
+      "explanationEn": "Great job! The right answer is \"hat\". Example: \"I am wearing a green hat.\""
     },
     {
       "id": "unit_04_ex_02",
@@ -617,7 +638,9 @@
       "imageKey": "shirt",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_shirt"
+      "targetVocabId": "unit_04_v_shirt",
+      "hintEn": "Clue: Fits \"He is wearing a blue ___.\" (starts with \"S\").",
+      "explanationEn": "Great job! The right answer is \"shirt\". Example: \"He is wearing a blue shirt.\""
     },
     {
       "id": "unit_04_ex_03",
@@ -663,7 +686,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (hat, shirt, T-shirt, blouse)."
     },
     {
       "id": "unit_04_ex_04",
@@ -688,13 +713,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_t_shirt"
+      "targetVocabId": "unit_04_v_t_shirt",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'T'.",
+      "explanationEn": "Great job! The right answer is \"T-shirt\". Example: \"My T-shirt is yellow.\""
     },
     {
       "id": "unit_04_ex_05",
       "unitId": "unit_04",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"blouse\" means \"ژاکت / کاپشن\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"blouse\".",
       "promptFa": "درست یا غلط: آیا «blouse» به معنی «ژاکت / کاپشن» است؟",
       "options": [
         "True",
@@ -708,16 +735,19 @@
       "audioTextEn": "blouse",
       "answerAudioAsset": "audio/unit_04_ex_blouse.ogg",
       "answerAudioTextEn": "She is wearing a white blouse.",
-      "imageKey": "blouse",
+      "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_blouse"
+      "targetVocabId": "unit_04_v_blouse",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"blouse\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"False\". Example: \"She is wearing a white blouse.\""
     },
     {
       "id": "unit_04_ex_06",
       "unitId": "unit_04",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"کلاه\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «کلاه» ساخته شود.",
       "options": [
         "t",
@@ -735,13 +765,16 @@
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_hat"
+      "targetVocabId": "unit_04_v_hat",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'H' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"hat\". Example: \"I am wearing a green hat.\""
     },
     {
       "id": "unit_04_ex_07",
       "unitId": "unit_04",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"پیراهن\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «پیراهن» را با مرتب‌کردن حروف بساز.",
       "options": [
         "h",
@@ -761,7 +794,10 @@
       "imageKey": "shirt",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_shirt"
+      "targetVocabId": "unit_04_v_shirt",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'S', ends with 'T', and has 5 letters.",
+      "explanationEn": "Great job! The right answer is \"shirt\". Example: \"He is wearing a blue shirt.\""
     },
     {
       "id": "unit_04_ex_08",
@@ -786,7 +822,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_04_ex_09",
@@ -811,7 +849,9 @@
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'W'.",
+      "explanationEn": "The correct answer is \"wearing\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_04_ex_10",
@@ -837,7 +877,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"I am ...\" and check each word.",
+      "explanationEn": "The correct answer is \"I am wearing a hat.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_04_ex_11",
@@ -863,7 +905,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"She is ...\" and check each word.",
+      "explanationEn": "The correct answer is \"She is wearing red pants.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_04_ex_12",
@@ -887,7 +931,9 @@
       "imageKey": "skirt",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_skirt"
+      "targetVocabId": "unit_04_v_skirt",
+      "hintEn": "Clue: Fits \"Her ___ is green.\" (starts with \"H\").",
+      "explanationEn": "Great job! The right answer is \"Her skirt is green.\". Example: \"Her skirt is green.\""
     },
     {
       "id": "unit_04_ex_13",
@@ -911,14 +957,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'I'.",
+      "explanationEn": "The correct answer is \"I'm wearing a red jacket and warm gloves.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_04_ex_14",
       "unitId": "unit_04",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo checks the weather before going outside. What does Pipo point to? (پیراهن دخترانه)",
-      "promptFa": "داستان کوچک پیپو: پیپو قبل از بیرون رفتن آب‌وهوا را چک می‌کند. پیپو به «پیراهن دخترانه» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino checks the weather before going outside. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو قبل از بیرون رفتن آب‌وهوا را چک می‌کند. زینو به «پیراهن دخترانه» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "shirt",
         "T-shirt",
@@ -926,7 +974,7 @@
         "hat"
       ],
       "correctAnswer": "dress",
-      "explanationFa": "پیپو خیلی خوشحال شد! «dress» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «dress» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «پیراهن دخترانه» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_04_ex_14_prompt.ogg",
@@ -936,7 +984,10 @@
       "imageKey": "dress",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_04_v_dress"
+      "targetVocabId": "unit_04_v_dress",
+      "promptEnOnly": "Zino's Mini Story: Zino checks the weather before going outside. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"That is a new ___.\" (starts with \"D\").",
+      "explanationEn": "Great job! The right answer is \"dress\". Example: \"That is a new dress.\""
     },
     {
       "id": "unit_04_ex_15",
@@ -976,13 +1027,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (blouse, jacket, pants)."
     },
     {
       "id": "unit_04_ex_16",
       "unitId": "unit_04",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (o, k, ck): Blend the sounds to make \"قابلمه / گلدان\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (p - o - t) to build the English word!",
       "promptFa": "پازل فونیکس (o, k, ck): صداها را کنار هم بگذار تا کلمه «قابلمه / گلدان» ساخته شود.",
       "options": [
         "p",
@@ -1000,7 +1053,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (p - o - t) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 3 letters and starts with 'P'.",
+      "explanationEn": "The correct answer is \"pot\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_04_ex_17",
@@ -1046,7 +1102,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (hot, cold, wet, dry)."
     },
     {
       "id": "unit_04_ex_18",
@@ -1066,13 +1124,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_04_v_blouse"
+      "targetVocabId": "unit_04_v_blouse",
+      "hintEn": "Clue: Fits \"She is wearing a white ___.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"blouse\". Example: \"She is wearing a white blouse.\""
     },
     {
       "id": "unit_04_ex_19",
       "unitId": "unit_04",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"کفش\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «کفش» است؟",
       "options": [
         "shirt",
@@ -1091,7 +1151,10 @@
       "imageKey": "shoes",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_04_v_shoes"
+      "targetVocabId": "unit_04_v_shoes",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"My ___ are new.\" (starts with \"S\").",
+      "explanationEn": "Great job! The right answer is \"shoes\". Example: \"My shoes are new.\""
     },
     {
       "id": "unit_04_ex_20",
@@ -1117,7 +1180,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'W'.",
+      "explanationEn": "The correct answer is \"What are you wearing today?\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1131,5 +1196,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Clothes we wear in every season plus new and old"
 }

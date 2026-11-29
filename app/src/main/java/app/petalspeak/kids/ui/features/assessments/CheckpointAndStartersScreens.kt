@@ -57,9 +57,11 @@ import app.petalspeak.kids.ui.features.exercise.ExerciseRunnerScreen
 fun CheckpointScreen(
     checkpoints: List<CheckpointContent>,
     initialCheckpointId: String,
+    allVocab: List<app.petalspeak.kids.data.model.VocabularyItem> = emptyList(),
     onBack: () -> Unit,
     onPlayAudio: (String?, String, Boolean) -> Unit,
     onPlaySfx: (SfxKind) -> Unit,
+    onAnswerEvaluated: (Exercise, Boolean) -> Unit = { _, _ -> },
     onCheckpointFinished: (checkpointId: String, titleFa: String, correct: Int, total: Int) -> Unit,
 ) {
     var selectedId by rememberSaveable { mutableStateOf(initialCheckpointId) }
@@ -71,9 +73,11 @@ fun CheckpointScreen(
             titleFa = active.titleFa,
             titleEn = active.titleEn,
             exercises = active.exercises,
+            allVocab = allVocab,
             onBack = { runningQuiz = false },
             onPlayAudio = onPlayAudio,
             onPlaySfx = onPlaySfx,
+            onAnswerEvaluated = onAnswerEvaluated,
             onFinished = { correct, total ->
                 onCheckpointFinished(active.id, active.titleFa, correct, total)
             },
@@ -177,9 +181,11 @@ fun CheckpointScreen(
 @Composable
 fun CambridgeStartersScreen(
     content: StartersContent?,
+    allVocab: List<app.petalspeak.kids.data.model.VocabularyItem> = emptyList(),
     onBack: () -> Unit,
     onPlayAudio: (String?, String, Boolean) -> Unit,
     onPlaySfx: (SfxKind) -> Unit,
+    onAnswerEvaluated: (Exercise, Boolean) -> Unit = { _, _ -> },
     onStartersCompleted: (correct: Int, total: Int) -> Unit,
 ) {
     var activePaperId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -193,9 +199,11 @@ fun CambridgeStartersScreen(
             titleFa = selectedPaper.titleFa,
             titleEn = selectedPaper.titleEn,
             exercises = selectedExercises,
+            allVocab = allVocab,
             onBack = { activePaperId = null },
             onPlayAudio = onPlayAudio,
             onPlaySfx = onPlaySfx,
+            onAnswerEvaluated = onAnswerEvaluated,
             onFinished = { correct, total ->
                 earnedShields = QuizEvaluator.calculateStartersShields(correct, total)
                 onStartersCompleted(correct, total)
@@ -254,7 +262,7 @@ fun CambridgeStartersScreen(
                     }
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text = content.disclaimerFa,
+                        text = tr(content.disclaimerFa, content.disclaimerEn.ifBlank { "Independent Pre-A1 Starters practice simulator." }),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -273,7 +281,11 @@ fun CambridgeStartersScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(tr(paper.titleFa, paper.titleEn), style = MaterialTheme.typography.titleMedium)
-                    Text(paper.descriptionFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(
+                        tr(paper.descriptionFa, paper.descriptionEn.ifBlank { paper.titleEn }),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                     Spacer(Modifier.height(10.dp))
                     PrimaryPillButton(
                         text = tr("شروع این بخش", "Start Section"),
@@ -293,14 +305,19 @@ fun CambridgeStartersScreen(
             }
 
             items(items = content.speakingPrompts, key = { "sp_${it.part}" }) { prompt ->
+                val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                 PetalCard(borderColor = PetalColors.Purple.copy(alpha = 0.3f)) {
                     TagPill(text = tr("بخش ${prompt.part}: ${prompt.titleFa}", "Part ${prompt.part}: ${prompt.titleEn}"), color = PetalColors.Purple)
                     Spacer(Modifier.height(6.dp))
                     EnglishText(prompt.examinerPromptEn, style = MaterialTheme.typography.titleMedium, color = PetalColors.Purple)
-                    PersianText(prompt.examinerPromptFa, style = MaterialTheme.typography.bodySmall)
+                    if (!isEn) {
+                        PersianText(prompt.examinerPromptFa, style = MaterialTheme.typography.bodySmall)
+                    }
                     Spacer(Modifier.height(6.dp))
                     EnglishText("${tr("نمونه پاسخ:", "Model answer:")} ${prompt.modelAnswerEn}", style = MaterialTheme.typography.bodyMedium)
-                    PersianText(prompt.modelAnswerFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (!isEn) {
+                        PersianText(prompt.modelAnswerFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Spacer(Modifier.height(8.dp))
                     FlowRow(
                         modifier = Modifier.fillMaxWidth(),

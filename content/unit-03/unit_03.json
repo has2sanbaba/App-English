@@ -375,7 +375,9 @@
         "audioAsset": "audio/unit_03_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_03_ph.ogg"
+    "audioAsset": "audio/unit_03_ph.ogg",
+    "titleEn": "Short Vowel /i/ & Sounds h, n, f",
+    "explanationEn": "Hear the short /i/ sound and match initial letters in body words like head, hand, nose, and fingers."
   },
   "clil": {
     "area": "Life Science",
@@ -399,12 +401,14 @@
         "en": "hear",
         "fa": "شنیدن"
       }
-    ]
+    ],
+    "summaryEn": "Discover our five senses and see how eyes, ears, nose, hands, and mouth help us explore the world."
   },
   "culture": {
     "titleEn": "Flags Around the World",
     "titleFa": "پرچم‌های جهان",
-    "summaryFa": "پرچم کشورها رنگ‌های گوناگونی دارند؛ مثل سبز و سفید و قرمز در پرچم ایران، یا پرچم برزیل و ایرلند!"
+    "summaryFa": "پرچم کشورها رنگ‌های گوناگونی دارند؛ مثل سبز و سفید و قرمز در پرچم ایران، یا پرچم برزیل و ایرلند!",
+    "summaryEn": "Kids everywhere play cheerful songs like 'Head, Shoulders, Knees and Toes' to stay active."
   },
   "values": {
     "titleEn": "Keep Clean",
@@ -412,25 +416,26 @@
     "descriptionFa": "قبل از غذا و بعد از بازی، دست‌هایمان را با صابون می‌شوییم، آبکشی می‌کنیم و خشک می‌کنیم.",
     "practicePhraseEn": "I wash my hands with soap.",
     "practicePhraseFa": "من دست‌هایم را با صابون می‌شویم.",
-    "audioAsset": "audio/unit_03_val.ogg"
+    "audioAsset": "audio/unit_03_val.ogg",
+    "descriptionEn": "Keep your body healthy and strong by washing your hands, resting well, and exercising daily."
   },
   "story": {
-    "titleEn": "Clean Hands, Happy Pipo!",
-    "titleFa": "دست‌های تمیز، پیپوی شاد!",
+    "titleEn": "Clean Hands, Happy Zino!",
+    "titleFa": "دست‌های تمیز، زینوی شاد!",
     "panels": [
       {
-        "en": "Pipo plays outside and his hands get dusty.",
-        "fa": "پیپو بیرون بازی می‌کند و دست‌هایش خاکی می‌شود.",
+        "en": "Zino plays outside and his hands get dusty.",
+        "fa": "زینو بیرون بازی می‌کند و دست‌هایش خاکی می‌شود.",
         "audioAsset": "audio/unit_03_st_1.ogg"
       },
       {
-        "en": "Pipo washes with soap and rinses with water.",
-        "fa": "پیپو با صابون می‌شوید و با آب آبکشی می‌کند.",
+        "en": "Zino washes with soap and rinses with water.",
+        "fa": "زینو با صابون می‌شوید و با آب آبکشی می‌کند.",
         "audioAsset": "audio/unit_03_st_2.ogg"
       },
       {
-        "en": "Now Pipo's clean hands are ready for lunch!",
-        "fa": "حالا دست‌های تمیز پیپو آماده ناهار است!",
+        "en": "Now Zino's clean hands are ready for lunch!",
+        "fa": "حالا دست‌های تمیز زینو آماده ناهار است!",
         "audioAsset": "audio/unit_03_st_3.ogg"
       }
     ],
@@ -465,7 +470,8 @@
         "unit_03_ex_03",
         "unit_03_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_03_l2",
@@ -494,7 +500,8 @@
         "unit_03_ex_07",
         "unit_03_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_03_l3",
@@ -521,7 +528,8 @@
         "unit_03_ex_11",
         "unit_03_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_03_l4",
@@ -547,7 +555,8 @@
         "unit_03_ex_14",
         "unit_03_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_03_l5",
@@ -573,7 +582,8 @@
         "unit_03_ex_17",
         "unit_03_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_03_l6",
@@ -608,7 +618,8 @@
         "unit_03_ex_19",
         "unit_03_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -616,7 +627,7 @@
       "id": "unit_03_ex_01",
       "unitId": "unit_03",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"head\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «head» چیست؟",
       "options": [
         "چشم",
@@ -635,7 +646,17 @@
       "imageKey": "head",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_head"
+      "targetVocabId": "unit_03_v_head",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "eye",
+        "ear",
+        "head",
+        "hair"
+      ],
+      "correctAnswerEn": "head",
+      "hintEn": "Clue: Fits \"Touch your ___.\" (starts with \"H\").",
+      "explanationEn": "Great job! The right answer is \"head\". Example: \"Touch your head.\""
     },
     {
       "id": "unit_03_ex_02",
@@ -660,7 +681,9 @@
       "imageKey": "hair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_hair"
+      "targetVocabId": "unit_03_v_hair",
+      "hintEn": "Clue: Fits \"She has long ___.\" (starts with \"H\").",
+      "explanationEn": "Great job! The right answer is \"hair\". Example: \"She has long hair.\""
     },
     {
       "id": "unit_03_ex_03",
@@ -706,7 +729,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (head, hair, eye, ear)."
     },
     {
       "id": "unit_03_ex_04",
@@ -731,13 +756,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_eye"
+      "targetVocabId": "unit_03_v_eye",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'E'.",
+      "explanationEn": "Great job! The right answer is \"eye\". Example: \"I have two eyes.\""
     },
     {
       "id": "unit_03_ex_05",
       "unitId": "unit_03",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"ear\" means \"گوش\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"ear\".",
       "promptFa": "درست یا غلط: آیا «ear» به معنی «گوش» است؟",
       "options": [
         "True",
@@ -754,13 +781,16 @@
       "imageKey": "ear",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_ear"
+      "targetVocabId": "unit_03_v_ear",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"ear\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"True\". Example: \"I hear with my ears.\""
     },
     {
       "id": "unit_03_ex_06",
       "unitId": "unit_03",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"سر\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «سر» ساخته شود.",
       "options": [
         "a",
@@ -779,13 +809,16 @@
       "imageKey": "head",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_head"
+      "targetVocabId": "unit_03_v_head",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'H' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"head\". Example: \"Touch your head.\""
     },
     {
       "id": "unit_03_ex_07",
       "unitId": "unit_03",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"مو\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «مو» را با مرتب‌کردن حروف بساز.",
       "options": [
         "a",
@@ -804,7 +837,10 @@
       "imageKey": "hair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_hair"
+      "targetVocabId": "unit_03_v_hair",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'H', ends with 'R', and has 4 letters.",
+      "explanationEn": "Great job! The right answer is \"hair\". Example: \"She has long hair.\""
     },
     {
       "id": "unit_03_ex_08",
@@ -829,7 +865,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_03_ex_09",
@@ -854,7 +892,9 @@
       "imageKey": "head",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'H'.",
+      "explanationEn": "Great job! The right answer is \"hair\". Example: \"She has long hair.\""
     },
     {
       "id": "unit_03_ex_10",
@@ -879,7 +919,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"She has ...\" and check each word.",
+      "explanationEn": "The correct answer is \"She has long hair.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_03_ex_11",
@@ -904,7 +946,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"I have ...\" and check each word.",
+      "explanationEn": "The correct answer is \"I have two eyes.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_03_ex_12",
@@ -928,7 +972,9 @@
       "imageKey": "hand",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_03_v_hand"
+      "targetVocabId": "unit_03_v_hand",
+      "hintEn": "Clue: Fits \"Wash your ___s.\" (starts with \"W\").",
+      "explanationEn": "Great job! The right answer is \"Wash your hands.\". Example: \"Wash your hands.\""
     },
     {
       "id": "unit_03_ex_13",
@@ -952,14 +998,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'Y'.",
+      "explanationEn": "The correct answer is \"Yes, it does! And it has short arms.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_03_ex_14",
       "unitId": "unit_03",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo draws a friendly cartoon robot. What does Pipo point to? (انگشتان دست)",
-      "promptFa": "داستان کوچک پیپو: پیپو یک ربات کارتونی مهربان می‌کشد. پیپو به «انگشتان دست» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino draws a friendly cartoon robot. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو یک ربات کارتونی مهربان می‌کشد. زینو به «انگشتان دست» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "hair",
         "eye",
@@ -967,7 +1015,7 @@
         "head"
       ],
       "correctAnswer": "fingers",
-      "explanationFa": "پیپو خیلی خوشحال شد! «fingers» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «fingers» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «انگشتان دست» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_03_ex_14_prompt.ogg",
@@ -977,7 +1025,10 @@
       "imageKey": "fingers",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_03_v_fingers"
+      "targetVocabId": "unit_03_v_fingers",
+      "promptEnOnly": "Zino's Mini Story: Zino draws a friendly cartoon robot. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"I have ten ___.\" (starts with \"F\").",
+      "explanationEn": "Great job! The right answer is \"fingers\". Example: \"I have ten fingers.\""
     },
     {
       "id": "unit_03_ex_15",
@@ -1017,13 +1068,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (ear, nose, mouth)."
     },
     {
       "id": "unit_03_ex_16",
       "unitId": "unit_03",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (e, c, g, m): Blend the sounds to make \"حیوان خانگی\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (p - e - t) to build the English word!",
       "promptFa": "پازل فونیکس (e, c, g, m): صداها را کنار هم بگذار تا کلمه «حیوان خانگی» ساخته شود.",
       "options": [
         "t",
@@ -1041,7 +1094,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (p - e - t) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 3 letters and starts with 'P'.",
+      "explanationEn": "The correct answer is \"pet\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_03_ex_17",
@@ -1087,7 +1143,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (see, smell, taste, hear)."
     },
     {
       "id": "unit_03_ex_18",
@@ -1107,13 +1165,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_03_v_eye"
+      "targetVocabId": "unit_03_v_eye",
+      "hintEn": "Clue: Fits \"I have two ___s.\" (starts with \"E\").",
+      "explanationEn": "Great job! The right answer is \"eye\". Example: \"I have two eyes.\""
     },
     {
       "id": "unit_03_ex_19",
       "unitId": "unit_03",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"پا (ساق و ران)\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «پا (ساق و ران)» است؟",
       "options": [
         "head",
@@ -1132,7 +1192,10 @@
       "imageKey": "leg",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_03_v_leg"
+      "targetVocabId": "unit_03_v_leg",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"I have two ___s.\" (starts with \"L\").",
+      "explanationEn": "Great job! The right answer is \"leg\". Example: \"I have two legs.\""
     },
     {
       "id": "unit_03_ex_20",
@@ -1158,7 +1221,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'D'.",
+      "explanationEn": "The correct answer is \"Does he have big ears?\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1172,5 +1237,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Body parts and comparing big, small, long, and short"
 }
