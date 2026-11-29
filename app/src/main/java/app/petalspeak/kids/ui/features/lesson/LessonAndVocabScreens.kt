@@ -117,9 +117,9 @@ fun LessonScreen(
                                 englishSubtitle = lesson.titleEn,
                             )
                         }
-                        val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                         val lessonVocab = unit.vocabulary.filter { it.id in lesson.vocabularyIds }.ifEmpty { unit.vocabulary.take(6) }
                         items(items = lessonVocab, key = { it.id }) { item ->
+                            val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
                             PetalCard {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
