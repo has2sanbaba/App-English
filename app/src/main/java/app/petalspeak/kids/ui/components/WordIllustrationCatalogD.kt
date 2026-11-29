@@ -41,11 +41,13 @@ internal fun DrawScope.drawCatalogDIllustration(key: String, accent: Color) {
         }
 
         // ---- NUMBERS (visual colorful counting dots + tile!) ----
-        "one", "two", "three", "four", "eleven", "twelve", "fifteen", "twenty" -> {
+        "one", "two", "three", "four", "five", "ten", "eleven", "twelve", "fifteen", "twenty" -> {
             val bg = when (key) {
                 "one", "eleven" -> Color(0xFF0891B2)
                 "two", "twelve" -> Color(0xFF7C3AED)
                 "three", "fifteen" -> Color(0xFF10B981)
+                "five" -> Color(0xFFEC4899)
+                "ten" -> Color(0xFF2563EB)
                 else -> Color(0xFFF59E0B)
             }
             drawRoundRect(bg, Offset(w * 0.12f, h * 0.12f), Size(w * 0.76f, h * 0.76f), CornerRadius(w * 0.18f))
@@ -54,12 +56,26 @@ internal fun DrawScope.drawCatalogDIllustration(key: String, accent: Color) {
                 "two" -> listOf(Offset(w * 0.34f, cy), Offset(w * 0.66f, cy))
                 "three" -> listOf(Offset(cx, h * 0.30f), Offset(w * 0.32f, h * 0.66f), Offset(w * 0.68f, h * 0.66f))
                 "four" -> listOf(Offset(w * 0.34f, h * 0.34f), Offset(w * 0.66f, h * 0.34f), Offset(w * 0.34f, h * 0.66f), Offset(w * 0.66f, h * 0.66f))
+                "five" -> listOf(
+                    Offset(w * 0.32f, h * 0.32f), Offset(w * 0.68f, h * 0.32f),
+                    Offset(cx, cy),
+                    Offset(w * 0.32f, h * 0.68f), Offset(w * 0.68f, h * 0.68f),
+                )
+                "ten" -> listOf(
+                    Offset(w * 0.24f, h * 0.38f), Offset(w * 0.37f, h * 0.38f), Offset(cx, h * 0.38f), Offset(w * 0.63f, h * 0.38f), Offset(w * 0.76f, h * 0.38f),
+                    Offset(w * 0.24f, h * 0.62f), Offset(w * 0.37f, h * 0.62f), Offset(cx, h * 0.62f), Offset(w * 0.63f, h * 0.62f), Offset(w * 0.76f, h * 0.62f),
+                )
                 else -> listOf(
                     Offset(w * 0.30f, h * 0.32f), Offset(cx, h * 0.32f), Offset(w * 0.70f, h * 0.32f),
                     Offset(w * 0.30f, h * 0.56f), Offset(cx, h * 0.56f), Offset(w * 0.70f, h * 0.56f),
                 )
             }
-            val r = if (dots.size <= 4) w * 0.095f else w * 0.065f
+            val r = when {
+                dots.size <= 4 -> w * 0.095f
+                dots.size == 5 -> w * 0.080f
+                dots.size == 10 -> w * 0.048f
+                else -> w * 0.065f
+            }
             dots.forEach { drawCircle(Color.White, r, it) }
             if (key in listOf("eleven", "twelve", "fifteen", "twenty")) {
                 // Extra golden 10+ bar underneath!

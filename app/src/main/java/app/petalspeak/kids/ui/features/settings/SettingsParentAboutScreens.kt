@@ -66,6 +66,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -126,7 +127,9 @@ fun SettingsScreen(
         )
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .testTag("settings_list"),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -266,107 +269,111 @@ fun SettingsScreen(
                 }
             }
 
-            // In-App Self-Updater & Private Feedback
+            // In-App Self-Updater
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PetalCard(
+                PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = PetalColors.PurpleLight.copy(alpha = 0.42f),
+                    borderColor = PetalColors.Purple.copy(alpha = 0.3f),
+                    onClick = onOpenAppUpdate,
+                ) {
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        containerColor = PetalColors.PurpleLight.copy(alpha = 0.42f),
-                        borderColor = PetalColors.Purple.copy(alpha = 0.3f),
-                        onClick = onOpenAppUpdate,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Icon(
-                                Icons.Rounded.SystemUpdate,
-                                contentDescription = null,
-                                tint = PetalColors.Purple,
-                                modifier = Modifier.size(28.dp),
+                        Icon(
+                            Icons.Rounded.SystemUpdate,
+                            contentDescription = null,
+                            tint = PetalColors.Purple,
+                            modifier = Modifier.size(28.dp),
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                tr("به‌روزرسانی درون‌برنامه‌ای زبانینو", "In-App Software Updates"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
                             )
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    tr("به‌روزرسانی درون‌برنامه‌ای زبانینو", "In-App Software Updates"),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Text(
-                                    tr(
-                                        "نسخه فعلی ${BuildConfig.VERSION_NAME} • بررسی و نصب امن نسخه جدید از گیت‌هاب",
-                                        "Installed v${BuildConfig.VERSION_NAME} • Check & install verified updates",
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                            Text(
+                                tr(
+                                    "نسخه فعلی ${BuildConfig.VERSION_NAME} • بررسی و نصب امن نسخه جدید از گیت‌هاب",
+                                    "Installed v${BuildConfig.VERSION_NAME} • Check & install verified updates",
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
+                }
+            }
 
-                    PetalCard(
+            // Private Feedback
+            item {
+                PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = PetalColors.MeadowGreenLight.copy(alpha = 0.48f),
+                    borderColor = PetalColors.MeadowGreen.copy(alpha = 0.3f),
+                    onClick = onOpenFeedback,
+                ) {
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        containerColor = PetalColors.MeadowGreenLight.copy(alpha = 0.48f),
-                        borderColor = PetalColors.MeadowGreen.copy(alpha = 0.3f),
-                        onClick = onOpenFeedback,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Icon(
-                                Icons.Rounded.Feedback,
-                                contentDescription = null,
-                                tint = PetalColors.MeadowGreen,
-                                modifier = Modifier.size(28.dp),
+                        Icon(
+                            Icons.Rounded.Feedback,
+                            contentDescription = null,
+                            tint = PetalColors.MeadowGreen,
+                            modifier = Modifier.size(28.dp),
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                tr("گزارش خطا و پیشنهاد خصوصی", "Private Bug Report & Suggestions"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
                             )
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    tr("گزارش خطا و پیشنهاد خصوصی", "Private Bug Report & Suggestions"),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Text(
-                                    tr(
-                                        "ارسال کاملاً محرمانه به توسعه‌دهنده (بدون نمایش عمومی)",
-                                        "Send feedback privately to the developer (never publicly visible)",
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            val queued = state.feedbackReports.size
-                            if (queued > 0) {
-                                TagPill(text = "$queued", color = PetalColors.MeadowGreen)
-                            }
+                            Text(
+                                tr(
+                                    "ارسال کاملاً محرمانه به توسعه‌دهنده (بدون نمایش عمومی)",
+                                    "Send feedback privately to the developer (never publicly visible)",
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        val queued = state.feedbackReports.size
+                        if (queued > 0) {
+                            TagPill(text = "$queued", color = PetalColors.MeadowGreen)
                         }
                     }
+                }
+            }
 
-                    PetalCard(
+            // About Zabanino
+            item {
+                PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = onOpenAbout,
+                ) {
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        onClick = onOpenAbout,
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            Icon(Icons.Rounded.Info, contentDescription = null, tint = PetalColors.Teal)
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    tr("درباره زبانینو و حریم خصوصی", "About Zabanino & Privacy"),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                                Text(
-                                    tr(
-                                        "ساخته شده توسط سید مهراد و مرصاد حسینی • نسخه ${BuildConfig.VERSION_NAME}",
-                                        "Created by Seyed Mehrad & Mersad Hosseini • v${BuildConfig.VERSION_NAME}",
-                                    ),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
+                        Icon(Icons.Rounded.Info, contentDescription = null, tint = PetalColors.Teal)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                tr("درباره زبانینو و حریم خصوصی", "About Zabanino & Privacy"),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                tr(
+                                    "ساخته شده توسط سید مهراد و مرصاد حسینی • نسخه ${BuildConfig.VERSION_NAME}",
+                                    "Created by Seyed Mehrad & Mersad Hosseini • v${BuildConfig.VERSION_NAME}",
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 }
@@ -755,7 +762,9 @@ private fun ParentNonMathGateContent(
                                 birthYearError = false
                             }
                         },
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("parent_birth_year_input"),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         placeholder = { Text(tr("مثلاً ۱۳۶۸ یا 1989", "e.g. 1988")) },

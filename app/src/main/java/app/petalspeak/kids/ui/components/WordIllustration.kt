@@ -70,7 +70,7 @@ object WordIllustrationRegistry {
     val catalogDKeys: Set<String> = setOf(
         // CLIL Shapes, Numbers, Weather, Baby Animals, Senses, Actions, Snacks, Playground Games
         "circle", "square", "triangle", "rectangle",
-        "one", "two", "three", "four", "eleven", "twelve", "fifteen", "twenty",
+        "one", "two", "three", "four", "five", "ten", "eleven", "twelve", "fifteen", "twenty",
         "hot", "cold", "wet", "dry",
         "chick", "puppy", "kitten", "calf",
         "see", "look", "hear", "listen", "smell", "taste", "say", "point",

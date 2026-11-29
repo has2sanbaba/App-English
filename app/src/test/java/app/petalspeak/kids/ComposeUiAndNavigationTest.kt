@@ -3,12 +3,15 @@ package app.petalspeak.kids
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
@@ -79,11 +82,12 @@ class ComposeUiAndNavigationTest {
         }
 
         // Open Non-Multiplication Parent Gate and verify Solar Hijri adult birth year ("۱۳۶۵") unlocks 4-tab Parent Panel
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("پنل تخصصی کنترل والدین", substring = true))
         composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithText("ورود امن والدین").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("مثلاً ۱۳۶۸", substring = true).performTextInput("۱۳۶۵")
+        composeRule.onNodeWithTag("parent_birth_year_input").performTextInput("۱۳۶۵")
         composeRule.onNodeWithText("ورود به پنل والدین").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithText("تحلیل یادگیری").fetchSemanticsNodes().isNotEmpty()
@@ -94,6 +98,7 @@ class ComposeUiAndNavigationTest {
 
         // Navigate back to Settings -> About Zabanino and verify verbatim required creator attribution
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("درباره زبانینو و حریم خصوصی"))
         composeRule.onNodeWithText("درباره زبانینو و حریم خصوصی").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) {
             composeRule.onAllNodesWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").fetchSemanticsNodes().isNotEmpty()
