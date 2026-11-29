@@ -1,7 +1,7 @@
-# معماری فنی — شادزبان (JoyWord Kids)
+# معماری فنی — زبانینو (Zabanino)
 
 ## نمای کلی معماری
-اپلیکیشن **شادزبان** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و بدون وابستگی به سرور بیرونی (100% Offline-First) ساخته شده است:
+اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و بدون وابستگی به سرور بیرونی (100% Offline-First) ساخته شده است:
 
 ```
 app/src/main/java/app/petalspeak/kids/

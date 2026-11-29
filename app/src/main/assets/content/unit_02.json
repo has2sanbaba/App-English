@@ -319,7 +319,9 @@
         "audioAsset": "audio/unit_02_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_02_ph.ogg"
+    "audioAsset": "audio/unit_02_ph.ogg",
+    "titleEn": "Short Vowel /e/ & Sounds m, d, s",
+    "explanationEn": "Listen closely to gentle family sounds like /m/ in mother and /s/ in sister, then blend short CVC words."
   },
   "clil": {
     "area": "Social Science",
@@ -343,12 +345,14 @@
         "en": "woman",
         "fa": "زن"
       }
-    ]
+    ],
+    "summaryEn": "Build a simple family tree showing parents, siblings, and grandparents."
   },
   "culture": {
     "titleEn": "Popular Names Around the World",
     "titleFa": "اسم‌های پرطرفدار در جهان",
-    "summaryFa": "در هر کشور اسم‌های قشنگ و پرطرفداری وجود دارد؛ مثل سارا و علی در ایران یا ماریا و لوئیس در اسپانیا!"
+    "summaryFa": "در هر کشور اسم‌های قشنگ و پرطرفداری وجود دارد؛ مثل سارا و علی در ایران یا ماریا و لوئیس در اسپانیا!",
+    "summaryEn": "Families everywhere love celebrating special moments together and keeping memories in photo albums."
   },
   "values": {
     "titleEn": "Help Your Family",
@@ -356,7 +360,8 @@
     "descriptionFa": "کمک کردن به مادر، پدر، خواهر و برادر خانه را پر از شادی می‌کند.",
     "practicePhraseEn": "Can I help you? — Yes, thank you!",
     "practicePhraseFa": "می‌توانم کمکت کنم؟ — بله، ممنونم!",
-    "audioAsset": "audio/unit_02_val.ogg"
+    "audioAsset": "audio/unit_02_val.ogg",
+    "descriptionEn": "Show love, kindness, and respect to your parents, siblings, and grandparents every day."
   },
   "story": {
     "titleEn": "A Big Family Picnic",
@@ -368,8 +373,8 @@
         "audioAsset": "audio/unit_02_st_1.ogg"
       },
       {
-        "en": "Pipo asks, 'Can I help you?'",
-        "fa": "پیپو می‌پرسد: «می‌توانم کمکتان کنم؟»",
+        "en": "Zino asks, 'Can I help you?'",
+        "fa": "زینو می‌پرسد: «می‌توانم کمکتان کنم؟»",
         "audioAsset": "audio/unit_02_st_2.ogg"
       },
       {
@@ -407,7 +412,8 @@
         "unit_02_ex_03",
         "unit_02_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_02_l2",
@@ -434,7 +440,8 @@
         "unit_02_ex_07",
         "unit_02_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_02_l3",
@@ -461,7 +468,8 @@
         "unit_02_ex_11",
         "unit_02_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_02_l4",
@@ -487,7 +495,8 @@
         "unit_02_ex_14",
         "unit_02_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_02_l5",
@@ -513,7 +522,8 @@
         "unit_02_ex_17",
         "unit_02_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_02_l6",
@@ -544,7 +554,8 @@
         "unit_02_ex_19",
         "unit_02_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -552,7 +563,7 @@
       "id": "unit_02_ex_01",
       "unitId": "unit_02",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"mother\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «mother» چیست؟",
       "options": [
         "خواهر",
@@ -571,7 +582,17 @@
       "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_mother"
+      "targetVocabId": "unit_02_v_mother",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "father",
+        "brother",
+        "sister",
+        "mother"
+      ],
+      "correctAnswerEn": "mother",
+      "hintEn": "Clue: Fits \"This is my ___.\" (starts with \"M\").",
+      "explanationEn": "Great job! The right answer is \"mother\". Example: \"This is my mother.\""
     },
     {
       "id": "unit_02_ex_02",
@@ -596,7 +617,9 @@
       "imageKey": "father",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_father"
+      "targetVocabId": "unit_02_v_father",
+      "hintEn": "Clue: Fits \"This is my ___.\" (starts with \"F\").",
+      "explanationEn": "Great job! The right answer is \"father\". Example: \"This is my father.\""
     },
     {
       "id": "unit_02_ex_03",
@@ -642,7 +665,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (mother, father, brother, sister)."
     },
     {
       "id": "unit_02_ex_04",
@@ -667,13 +692,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_brother"
+      "targetVocabId": "unit_02_v_brother",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'B'.",
+      "explanationEn": "Great job! The right answer is \"brother\". Example: \"I have one brother.\""
     },
     {
       "id": "unit_02_ex_05",
       "unitId": "unit_02",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"sister\" means \"پدربزرگ\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"sister\".",
       "promptFa": "درست یا غلط: آیا «sister» به معنی «پدربزرگ» است؟",
       "options": [
         "True",
@@ -687,16 +714,19 @@
       "audioTextEn": "sister",
       "answerAudioAsset": "audio/unit_02_ex_sister.ogg",
       "answerAudioTextEn": "I have two sisters.",
-      "imageKey": "sister",
+      "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_sister"
+      "targetVocabId": "unit_02_v_sister",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"sister\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"False\". Example: \"I have two sisters.\""
     },
     {
       "id": "unit_02_ex_06",
       "unitId": "unit_02",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"مادر\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «مادر» ساخته شود.",
       "options": [
         "o",
@@ -717,13 +747,16 @@
       "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_mother"
+      "targetVocabId": "unit_02_v_mother",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'M' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"mother\". Example: \"This is my mother.\""
     },
     {
       "id": "unit_02_ex_07",
       "unitId": "unit_02",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"پدر\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «پدر» را با مرتب‌کردن حروف بساز.",
       "options": [
         "a",
@@ -744,7 +777,10 @@
       "imageKey": "father",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_father"
+      "targetVocabId": "unit_02_v_father",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'F', ends with 'R', and has 6 letters.",
+      "explanationEn": "Great job! The right answer is \"father\". Example: \"This is my father.\""
     },
     {
       "id": "unit_02_ex_08",
@@ -769,7 +805,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_02_ex_09",
@@ -794,7 +832,9 @@
       "imageKey": "mother",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'H'.",
+      "explanationEn": "The correct answer is \"have\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_02_ex_10",
@@ -819,7 +859,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"I have ...\" and check each word.",
+      "explanationEn": "The correct answer is \"I have one brother.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_02_ex_11",
@@ -844,7 +886,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"She is ...\" and check each word.",
+      "explanationEn": "The correct answer is \"She is my mother.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_02_ex_12",
@@ -868,7 +912,9 @@
       "imageKey": "photo_album",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_02_v_photo_album"
+      "targetVocabId": "unit_02_v_photo_album",
+      "hintEn": "Clue: Fits \"We look at our ___.\" (starts with \"W\").",
+      "explanationEn": "Great job! The right answer is \"We look at our photo album.\". Example: \"We look at our photo album.\""
     },
     {
       "id": "unit_02_ex_13",
@@ -892,14 +938,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'S'.",
+      "explanationEn": "The correct answer is \"She's my grandmother.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_02_ex_14",
       "unitId": "unit_02",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo opens a warm family photo album. What does Pipo point to? (پسر)",
-      "promptFa": "داستان کوچک پیپو: پیپو یک آلبوم عکس خانوادگی دوست‌داشتنی باز می‌کند. پیپو به «پسر» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino opens a warm family photo album. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو یک آلبوم عکس خانوادگی دوست‌داشتنی باز می‌کند. زینو به «پسر» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "father",
         "brother",
@@ -907,7 +955,7 @@
         "boy"
       ],
       "correctAnswer": "boy",
-      "explanationFa": "پیپو خیلی خوشحال شد! «boy» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «boy» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «پسر» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_02_ex_14_prompt.ogg",
@@ -917,7 +965,10 @@
       "imageKey": "boy",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_02_v_boy"
+      "targetVocabId": "unit_02_v_boy",
+      "promptEnOnly": "Zino's Mini Story: Zino opens a warm family photo album. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"This ___ is my brother.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"boy\". Example: \"This boy is my brother.\""
     },
     {
       "id": "unit_02_ex_15",
@@ -957,13 +1008,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (sister, grandfather, grandmother)."
     },
     {
       "id": "unit_02_ex_16",
       "unitId": "unit_02",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (i, s, b, d): Blend the sounds to make \"نشستن\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (s - i - t) to build the English word!",
       "promptFa": "پازل فونیکس (i, s, b, d): صداها را کنار هم بگذار تا کلمه «نشستن» ساخته شود.",
       "options": [
         "t",
@@ -981,7 +1034,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (s - i - t) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 3 letters and starts with 'S'.",
+      "explanationEn": "The correct answer is \"sit\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_02_ex_17",
@@ -1027,7 +1083,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (boy, girl, man, woman)."
     },
     {
       "id": "unit_02_ex_18",
@@ -1047,13 +1105,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_02_v_brother"
+      "targetVocabId": "unit_02_v_brother",
+      "hintEn": "Clue: Fits \"I have one ___.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"brother\". Example: \"I have one brother.\""
     },
     {
       "id": "unit_02_ex_19",
       "unitId": "unit_02",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"دختر\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «دختر» است؟",
       "options": [
         "father",
@@ -1072,7 +1132,10 @@
       "imageKey": "girl",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_02_v_girl"
+      "targetVocabId": "unit_02_v_girl",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"This ___ is my sister.\" (starts with \"G\").",
+      "explanationEn": "Great job! The right answer is \"girl\". Example: \"This girl is my sister.\""
     },
     {
       "id": "unit_02_ex_20",
@@ -1099,7 +1162,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'H'.",
+      "explanationEn": "The correct answer is \"How many sisters do you have?\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1113,5 +1178,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Family members, people, and who is in our photos"
 }

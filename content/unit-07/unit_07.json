@@ -350,7 +350,9 @@
         "audioAsset": "audio/unit_07_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_07_ph.ogg"
+    "audioAsset": "audio/unit_07_ph.ogg",
+    "titleEn": "Long /a/ & Food Words",
+    "explanationEn": "Hear the difference between short /a/ (apple, salad) and long /a/ (cake, grapes) by tapping each card."
   },
   "clil": {
     "area": "Life Science",
@@ -374,12 +376,14 @@
         "en": "chips",
         "fa": "چیپس"
       }
-    ]
+    ],
+    "summaryEn": "Build a balanced, colorful plate with fruits, vegetables, milk, and wholesome meals."
   },
   "culture": {
     "titleEn": "Birthday Food Around the World",
     "titleFa": "غذاهای تولد در سراسر دنیا",
-    "summaryFa": "در کشورهای مختلف مردم در روز تولد خوراکی‌های ویژه مثل کیک، پای، سوپ نودل یا شیرینی می‌خورند!"
+    "summaryFa": "در کشورهای مختلف مردم در روز تولد خوراکی‌های ویژه مثل کیک، پای، سوپ نودل یا شیرینی می‌خورند!",
+    "summaryEn": "Families around the world share delicious local meals and fresh fruits together around the table."
   },
   "values": {
     "titleEn": "Celebrate Together",
@@ -387,15 +391,16 @@
     "descriptionFa": "جشن گرفتن با خانواده و دوستان و تشکر کردن برای هدیه‌ها لحظه‌های قشنگی می‌سازد.",
     "practicePhraseEn": "Happy birthday! Thanks for coming!",
     "practicePhraseFa": "تولدت مبارک! ممنون که آمدی!",
-    "audioAsset": "audio/unit_07_val.ogg"
+    "audioAsset": "audio/unit_07_val.ogg",
+    "descriptionEn": "Eat nutritious foods, say 'please' and 'thank you' at mealtime, and avoid wasting food."
   },
   "story": {
-    "titleEn": "Pipo's Saturday Picnic Party",
-    "titleFa": "جشن شنبه پیپو",
+    "titleEn": "Zino's Saturday Picnic Party",
+    "titleFa": "جشن شنبه زینو",
     "panels": [
       {
-        "en": "Today is Saturday! Pipo's friends arrive.",
-        "fa": "امروز شنبه است! دوستان پیپو می‌رسند.",
+        "en": "Today is Saturday! Zino's friends arrive.",
+        "fa": "امروز شنبه است! دوستان زینو می‌رسند.",
         "audioAsset": "audio/unit_07_st_1.ogg"
       },
       {
@@ -404,8 +409,8 @@
         "audioAsset": "audio/unit_07_st_2.ogg"
       },
       {
-        "en": "'What a wonderful celebration!' cheers Pipo.",
-        "fa": "پیپو با خوشحالی می‌گوید: «چه جشن فوق‌العاده‌ای!»",
+        "en": "'What a wonderful celebration!' cheers Zino.",
+        "fa": "زینو با خوشحالی می‌گوید: «چه جشن فوق‌العاده‌ای!»",
         "audioAsset": "audio/unit_07_st_3.ogg"
       }
     ],
@@ -439,7 +444,8 @@
         "unit_07_ex_03",
         "unit_07_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_07_l2",
@@ -468,7 +474,8 @@
         "unit_07_ex_07",
         "unit_07_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_07_l3",
@@ -495,7 +502,8 @@
         "unit_07_ex_11",
         "unit_07_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_07_l4",
@@ -521,7 +529,8 @@
         "unit_07_ex_14",
         "unit_07_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_07_l5",
@@ -547,7 +556,8 @@
         "unit_07_ex_17",
         "unit_07_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_07_l6",
@@ -581,7 +591,8 @@
         "unit_07_ex_19",
         "unit_07_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -589,7 +600,7 @@
       "id": "unit_07_ex_01",
       "unitId": "unit_07",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"apple\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «apple» چیست؟",
       "options": [
         "سیب",
@@ -608,7 +619,17 @@
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_apple"
+      "targetVocabId": "unit_07_v_apple",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "fruit",
+        "grapes",
+        "apple",
+        "cake"
+      ],
+      "correctAnswerEn": "apple",
+      "hintEn": "Clue: Fits \"I have a red ___.\" (starts with \"A\").",
+      "explanationEn": "Great job! The right answer is \"apple\". Example: \"I have a red apple.\""
     },
     {
       "id": "unit_07_ex_02",
@@ -633,7 +654,9 @@
       "imageKey": "cake",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_cake"
+      "targetVocabId": "unit_07_v_cake",
+      "hintEn": "Clue: Fits \"We have birthday ___!\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"cake\". Example: \"We have birthday cake!\""
     },
     {
       "id": "unit_07_ex_03",
@@ -679,7 +702,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (apple, cake, fruit, grapes)."
     },
     {
       "id": "unit_07_ex_04",
@@ -704,13 +729,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_fruit"
+      "targetVocabId": "unit_07_v_fruit",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'F'.",
+      "explanationEn": "Great job! The right answer is \"fruit\". Example: \"Fruit is healthy and sweet.\""
     },
     {
       "id": "unit_07_ex_05",
       "unitId": "unit_07",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"grapes\" means \"انگور\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"grapes\".",
       "promptFa": "درست یا غلط: آیا «grapes» به معنی «انگور» است؟",
       "options": [
         "True",
@@ -727,13 +754,16 @@
       "imageKey": "grapes",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_grapes"
+      "targetVocabId": "unit_07_v_grapes",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"grapes\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"True\". Example: \"She has green grapes.\""
     },
     {
       "id": "unit_07_ex_06",
       "unitId": "unit_07",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"سیب\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «سیب» ساخته شود.",
       "options": [
         "a",
@@ -753,13 +783,16 @@
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_apple"
+      "targetVocabId": "unit_07_v_apple",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'A' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"apple\". Example: \"I have a red apple.\""
     },
     {
       "id": "unit_07_ex_07",
       "unitId": "unit_07",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"کیک\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «کیک» را با مرتب‌کردن حروف بساز.",
       "options": [
         "a",
@@ -778,7 +811,10 @@
       "imageKey": "cake",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_cake"
+      "targetVocabId": "unit_07_v_cake",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'C', ends with 'E', and has 4 letters.",
+      "explanationEn": "Great job! The right answer is \"cake\". Example: \"We have birthday cake!\""
     },
     {
       "id": "unit_07_ex_08",
@@ -803,7 +839,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_07_ex_09",
@@ -828,7 +866,9 @@
       "imageKey": "apple",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'H'.",
+      "explanationEn": "The correct answer is \"have\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_07_ex_10",
@@ -854,7 +894,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"I have ...\" and check each word.",
+      "explanationEn": "The correct answer is \"I have salad and juice.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_07_ex_11",
@@ -880,7 +922,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"She has ...\" and check each word.",
+      "explanationEn": "The correct answer is \"She has milk and cake.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_07_ex_12",
@@ -904,7 +948,9 @@
       "imageKey": "juice",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_07_v_juice"
+      "targetVocabId": "unit_07_v_juice",
+      "hintEn": "Clue: Fits \"She has orange ___.\" (starts with \"S\").",
+      "explanationEn": "Great job! The right answer is \"She has orange juice.\". Example: \"She has orange juice.\""
     },
     {
       "id": "unit_07_ex_13",
@@ -928,14 +974,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'I'.",
+      "explanationEn": "The correct answer is \"I have pizza and salad! What does Ali have?\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_07_ex_14",
       "unitId": "unit_07",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo decorates the bright birthday party table. What does Pipo point to? (شیر)",
-      "promptFa": "داستان کوچک پیپو: پیپو میز جشن تولد رنگارنگ را تزئین می‌کند. پیپو به «شیر» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino decorates the bright birthday party table. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو میز جشن تولد رنگارنگ را تزئین می‌کند. زینو به «شیر» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "milk",
         "cake",
@@ -943,7 +991,7 @@
         "fruit"
       ],
       "correctAnswer": "milk",
-      "explanationFa": "پیپو خیلی خوشحال شد! «milk» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «milk» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «شیر» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_07_ex_14_prompt.ogg",
@@ -953,7 +1001,10 @@
       "imageKey": "milk",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_07_v_milk"
+      "targetVocabId": "unit_07_v_milk",
+      "promptEnOnly": "Zino's Mini Story: Zino decorates the bright birthday party table. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"He has fresh ___.\" (starts with \"M\").",
+      "explanationEn": "Great job! The right answer is \"milk\". Example: \"He has fresh milk.\""
     },
     {
       "id": "unit_07_ex_15",
@@ -993,13 +1044,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (grapes, hamburger, hot dog)."
     },
     {
       "id": "unit_07_ex_16",
       "unitId": "unit_07",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (l, ll, v, w): Blend the sounds to make \"زنگ\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (b - e - l - l) to build the English word!",
       "promptFa": "پازل فونیکس (l, ll, v, w): صداها را کنار هم بگذار تا کلمه «زنگ» ساخته شود.",
       "options": [
         "l",
@@ -1018,7 +1071,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (b - e - l - l) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 4 letters and starts with 'B'.",
+      "explanationEn": "The correct answer is \"bell\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_07_ex_17",
@@ -1064,7 +1120,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (sweet, salty, chocolate, chips)."
     },
     {
       "id": "unit_07_ex_18",
@@ -1084,13 +1142,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_07_v_fruit"
+      "targetVocabId": "unit_07_v_fruit",
+      "hintEn": "Clue: Fits \"___ is healthy and sweet.\" (starts with \"F\").",
+      "explanationEn": "Great job! The right answer is \"fruit\". Example: \"Fruit is healthy and sweet.\""
     },
     {
       "id": "unit_07_ex_19",
       "unitId": "unit_07",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"پرتقال\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «پرتقال» است؟",
       "options": [
         "fruit",
@@ -1109,7 +1169,10 @@
       "imageKey": "orange",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_07_v_orange"
+      "targetVocabId": "unit_07_v_orange",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"It is a sweet ___.\" (starts with \"O\").",
+      "explanationEn": "Great job! The right answer is \"orange\". Example: \"It is a sweet orange.\""
     },
     {
       "id": "unit_07_ex_20",
@@ -1135,7 +1198,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'W'.",
+      "explanationEn": "The correct answer is \"What does he have today?\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1149,5 +1214,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Healthy foods, fruits, drinks, and days of the week"
 }

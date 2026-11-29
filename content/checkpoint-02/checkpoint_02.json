@@ -40,7 +40,7 @@
       "id": "checkpoint_02_ex_01",
       "unitId": "checkpoint_02",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"hat\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «hat» چیست؟",
       "options": [
         "پیراهن",
@@ -59,7 +59,17 @@
       "imageKey": "hat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_hat"
+      "targetVocabId": "unit_04_v_hat",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "shirt",
+        "T-shirt",
+        "blouse",
+        "hat"
+      ],
+      "correctAnswerEn": "hat",
+      "hintEn": "Clue: Fits \"I am wearing a green ___.\" (starts with \"H\").",
+      "explanationEn": "Great job! The right answer is \"hat\". Example: \"I am wearing a green hat.\""
     },
     {
       "id": "checkpoint_02_ex_02",
@@ -84,7 +94,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_04_v_t_shirt"
+      "targetVocabId": "unit_04_v_t_shirt",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'T'.",
+      "explanationEn": "Great job! The right answer is \"T-shirt\". Example: \"My T-shirt is yellow.\""
     },
     {
       "id": "checkpoint_02_ex_03",
@@ -130,13 +142,15 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (hat, shirt, T-shirt, blouse)."
     },
     {
       "id": "checkpoint_02_ex_04",
       "unitId": "checkpoint_02",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"brushing my teeth\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «brushing my teeth» چیست؟",
       "options": [
         "مسواک زدن",
@@ -155,7 +169,17 @@
       "imageKey": "brushing_my_teeth",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_brushing_my_teeth"
+      "targetVocabId": "unit_05_v_brushing_my_teeth",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "brushing my teeth",
+        "hat",
+        "shirt",
+        "T-shirt"
+      ],
+      "correctAnswerEn": "brushing my teeth",
+      "hintEn": "Clue: Fits \"I am ___.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"brushing my teeth\". Example: \"I am brushing my teeth.\""
     },
     {
       "id": "checkpoint_02_ex_05",
@@ -180,7 +204,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_drawing"
+      "targetVocabId": "unit_05_v_drawing",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'D'.",
+      "explanationEn": "Great job! The right answer is \"drawing\". Example: \"He is drawing a house.\""
     },
     {
       "id": "checkpoint_02_ex_06",
@@ -226,13 +252,15 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (brushing my teeth, combing my hair, drawing, drinking)."
     },
     {
       "id": "checkpoint_02_ex_07",
       "unitId": "checkpoint_02",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"cat\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «cat» چیست؟",
       "options": [
         "اردک",
@@ -251,7 +279,17 @@
       "imageKey": "cat",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_cat"
+      "targetVocabId": "unit_06_v_cat",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "T-shirt",
+        "cat",
+        "hat",
+        "shirt"
+      ],
+      "correctAnswerEn": "cat",
+      "hintEn": "Clue: Fits \"The ___ is sleeping.\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"cat\". Example: \"The cat is sleeping.\""
     },
     {
       "id": "checkpoint_02_ex_08",
@@ -276,7 +314,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_06_v_dog"
+      "targetVocabId": "unit_06_v_dog",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'D'.",
+      "explanationEn": "Great job! The right answer is \"dog\". Example: \"The dog is running fast.\""
     },
     {
       "id": "checkpoint_02_ex_09",
@@ -322,7 +362,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (cat, cow, dog, duck)."
     },
     {
       "id": "checkpoint_02_ex_10",
@@ -362,7 +404,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (hat, brushing my teeth, cat)."
     },
     {
       "id": "checkpoint_02_ex_11",
@@ -387,13 +431,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Tap Listen again carefully — the answer starts with 'D'.",
+      "explanationEn": "Great job! The right answer is \"drawing\". Example: \"He is drawing a house.\""
     },
     {
       "id": "checkpoint_02_ex_12",
       "unitId": "checkpoint_02",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Final Checkpoint Spelling: Spell \"گاو\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "چالش نهایی ارزیابی دوم (واحدهای ۴ تا ۶): حروف کلمه انگلیسی «گاو» را مرتب کن.",
       "options": [
         "o",
@@ -411,7 +457,10 @@
       "imageKey": "cow",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'C', ends with 'W', and has 3 letters.",
+      "explanationEn": "Great job! The right answer is \"cow\". Example: \"The cow is eating grass.\""
     }
   ]
 }

@@ -370,7 +370,9 @@
         "audioAsset": "audio/unit_05_ph_5.ogg"
       }
     ],
-    "audioAsset": "audio/unit_05_ph.ogg"
+    "audioAsset": "audio/unit_05_ph.ogg",
+    "titleEn": "Short Vowel /u/ & Digraph ch",
+    "explanationEn": "Blend the cheerful /ch/ sound in chair and couch together with short /u/ words."
   },
   "clil": {
     "area": "Art",
@@ -394,12 +396,14 @@
         "en": "rectangle",
         "fa": "مستطیل"
       }
-    ]
+    ],
+    "summaryEn": "Read a simple home floor plan and describe locations using in, on, and under."
   },
   "culture": {
     "titleEn": "Homes Around the World",
     "titleFa": "خانه‌های گوناگون در دنیا",
-    "summaryFa": "مردم دنیا در خانه‌های متفاوتی زندگی می‌کنند: آپارتمان (apartment)، خانه قایقی (houseboat)، یورت (yurt) و فانوس دریایی (lighthouse)!"
+    "summaryFa": "مردم دنیا در خانه‌های متفاوتی زندگی می‌کنند: آپارتمان (apartment)، خانه قایقی (houseboat)، یورت (yurt) و فانوس دریایی (lighthouse)!",
+    "summaryEn": "Homes around the world come in many shapes — apartments, cottages, and courtyard houses — all filled with warmth."
   },
   "values": {
     "titleEn": "Help at Home",
@@ -407,15 +411,16 @@
     "descriptionFa": "مرتب کردن اتاق و کمک به شستن یا خشک کردن ظرف‌ها نشانه مسئولیت‌پذیری است.",
     "practicePhraseEn": "I am cleaning my room!",
     "practicePhraseFa": "من دارم اتاقم را مرتب می‌کنم!",
-    "audioAsset": "audio/unit_05_val.ogg"
+    "audioAsset": "audio/unit_05_val.ogg",
+    "descriptionEn": "Put your toys back in the toy box and help keep every room in your home clean and cozy."
   },
   "story": {
-    "titleEn": "Pipo Draws a Shape House",
-    "titleFa": "خانه هندسی پیپو",
+    "titleEn": "Zino Draws a Shape House",
+    "titleFa": "خانه هندسی زینو",
     "panels": [
       {
-        "en": "Pipo is in the living room drawing a house.",
-        "fa": "پیپو در اتاق نشیمن دارد یک خانه می‌کشد.",
+        "en": "Zino is in the living room drawing a house.",
+        "fa": "زینو در اتاق نشیمن دارد یک خانه می‌کشد.",
         "audioAsset": "audio/unit_05_st_1.ogg"
       },
       {
@@ -424,8 +429,8 @@
         "audioAsset": "audio/unit_05_st_2.ogg"
       },
       {
-        "en": "Then Pipo cleans up his crayons neatly!",
-        "fa": "بعد پیپو مداد شمعی‌هایش را مرتب جمع می‌کند!",
+        "en": "Then Zino cleans up his crayons neatly!",
+        "fa": "بعد زینو مداد شمعی‌هایش را مرتب جمع می‌کند!",
         "audioAsset": "audio/unit_05_st_3.ogg"
       }
     ],
@@ -460,7 +465,8 @@
         "unit_05_ex_03",
         "unit_05_ex_04"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
       "id": "unit_05_l2",
@@ -489,7 +495,8 @@
         "unit_05_ex_07",
         "unit_05_ex_08"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_05_l3",
@@ -516,7 +523,8 @@
         "unit_05_ex_11",
         "unit_05_ex_12"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
       "id": "unit_05_l4",
@@ -542,7 +550,8 @@
         "unit_05_ex_14",
         "unit_05_ex_15"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
       "id": "unit_05_l5",
@@ -568,7 +577,8 @@
         "unit_05_ex_17",
         "unit_05_ex_18"
       ],
-      "sourceTag": "CORE_CURRICULUM"
+      "sourceTag": "CORE_CURRICULUM",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
       "id": "unit_05_l6",
@@ -603,7 +613,8 @@
         "unit_05_ex_19",
         "unit_05_ex_20"
       ],
-      "sourceTag": "EXTRA_PRACTICE"
+      "sourceTag": "EXTRA_PRACTICE",
+      "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
   "exercises": [
@@ -611,7 +622,7 @@
       "id": "unit_05_ex_01",
       "unitId": "unit_05",
       "type": "MULTIPLE_CHOICE",
-      "promptEn": "What does \"brushing my teeth\" mean in Persian?",
+      "promptEn": "Look closely at the picture and choose the matching English word!",
       "promptFa": "معنی فارسی واژه «brushing my teeth» چیست؟",
       "options": [
         "مسواک زدن",
@@ -630,7 +641,17 @@
       "imageKey": "brushing_my_teeth",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_brushing_my_teeth"
+      "targetVocabId": "unit_05_v_brushing_my_teeth",
+      "promptEnOnly": "Look closely at the picture and choose the matching English word!",
+      "optionsEn": [
+        "brushing my teeth",
+        "combing my hair",
+        "drawing",
+        "drinking"
+      ],
+      "correctAnswerEn": "brushing my teeth",
+      "hintEn": "Clue: Fits \"I am ___.\" (starts with \"B\").",
+      "explanationEn": "Great job! The right answer is \"brushing my teeth\". Example: \"I am brushing my teeth.\""
     },
     {
       "id": "unit_05_ex_02",
@@ -655,7 +676,9 @@
       "imageKey": "combing_my_hair",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_combing_my_hair"
+      "targetVocabId": "unit_05_v_combing_my_hair",
+      "hintEn": "Clue: Fits \"I am ___.\" (starts with \"C\").",
+      "explanationEn": "Great job! The right answer is \"combing my hair\". Example: \"I am combing my hair.\""
     },
     {
       "id": "unit_05_ex_03",
@@ -701,7 +724,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (brushing my teeth, combing my hair, drawing, drinking)."
     },
     {
       "id": "unit_05_ex_04",
@@ -726,13 +751,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_drawing"
+      "targetVocabId": "unit_05_v_drawing",
+      "hintEn": "Tap Listen again carefully — the answer starts with 'D'.",
+      "explanationEn": "Great job! The right answer is \"drawing\". Example: \"He is drawing a house.\""
     },
     {
       "id": "unit_05_ex_05",
       "unitId": "unit_05",
       "type": "TRUE_OR_FALSE",
-      "promptEn": "True or False: \"drinking\" means \"نوشیدن\".",
+      "promptEn": "Look at the picture! True or False: This picture shows \"drinking\".",
       "promptFa": "درست یا غلط: آیا «drinking» به معنی «نوشیدن» است؟",
       "options": [
         "True",
@@ -749,13 +776,16 @@
       "imageKey": "drinking",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_drinking"
+      "targetVocabId": "unit_05_v_drinking",
+      "promptEnOnly": "Look at the picture! True or False: This picture shows \"drinking\".",
+      "hintEn": "Compare the word in quotes with the picture carefully before choosing True or False.",
+      "explanationEn": "Great job! The right answer is \"True\". Example: \"She is drinking water.\""
     },
     {
       "id": "unit_05_ex_06",
       "unitId": "unit_05",
       "type": "WORD_ORDERING",
-      "promptEn": "Put the letters in order to spell: \"نقاشی کشیدن\"",
+      "promptEn": "Look at the picture and arrange the letters in the right order!",
       "promptFa": "حروف را به ترتیب درست بچین تا کلمه «نقاشی کشیدن» ساخته شود.",
       "options": [
         "n",
@@ -777,13 +807,16 @@
       "imageKey": "drawing",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_drawing"
+      "targetVocabId": "unit_05_v_drawing",
+      "promptEnOnly": "Look at the picture and arrange the letters in the right order!",
+      "hintEn": "Start with the letter 'D' and sound out the word step by step!",
+      "explanationEn": "Great job! The right answer is \"drawing\". Example: \"He is drawing a house.\""
     },
     {
       "id": "unit_05_ex_07",
       "unitId": "unit_05",
       "type": "SPELLING_PRACTICE",
-      "promptEn": "Spell the English word for \"غذا خوردن\".",
+      "promptEn": "Look at the picture and spell the English word carefully!",
       "promptFa": "املای انگلیسی کلمه «غذا خوردن» را با مرتب‌کردن حروف بساز.",
       "options": [
         "n",
@@ -804,7 +837,10 @@
       "imageKey": "eating",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_eating"
+      "targetVocabId": "unit_05_v_eating",
+      "promptEnOnly": "Look at the picture and spell the English word carefully!",
+      "hintEn": "Starts with 'E', ends with 'G', and has 6 letters.",
+      "explanationEn": "Great job! The right answer is \"eating\". Example: \"We are eating lunch.\""
     },
     {
       "id": "unit_05_ex_08",
@@ -829,7 +865,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Three choices belong to the exact same topic group — find the one that is different!",
+      "explanationEn": "\"elephant\" is the odd one out because the other choices belong to a different group."
     },
     {
       "id": "unit_05_ex_09",
@@ -854,7 +892,9 @@
       "imageKey": "brushing_my_teeth",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'R'.",
+      "explanationEn": "The correct answer is \"room\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_05_ex_10",
@@ -880,7 +920,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"He is ...\" and check each word.",
+      "explanationEn": "The correct answer is \"He is in the kitchen.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_05_ex_11",
@@ -906,7 +948,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Begin the sentence with \"I am ...\" and check each word.",
+      "explanationEn": "The correct answer is \"I am reading a book.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_05_ex_12",
@@ -930,7 +974,9 @@
       "imageKey": "reading",
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": "unit_05_v_reading"
+      "targetVocabId": "unit_05_v_reading",
+      "hintEn": "Clue: Fits \"She is ___ a book.\" (starts with \"S\").",
+      "explanationEn": "Great job! The right answer is \"She is reading a book.\". Example: \"She is reading a book.\""
     },
     {
       "id": "unit_05_ex_13",
@@ -954,14 +1000,16 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Read the full sentence aloud — the missing part starts with 'H'.",
+      "explanationEn": "The correct answer is \"He's in the living room.\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_05_ex_14",
       "unitId": "unit_05",
       "type": "INTERACTIVE_STORY",
-      "promptEn": "Pipo's Mini Story: Pipo looks around the cozy home. What does Pipo point to? (حمام کردن)",
-      "promptFa": "داستان کوچک پیپو: پیپو نگاهی به خانه گرم و دنج می‌اندازد. پیپو به «حمام کردن» اشاره می‌کند. کلمه درست کدام است؟",
+      "promptEn": "Zino's Mini Story: Zino looks around the cozy home. What does Zino point to? Look at the picture to decide!",
+      "promptFa": "داستان کوچک زینو: زینو نگاهی به خانه گرم و دنج می‌اندازد. زینو به «حمام کردن» اشاره می‌کند. کلمه درست کدام است؟",
       "options": [
         "taking a bath",
         "combing my hair",
@@ -969,7 +1017,7 @@
         "drawing"
       ],
       "correctAnswer": "taking a bath",
-      "explanationFa": "پیپو خیلی خوشحال شد! «taking a bath» داستان را کامل کرد.",
+      "explanationFa": "زینو خیلی خوشحال شد! «taking a bath» داستان را کامل کرد.",
       "hintFa": "به معنی فارسی «حمام کردن» دقت کن.",
       "difficulty": "MEDIUM",
       "audioAsset": "audio/unit_05_ex_14_prompt.ogg",
@@ -979,7 +1027,10 @@
       "imageKey": "taking_a_bath",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_05_v_taking_a_bath"
+      "targetVocabId": "unit_05_v_taking_a_bath",
+      "promptEnOnly": "Zino's Mini Story: Zino looks around the cozy home. What does Zino point to? Look at the picture to decide!",
+      "hintEn": "Clue: Fits \"The puppy is ___.\" (starts with \"T\").",
+      "explanationEn": "Great job! The right answer is \"taking a bath\". Example: \"The puppy is taking a bath.\""
     },
     {
       "id": "unit_05_ex_15",
@@ -1019,13 +1070,15 @@
         }
       ],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (drinking, eating, making lunch)."
     },
     {
       "id": "unit_05_ex_16",
       "unitId": "unit_05",
       "type": "WORD_PUZZLE",
-      "promptEn": "Phonics Puzzle (u, f, ff): Blend the sounds to make \"دویدن\".",
+      "promptEn": "Phonics Puzzle: Blend these letter sounds (r - u - n) to build the English word!",
       "promptFa": "پازل فونیکس (u, f, ff): صداها را کنار هم بگذار تا کلمه «دویدن» ساخته شود.",
       "options": [
         "r",
@@ -1043,7 +1096,10 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "promptEnOnly": "Phonics Puzzle: Blend these letter sounds (r - u - n) to build the English word!",
+      "hintEn": "Say each sound slowly out loud — the blended word has 3 letters and starts with 'R'.",
+      "explanationEn": "The correct answer is \"run\". Say it aloud once more to lock it in!"
     },
     {
       "id": "unit_05_ex_17",
@@ -1089,7 +1145,9 @@
         }
       ],
       "sourceTag": "CORE_CURRICULUM",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Match one pair at a time — start with the picture and word you know best!",
+      "explanationEn": "Well done! You matched all pairs accurately (square, circle, triangle, rectangle)."
     },
     {
       "id": "unit_05_ex_18",
@@ -1109,13 +1167,15 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_05_v_playing"
+      "targetVocabId": "unit_05_v_playing",
+      "hintEn": "Clue: Fits \"They are ___ a game.\" (starts with \"P\").",
+      "explanationEn": "Great job! The right answer is \"playing\". Example: \"They are playing a game.\""
     },
     {
       "id": "unit_05_ex_19",
       "unitId": "unit_05",
       "type": "QUICK_QUIZ",
-      "promptEn": "Quick Quiz: Which English word means \"تلفن صحبت کردن\"?",
+      "promptEn": "Quick Quiz: Look at the picture — which English word matches it?",
       "promptFa": "آزمون سریع: کدام کلمه انگلیسی به معنی «تلفن صحبت کردن» است؟",
       "options": [
         "combing my hair",
@@ -1134,7 +1194,10 @@
       "imageKey": "talking_on_the_phone",
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": "unit_05_v_talking_on_the_phone"
+      "targetVocabId": "unit_05_v_talking_on_the_phone",
+      "promptEnOnly": "Quick Quiz: Look at the picture — which English word matches it?",
+      "hintEn": "Clue: Fits \"Mom is ___.\" (starts with \"T\").",
+      "explanationEn": "Great job! The right answer is \"talking on the phone\". Example: \"Mom is talking on the phone.\""
     },
     {
       "id": "unit_05_ex_20",
@@ -1160,7 +1223,9 @@
       "imageKey": null,
       "pairs": [],
       "sourceTag": "EXTRA_PRACTICE",
-      "targetVocabId": null
+      "targetVocabId": null,
+      "hintEn": "Look closely at the picture — the right answer starts with 'W'.",
+      "explanationEn": "The correct answer is \"Where are you right now?\". Say it aloud once more to lock it in!"
     }
   ],
   "gameIds": [
@@ -1174,5 +1239,6 @@
     "mystery_box",
     "dialogue_theater",
     "unit_challenge"
-  ]
+  ],
+  "subtitleEn": "Rooms in our home, furniture, and where things are"
 }

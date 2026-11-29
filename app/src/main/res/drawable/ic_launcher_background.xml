@@ -5,29 +5,38 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- JoyWord Kids (شادزبان) vibrant sky-to-royal radiant backdrop -->
+
+    <!-- Radiant Persian Turquoise -> Ocean Teal backdrop -->
     <path android:pathData="M0,0h108v108h-108z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:endX="108"
-                android:endY="108"
-                android:startX="0"
-                android:startY="0"
+                android:startX="12"
+                android:startY="6"
+                android:endX="96"
+                android:endY="102"
                 android:type="linear">
-                <item android:color="#FF38BDF8" android:offset="0.0" />
-                <item android:color="#FF0284C7" android:offset="0.52" />
-                <item android:color="#FF4F46E5" android:offset="1.0" />
+                <item android:offset="0.0" android:color="#FF22D3EE" />
+                <item android:offset="0.48" android:color="#FF0891B2" />
+                <item android:offset="1.0" android:color="#FF1D4ED8" />
             </gradient>
         </aapt:attr>
     </path>
-    <!-- Soft luminous sun-glow behind Pipo -->
+
+    <!-- Soft luminous top-left sun glow -->
     <path
-        android:fillColor="#28FFFFFF"
-        android:pathData="M54,52m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" />
+        android:fillColor="#24FFFFFF"
+        android:pathData="M24,22m-32,0a32,32 0,1 1,64 0a32,32 0,1 1,-64 0" />
+
+    <!-- Subtle warm saffron glow bottom-right -->
     <path
-        android:fillColor="#1AFFFFFF"
-        android:pathData="M20,22m-16,0a16,16 0,1 1,32 0a16,16 0,1 1,-32 0" />
+        android:fillColor="#1FFDE047"
+        android:pathData="M90,92m-28,0a28,28 0,1 1,56 0a28,28 0,1 1,-56 0" />
+
+    <!-- Delicate decorative Persian 4-point discovery sparkles -->
     <path
-        android:fillColor="#18FDE047"
-        android:pathData="M88,88m-22,0a22,22 0,1 1,44 0a22,22 0,1 1,-44 0" />
+        android:fillColor="#55FEF08A"
+        android:pathData="M20,24 L21.4,27.2 L24.6,28.6 L21.4,30 L20,33.2 L18.6,30 L15.4,28.6 L18.6,27.2 Z" />
+    <path
+        android:fillColor="#44FFFFFF"
+        android:pathData="M88,78 L89.2,80.6 L91.8,81.8 L89.2,83 L88,85.6 L86.8,83 L84.2,81.8 L86.8,80.6 Z" />
 </vector>

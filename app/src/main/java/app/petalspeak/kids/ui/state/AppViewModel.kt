@@ -3,15 +3,22 @@ package app.petalspeak.kids.ui.state
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import app.petalspeak.kids.BuildConfig
 import app.petalspeak.kids.core.audio.SfxKind
+import app.petalspeak.kids.core.network.FeedbackDispatchResult
+import app.petalspeak.kids.core.network.PrivateFeedbackClient
 import app.petalspeak.kids.data.database.AchievementEntity
 import app.petalspeak.kids.data.database.AssessmentResultEntity
+import app.petalspeak.kids.data.database.FeedbackCategory
+import app.petalspeak.kids.data.database.FeedbackReportEntity
+import app.petalspeak.kids.data.database.FeedbackSyncStatus
 import app.petalspeak.kids.data.database.LearnerProfileEntity
 import app.petalspeak.kids.data.database.LessonProgressEntity
 import app.petalspeak.kids.data.database.WordMasteryState
 import app.petalspeak.kids.data.database.WordProgressEntity
 import app.petalspeak.kids.data.model.CurriculumBundle
 import app.petalspeak.kids.data.model.EducationalGameType
+import app.petalspeak.kids.data.model.Exercise
 import app.petalspeak.kids.data.model.UnitContent
 import app.petalspeak.kids.data.model.VocabularyItem
 import app.petalspeak.kids.data.settings.AppSettings
@@ -45,6 +52,7 @@ data class AppUiState(
     val achievements: Set<String> = emptySet(),
     val recentAssessments: List<AssessmentResultEntity> = emptyList(),
     val newlyUnlockedBadge: BadgeDefinition? = null,
+    val feedbackReports: List<FeedbackReportEntity> = emptyList(),
 ) {
     val allUnits: List<UnitContent>
         get() = curriculum?.units ?: emptyList()
@@ -57,6 +65,23 @@ data class AppUiState(
             val p = wordProgress[item.id]
             p == null || SpacedRepetitionEngine.isDueForReview(p, nowMs)
         }
+    }
+
+    fun weakVocabItems(): List<Pair<VocabularyItem, WordProgressEntity>> {
+        return allVocab.mapNotNull { item ->
+            val p = wordProgress[item.id]
+            if (p != null && (p.wrongCount > 0 || p.stateEnum() == WordMasteryState.NEEDS_REVIEW)) {
+                item to p
+            } else {
+                null
+            }
+        }.sortedByDescending { it.second.wrongCount }
+    }
+
+    fun isGamesLockedToday(nowMs: Long = System.currentTimeMillis()): Boolean {
+        if (!settings.lockGamesUntilDailyLesson) return false
+        val today = nowMs / (24L * 60L * 60L * 1000L)
+        return settings.lastLessonCompletedDayEpoch != today
     }
 
     fun unitCompletionPercent(unitId: String): Float {
@@ -88,9 +113,11 @@ class AppViewModel(
     private val wordDao = container.database.wordProgressDao()
     private val achievementDao = container.database.achievementDao()
     private val assessmentDao = container.database.assessmentDao()
+    private val feedbackDao = container.database.feedbackReportDao()
 
     private val settingsFlow = container.settingsRepository.settingsFlow
     private val profilesFlow = profileDao.observeAll()
+    private val feedbackReportsFlow = feedbackDao.observeAll()
 
     private val activeProfileFlow = combine(settingsFlow, profilesFlow) { settings, profiles ->
         profiles.firstOrNull { it.id == settings.activeProfileId } ?: profiles.firstOrNull()
@@ -125,6 +152,7 @@ class AppViewModel(
         activeProfileFlow,
         activeProfileDataFlow,
         newlyUnlockedBadgeState,
+        feedbackReportsFlow,
     ) { values ->
         @Suppress("UNCHECKED_CAST")
         val loading = values[0] as Boolean
@@ -135,6 +163,8 @@ class AppViewModel(
         val activeProfile = values[5] as LearnerProfileEntity?
         val profileData = values[6] as ProfileData
         val unlockedBadge = values[7] as BadgeDefinition?
+        @Suppress("UNCHECKED_CAST")
+        val feedbackReports = values[8] as List<FeedbackReportEntity>
 
         container.audioEngine.setSoundEnabled(settings.soundEffectsEnabled)
         container.audioEngine.setMusicEnabled(settings.musicEnabled)
@@ -151,6 +181,7 @@ class AppViewModel(
             achievements = profileData.badges,
             recentAssessments = profileData.assessments,
             newlyUnlockedBadge = unlockedBadge,
+            feedbackReports = feedbackReports,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -289,6 +320,89 @@ class AppViewModel(
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setDailyGoalMinutes(minutes) }
     }
 
+    fun setMaxUnlockedUnitOrder(order: Int) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setMaxUnlockedUnitOrder(order) }
+    }
+
+    fun setParentPin(pin: String) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setParentPin(pin) }
+    }
+
+    fun clearParentPin() {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.clearParentPin() }
+    }
+
+    fun setDailyTimeLimitMinutes(minutes: Int) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setDailyTimeLimitMinutes(minutes) }
+    }
+
+    fun setQuietHours(enabled: Boolean, startHour: Int, endHour: Int) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setQuietHours(enabled, startHour, endHour) }
+    }
+
+    fun setLockGamesUntilDailyLesson(locked: Boolean) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setLockGamesUntilDailyLesson(locked) }
+    }
+
+    fun recordExerciseAnswer(exercise: Exercise, isCorrect: Boolean) {
+        val vocabId = exercise.targetVocabId
+            ?: uiState.value.allVocab.firstOrNull {
+                it.wordEn.equals(exercise.correctAnswerEn ?: exercise.correctAnswer, ignoreCase = true)
+            }?.id
+            ?: return
+        recordVocabReview(vocabId = vocabId, unitId = exercise.unitId, isCorrect = isCorrect)
+    }
+
+    suspend fun submitPrivateFeedback(
+        category: FeedbackCategory,
+        title: String,
+        description: String,
+        screenContext: String,
+    ): FeedbackDispatchResult {
+        val draft = FeedbackReportEntity(
+            category = category.name,
+            title = title.trim(),
+            description = description.trim(),
+            screenContext = screenContext.trim(),
+            appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+            deviceSummary = PrivateFeedbackClient.buildAnonymousDeviceSummary(),
+            status = FeedbackSyncStatus.QUEUED_OFFLINE.name,
+        )
+        val insertedId = withContext(Dispatchers.IO) { feedbackDao.insert(draft) }
+        val saved = draft.copy(id = insertedId)
+        val dispatch = PrivateFeedbackClient.sendPrivately(saved)
+        withContext(Dispatchers.IO) {
+            when (dispatch) {
+                is FeedbackDispatchResult.SentPrivately -> {
+                    feedbackDao.updateStatus(insertedId, FeedbackSyncStatus.SENT_PRIVATE.name, dispatch.reference)
+                }
+                is FeedbackDispatchResult.SavedLocally -> {
+                    feedbackDao.updateStatus(insertedId, FeedbackSyncStatus.QUEUED_OFFLINE.name, "")
+                }
+            }
+        }
+        return dispatch
+    }
+
+    suspend fun retryFeedbackReport(report: FeedbackReportEntity): FeedbackDispatchResult {
+        val dispatch = PrivateFeedbackClient.sendPrivately(report)
+        withContext(Dispatchers.IO) {
+            when (dispatch) {
+                is FeedbackDispatchResult.SentPrivately -> {
+                    feedbackDao.updateStatus(report.id, FeedbackSyncStatus.SENT_PRIVATE.name, dispatch.reference)
+                }
+                is FeedbackDispatchResult.SavedLocally -> {
+                    feedbackDao.updateStatus(report.id, FeedbackSyncStatus.FAILED_RETRY.name, report.remoteReference)
+                }
+            }
+        }
+        return dispatch
+    }
+
+    fun deleteFeedbackReport(id: Long) {
+        viewModelScope.launch(Dispatchers.IO) { feedbackDao.deleteById(id) }
+    }
+
     fun toggleFavoriteVocab(vocabId: String, unitId: String) {
         val profile = uiState.value.activeProfile ?: return
         viewModelScope.launch(Dispatchers.IO) {
@@ -335,6 +449,8 @@ class AppViewModel(
                     updatedAtMs = System.currentTimeMillis(),
                 ),
             )
+            val today = System.currentTimeMillis() / (24L * 60L * 60L * 1000L)
+            container.settingsRepository.markLessonCompletedToday(today)
             awardStars(profile.id, stars = stars, unitId = unitId, lessonId = lessonId)
             refreshBadges(profile.id)
         }
@@ -365,6 +481,10 @@ class AppViewModel(
                     starsOrShields = starsOrShields,
                 ),
             )
+            if (assessmentType in setOf("EXERCISE", "CHECKPOINT", "STARTERS")) {
+                val today = System.currentTimeMillis() / (24L * 60L * 60L * 1000L)
+                container.settingsRepository.markLessonCompletedToday(today)
+            }
             awardStars(profile.id, stars = starsOrShields)
             refreshBadges(profile.id)
         }

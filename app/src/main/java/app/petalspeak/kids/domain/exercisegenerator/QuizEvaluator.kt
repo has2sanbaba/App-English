@@ -8,6 +8,7 @@ data class EvaluationResult(
     val praiseEn: String,
     val praiseFa: String,
     val explanationFa: String,
+    val explanationEn: String = "",
 )
 
 /**
@@ -30,21 +31,40 @@ object QuizEvaluator {
         "You can do it!" to "مطمئنم دفعه بعد درست می‌گی!",
     )
 
-    fun evaluate(exercise: Exercise, userAnswer: String, attemptIndex: Int = 0): EvaluationResult {
+    fun evaluate(
+        exercise: Exercise,
+        userAnswer: String,
+        attemptIndex: Int = 0,
+        isEnglishOnlyMode: Boolean = false,
+    ): EvaluationResult {
+        val expectedAnswer = if (isEnglishOnlyMode && !exercise.correctAnswerEn.isNullOrBlank()) {
+            exercise.correctAnswerEn
+        } else {
+            exercise.correctAnswer
+        }
+
         val isCorrect = when (exercise.type) {
             ExerciseType.WORD_MATCHING,
             ExerciseType.MEMORY_CARDS,
             ExerciseType.DRAG_AND_DROP,
             -> {
-                val expectedPairs = parsePairs(exercise.correctAnswer)
-                val userPairs = parsePairs(userAnswer)
-                expectedPairs.isNotEmpty() && expectedPairs == userPairs
+                if (isEnglishOnlyMode && exercise.pairs.isNotEmpty()) {
+                    val expectedPairs = exercise.pairs.associate {
+                        normalizeSimple(it.left) to normalizeSimple(it.imageKey.ifBlank { it.left })
+                    }
+                    val userPairs = parsePairs(userAnswer)
+                    expectedPairs.isNotEmpty() && expectedPairs == userPairs
+                } else {
+                    val expectedPairs = parsePairs(expectedAnswer)
+                    val userPairs = parsePairs(userAnswer)
+                    expectedPairs.isNotEmpty() && expectedPairs == userPairs
+                }
             }
 
             ExerciseType.SENTENCE_BUILDER,
             ExerciseType.CHALLENGE_MODE,
             -> {
-                normalizeSentence(userAnswer) == normalizeSentence(exercise.correctAnswer)
+                normalizeSentence(userAnswer) == normalizeSentence(expectedAnswer)
             }
 
             ExerciseType.SPELLING_PRACTICE,
@@ -52,11 +72,11 @@ object QuizEvaluator {
             ExerciseType.WORD_ORDERING,
             ExerciseType.WORD_PUZZLE,
             -> {
-                normalizeWord(userAnswer) == normalizeWord(exercise.correctAnswer)
+                normalizeWord(userAnswer) == normalizeWord(expectedAnswer)
             }
 
             else -> {
-                normalizeSimple(userAnswer) == normalizeSimple(exercise.correctAnswer)
+                normalizeSimple(userAnswer) == normalizeSimple(expectedAnswer)
             }
         }
 
@@ -71,6 +91,7 @@ object QuizEvaluator {
             praiseEn = en,
             praiseFa = fa,
             explanationFa = exercise.explanationFa,
+            explanationEn = exercise.explanationEn.ifBlank { "The right answer is \"$expectedAnswer\"." },
         )
     }
 

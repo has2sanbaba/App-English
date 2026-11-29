@@ -157,17 +157,19 @@ class DomainEnginesTest {
             titleFa = "صبح بخیر کلاس!",
             subtitleFa = "وسایل کلاس",
             vocabulary = sampleVocab,
-            phonics = PhonicsSection("a, t", "آوا", "توضیح"),
-            clil = ClilSection("Art", "Colors", "رنگ‌ها", "خلاصه"),
-            culture = CultureSection("Schools", "مدارس", "خلاصه"),
-            values = ValueSection("Polite", "ادب", "توضیح", "Please", "لطفاً"),
-            story = StorySection("Story", "داستان", listOf(BilingualItem("Hi!", "سلام!"))),
+            phonics = PhonicsSection(sounds = "a, t", titleEn = "Sounds", titleFa = "آوا", explanationEn = "Short a and t", explanationFa = "توضیح"),
+            clil = ClilSection(area = "Art", titleEn = "Colors", titleFa = "رنگ‌ها", summaryEn = "Mix colors", summaryFa = "خلاصه"),
+            culture = CultureSection(titleEn = "Schools", titleFa = "مدارس", summaryEn = "Schools around the world", summaryFa = "خلاصه"),
+            values = ValueSection(titleEn = "Polite", titleFa = "ادب", descriptionEn = "Be polite", descriptionFa = "توضیح", practicePhraseEn = "Please", practicePhraseFa = "لطفاً"),
+            story = StorySection(titleEn = "Story", titleFa = "داستان", panels = listOf(BilingualItem("Hi!", "سلام!"))),
         )
 
         val generated = CustomExerciseGenerator.generateExtraDrill(unit, count = 5, seed = 123L)
         assertEquals(5, generated.size)
         assertTrue(generated.all { it.sourceTag == SourceTag.EXTRA_PRACTICE })
         assertTrue(generated.all { it.correctAnswer.isNotBlank() && it.promptFa.isNotBlank() })
+        assertTrue(generated.all { !it.explanationEn.isNullOrBlank() && !it.hintEn.isNullOrBlank() })
+        assertTrue(generated.none { (it.promptEnOnly ?: it.promptEn).any { ch -> ch in '\u0600'..'\u06FF' } })
         generated.filter { it.type == ExerciseType.WORD_ORDERING }.forEach { ex ->
             assertTrue("WORD_ORDERING should not leak pre-answer audio", ex.audioAsset == null && ex.audioTextEn == null)
             assertFalse("Scrambled tiles should differ from answer", ex.options.joinToString("") == ex.correctAnswer)

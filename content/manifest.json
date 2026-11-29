@@ -1,7 +1,9 @@
 {
-  "schemaVersion": 2,
-  "appBrand": "JoyWord Kids",
-  "appBrandFa": "شادزبان",
+  "schemaVersion": 3,
+  "appBrand": "Zabanino",
+  "appBrandFa": "زبانینو",
+  "sloganFa": "زبان یاد بگیر، دنیای تازه کشف کن!",
+  "sloganEn": "Learn a Language, Discover a New World!",
   "referenceBook": "Big English 1 — Student Book — Second Edition (ISBN 9781292202907)",
   "unitFiles": [
     "welcome.json",

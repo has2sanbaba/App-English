@@ -65,7 +65,9 @@ import app.petalspeak.kids.ui.features.onboarding.SplashScreen
 import app.petalspeak.kids.ui.features.progress.ProgressAndAchievementsScreen
 import app.petalspeak.kids.ui.features.progress.ReviewCenterScreen
 import app.petalspeak.kids.ui.features.settings.AboutScreen
+import app.petalspeak.kids.ui.features.settings.AppUpdateScreen
 import app.petalspeak.kids.ui.features.settings.ParentAreaScreen
+import app.petalspeak.kids.ui.features.settings.PrivateFeedbackScreen
 import app.petalspeak.kids.ui.features.settings.SettingsScreen
 import app.petalspeak.kids.ui.state.AppUiState
 import app.petalspeak.kids.ui.state.AppViewModel
@@ -89,6 +91,8 @@ object Routes {
     const val CUTOUTS = "cutouts"
     const val SETTINGS = "settings"
     const val PARENT_AREA = "parent_area"
+    const val FEEDBACK_REPORT = "feedback_report"
+    const val APP_UPDATE = "app_update"
     const val ABOUT = "about"
 
     fun unit(unitId: String) = "unit/$unitId"
@@ -328,6 +332,7 @@ private fun PetalSpeakNavHost(
         composable(Routes.GAMES) {
             GameHubScreen(
                 state = state,
+                gamesLockedUntilLesson = state.isGamesLockedToday(),
                 onLaunchGame = { type, unitId ->
                     navController.navigate(Routes.gamePlay(type, unitId))
                 },
@@ -339,6 +344,7 @@ private fun PetalSpeakNavHost(
                 state = state,
                 onPlayAudio = viewModel::playAudio,
                 onPlaySfx = viewModel::playSfx,
+                onAnswerEvaluated = viewModel::recordExerciseAnswer,
                 onRecordReviewSession = { correct, total ->
                     viewModel.recordAssessment("review_center", "EXERCISE", "مرور هوشمند", correct, total)
                 },
@@ -435,9 +441,11 @@ private fun PetalSpeakNavHost(
                     titleFa = if (extra) "تمرین اضافه: ${unit.titleFa}" else "تمرین‌ها: ${unit.titleFa}",
                     titleEn = if (extra) "Extra Practice: ${unit.titleEn}" else "Exercises: ${unit.titleEn}",
                     exercises = list,
+                    allVocab = state.allVocab,
                     onBack = { navController.popBackStack() },
                     onPlayAudio = viewModel::playAudio,
                     onPlaySfx = viewModel::playSfx,
+                    onAnswerEvaluated = viewModel::recordExerciseAnswer,
                     onFinished = { correct, total ->
                         viewModel.recordAssessment(
                             assessmentId = if (extra) "${unit.id}_extra" else "${unit.id}_ex",
@@ -501,9 +509,11 @@ private fun PetalSpeakNavHost(
             CheckpointScreen(
                 checkpoints = state.curriculum?.checkpoints ?: emptyList(),
                 initialCheckpointId = cpId,
+                allVocab = state.allVocab,
                 onBack = { navController.popBackStack() },
                 onPlayAudio = viewModel::playAudio,
                 onPlaySfx = viewModel::playSfx,
+                onAnswerEvaluated = viewModel::recordExerciseAnswer,
                 onCheckpointFinished = { id, titleFa, correct, total ->
                     viewModel.recordAssessment(id, "CHECKPOINT", titleFa, correct, total)
                 },
@@ -513,9 +523,11 @@ private fun PetalSpeakNavHost(
         composable(Routes.STARTERS) {
             CambridgeStartersScreen(
                 content = state.curriculum?.starters,
+                allVocab = state.allVocab,
                 onBack = { navController.popBackStack() },
                 onPlayAudio = viewModel::playAudio,
                 onPlaySfx = viewModel::playSfx,
+                onAnswerEvaluated = viewModel::recordExerciseAnswer,
                 onStartersCompleted = { correct, total ->
                     viewModel.recordAssessment("starters", "STARTERS", "تمرین کمبریج استارترز", correct, total)
                 },
@@ -543,6 +555,8 @@ private fun PetalSpeakNavHost(
                 onSetDailyGoal = viewModel::setDailyGoalMinutes,
                 onResetProgress = viewModel::resetActiveProfileProgress,
                 onOpenParentArea = { navController.navigate(Routes.PARENT_AREA) },
+                onOpenFeedback = { navController.navigate(Routes.FEEDBACK_REPORT) },
+                onOpenAppUpdate = { navController.navigate(Routes.APP_UPDATE) },
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
             )
         }
@@ -554,6 +568,30 @@ private fun PetalSpeakNavHost(
                 onCreateProfile = viewModel::createProfile,
                 onSwitchProfile = viewModel::switchProfile,
                 onDeleteProfile = viewModel::deleteProfile,
+                onSetParentPin = viewModel::setParentPin,
+                onClearParentPin = viewModel::clearParentPin,
+                onSetDailyTimeLimit = viewModel::setDailyTimeLimitMinutes,
+                onSetQuietHours = viewModel::setQuietHours,
+                onSetLockGamesUntilLesson = viewModel::setLockGamesUntilDailyLesson,
+                onSetMaxUnlockedUnitOrder = viewModel::setMaxUnlockedUnitOrder,
+                onOpenFeedback = { navController.navigate(Routes.FEEDBACK_REPORT) },
+                onOpenAppUpdate = { navController.navigate(Routes.APP_UPDATE) },
+            )
+        }
+
+        composable(Routes.FEEDBACK_REPORT) {
+            PrivateFeedbackScreen(
+                state = state,
+                onBack = { navController.popBackStack() },
+                onSubmitReport = viewModel::submitPrivateFeedback,
+                onRetryReport = viewModel::retryFeedbackReport,
+                onDeleteReport = viewModel::deleteFeedbackReport,
+            )
+        }
+
+        composable(Routes.APP_UPDATE) {
+            AppUpdateScreen(
+                onBack = { navController.popBackStack() },
             )
         }
 

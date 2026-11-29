@@ -89,10 +89,12 @@ fun CurriculumMapScreen(
         // Welcome + Units 1..3
         val group1 = units.filter { it.unitNumber in 0..3 }
         items(items = group1, key = { it.id }, contentType = { "unit_card" }) { unit ->
+            val locked = unit.unitNumber > state.settings.maxUnlockedUnitOrder
             UnitMapCard(
                 unit = unit,
                 progress = state.unitCompletionPercent(unit.id),
-                onClick = { onOpenUnit(unit.id) },
+                isLockedByParent = locked,
+                onClick = { if (!locked) onOpenUnit(unit.id) },
             )
         }
 
@@ -111,10 +113,12 @@ fun CurriculumMapScreen(
         // Units 4..6
         val group2 = units.filter { it.unitNumber in 4..6 }
         items(items = group2, key = { it.id }, contentType = { "unit_card" }) { unit ->
+            val locked = unit.unitNumber > state.settings.maxUnlockedUnitOrder
             UnitMapCard(
                 unit = unit,
                 progress = state.unitCompletionPercent(unit.id),
-                onClick = { onOpenUnit(unit.id) },
+                isLockedByParent = locked,
+                onClick = { if (!locked) onOpenUnit(unit.id) },
             )
         }
 
@@ -133,10 +137,12 @@ fun CurriculumMapScreen(
         // Units 7..9
         val group3 = units.filter { it.unitNumber in 7..9 }
         items(items = group3, key = { it.id }, contentType = { "unit_card" }) { unit ->
+            val locked = unit.unitNumber > state.settings.maxUnlockedUnitOrder
             UnitMapCard(
                 unit = unit,
                 progress = state.unitCompletionPercent(unit.id),
-                onClick = { onOpenUnit(unit.id) },
+                isLockedByParent = locked,
+                onClick = { if (!locked) onOpenUnit(unit.id) },
             )
         }
 
@@ -197,12 +203,13 @@ fun CurriculumMapScreen(
 private fun UnitMapCard(
     unit: UnitContent,
     progress: Float,
+    isLockedByParent: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val accent = parseHexColor(unit.themeColorHex)
+    val accent = if (isLockedByParent) PetalColors.TextSecondary else parseHexColor(unit.themeColorHex)
     val badgeLabel = if (unit.unitNumber == 0) tr("پیش‌یونیت", "Pre-Unit") else tr("یونیت ${unit.unitNumber}", "Unit ${unit.unitNumber}")
     PetalCard(
-        onClick = onClick,
+        onClick = if (isLockedByParent) null else onClick,
         borderColor = accent.copy(alpha = 0.35f),
     ) {
         Row(
@@ -212,7 +219,7 @@ private fun UnitMapCard(
         ) {
             TagPill(text = badgeLabel, color = accent)
             Text(
-                text = "${(progress * 100).toInt()}%",
+                text = if (isLockedByParent) tr("🔒 والدین", "🔒 Parent") else "${(progress * 100).toInt()}%",
                 style = MaterialTheme.typography.labelLarge,
                 color = accent,
             )
@@ -313,7 +320,7 @@ fun UnitOverviewScreen(
                 PipSpeechCard(
                     emotion = PipEmotion.HAPPY,
                     messageFa = unit.subtitleFa,
-                    messageEn = unit.titleEn,
+                    messageEn = unit.subtitleEn.ifBlank { unit.titleEn },
                     englishSubtitle = unit.phonics.sounds,
                 )
             }

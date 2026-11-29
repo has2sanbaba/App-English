@@ -207,6 +207,21 @@ class ScreenshotRoborazziTest {
     @Config(qualifiers = "w360dp-h780dp-xhdpi")
     fun capture_27_narrow_360dp_lesson() = captureScreen("27_narrow_360dp_lesson_fa.png", Routes.lesson("unit_01", "unit_01_l1"), widthDp = 360.dp, heightDp = 780.dp)
 
+    @Test
+    fun capture_28_parent_gate_non_math() = captureScreen("28_parent_gate_non_math_fa.png", Routes.PARENT_AREA)
+
+    @Test
+    fun capture_29_exercise_runner_english() = captureScreen("29_exercise_runner_en.png", Routes.exercises("unit_01", false), language = UiLanguage.ENGLISH)
+
+    @Test
+    fun capture_30_private_feedback() = captureScreen("30_private_feedback_fa.png", Routes.FEEDBACK_REPORT)
+
+    @Test
+    fun capture_31_app_update() = captureScreen("31_app_update_fa.png", Routes.APP_UPDATE)
+
+    @Test
+    fun capture_32_games_hub_english() = captureScreen("32_games_hub_en.png", Routes.GAMES, language = UiLanguage.ENGLISH)
+
     /**
      * Verifies all required responsive window sizes (including 360dp narrow phones + 9-size matrix):
      * widths (360, 400, 610, 900) x heights (400, 500, 1000) dp render cleanly with zero exceptions.

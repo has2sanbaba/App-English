@@ -9,7 +9,7 @@ plugins {
 }
 
 base {
-    archivesName.set("joyword-kids-v2.0.0")
+    archivesName.set("zabanino-v3.0.0")
 }
 
 android {
@@ -20,8 +20,19 @@ android {
         applicationId = "app.petalspeak.kids"
         minSdk = 21
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "3.0.0"
+
+        val feedbackUrl = (System.getenv("ZABANINO_FEEDBACK_ENDPOINT_URL")
+            ?: (project.findProperty("ZABANINO_FEEDBACK_ENDPOINT_URL") as? String)
+            ?: "").replace("\"", "\\\"")
+        val feedbackKey = (System.getenv("ZABANINO_FEEDBACK_APP_KEY")
+            ?: (project.findProperty("ZABANINO_FEEDBACK_APP_KEY") as? String)
+            ?: "").replace("\"", "\\\"")
+
+        buildConfigField("String", "GITHUB_REPO", "\"has2sanbaba/App-English\"")
+        buildConfigField("String", "FEEDBACK_ENDPOINT_URL", "\"$feedbackUrl\"")
+        buildConfigField("String", "FEEDBACK_APP_KEY", "\"$feedbackKey\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

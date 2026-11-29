@@ -264,11 +264,20 @@ fun HomeDashboardScreen(
                                 text = tr(nextUnit.titleFa, nextUnit.titleEn),
                                 style = MaterialTheme.typography.headlineSmall,
                             )
-                            EnglishText(
-                                text = nextUnit.titleEn,
-                                style = MaterialTheme.typography.titleSmall,
-                                color = unitColor,
-                            )
+                            val isEn = app.petalspeak.kids.core.localization.LocalAppLanguage.current == app.petalspeak.kids.core.localization.AppLanguage.EN
+                            if (isEn) {
+                                Text(
+                                    text = nextUnit.subtitleEn.ifBlank { "Explore words, stories & games!" },
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = unitColor,
+                                )
+                            } else {
+                                EnglishText(
+                                    text = nextUnit.titleEn,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = unitColor,
+                                )
+                            }
                             ProgressPillBar(progress = unitProgress, color = unitColor)
                             PrimaryPillButton(
                                 text = tr("ورود به این بخش", "Open This Unit"),

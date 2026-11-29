@@ -31,7 +31,7 @@ interface OfflineAudioEngine {
 }
 
 /**
- * 100% offline audio engine for JoyWord Kids (شادزبان):
+ * 100% offline audio engine for Zabanino (زبانینو):
  * 1. Plays bundled American English OGG clips for every word, sentence, dialogue, story, phonics & Starters audio.
  * 2. Automatically falls back to on-device Android TextToSpeech (Locale.US) if a clip is absent.
  * 3. Plays gentle, seamless-looping offline background music (`audio/bgm_joyful_loop.ogg`) with

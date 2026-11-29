@@ -2,7 +2,7 @@
   "id": "cutouts_catalog",
   "titleEn": "Cutouts & Printable A4 Activities",
   "titleFa": "کارت‌های بریدنی و برگه‌های چاپی (A4)",
-  "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی شادزبان (JoyWord Kids) و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
+  "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی زبانینو (Zabanino) و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
   "items": [
     {
       "id": "cutout_01",
@@ -23,7 +23,8 @@
         "pen",
         "pencil",
         "ruler"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     },
     {
       "id": "cutout_02",
@@ -44,7 +45,8 @@
         "nose",
         "hand",
         "foot"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     },
     {
       "id": "cutout_03",
@@ -63,7 +65,8 @@
         "shoes",
         "boots",
         "gloves"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     },
     {
       "id": "cutout_04",
@@ -82,7 +85,8 @@
         "frog",
         "goat",
         "horse"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     },
     {
       "id": "cutout_05",
@@ -101,12 +105,13 @@
         "bike",
         "doll",
         "train"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     },
     {
       "id": "cutout_06",
-      "titleEn": "Unit 9 — JoyWord Adventure Board Game",
-      "titleFa": "بازی رومیزی ماجراجویی شادزبان (کل دوره)",
+      "titleEn": "Unit 9 — Zabanino Adventure Board Game",
+      "titleFa": "بازی رومیزی ماجراجویی زبانینو (کل دوره)",
       "category": "Board Game",
       "unitRef": "unit_09",
       "pdfAsset": "printables/cutout_06_playtime_boardgame.pdf",
@@ -120,7 +125,8 @@
         "running",
         "singing",
         "throwing"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     },
     {
       "id": "cutout_07",
@@ -135,7 +141,9 @@
         "reading",
         "writing",
         "speaking"
-      ]
+      ],
+      "descriptionEn": "Print-ready A4 hands-on English activity sheet."
     }
-  ]
+  ],
+  "descriptionEn": "Original print-ready A4 flashcards, bingo boards, paper puppets, and adventure board games for hands-on learning at home or school."
 }

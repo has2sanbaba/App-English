@@ -108,3 +108,22 @@ interface AchievementDao {
     @Query("DELETE FROM achievements")
     suspend fun clearAll()
 }
+
+@Dao
+interface FeedbackReportDao {
+    @Query("SELECT * FROM feedback_reports ORDER BY createdAtMs DESC")
+    fun observeAll(): Flow<List<FeedbackReportEntity>>
+
+    @Query("SELECT * FROM feedback_reports ORDER BY createdAtMs DESC")
+    suspend fun getAll(): List<FeedbackReportEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(report: FeedbackReportEntity): Long
+
+    @Query("UPDATE feedback_reports SET status = :status, remoteReference = :remoteRef WHERE id = :id")
+    suspend fun updateStatus(id: Long, status: String, remoteRef: String)
+
+    @Query("DELETE FROM feedback_reports WHERE id = :id")
+    suspend fun deleteById(id: Long)
+}
+

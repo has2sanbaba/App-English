@@ -20,6 +20,11 @@ import app.petalspeak.kids.data.settings.UiLanguage
 
 val LocalAppLanguage = staticCompositionLocalOf { UiLanguage.PERSIAN }
 
+object AppLanguage {
+    val FA: UiLanguage = UiLanguage.PERSIAN
+    val EN: UiLanguage = UiLanguage.ENGLISH
+}
+
 @Composable
 fun tr(fa: String, en: String): String {
     return if (LocalAppLanguage.current == UiLanguage.PERSIAN) fa else en

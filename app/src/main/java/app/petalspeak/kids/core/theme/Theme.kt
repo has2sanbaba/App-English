@@ -20,8 +20,8 @@ import app.petalspeak.kids.R
 import app.petalspeak.kids.data.settings.ThemeMode
 
 object PetalColors {
-    val SkyBlue = Color(0xFF0284C7)
-    val SkyBlueLight = Color(0xFFE0F2FE)
+    val SkyBlue = Color(0xFF0891B2) // Luminous Persian Turquoise — signature Zabanino primary
+    val SkyBlueLight = Color(0xFFE0F7FA)
     val Purple = Color(0xFF7C3AED)
     val PurpleLight = Color(0xFFEDE9FE)
     val Teal = Color(0xFF0D9488)
@@ -32,12 +32,15 @@ object PetalColors {
     val MeadowGreenLight = Color(0xFFDCFCE7)
     val WarmOrange = Color(0xFFEA580C)
     val WarmOrangeLight = Color(0xFFFFEDD5)
-    val BerryPink = Color(0xFFDB2777)
-    val BerryPinkLight = Color(0xFFFCE7F3)
-    val CloudBg = Color(0xFFF8FAFC)
+    val BerryPink = Color(0xFFF43F5E)
+    val BerryPinkLight = Color(0xFFFFE4E6)
+    val Coral = Color(0xFFEF4444)
+    val CoralLight = Color(0xFFFEE2E2)
+    val CloudBg = Color(0xFFF7FBFD)
     val CardWhite = Color(0xFFFFFFFF)
     val InkDark = Color(0xFF0F172A)
     val InkMuted = Color(0xFF475569)
+    val TextSecondary = Color(0xFF64748B)
     val BorderSoft = Color(0xFFE2E8F0)
 }
 

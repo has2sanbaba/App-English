@@ -2262,9 +2262,11 @@ def main():
 
     # Write manifest & individual files into app assets + content/ mirror
     manifest = {
-        "schemaVersion": 2,
-        "appBrand": "JoyWord Kids",
-        "appBrandFa": "شادزبان",
+        "schemaVersion": 3,
+        "appBrand": "Zabanino",
+        "appBrandFa": "زبانینو",
+        "sloganFa": "زبان یاد بگیر، دنیای تازه کشف کن!",
+        "sloganEn": "Learn a Language, Discover a New World!",
         "referenceBook": "Big English 1 — Student Book — Second Edition (ISBN 9781292202907)",
         "unitFiles": [f"{u['id']}.json" for u in units],
         "checkpointFiles": [f"{cp['id']}.json" for cp in checkpoints],
@@ -2289,6 +2291,10 @@ def main():
 
     write_json(ASSETS_DIR / "cutouts.json", cutouts)
     write_json(CONTENT_MIRROR_DIR / "cutouts" / "cutouts.json", cutouts)
+
+    # Apply v3 bilingual enrichment (full English immersion fields + Zabanino/Zino branding + zero-Persian validation)
+    import enrich_bilingual_v3
+    enrich_bilingual_v3.main()
 
 
 if __name__ == "__main__":
