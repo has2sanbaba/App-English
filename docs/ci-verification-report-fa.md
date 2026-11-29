@@ -1,7 +1,7 @@
-# گزارش راستی‌آزمایی خودکار CI — شادزبان (JoyWord Kids v2.0.0)
+# گزارش راستی‌آزمایی خودکار CI — زبانینو (Zabanino v3.0.0)
 
 - **تست‌های خودکار JUnit / Room / Compose / Navigation / 12-Size Matrix**: `50` تست اجرا شد (`0` شکست، `0` خطا، `0` ردشده)
-- **پوشش کد (JaCoCo Line Coverage)**: `5.1% (507/9869 lines)`
+- **پوشش کد (JaCoCo Line Coverage)**: `5.1% (507/9870 lines)`
 - **تحلیل استاتیک Android Lint**: `0` خطا (Error/Fatal)، `25` هشدار (Warning)
 - **اسکرین‌شات‌های واقعی ثبت‌شده با Roborazzi Native Graphics**: `32` تصویر در `docs/screenshots/`
 - **فایل‌های صوتی آفلاین بسته‌بندی‌شده در APK**: `545` فایل صوتی `.ogg` (تلفظ واژگان، جملات، داستان‌ها، آواشناسی و موسیقی پس‌زمینه) + `4` افکت صوتی (`.wav`)
@@ -9,16 +9,16 @@
 ## بسته‌های خروجی APK تولیدشده در CI
 | فایل APK | حجم | پیشوند SHA-256 |
 | --- | --- | --- |
-| `zabanino-v3.0.0-arm64-v8a-debug.apk` | 26.25 MB | `5258acd93b779357...` |
-| `zabanino-v3.0.0-armeabi-v7a-debug.apk` | 26.25 MB | `ab591ef4f04c173b...` |
-| `zabanino-v3.0.0-universal-debug.apk` | 26.28 MB | `ec30da624852c00c...` |
-| `zabanino-v3.0.0-x86-debug.apk` | 26.25 MB | `6a1545a887d83b57...` |
-| `zabanino-v3.0.0-x86_64-debug.apk` | 26.25 MB | `762b92c17e456914...` |
-| `zabanino-v3.0.0-arm64-v8a-release-unsigned.apk` | 9.10 MB | `319e8b623186c8cd...` |
-| `zabanino-v3.0.0-armeabi-v7a-release-unsigned.apk` | 9.10 MB | `b957727823ff6302...` |
-| `zabanino-v3.0.0-universal-release-unsigned.apk` | 9.12 MB | `e9cb6e76c2d7ad07...` |
-| `zabanino-v3.0.0-x86-release-unsigned.apk` | 9.10 MB | `2616f2457e5b22ea...` |
-| `zabanino-v3.0.0-x86_64-release-unsigned.apk` | 9.10 MB | `9eb6d5c0084a141c...` |
+| `zabanino-v3.0.0-arm64-v8a-debug.apk` | 26.26 MB | `61db331dfb325e9e...` |
+| `zabanino-v3.0.0-armeabi-v7a-debug.apk` | 26.26 MB | `3d260df727ae4233...` |
+| `zabanino-v3.0.0-universal-debug.apk` | 26.28 MB | `bb9e55868bb31b26...` |
+| `zabanino-v3.0.0-x86-debug.apk` | 26.26 MB | `c94f8620d5ae1be5...` |
+| `zabanino-v3.0.0-x86_64-debug.apk` | 26.26 MB | `551ab002ade11eb8...` |
+| `zabanino-v3.0.0-arm64-v8a-release-unsigned.apk` | 9.10 MB | `b31973fbe7d98d1f...` |
+| `zabanino-v3.0.0-armeabi-v7a-release-unsigned.apk` | 9.10 MB | `853f6c4c105c804b...` |
+| `zabanino-v3.0.0-universal-release-unsigned.apk` | 9.12 MB | `3f45f61604f9df8f...` |
+| `zabanino-v3.0.0-x86-release-unsigned.apk` | 9.10 MB | `c856c4bd3fcc1b74...` |
+| `zabanino-v3.0.0-x86_64-release-unsigned.apk` | 9.10 MB | `49610ba751c0799e...` |
 
 ## فهرست اسکرین‌شات‌های واقعی ثبت‌شده
 - `01_splash_fa.png`
