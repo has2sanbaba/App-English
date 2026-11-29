@@ -83,11 +83,9 @@ class ContentAndSecurityTest {
                     missingIllustrations += "${unit.id}:${v.imageKey}"
                 }
             }
-            unit.clil.pairs.forEach { pair ->
-                pair.imageKey?.takeIf { it.isNotBlank() }?.let { key ->
-                    if (!WordIllustrationRegistry.hasIllustration(key)) {
-                        missingIllustrations += "${unit.id}:clil:$key"
-                    }
+            unit.clil.keyWords.forEach { kw ->
+                if (!WordIllustrationRegistry.hasIllustration(kw.en)) {
+                    missingIllustrations += "${unit.id}:clil:${kw.en}"
                 }
             }
             unit.exercises.forEach { ex ->
@@ -128,8 +126,9 @@ class ContentAndSecurityTest {
             if (containsPersian(unit.subtitleEn)) leaks += "${unit.id}.subtitleEn"
             if (containsPersian(unit.phonics.explanationEn)) leaks += "${unit.id}.phonics.explanationEn"
             if (containsPersian(unit.clil.titleEn)) leaks += "${unit.id}.clil.titleEn"
-            if (containsPersian(unit.culture.culturalNoteEn)) leaks += "${unit.id}.culture.culturalNoteEn"
-            if (containsPersian(unit.values.messageEn)) leaks += "${unit.id}.values.messageEn"
+            if (containsPersian(unit.clil.summaryEn)) leaks += "${unit.id}.clil.summaryEn"
+            if (containsPersian(unit.culture.summaryEn)) leaks += "${unit.id}.culture.summaryEn"
+            if (containsPersian(unit.values.descriptionEn)) leaks += "${unit.id}.values.descriptionEn"
             unit.exercises.forEach { ex ->
                 if (containsPersian(ex.promptEn)) leaks += "${ex.id}.promptEn"
                 if (containsPersian(ex.promptEnOnly)) leaks += "${ex.id}.promptEnOnly"
