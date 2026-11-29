@@ -427,12 +427,14 @@ fun ExerciseRunnerScreen(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )
-                        Spacer(Modifier.height(6.dp))
-                        EnglishText(
-                            text = activePromptEn,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
+                        if (current.optionsEn.isEmpty() && current.promptEn.isNotBlank()) {
+                            Spacer(Modifier.height(6.dp))
+                            EnglishText(
+                                text = current.promptEn,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                     }
                     // ZERO-SPOILER AUDIO: only play explicit pre-answer prompt audio
                     val promptAudioText = current.audioTextEn?.takeIf { it.isNotBlank() }

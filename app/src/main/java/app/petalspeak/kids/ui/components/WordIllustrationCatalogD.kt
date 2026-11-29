@@ -12,7 +12,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 /**
  * Dedicated illustrations (Catalog D):
  * CLIL matching pairs — Numbers, Geometric Shapes, Weather, Senses, Baby Animals,
- * Classroom Actions, Tastes/Snacks, and Playground Games (100% of all 177 JSON keys covered!).
+ * Classroom Actions, Tastes/Snacks, and Playground Games (100% of all 179 JSON keys covered!).
  */
 internal fun DrawScope.drawCatalogDIllustration(key: String, accent: Color) {
     val w = size.width

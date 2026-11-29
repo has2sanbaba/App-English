@@ -122,7 +122,7 @@ jobs:
           shots = sorted(glob.glob("docs/screenshots/*.png"))
 
           report = [
-              "# گزارش راستی‌آزمایی خودکار CI — شادزبان (JoyWord Kids v2.0.0)",
+              "# گزارش راستی‌آزمایی خودکار CI — زبانینو (Zabanino v3.0.0)",
               "",
               f"- **تست‌های خودکار JUnit / Room / Compose / Navigation / 12-Size Matrix**: `{tests}` تست اجرا شد (`{failures}` شکست، `{errors}` خطا، `{skipped}` ردشده)",
               f"- **پوشش کد (JaCoCo Line Coverage)**: `{line_cov}`",
