@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">زبانینو</string>
-    <string name="app_name_en">Zabanino</string>
-    <string name="app_tagline_fa">زبان یاد بگیر، دنیای تازه کشف کن!</string>
-    <string name="app_tagline_en">Learn a Language, Discover a New World!</string>
-    <string name="app_attribution">ساخته شده توسط سید مهراد و مرصاد حسینی</string>
+    <string name="app_name_en" translatable="false">Zabanino</string>
+    <string name="app_tagline">زبان یاد بگیر، دنیای تازه کشف کن!</string>
+    <string name="app_tagline_fa" translatable="false">زبان یاد بگیر، دنیای تازه کشف کن!</string>
+    <string name="app_tagline_en" translatable="false">Learn a Language, Discover a New World!</string>
+    <string name="app_attribution" translatable="false">ساخته شده توسط سید مهراد و مرصاد حسینی</string>
 </resources>
