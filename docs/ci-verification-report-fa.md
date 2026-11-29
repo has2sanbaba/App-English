@@ -1,24 +1,24 @@
 # گزارش راستی‌آزمایی خودکار CI — شادزبان (JoyWord Kids v2.0.0)
 
-- **تست‌های خودکار JUnit / Room / Compose / Navigation / 12-Size Matrix**: `39` تست اجرا شد (`0` شکست، `0` خطا، `0` ردشده)
-- **پوشش کد (JaCoCo Line Coverage)**: `7.3% (469/6457 lines)`
-- **تحلیل استاتیک Android Lint**: `0` خطا (Error/Fatal)، `36` هشدار (Warning)
-- **اسکرین‌شات‌های واقعی ثبت‌شده با Roborazzi Native Graphics**: `27` تصویر در `docs/screenshots/`
+- **تست‌های خودکار JUnit / Room / Compose / Navigation / 12-Size Matrix**: `50` تست اجرا شد (`0` شکست، `0` خطا، `0` ردشده)
+- **پوشش کد (JaCoCo Line Coverage)**: `5.1% (507/9869 lines)`
+- **تحلیل استاتیک Android Lint**: `0` خطا (Error/Fatal)، `25` هشدار (Warning)
+- **اسکرین‌شات‌های واقعی ثبت‌شده با Roborazzi Native Graphics**: `32` تصویر در `docs/screenshots/`
 - **فایل‌های صوتی آفلاین بسته‌بندی‌شده در APK**: `545` فایل صوتی `.ogg` (تلفظ واژگان، جملات، داستان‌ها، آواشناسی و موسیقی پس‌زمینه) + `4` افکت صوتی (`.wav`)
 
 ## بسته‌های خروجی APK تولیدشده در CI
 | فایل APK | حجم | پیشوند SHA-256 |
 | --- | --- | --- |
-| `joyword-kids-v2.0.0-arm64-v8a-debug.apk` | 25.90 MB | `fa3dbfd722683bb0...` |
-| `joyword-kids-v2.0.0-armeabi-v7a-debug.apk` | 25.90 MB | `aeee1c8083b2289b...` |
-| `joyword-kids-v2.0.0-universal-debug.apk` | 25.92 MB | `d1fa9a189db285ac...` |
-| `joyword-kids-v2.0.0-x86-debug.apk` | 25.90 MB | `d6db2f451b5e62fa...` |
-| `joyword-kids-v2.0.0-x86_64-debug.apk` | 25.90 MB | `d57a88f1bd578f21...` |
-| `joyword-kids-v2.0.0-arm64-v8a-release-unsigned.apk` | 8.94 MB | `a72dfec58cbca803...` |
-| `joyword-kids-v2.0.0-armeabi-v7a-release-unsigned.apk` | 8.94 MB | `20cec29875536b67...` |
-| `joyword-kids-v2.0.0-universal-release-unsigned.apk` | 8.96 MB | `d97b0fb4e0eb9497...` |
-| `joyword-kids-v2.0.0-x86-release-unsigned.apk` | 8.94 MB | `f34b4dbcc791e0fa...` |
-| `joyword-kids-v2.0.0-x86_64-release-unsigned.apk` | 8.94 MB | `2aa894e715e61969...` |
+| `zabanino-v3.0.0-arm64-v8a-debug.apk` | 26.25 MB | `5258acd93b779357...` |
+| `zabanino-v3.0.0-armeabi-v7a-debug.apk` | 26.25 MB | `ab591ef4f04c173b...` |
+| `zabanino-v3.0.0-universal-debug.apk` | 26.28 MB | `ec30da624852c00c...` |
+| `zabanino-v3.0.0-x86-debug.apk` | 26.25 MB | `6a1545a887d83b57...` |
+| `zabanino-v3.0.0-x86_64-debug.apk` | 26.25 MB | `762b92c17e456914...` |
+| `zabanino-v3.0.0-arm64-v8a-release-unsigned.apk` | 9.10 MB | `319e8b623186c8cd...` |
+| `zabanino-v3.0.0-armeabi-v7a-release-unsigned.apk` | 9.10 MB | `b957727823ff6302...` |
+| `zabanino-v3.0.0-universal-release-unsigned.apk` | 9.12 MB | `e9cb6e76c2d7ad07...` |
+| `zabanino-v3.0.0-x86-release-unsigned.apk` | 9.10 MB | `2616f2457e5b22ea...` |
+| `zabanino-v3.0.0-x86_64-release-unsigned.apk` | 9.10 MB | `9eb6d5c0084a141c...` |
 
 ## فهرست اسکرین‌شات‌های واقعی ثبت‌شده
 - `01_splash_fa.png`
@@ -48,3 +48,8 @@
 - `25_narrow_360dp_home_fa.png`
 - `26_narrow_360dp_vocab_fa.png`
 - `27_narrow_360dp_lesson_fa.png`
+- `28_parent_gate_non_math_fa.png`
+- `29_exercise_runner_en.png`
+- `30_private_feedback_fa.png`
+- `31_app_update_fa.png`
+- `32_games_hub_en.png`
