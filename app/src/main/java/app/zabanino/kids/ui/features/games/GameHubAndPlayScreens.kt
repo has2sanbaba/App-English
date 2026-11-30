@@ -930,6 +930,7 @@ private fun DialogueTheaterGame(
     onComplete: (Int, Int) -> Unit,
     onBack: () -> Unit,
 ) {
+    val isEnglish = LocalAppLanguage.current == AppLanguage.EN
     val lines = unit.dialogues.firstOrNull()?.lines ?: emptyList()
     val rounds = remember(unit.id) {
         (0 until lines.size - 1 step 2).map { i -> lines[i] to lines[i + 1] }
