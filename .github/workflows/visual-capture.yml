@@ -48,10 +48,18 @@ jobs:
       - name: Run Tests, JaCoCo Coverage, Roborazzi Screenshots, Lint & APK Builds
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest jacocoTestReport --stacktrace
-          ./gradlew recordRoborazziDebug --stacktrace
-          ./gradlew lintDebug --stacktrace
-          ./gradlew assembleDebug assembleRelease --stacktrace
+          set -o pipefail
+          (
+            ./gradlew testDebugUnitTest jacocoTestReport --stacktrace &&
+            ./gradlew recordRoborazziDebug --stacktrace &&
+            ./gradlew lintDebug --stacktrace &&
+            ./gradlew assembleDebug assembleRelease --stacktrace
+          ) 2>&1 | tee /tmp/gradle_run.log || {
+            grep -E "(^e: |Unresolved|Type mismatch|FAILED|AssertionError|ComposeTimeoutException|IllegalStateException|Caused by:)" /tmp/gradle_run.log | head -n 10 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+            exit 1
+          }
 
       - name: Export Screenshots & Generate Factual CI Verification Report
         run: |
