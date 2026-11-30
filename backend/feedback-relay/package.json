@@ -1,0 +1,27 @@
+{
+  "name": "zabanino-private-feedback-relay",
+  "version": "3.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Privacy-first Cloudflare Worker relay that routes Zabanino in-app bug reports & suggestions to a private GitHub repository.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "PRIVATE_GITHUB_REPO": {
+        "description": "Your **PRIVATE** GitHub repository in `owner/repo` format (e.g. `has2sanbaba/zabanino-private-feedback`). Never point this to a public repo."
+      },
+      "GITHUB_TOKEN": {
+        "description": "Fine-grained GitHub Personal Access Token scoped **only** to your private feedback repo with **Issues: Read and write** permission."
+      },
+      "APP_INTAKE_KEY": {
+        "description": "Strong random shared secret (32+ chars) sent by the Zabanino APK in the `X-Zabanino-App-Key` header. Copy the exact same value into GitHub Actions Secret `ZABANINO_FEEDBACK_APP_KEY`."
+      }
+    }
+  }
+}

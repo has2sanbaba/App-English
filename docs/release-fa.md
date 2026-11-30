@@ -9,17 +9,17 @@
 
 ```bash
 keytool -genkeypair -v \
-  -keystore petalspeak-release.jks \
-  -alias petalspeak-release \
+  -keystore zabanino-release.jks \
+  -alias zabanino-release \
   -keyalg RSA -keysize 4096 \
   -validity 10000
 ```
 
 سپس فایل Keystore را به رشته Base64 تک‌خطی تبدیل کنید:
 ```bash
-base64 -w 0 petalspeak-release.jks > keystore.b64
+base64 -w 0 zabanino-release.jks > keystore.b64
 ```
-*(در macOS از `base64 -i petalspeak-release.jks | tr -d '\n'` استفاده کنید و پس از ثبت در GitHub فایل موقت `keystore.b64` را حذف نمایید.)*
+*(در macOS از `base64 -i zabanino-release.jks | tr -d '\n'` استفاده کنید و پس از ثبت در GitHub فایل موقت `keystore.b64` را حذف نمایید.)*
 
 ## گام ۲: تنظیم ۴ Secret در GitHub Repository
 در مخزن `has2sanbaba/App-English` به مسیر زیر بروید:
@@ -29,9 +29,9 @@ base64 -w 0 petalspeak-release.jks > keystore.b64
 
 | نام Secret | مقدار |
 | --- | --- |
-| `RELEASE_KEYSTORE_BASE64` | محتوای Base64 فایل `petalspeak-release.jks` |
+| `RELEASE_KEYSTORE_BASE64` | محتوای Base64 فایل `zabanino-release.jks` |
 | `RELEASE_KEYSTORE_PASSWORD` | رمز عبور فایل Keystore |
-| `RELEASE_KEY_ALIAS` | نام Alias کلید (مثلاً `petalspeak-release`) |
+| `RELEASE_KEY_ALIAS` | نام Alias کلید (مثلاً `zabanino-release`) |
 | `RELEASE_KEY_PASSWORD` | رمز عبور کلید خصوصی |
 
 ## گام ۳: انتشار نسخه رسمی امضاشده

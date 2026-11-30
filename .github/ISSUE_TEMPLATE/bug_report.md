@@ -1,6 +1,6 @@
 ---
 name: گزارش خطا / Bug Report
-about: گزارش یک مشکل در برنامه جوانه‌زبان (PetalSpeak Kids)
+about: گزارش یک مشکل در برنامه زبانینو (Zabanino)
 title: "[Bug] "
 labels: bug
 ---

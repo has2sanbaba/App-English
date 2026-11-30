@@ -4,7 +4,7 @@
 اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و رویکرد **Offline-First** (یادگیری ۱۰۰٪ آفلاین + ارتباط HTTPS صرفاً دستی برای آپدیت و گزارش خصوصی) ساخته شده است:
 
 ```
-app/src/main/java/app/petalspeak/kids/
+app/src/main/java/app/zabanino/kids/
 ├── core/
 │   ├── adaptive/        # سیستم ۵ رده عرض صفحه (Compact..ExtraLarge) + ۳ رده ارتفاع
 │   ├── audio/           # موتور صوتی آفلاین (۵۴۵ فایل OGG + موسیقی پس‌زمینه + TTS آفلاین)

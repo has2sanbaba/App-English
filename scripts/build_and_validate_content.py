@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds and strictly validates the complete JoyWord Kids (شادزبان)
+Builds and strictly validates the complete Zabanino (زبانینو)
 curriculum JSON dataset aligned with Big English 1 — Second Edition (ISBN 9781292202907).
 
 All texts, stories, dialogues, songs/chants, and exercises are 100% ORIGINAL
@@ -2060,7 +2060,7 @@ def build_cutouts():
         "id": "cutouts_catalog",
         "titleEn": "Cutouts & Printable A4 Activities",
         "titleFa": "کارت‌های بریدنی و برگه‌های چاپی (A4)",
-        "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی شادزبان (JoyWord Kids) و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
+        "descriptionFa": "تمام برگه‌های زیر با طراحی اختصاصی زبانینو (Zabanino) و در اندازه استاندارد A4 ساخته شده‌اند. می‌توانید آن‌ها را چاپ کنید، برش بزنید و بدون نیاز به صفحه نمایش تمرین کنید!",
         "items": [
             {
                 "id": "cutout_01",
@@ -2114,8 +2114,8 @@ def build_cutouts():
             },
             {
                 "id": "cutout_06",
-                "titleEn": "Unit 9 — JoyWord Adventure Board Game",
-                "titleFa": "بازی رومیزی ماجراجویی شادزبان (کل دوره)",
+                "titleEn": "Unit 9 — Zabanino Adventure Board Game",
+                "titleFa": "بازی رومیزی ماجراجویی زبانینو (کل دوره)",
                 "category": "Board Game",
                 "unitRef": "unit_09",
                 "pdfAsset": "printables/cutout_06_playtime_boardgame.pdf",

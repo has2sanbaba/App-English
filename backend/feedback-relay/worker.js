@@ -1,112 +1,171 @@
 /**
- * Zabanino (زبانینو) — Private GitHub Issue Feedback Relay (Cloudflare Worker)
+ * Zabanino (زبانینو) — Private In-App Feedback Relay (Cloudflare Worker)
  *
- * Security Architecture:
- * - Zero GitHub tokens are EVER embedded in the Android APK.
- * - The APK sends an HTTPS POST to this Worker with an optional shared intake header
- *   (X-Zabanino-App-Key).
- * - This Worker holds a Fine-Grained GitHub Personal Access Token (Issues: Read & Write ONLY)
- *   as an encrypted Cloudflare Secret (env.GITHUB_TOKEN) and creates a PRIVATE issue inside
- *   your PRIVATE triage repository (e.g. has2sanbaba/zabanino-private-feedback).
- * - Public users NEVER see any submitted bug reports or suggestions!
+ * Receives anonymous bug reports & suggestions from the Zabanino Android app
+ * and creates an Issue inside a PRIVATE developer-only GitHub repository.
+ * Public GitHub users NEVER see any submitted reports.
+ *
+ * Required Wrangler variable ([vars]):
+ *   PRIVATE_GITHUB_REPO   e.g. "has2sanbaba/zabanino-private-feedback" (MUST BE PRIVATE!)
+ *
+ * Required encrypted Worker secrets (.dev.vars.example / Cloudflare Dashboard):
+ *   GITHUB_TOKEN          Fine-grained GitHub PAT with "Issues: Read and write" on PRIVATE_GITHUB_REPO only
+ *   APP_INTAKE_KEY        Random shared intake key matching BuildConfig.FEEDBACK_APP_KEY
  */
 
-const CATEGORY_LABELS = {
-  BUG_REPORT: ["bug", "triage"],
-  FEATURE_SUGGESTION: ["enhancement", "suggestion"],
-  CONTENT_CORRECTION: ["content", "curriculum"],
-  UI_IMPROVEMENT: ["ui-ux", "polish"],
+const REPO_PATTERN = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const MAX_BODY_BYTES = 16 * 1024; // 16 KB max payload safety limit
+
+const JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
 };
+
+function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+}
+
+function timingSafeEquals(a, b) {
+  const enc = new TextEncoder();
+  const ab = enc.encode(a);
+  const bb = enc.encode(b);
+  if (ab.byteLength !== bb.byteLength) return false;
+  if (typeof crypto !== "undefined" && crypto.subtle && typeof crypto.subtle.timingSafeEqual === "function") {
+    return crypto.subtle.timingSafeEqual(ab, bb);
+  }
+  let diff = 0;
+  for (let i = 0; i < ab.byteLength; i++) {
+    diff |= ab[i] ^ bb[i];
+  }
+  return diff === 0;
+}
 
 export default {
   async fetch(request, env) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204 });
+    const url = new URL(request.url);
+
+    // Lightweight health check (never exposes any secret or repo internals)
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
+      const configured = Boolean(
+        env.PRIVATE_GITHUB_REPO &&
+          REPO_PATTERN.test(env.PRIVATE_GITHUB_REPO.trim()) &&
+          env.GITHUB_TOKEN &&
+          env.APP_INTAKE_KEY
+      );
+      return jsonResponse({
+        ok: true,
+        service: "zabanino-private-feedback-relay",
+        version: "3.0.0",
+        configured,
+      });
     }
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: {
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type, X-Zabanino-App-Key",
+          "Access-Control-Max-Age": "86400",
+        },
+      });
+    }
+
     if (request.method !== "POST") {
       return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
     }
 
-    // Optional lightweight intake key check to block random bots
-    if (env.APP_INTAKE_KEY) {
-      const provided = request.headers.get("X-Zabanino-App-Key") || "";
-      if (provided !== env.APP_INTAKE_KEY) {
-        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
-      }
+    const repo = (env.PRIVATE_GITHUB_REPO || "").trim();
+    if (!REPO_PATTERN.test(repo) || !env.GITHUB_TOKEN || !env.APP_INTAKE_KEY) {
+      return jsonResponse({ ok: false, error: "Relay not configured" }, 503);
+    }
+
+    const key = (request.headers.get("X-Zabanino-App-Key") || "").trim();
+    if (!key || !timingSafeEquals(key, env.APP_INTAKE_KEY)) {
+      return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+    }
+
+    const contentLength = Number(request.headers.get("Content-Length") || "0");
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+      return jsonResponse({ ok: false, error: "Payload too large" }, 413);
+    }
+
+    let rawBody;
+    try {
+      rawBody = await request.text();
+    } catch {
+      return jsonResponse({ ok: false, error: "Unable to read request body" }, 400);
+    }
+
+    if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
+      return jsonResponse({ ok: false, error: "Payload too large" }, 413);
     }
 
     let payload;
     try {
-      payload = await request.json();
+      payload = JSON.parse(rawBody);
     } catch {
       return jsonResponse({ ok: false, error: "Invalid JSON" }, 400);
     }
 
-    const title = String(payload.title || "").trim().slice(0, 120);
-    const description = String(payload.description || "").trim().slice(0, 4000);
-    const category = String(payload.category || "BUG_REPORT").trim();
-    const versionName = String(payload.versionName || "unknown").slice(0, 32);
-    const versionCode = Number(payload.versionCode || 0);
-    const screenContext = String(payload.screenContext || "General").slice(0, 120);
-    const deviceSummary = String(payload.deviceSummary || "Unknown Android").slice(0, 160);
+    if (!payload || typeof payload !== "object") {
+      return jsonResponse({ ok: false, error: "Invalid payload" }, 400);
+    }
+
+    const title = String(payload.title || "").replace(/[\r\n]+/g, " ").trim().slice(0, 120);
+    const description = String(payload.description || "").trim().slice(0, 3000);
+    const category = String(payload.category || "BUG_REPORT")
+      .replace(/[^A-Za-z0-9_-]/g, "")
+      .slice(0, 40) || "BUG_REPORT";
+    const screen = String(payload.screenContext || "Unspecified").replace(/[\r\n]+/g, " ").trim().slice(0, 80);
+    const appVersion = String(payload.appVersion || "3.0.0").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
+    const deviceSummary = String(payload.deviceSummary || "Android").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
 
     if (title.length < 3 || description.length < 5) {
-      return jsonResponse({ ok: false, error: "Title and description are required" }, 400);
+      return jsonResponse({ ok: false, error: "Title or description too short" }, 400);
     }
 
-    const targetRepo = env.PRIVATE_GITHUB_REPO; // e.g. "has2sanbaba/zabanino-private-feedback"
-    if (!targetRepo || !env.GITHUB_TOKEN) {
-      return jsonResponse({ ok: false, error: "Relay secrets not configured" }, 500);
-    }
-
-    const labels = CATEGORY_LABELS[category] || ["feedback"];
     const issueBody = [
-      "### گزارش خصوصی ارسالی از داخل برنامه زبانینو (Zabanino)",
-      "",
-      `- **دسته‌بندی (Category):** \`${category}\``,
-      `- **نسخه برنامه (Version):** \`v${versionName} (${versionCode})\``,
-      `- **بخش مربوطه (Section):** ${screenContext}`,
-      `- **مشخصات فنی ناشناس دستگاه:** ${deviceSummary}`,
+      "### Private In-App Feedback (Zabanino)",
+      `- **Category**: \`${category}\``,
+      `- **Screen / Section**: ${screen || "Unspecified"}`,
+      `- **App Version**: ${appVersion}`,
+      `- **Device**: ${deviceSummary}`,
       "",
       "---",
       "",
-      "### شرح کاربر / والدین:",
       description,
     ].join("\n");
 
-    const ghResponse = await fetch(`https://api.github.com/repos/${targetRepo}/issues`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
-        Accept: "application/vnd.github+json",
-        "User-Agent": "Zabanino-Private-Feedback-Relay/1.0",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title: `[${category}] ${title}`,
-        body: issueBody,
-        labels,
-      }),
-    });
-
-    if (!ghResponse.ok) {
-      return jsonResponse({ ok: false, error: `GitHub API error (${ghResponse.status})` }, 502);
+    let ghResp;
+    try {
+      ghResp = await fetch(`https://api.github.com/repos/${repo}/issues`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "Zabanino-Private-Feedback-Relay/3.0",
+          "X-GitHub-Api-Version": "2022-11-28",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: `[${category}] ${title}`,
+          body: issueBody,
+          labels: ["in-app-feedback", category.toLowerCase()],
+        }),
+      });
+    } catch {
+      return jsonResponse({ ok: false, error: "Upstream unreachable" }, 502);
     }
 
-    const created = await ghResponse.json();
-    return jsonResponse(
-      {
-        ok: true,
-        reference: `ZBN-${created.number}`,
-      },
-      201
-    );
+    if (!ghResp.ok) {
+      return jsonResponse({ ok: false, error: "Upstream error" }, 502);
+    }
+
+    const created = await ghResp.json();
+    const reference = `ZBN-${created.number || Date.now()}`;
+
+    return jsonResponse({ ok: true, reference }, 201);
   },
 };
-
-function jsonResponse(obj, status = 200) {
-  return new Response(JSON.stringify(obj), {
-    status,
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-  });
-}

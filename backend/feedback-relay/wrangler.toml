@@ -1,11 +1,9 @@
 name = "zabanino-private-feedback-relay"
 main = "worker.js"
 compatibility_date = "2026-01-01"
+workers_dev = true
 
 [vars]
-# Replace with your PRIVATE GitHub repository (NOT the public app repo!)
+# Your PRIVATE GitHub repository (owner/repo) where bug reports & suggestions are stored privately.
+# IMPORTANT: Always use a PRIVATE repository — never the public app repository!
 PRIVATE_GITHUB_REPO = "has2sanbaba/zabanino-private-feedback"
-
-# Set secrets securely using Wrangler CLI (never commit secrets!):
-#   npx wrangler secret put GITHUB_TOKEN
-#   npx wrangler secret put APP_INTAKE_KEY

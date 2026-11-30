@@ -1,0 +1,6 @@
+# Required encrypted Worker Secrets (automatically prompted by Cloudflare's Deploy button)
+# 1. Fine-grained GitHub Personal Access Token with ONLY "Issues: Read and write" on your PRIVATE feedback repo
+GITHUB_TOKEN=github_pat_replace_with_private_repo_issues_token
+
+# 2. Strong random shared key (must match ZABANINO_FEEDBACK_APP_KEY in your GitHub Actions Secrets)
+APP_INTAKE_KEY=replace_with_strong_random_32_char_key

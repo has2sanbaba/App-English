@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generates 100% offline audio assets for JoyWord Kids (شادزبان):
+Generates 100% offline audio assets for Zabanino (زبانینو):
 1. Four warm, child-friendly sound effects (WAV) for correct, gentle try-again, celebration, and tap.
 2. Gentle, soothing, seamless-looping instrumental background music (bgm_joyful_loop.ogg) —
    composed programmatically with warm marimba/celesta pentatonic notes + soft harmonic pads.
