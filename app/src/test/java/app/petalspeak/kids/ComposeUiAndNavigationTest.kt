@@ -3,6 +3,7 @@ package app.petalspeak.kids
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -14,7 +15,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.navigation.compose.rememberNavController
@@ -137,9 +137,9 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithTag("profiles_list").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_new_name_input"))
-        composeRule.onNodeWithTag("profile_new_name_input").performScrollTo().performTextInput("سارا")
+        composeRule.onNodeWithTag("profile_new_name_input").performTextInput("سارا")
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_create_button"))
-        composeRule.onNodeWithTag("profile_create_button").performScrollTo().performClick()
+        composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()
 
         // Verify child-created profile is active & visible on Home after going back
         composeRule.waitUntil(timeoutMillis = 10_000) {
@@ -172,9 +172,9 @@ class ComposeUiAndNavigationTest {
 
         // 3. Parent creates a brand-new profile ("امیر") from Parent Panel
         composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("parent_new_profile_name"))
-        composeRule.onNodeWithTag("parent_new_profile_name").performScrollTo().performTextInput("امیر")
+        composeRule.onNodeWithTag("parent_new_profile_name").performTextInput("امیر")
         composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("parent_create_profile_btn"))
-        composeRule.onNodeWithTag("parent_create_profile_btn").performScrollTo().performClick()
+        composeRule.onNodeWithTag("parent_create_profile_btn").assertIsEnabled().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             vm.uiState.value.profiles.any { it.nickname == "امیر" && it.createdByParent }
         }
@@ -182,7 +182,7 @@ class ComposeUiAndNavigationTest {
         // 4. Parent deletes the child-created profile ("سارا") with confirmation dialog
         val saraId = vm.uiState.value.profiles.first { it.nickname == "سارا" }.id
         composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("profile_delete_$saraId"))
-        composeRule.onNodeWithTag("profile_delete_$saraId").performScrollTo().performClick()
+        composeRule.onNodeWithTag("profile_delete_$saraId").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("confirm_delete_profile_btn").fetchSemanticsNodes().isNotEmpty()
         }

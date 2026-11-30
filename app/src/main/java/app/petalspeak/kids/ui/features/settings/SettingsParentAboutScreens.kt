@@ -1230,6 +1230,12 @@ private fun ParentProfilesTab(
 
     val childCreatedCount = state.profiles.count { !it.createdByParent }
     val parentCreatedCount = state.profiles.count { it.createdByParent }
+    val parentCreateHeading = tr("ساخت پروفایل جدید توسط والدین", "Create New Child Profile (Parent)")
+    val parentCreateSubtitle = tr(
+        "پیشرفت، واژگان، ستاره‌ها و محدودیت روزانه بازی این پروفایل کاملاً جدا از سایر پروفایل‌ها نگهداری می‌شود.",
+        "Stars, words, lessons, badges, and daily game lock for this profile stay 100% separate.",
+    )
+    val parentCreateSubmitLabel = tr("افزودن پروفایل جدید", "Add New Profile")
 
     LazyColumn(
         modifier = Modifier
@@ -1312,38 +1318,33 @@ private fun ParentProfilesTab(
             }
         }
 
-        item {
-            CreateProfileFormCard(
-                heading = tr("ساخت پروفایل جدید توسط والدین", "Create New Child Profile (Parent)"),
-                subtitle = tr(
-                    "پیشرفت، واژگان، ستاره‌ها و محدودیت روزانه بازی این پروفایل کاملاً جدا از سایر پروفایل‌ها نگهداری می‌شود.",
-                    "Stars, words, lessons, badges, and daily game lock for this profile stay 100% separate.",
-                ),
-                name = newChildName,
-                onNameChange = { if (it.length <= 24) newChildName = it },
-                age = newChildAge,
-                onAgeChange = { newChildAge = it },
-                avatarId = newAvatarId,
-                onAvatarChange = { newAvatarId = it },
-                nameInputTag = "parent_new_profile_name",
-                submitButtonTag = "parent_create_profile_btn",
-                submitLabel = tr("افزودن پروفایل جدید", "Add New Profile"),
-                extraContent = {
-                    SettingSwitchRow(
-                        title = tr("بلافاصله به این پروفایل سوییچ شود", "Switch to this profile immediately"),
-                        checked = switchImmediately,
-                        onCheckedChange = { switchImmediately = it },
-                    )
-                },
-                onSubmit = {
-                    if (newChildName.isNotBlank()) {
-                        onCreateProfile(newChildName.trim(), newAvatarId, newChildAge, true, switchImmediately)
-                        newChildName = ""
-                        newAvatarId = (newAvatarId + 1) % 6
-                    }
-                },
-            )
-        }
+        createProfileFormItems(
+            heading = parentCreateHeading,
+            subtitle = parentCreateSubtitle,
+            name = newChildName,
+            onNameChange = { if (it.length <= 24) newChildName = it },
+            age = newChildAge,
+            onAgeChange = { newChildAge = it },
+            avatarId = newAvatarId,
+            onAvatarChange = { newAvatarId = it },
+            nameInputTag = "parent_new_profile_name",
+            submitButtonTag = "parent_create_profile_btn",
+            submitLabel = parentCreateSubmitLabel,
+            extraContent = {
+                SettingSwitchRow(
+                    title = tr("بلافاصله به این پروفایل سوییچ شود", "Switch to this profile immediately"),
+                    checked = switchImmediately,
+                    onCheckedChange = { switchImmediately = it },
+                )
+            },
+            onSubmit = {
+                if (newChildName.isNotBlank()) {
+                    onCreateProfile(newChildName.trim(), newAvatarId, newChildAge, true, switchImmediately)
+                    newChildName = ""
+                    newAvatarId = (newAvatarId + 1) % 6
+                }
+            },
+        )
     }
 
     editingProfile?.let { target ->

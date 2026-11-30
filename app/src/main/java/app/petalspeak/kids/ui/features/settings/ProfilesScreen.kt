@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -78,6 +79,12 @@ fun ProfilesScreen(
     var newAvatarId by remember { mutableIntStateOf((state.profiles.size) % 6) }
     var editingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
     var deletingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
+    val createHeading = tr("افزودن پروفایل جدید", "Add a New Profile")
+    val createSubtitle = tr(
+        "پروفایل جدید با ستاره، درس‌ها و مسیر کاملاً مجزا ساخته می‌شود.",
+        "Creates a brand-new profile with completely separate stars, lessons & progress.",
+    )
+    val createSubmitLabel = tr("ساخت و انتخاب پروفایل جدید", "Create & Switch to Profile")
 
     Column(
         modifier = Modifier
@@ -147,31 +154,26 @@ fun ProfilesScreen(
                 )
             }
 
-            item {
-                CreateProfileFormCard(
-                    heading = tr("افزودن پروفایل جدید", "Add a New Profile"),
-                    subtitle = tr(
-                        "پروفایل جدید با ستاره، درس‌ها و مسیر کاملاً مجزا ساخته می‌شود.",
-                        "Creates a brand-new profile with completely separate stars, lessons & progress.",
-                    ),
-                    name = newName,
-                    onNameChange = { if (it.length <= 24) newName = it },
-                    age = newAge,
-                    onAgeChange = { newAge = it },
-                    avatarId = newAvatarId,
-                    onAvatarChange = { newAvatarId = it },
-                    nameInputTag = "profile_new_name_input",
-                    submitButtonTag = "profile_create_button",
-                    submitLabel = tr("ساخت و انتخاب پروفایل جدید", "Create & Switch to Profile"),
-                    onSubmit = {
-                        if (newName.isNotBlank()) {
-                            onCreateProfile(newName.trim(), newAvatarId, newAge, false, true)
-                            newName = ""
-                            newAvatarId = (newAvatarId + 1) % 6
-                        }
-                    },
-                )
-            }
+            createProfileFormItems(
+                heading = createHeading,
+                subtitle = createSubtitle,
+                name = newName,
+                onNameChange = { if (it.length <= 24) newName = it },
+                age = newAge,
+                onAgeChange = { newAge = it },
+                avatarId = newAvatarId,
+                onAvatarChange = { newAvatarId = it },
+                nameInputTag = "profile_new_name_input",
+                submitButtonTag = "profile_create_button",
+                submitLabel = createSubmitLabel,
+                onSubmit = {
+                    if (newName.isNotBlank()) {
+                        onCreateProfile(newName.trim(), newAvatarId, newAge, false, true)
+                        newName = ""
+                        newAvatarId = (newAvatarId + 1) % 6
+                    }
+                },
+            )
         }
     }
 
@@ -384,8 +386,7 @@ internal fun IsolatedProfileCard(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun CreateProfileFormCard(
+internal fun LazyListScope.createProfileFormItems(
     heading: String,
     subtitle: String,
     name: String,
@@ -400,67 +401,75 @@ internal fun CreateProfileFormCard(
     extraContent: (@Composable () -> Unit)? = null,
     onSubmit: () -> Unit,
 ) {
-    PetalCard(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Icon(Icons.Rounded.People, contentDescription = null, tint = PetalColors.Teal)
-            Text(heading, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-        }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            subtitle,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(10.dp))
-        OutlinedTextField(
-            value = name,
-            onValueChange = onNameChange,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag(nameInputTag),
-            singleLine = true,
-            label = { Text(tr("نام کودک", "Child Name")) },
-            placeholder = { Text(tr("مثلاً: سارا، علی، مریم...", "e.g., Sara, Ali, Mia...")) },
-            shape = RoundedCornerShape(16.dp),
-        )
-        Spacer(Modifier.height(10.dp))
-        Text(
-            tr("سن کودک:", "Child Age:"),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(6.dp))
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            (6..12).forEach { y ->
-                FilterChip(
-                    selected = age == y,
-                    onClick = { onAgeChange(y) },
-                    label = { Text(tr("$y سال", "$y")) },
-                )
+    item(key = "${nameInputTag}_inputs") {
+        PetalCard(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(Icons.Rounded.People, contentDescription = null, tint = PetalColors.Teal)
+                Text(heading, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(10.dp))
+            OutlinedTextField(
+                value = name,
+                onValueChange = onNameChange,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag(nameInputTag),
+                singleLine = true,
+                label = { Text(tr("نام کودک", "Child Name")) },
+                placeholder = { Text(tr("مثلاً: سارا، علی، مریم...", "e.g., Sara, Ali, Mia...")) },
+                shape = RoundedCornerShape(16.dp),
+            )
+            Spacer(Modifier.height(10.dp))
+            Text(
+                tr("سن کودک:", "Child Age:"),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+            )
+            Spacer(Modifier.height(6.dp))
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                (6..12).forEach { y ->
+                    FilterChip(
+                        selected = age == y,
+                        onClick = { onAgeChange(y) },
+                        label = { Text(tr("$y سال", "$y")) },
+                    )
+                }
             }
         }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            tr("انتخاب آواتار حیوان:", "Pick Animal Avatar:"),
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-        )
-        Spacer(Modifier.height(8.dp))
-        ChildAvatarPickerGrid(
-            selectedAvatarId = avatarId,
-            onSelect = onAvatarChange,
-        )
-        if (extraContent != null) {
+    }
+
+    item(key = "${nameInputTag}_avatar") {
+        PetalCard(modifier = Modifier.fillMaxWidth()) {
+            Text(
+                tr("انتخاب آواتار حیوان:", "Pick Animal Avatar:"),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+            )
             Spacer(Modifier.height(8.dp))
-            extraContent()
+            ChildAvatarPickerGrid(
+                selectedAvatarId = avatarId,
+                onSelect = onAvatarChange,
+            )
+            if (extraContent != null) {
+                Spacer(Modifier.height(8.dp))
+                extraContent()
+            }
         }
-        Spacer(Modifier.height(12.dp))
+    }
+
+    item(key = "${submitButtonTag}_action") {
         PrimaryPillButton(
             text = submitLabel,
             icon = Icons.Rounded.Add,
