@@ -128,7 +128,9 @@ class ComposeUiAndNavigationTest {
         }
 
         composeRule.waitUntil(timeoutMillis = 15_000) {
-            composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
+            !vm.uiState.value.isLoading &&
+                vm.uiState.value.profiles.isNotEmpty() &&
+                composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
         }
 
         // 1. Open Multi-Profile Hub directly from Home header and create a child-created profile ("سارا")
@@ -142,8 +144,15 @@ class ComposeUiAndNavigationTest {
         composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()
 
         // Verify child-created profile is active & visible on Home after going back
-        composeRule.waitUntil(timeoutMillis = 10_000) {
-            vm.uiState.value.profiles.any { it.nickname == "سارا" && !it.createdByParent }
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 10_000) {
+                vm.uiState.value.profiles.any { it.nickname == "سارا" && !it.createdByParent }
+            }
+        }.onFailure { err ->
+            throw AssertionError(
+                "Child profile 'سارا' not found. profiles=${vm.uiState.value.profiles}, active=${vm.uiState.value.activeProfile}",
+                err,
+            )
         }
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
