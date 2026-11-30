@@ -41,6 +41,14 @@
 - **Private In-App Bug Report & Feature Suggestions**: Offline-first Room outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
 - **Security-Hardened In-App Self-Updater**: User/parent-triggered check against GitHub Releases (`has2sanbaba/App-English`) with SemVer comparison, ABI APK selection, live streaming **SHA-256 checksum verification** against `SHA256SUMS.txt`, package ID & versionCode verification, and `FileProvider` install handoff.
 
+## One-Click Private Feedback Relay
+
+Deploy the serverless private feedback relay to your Cloudflare account:
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/has2sanbaba/App-English/tree/main/backend/feedback-relay)
+
+See the [private feedback setup guide](docs/private-feedback-setup-fa.md) for configuration details.
+
 ## Build & Verify Locally
 
 ```bash
@@ -51,7 +59,7 @@ python3 scripts/generate_offline_audio.py
 
 ## Distribution
 
-Public distribution is via **GitHub Releases** built by `.github/workflows/android-release.yml` (universal + ABI-split signed APKs with `SHA256SUMS.txt` and build provenance attestation). Keeping `applicationId = "app.petalspeak.kids"` and Room `MIGRATION_1_2` + `MIGRATION_2_3` ensures seamless v1/v2 → v3 in-place upgrades with zero progress loss.
+Public distribution is via **GitHub Releases** built by `.github/workflows/android-release.yml` (universal + ABI-split signed APKs with `SHA256SUMS.txt` and build provenance attestation). Room `MIGRATION_1_2` + `MIGRATION_2_3` preserve saved learning data across database upgrades. The package ID is `app.zabanino.kids`.
 
 ## License
 

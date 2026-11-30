@@ -1,18 +1,33 @@
-# Tight R8 keep rules for PetalSpeak Kids (per Android r8-analyzer skill)
-# Keep kotlinx.serialization generated serializers for content models
+# Keep Kotlinx Serialization models & generated serializers (Curriculum + Network DTOs)
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.AnnotationsKt
 
--keepclassmembers class app.petalspeak.kids.data.model.** {
+-keep,includedescriptorclasses class app.zabanino.kids.data.model.** { *; }
+-keep,includedescriptorclasses class app.zabanino.kids.core.network.** { *; }
+
+-keepclassmembers class app.zabanino.kids.data.model.** {
     *** Companion;
 }
--keepclasseswithmembers class app.petalspeak.kids.data.model.** {
+-keepclassmembers class app.zabanino.kids.core.network.** {
+    *** Companion;
+}
+-keepclassmembers class * {
+    @kotlinx.serialization.SerialName <fields>;
+}
+-keepclasseswithmembers class app.zabanino.kids.data.model.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keepclasseswithmembers class app.zabanino.kids.core.network.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 
-# Remove verbose debug logs in Release builds
+# Room Database & Entities
+-keep class * extends androidx.room.RoomDatabase
+-keep @androidx.room.Entity class *
+-dontwarn androidx.room.paging.**
+
+# Strip verbose Log.d / Log.v in release builds
 -assumenosideeffects class android.util.Log {
-    public static int d(...);
     public static int v(...);
-    public static int i(...);
+    public static int d(...);
 }

@@ -47,6 +47,14 @@
 
 ---
 
+## استقرار تک‌کلیکی رله خصوصی گزارش‌ها
+
+رله گزارش‌های خصوصی را با یک کلیک در حساب Cloudflare خود مستقر کنید:
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/has2sanbaba/App-English/tree/main/backend/feedback-relay)
+
+برای تنظیمات، [راهنمای فارسی راه‌اندازی رله](docs/private-feedback-setup-fa.md) را ببینید.
+
 ## گالری تصاویر واقعی نسخه ۳.۰.۰ (ثبت‌شده با Roborazzi Native Graphics در CI)
 
 | صفحه ورود (Splash) | داشبورد خانه (فارسی RTL) | حالت انگلیسی ۱۰۰٪ خالص (LTR) | مدیریت مولتی‌پروفایل |

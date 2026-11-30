@@ -108,13 +108,7 @@ LESSON_KIND_INST_EN = {
 
 
 def clean_brand(text: str) -> str:
-    return (
-        text.replace("JoyWord Kids", "Zabanino")
-        .replace("JoyWord", "Zabanino")
-        .replace("شادزبان", "زبانینو")
-        .replace("پیپو", "زینو")
-        .replace("Pipo", "Zino")
-    )
+    return text.replace("پیپو", "زینو").replace("Pipo", "Zino")
 
 
 def enrich_exercise(ex: dict, unit_vocab: list[dict], vocab_by_id: dict[str, dict], vocab_by_word: dict[str, dict]):

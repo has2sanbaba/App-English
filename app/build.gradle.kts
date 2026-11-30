@@ -13,11 +13,11 @@ base {
 }
 
 android {
-    namespace = "app.petalspeak.kids"
+    namespace = "app.zabanino.kids"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.petalspeak.kids"
+        applicationId = "app.zabanino.kids"
         minSdk = 21
         targetSdk = 35
         versionCode = 3
