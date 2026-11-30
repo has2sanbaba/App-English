@@ -16,7 +16,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AchievementEntity::class,
         FeedbackReportEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class PetalSpeakDatabase : RoomDatabase() {
@@ -51,6 +51,14 @@ abstract class PetalSpeakDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `learner_profiles` ADD COLUMN `age` INTEGER NOT NULL DEFAULT 9")
+                db.execSQL("ALTER TABLE `learner_profiles` ADD COLUMN `createdByParent` INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE `learner_profiles` ADD COLUMN `lastLessonCompletedDayEpoch` INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         @Volatile
         private var instance: PetalSpeakDatabase? = null
 
@@ -60,7 +68,7 @@ abstract class PetalSpeakDatabase : RoomDatabase() {
                     context.applicationContext,
                     PetalSpeakDatabase::class.java,
                     DB_NAME,
-                ).addMigrations(MIGRATION_1_2)
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .fallbackToDestructiveMigration(dropAllTables = false)
                     .build()
                     .also { instance = it }

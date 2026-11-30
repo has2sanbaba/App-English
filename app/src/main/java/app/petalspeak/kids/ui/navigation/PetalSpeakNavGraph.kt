@@ -68,6 +68,7 @@ import app.petalspeak.kids.ui.features.settings.AboutScreen
 import app.petalspeak.kids.ui.features.settings.AppUpdateScreen
 import app.petalspeak.kids.ui.features.settings.ParentAreaScreen
 import app.petalspeak.kids.ui.features.settings.PrivateFeedbackScreen
+import app.petalspeak.kids.ui.features.settings.ProfilesScreen
 import app.petalspeak.kids.ui.features.settings.SettingsScreen
 import app.petalspeak.kids.ui.state.AppUiState
 import app.petalspeak.kids.ui.state.AppViewModel
@@ -90,6 +91,7 @@ object Routes {
     const val STARTERS = "starters"
     const val CUTOUTS = "cutouts"
     const val SETTINGS = "settings"
+    const val PROFILES = "profiles"
     const val PARENT_AREA = "parent_area"
     const val FEEDBACK_REPORT = "feedback_report"
     const val APP_UPDATE = "app_update"
@@ -285,8 +287,8 @@ private fun PetalSpeakNavHost(
             OnboardingScreen(
                 initialLanguage = state.settings.language,
                 onSelectLanguage = viewModel::setLanguage,
-                onComplete = { name, _, avatarId, lang ->
-                    viewModel.completeOnboarding(name, avatarId, lang)
+                onComplete = { name, age, avatarId, lang ->
+                    viewModel.completeOnboarding(name, avatarId, lang, age)
                     navController.navigate(Routes.HOME) {
                         popUpTo(Routes.ONBOARDING) { inclusive = true }
                     }
@@ -316,6 +318,7 @@ private fun PetalSpeakNavHost(
                 onOpenProgress = { openTopTab(Routes.PROGRESS) },
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenCheckpoint = { navController.navigate(Routes.checkpoint(it)) },
+                onOpenProfiles = { navController.navigate(Routes.PROFILES) },
             )
         }
 
@@ -554,10 +557,22 @@ private fun PetalSpeakNavHost(
                 onSetTextScale = viewModel::setTextScale,
                 onSetDailyGoal = viewModel::setDailyGoalMinutes,
                 onResetProgress = viewModel::resetActiveProfileProgress,
+                onOpenProfiles = { navController.navigate(Routes.PROFILES) },
                 onOpenParentArea = { navController.navigate(Routes.PARENT_AREA) },
                 onOpenFeedback = { navController.navigate(Routes.FEEDBACK_REPORT) },
                 onOpenAppUpdate = { navController.navigate(Routes.APP_UPDATE) },
                 onOpenAbout = { navController.navigate(Routes.ABOUT) },
+            )
+        }
+
+        composable(Routes.PROFILES) {
+            ProfilesScreen(
+                state = state,
+                onBack = { navController.popBackStack() },
+                onCreateProfile = viewModel::createProfile,
+                onUpdateProfile = viewModel::updateProfile,
+                onSwitchProfile = viewModel::switchProfile,
+                onDeleteProfile = viewModel::deleteProfile,
             )
         }
 
@@ -566,8 +581,10 @@ private fun PetalSpeakNavHost(
                 state = state,
                 onBack = { navController.popBackStack() },
                 onCreateProfile = viewModel::createProfile,
+                onUpdateProfile = viewModel::updateProfile,
                 onSwitchProfile = viewModel::switchProfile,
                 onDeleteProfile = viewModel::deleteProfile,
+                onResetProfileProgress = viewModel::resetProfileProgress,
                 onSetParentPin = viewModel::setParentPin,
                 onClearParentPin = viewModel::clearParentPin,
                 onSetDailyTimeLimit = viewModel::setDailyTimeLimitMinutes,

@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>زبان یاد بگیر، دنیای تازه کشف کن! • Learn a Language, Discover a New World!</strong><br/>
-  Kotlin • Jetpack Compose • Material 3 • Room v2 • DataStore • API 21–35 • 100% Offline Core Learning • Zero Ads
+  Kotlin • Jetpack Compose • Material 3 • Room v3 • DataStore • API 21–35 • 100% Offline Core Learning • Zero Ads
 </p>
 
 <p align="center">
@@ -31,10 +31,14 @@
 ## What's New in v3.0.0
 
 - **All-New Brand Identity (`زبانینو / Zabanino`) & Persian-Turquoise Theme**: Redesigned app icon (`design/icons/zabanino_icon_512.png`), bilingual brand banner (`design/brand/zabanino_logo.png`), explorer mascot **Zino (زینو)** with Persian-turquoise scarf (`#0891B2`), and 7 refreshed A4 printable PDFs.
+- **Complete Multi-Profile Isolation (`Room v3`, `MIGRATION_2_3`)**:
+  - Dedicated **Multi-Profile Hub** (`ProfilesScreen`) reachable in 1 tap from the Home header or Settings — create, edit (name, age 6–12, animal avatar), switch, and delete completely isolated learner profiles.
+  - Every profile maintains 100% independent stars, streaks, mastered words, SRS review queues, completed lessons, game scores, badges, and daily-lesson game lock state.
+  - **Full Parental Profile Control**: Inside the Parental Control Center (`Profiles` tab), parents can create new child profiles, see clear `Child-created` vs `Parent-created` badges, edit or reset any child's progress, and delete ANY profile — including profiles created by children — with safe confirmation dialogs and complete cascade cleanup.
 - **179/179 Dedicated Hand-Crafted Canvas Illustrations**: Replaced generic star placeholders with 179 unique, colorful 2D Compose Canvas illustrations covering every single vocabulary word, CLIL pair, exercise, and game card — verified 100% by automated tests.
 - **Pedagogical Overhaul & Smart Hints**: Working 2-level Hint & Smart Assist system across all exercises & games, clear `✓` / `✗` visual option feedback, educational wrong-vs-right Vocabulary Spotlight card explaining *why* an answer is right, combo streak & XP celebrations, and a Mistakes Retry Queue.
-- **Specialized Parental Control Center (Zero Multiplication Gate!)**: Replaced multiplication questions with a **salted SHA-256 4-digit Parent PIN** + Solar Hijri/Gregorian adult birth-year & 1.5s hold-shield verification, unlocking a 4-tab Parent Dashboard (Weak-Word Analytics & Unit Breakdown, Screen-Time Limit + Quiet Hours + Study-First Game Lock + Unit Access Cap, Multi-Child Profiles, PIN Security).
-- **Private In-App Bug Report & Feature Suggestions**: Offline-first Room v2 outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
+- **Specialized Parental Control Center (Zero Multiplication Gate!)**: Replaced multiplication questions with a **salted SHA-256 4-digit Parent PIN** + Solar Hijri/Gregorian adult birth-year & 1.5s hold-shield verification, unlocking a 4-tab Parent Dashboard (Weak-Word Analytics & Unit Breakdown, Screen-Time Limit + Quiet Hours + Study-First Game Lock + Unit Access Cap, Full Multi-Profile Management, PIN Security).
+- **Private In-App Bug Report & Feature Suggestions**: Offline-first Room outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
 - **Security-Hardened In-App Self-Updater**: User/parent-triggered check against GitHub Releases (`has2sanbaba/App-English`) with SemVer comparison, ABI APK selection, live streaming **SHA-256 checksum verification** against `SHA256SUMS.txt`, package ID & versionCode verification, and `FileProvider` install handoff.
 
 ## Build & Verify Locally
@@ -47,7 +51,7 @@ python3 scripts/generate_offline_audio.py
 
 ## Distribution
 
-Public distribution is via **GitHub Releases** built by `.github/workflows/android-release.yml` (universal + ABI-split signed APKs with `SHA256SUMS.txt` and build provenance attestation). Keeping `applicationId = "app.petalspeak.kids"` and Room `MIGRATION_1_2` ensures seamless v2 → v3 in-place upgrades with zero progress loss.
+Public distribution is via **GitHub Releases** built by `.github/workflows/android-release.yml` (universal + ABI-split signed APKs with `SHA256SUMS.txt` and build provenance attestation). Keeping `applicationId = "app.petalspeak.kids"` and Room `MIGRATION_1_2` + `MIGRATION_2_3` ensures seamless v1/v2 → v3 in-place upgrades with zero progress loss.
 
 ## License
 

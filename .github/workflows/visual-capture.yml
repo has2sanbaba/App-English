@@ -1,6 +1,9 @@
 name: Visual Capture & Verification Snapshot (Manual Only)
 
 on:
+  push:
+    branches:
+      - "arena/**"
   workflow_dispatch:
     inputs:
       commit_screenshots:
@@ -129,7 +132,7 @@ jobs:
           PY
 
       - name: Commit Real Screenshots & Verification Report to Active Branch
-        if: inputs.commit_screenshots == true
+        if: github.event_name == 'push' || inputs.commit_screenshots == true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

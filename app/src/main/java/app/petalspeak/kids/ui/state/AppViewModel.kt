@@ -40,6 +40,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+data class ProfileSummaryStats(
+    val masteredWords: Int = 0,
+    val completedLessons: Int = 0,
+    val badgeCount: Int = 0,
+)
+
 data class AppUiState(
     val isLoading: Boolean = true,
     val contentError: String? = null,
@@ -47,6 +53,7 @@ data class AppUiState(
     val settings: AppSettings = AppSettings(),
     val profiles: List<LearnerProfileEntity> = emptyList(),
     val activeProfile: LearnerProfileEntity? = null,
+    val profileSummaries: Map<Long, ProfileSummaryStats> = emptyMap(),
     val lessonProgress: Map<String, LessonProgressEntity> = emptyMap(),
     val wordProgress: Map<String, WordProgressEntity> = emptyMap(),
     val achievements: Set<String> = emptySet(),
@@ -59,6 +66,10 @@ data class AppUiState(
 
     val allVocab: List<VocabularyItem>
         get() = allUnits.flatMap { it.vocabulary }
+
+    fun summaryFor(profileId: Long): ProfileSummaryStats {
+        return profileSummaries[profileId] ?: ProfileSummaryStats()
+    }
 
     fun dueVocabItems(nowMs: Long = System.currentTimeMillis()): List<VocabularyItem> {
         return allVocab.filter { item ->
@@ -78,10 +89,15 @@ data class AppUiState(
         }.sortedByDescending { it.second.wrongCount }
     }
 
+    /**
+     * Strictly per-profile daily game lock check so one child's completed lesson
+     * never leaks into or unlocks another sibling's profile.
+     */
     fun isGamesLockedToday(nowMs: Long = System.currentTimeMillis()): Boolean {
         if (!settings.lockGamesUntilDailyLesson) return false
         val today = nowMs / (24L * 60L * 60L * 1000L)
-        return settings.lastLessonCompletedDayEpoch != today
+        val profileDay = activeProfile?.lastLessonCompletedDayEpoch ?: 0L
+        return profileDay != today
     }
 
     fun unitCompletionPercent(unitId: String): Float {
@@ -119,6 +135,24 @@ class AppViewModel(
     private val profilesFlow = profileDao.observeAll()
     private val feedbackReportsFlow = feedbackDao.observeAll()
 
+    private val profileSummariesFlow = combine(
+        wordDao.observeMasteredCountsByProfile(),
+        lessonDao.observeCompletedCountsByProfile(),
+        achievementDao.observeBadgeCountsByProfile(),
+    ) { masteredRows, lessonRows, badgeRows ->
+        val wordMap = masteredRows.associate { it.profileId to it.count }
+        val lessonMap = lessonRows.associate { it.profileId to it.count }
+        val badgeMap = badgeRows.associate { it.profileId to it.count }
+        val allIds = (wordMap.keys + lessonMap.keys + badgeMap.keys)
+        allIds.associateWith { id ->
+            ProfileSummaryStats(
+                masteredWords = wordMap[id] ?: 0,
+                completedLessons = lessonMap[id] ?: 0,
+                badgeCount = badgeMap[id] ?: 0,
+            )
+        }
+    }
+
     private val activeProfileFlow = combine(settingsFlow, profilesFlow) { settings, profiles ->
         profiles.firstOrNull { it.id == settings.activeProfileId } ?: profiles.firstOrNull()
     }
@@ -153,18 +187,22 @@ class AppViewModel(
         activeProfileDataFlow,
         newlyUnlockedBadgeState,
         feedbackReportsFlow,
+        profileSummariesFlow,
     ) { values ->
         @Suppress("UNCHECKED_CAST")
         val loading = values[0] as Boolean
         val error = values[1] as String?
         val curriculum = values[2] as CurriculumBundle?
         val settings = values[3] as AppSettings
+        @Suppress("UNCHECKED_CAST")
         val profiles = values[4] as List<LearnerProfileEntity>
         val activeProfile = values[5] as LearnerProfileEntity?
         val profileData = values[6] as ProfileData
         val unlockedBadge = values[7] as BadgeDefinition?
         @Suppress("UNCHECKED_CAST")
         val feedbackReports = values[8] as List<FeedbackReportEntity>
+        @Suppress("UNCHECKED_CAST")
+        val profileSummaries = values[9] as Map<Long, ProfileSummaryStats>
 
         container.audioEngine.setSoundEnabled(settings.soundEffectsEnabled)
         container.audioEngine.setMusicEnabled(settings.musicEnabled)
@@ -176,6 +214,7 @@ class AppViewModel(
             settings = settings,
             profiles = profiles,
             activeProfile = activeProfile,
+            profileSummaries = profileSummaries,
             lessonProgress = profileData.lessons,
             wordProgress = profileData.words,
             achievements = profileData.badges,
@@ -210,7 +249,9 @@ class AppViewModel(
                     val id = profileDao.insert(
                         LearnerProfileEntity(
                             nickname = "زبان‌آموز کوچولو",
+                            age = 9,
                             avatarId = 0,
+                            createdByParent = false,
                         ),
                     )
                     container.settingsRepository.setActiveProfileId(id)
@@ -233,55 +274,117 @@ class AppViewModel(
         newlyUnlockedBadgeState.value = null
     }
 
-    fun completeOnboarding(childName: String, avatarId: Int, language: UiLanguage) {
+    fun completeOnboarding(
+        childName: String,
+        avatarId: Int,
+        language: UiLanguage,
+        age: Int = 9,
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
             container.settingsRepository.setLanguage(language)
-            val existing = uiState.value.activeProfile
-            val cleanName = childName.trim().ifEmpty {
+            val existing = uiState.value.activeProfile ?: profileDao.getFirst()
+            val cleanName = childName.trim().take(24).ifEmpty {
                 if (language == UiLanguage.PERSIAN) "زبان‌آموز کوچولو" else "Little Explorer"
             }
+            val safeAge = age.coerceIn(5, 14)
             val profileId = if (existing != null) {
-                profileDao.update(existing.copy(nickname = cleanName, avatarId = avatarId))
+                profileDao.update(existing.copy(nickname = cleanName, age = safeAge, avatarId = avatarId))
                 existing.id
             } else {
-                profileDao.insert(LearnerProfileEntity(nickname = cleanName, avatarId = avatarId))
+                profileDao.insert(
+                    LearnerProfileEntity(
+                        nickname = cleanName,
+                        age = safeAge,
+                        avatarId = avatarId,
+                        createdByParent = false,
+                    ),
+                )
             }
             container.settingsRepository.setActiveProfileId(profileId)
             container.settingsRepository.setOnboardingCompleted(true)
         }
     }
 
-    fun createProfile(name: String, avatarId: Int) {
+    fun createProfile(
+        name: String,
+        avatarId: Int,
+        age: Int = 9,
+        createdByParent: Boolean = false,
+        switchImmediately: Boolean = true,
+    ) {
         viewModelScope.launch(Dispatchers.IO) {
-            val cleanName = name.trim().take(24).ifEmpty { "کودک جدید" }
+            val isEn = uiState.value.settings.language == UiLanguage.ENGLISH
+            val cleanName = name.trim().take(24).ifEmpty {
+                if (isEn) "New Explorer" else "کودک جدید"
+            }
+            val safeAge = age.coerceIn(5, 14)
             val id = profileDao.insert(
                 LearnerProfileEntity(
                     nickname = cleanName,
-                    avatarId = avatarId,
+                    age = safeAge,
+                    avatarId = avatarId.coerceIn(0, 5),
+                    createdByParent = createdByParent,
+                    totalStars = 0,
+                    streakDays = 1,
+                    lastActiveDayEpoch = 0L,
+                    lastLessonCompletedDayEpoch = 0L,
+                    lastUnitId = "welcome",
+                    lastLessonId = "welcome_l1",
                 ),
             )
-            container.settingsRepository.setActiveProfileId(id)
+            if (switchImmediately) {
+                container.settingsRepository.setActiveProfileId(id)
+            }
+        }
+    }
+
+    fun updateProfile(
+        profileId: Long,
+        name: String,
+        age: Int,
+        avatarId: Int,
+    ) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val existing = profileDao.getById(profileId) ?: return@launch
+            val cleanName = name.trim().take(24).ifEmpty { existing.nickname }
+            profileDao.update(
+                existing.copy(
+                    nickname = cleanName,
+                    age = age.coerceIn(5, 14),
+                    avatarId = avatarId.coerceIn(0, 5),
+                ),
+            )
         }
     }
 
     fun switchProfile(profileId: Long) {
         viewModelScope.launch(Dispatchers.IO) {
-            container.settingsRepository.setActiveProfileId(profileId)
+            if (profileDao.getById(profileId) != null) {
+                container.settingsRepository.setActiveProfileId(profileId)
+            }
         }
     }
 
+    /**
+     * Permanently removes a profile and ALL of its isolated learning data
+     * (lessons, words, assessments, badges), keeping all other profiles intact.
+     * Refuses to remove the sole remaining profile.
+     */
     fun deleteProfile(profile: LearnerProfileEntity) {
         viewModelScope.launch(Dispatchers.IO) {
-            val all = uiState.value.profiles
+            val all = profileDao.getAll()
             if (all.size <= 1) return@launch
-            profileDao.deleteById(profile.id)
             lessonDao.clearForProfile(profile.id)
             wordDao.clearForProfile(profile.id)
             assessmentDao.clearForProfile(profile.id)
             achievementDao.clearForProfile(profile.id)
-            val next = all.firstOrNull { it.id != profile.id }
-            if (next != null) {
-                container.settingsRepository.setActiveProfileId(next.id)
+            profileDao.deleteById(profile.id)
+            val activeId = uiState.value.activeProfile?.id
+            if (activeId == null || activeId == profile.id) {
+                val next = all.firstOrNull { it.id != profile.id }
+                if (next != null) {
+                    container.settingsRepository.setActiveProfileId(next.id)
+                }
             }
         }
     }
@@ -451,7 +554,13 @@ class AppViewModel(
             )
             val today = System.currentTimeMillis() / (24L * 60L * 60L * 1000L)
             container.settingsRepository.markLessonCompletedToday(today)
-            awardStars(profile.id, stars = stars, unitId = unitId, lessonId = lessonId)
+            awardStars(
+                profileId = profile.id,
+                stars = stars,
+                unitId = unitId,
+                lessonId = lessonId,
+                markDailyLessonCompleted = true,
+            )
             refreshBadges(profile.id)
         }
     }
@@ -481,11 +590,16 @@ class AppViewModel(
                     starsOrShields = starsOrShields,
                 ),
             )
-            if (assessmentType in setOf("EXERCISE", "CHECKPOINT", "STARTERS")) {
+            val countsAsDailyLesson = assessmentType in setOf("EXERCISE", "CHECKPOINT", "STARTERS")
+            if (countsAsDailyLesson) {
                 val today = System.currentTimeMillis() / (24L * 60L * 60L * 1000L)
                 container.settingsRepository.markLessonCompletedToday(today)
             }
-            awardStars(profile.id, stars = starsOrShields)
+            awardStars(
+                profileId = profile.id,
+                stars = starsOrShields,
+                markDailyLessonCompleted = countsAsDailyLesson,
+            )
             refreshBadges(profile.id)
         }
     }
@@ -500,15 +614,29 @@ class AppViewModel(
         )
     }
 
-    fun resetActiveProfileProgress() {
-        val profile = uiState.value.activeProfile ?: return
+    fun resetProfileProgress(profileId: Long) {
         viewModelScope.launch(Dispatchers.IO) {
+            val profile = profileDao.getById(profileId) ?: return@launch
             lessonDao.clearForProfile(profile.id)
             wordDao.clearForProfile(profile.id)
             assessmentDao.clearForProfile(profile.id)
             achievementDao.clearForProfile(profile.id)
-            profileDao.update(profile.copy(totalStars = 0, streakDays = 1))
+            profileDao.update(
+                profile.copy(
+                    totalStars = 0,
+                    streakDays = 1,
+                    lastActiveDayEpoch = 0L,
+                    lastLessonCompletedDayEpoch = 0L,
+                    lastUnitId = "welcome",
+                    lastLessonId = "welcome_l1",
+                ),
+            )
         }
+    }
+
+    fun resetActiveProfileProgress() {
+        val profile = uiState.value.activeProfile ?: return
+        resetProfileProgress(profile.id)
     }
 
     private suspend fun awardStars(
@@ -516,6 +644,7 @@ class AppViewModel(
         stars: Int,
         unitId: String? = null,
         lessonId: String? = null,
+        markDailyLessonCompleted: Boolean = false,
     ) {
         val profile = profileDao.getById(profileId) ?: return
         val today = System.currentTimeMillis() / (24L * 60L * 60L * 1000L)
@@ -529,6 +658,7 @@ class AppViewModel(
                 totalStars = profile.totalStars + stars,
                 streakDays = newStreak,
                 lastActiveDayEpoch = today,
+                lastLessonCompletedDayEpoch = if (markDailyLessonCompleted) today else profile.lastLessonCompletedDayEpoch,
                 lastUnitId = unitId ?: profile.lastUnitId,
                 lastLessonId = lessonId ?: profile.lastLessonId,
             ),

@@ -1,14 +1,14 @@
 <div dir="rtl">
 
 <p align="center">
-  <img src="design/brand/joyword_logo.png" alt="لوگوی شادزبان — JoyWord Kids" width="380" />
+  <img src="design/brand/zabanino_logo.png" alt="لوگوی زبانینو — Zabanino" width="420" />
 </p>
 
-<h1 align="center">شادزبان (JoyWord Kids) — نسخه ۲.۰.۰</h1>
+<h1 align="center">زبانینو (Zabanino) — نسخه ۳.۰.۰</h1>
 
 <p align="center">
-  <strong>اپلیکیشن اندرویدی ۱۰۰٪ آفلاین، موزیکال و امن برای یادگیری زبان انگلیسی کودکان ۸ تا ۱۰ سال فارسی‌زبان</strong><br/>
-  همراه آموزشی مستقل هم‌راستا با سرفصل‌های <em>Big English 1 – Second Edition</em> (انگلیسی آمریکایی، سطح Pre-A1) + تمرین کمبریج <em>Pre A1 Starters</em> + ۴۸۲ فایل صوتی آفلاین + موسیقی ملایم پس‌زمینه + ۷ بسته چاپی A4
+  <strong>زبان یاد بگیر، دنیای تازه کشف کن! • Learn a Language, Discover a New World!</strong><br/>
+  اپلیکیشن اندرویدی یادگیری زبان انگلیسی (آفلاین، چندپروفایله، دوزبانه بدون نشت فارسی، بدون تبلیغات) ویژه کودکان ۸ تا ۱۱ سال — هم‌راستا با سرفصل‌های <em>Big English 1 – Second Edition</em> + تمرین کمبریج <em>Pre A1 Starters</em> + ۱۷۹ تصویر اختصاصی + ۵۴۵ فایل صوتی آفلاین + ۷ بسته چاپی A4
 </p>
 
 <p align="center">
@@ -17,6 +17,7 @@
   <a href="docs/features-fa.md">امکانات و ۱۰ بازی</a> •
   <a href="docs/content-map-fa.md">نقشه کامل کتاب</a> •
   <a href="docs/privacy-fa.md">حریم خصوصی کودکان</a> •
+  <a href="docs/private-feedback-setup-fa.md">راه‌اندازی گزارش خصوصی</a> •
   <a href="docs/release-fa.md">راهنمای امضا و انتشار</a>
 </p>
 
@@ -24,42 +25,45 @@
 
 ## معرفی کوتاه
 
-**شادزبان (JoyWord Kids)** یک اپلیکیشن بومی اندروید (ساخته‌شده با **Kotlin**، **Jetpack Compose** و **Material 3** با پشتیبانی از **اندروید ۵.۰ / API 21 تا اندروید ۱۵ / API 35**) است که یادگیری زبان انگلیسی آمریکایی را برای کودکان ۸ تا ۱۰ سال فارسی‌زبان به یک ماجراجویی شاد، شنیداری، موزیکال، بازی‌محور و کاملاً بدون اینترنت تبدیل می‌کند.
+**زبانینو (Zabanino)** یک اپلیکیشن بومی اندروید (ساخته‌شده با **Kotlin**، **Jetpack Compose**، **Material 3** و **Room v3** با پشتیبانی از **اندروید ۵.۰ / API 21 تا اندروید ۱۵ / API 35**) است که یادگیری زبان انگلیسی آمریکایی را برای کودکان ۸ تا ۱۱ سال به یک ماجراجویی شاد، شنیداری، تصویری، بازی‌محور و امن تبدیل می‌کند.
 
 > **سازندگان برنامه**: `ساخته شده توسط سید مهراد و مرصاد حسینی`
 
-> **سلب مسئولیت استقلال حقوقی**: این پروژه یک **همراه آموزشی مستقل** است و هیچ وابستگی، نمایندگی یا تأییدیه رسمی از انتشارات **Pearson Education** یا **Cambridge University Press & Assessment** ندارد. هیچ صفحه اسکن‌شده، تصویر، صوت ناشر یا آزمون کپی‌شده‌ای در این برنامه وجود ندارد؛ تمامی تمرین‌ها، داستانک‌ها، تصویرسازی‌های وکتوری، آواتارها، موسیقی پس‌زمینه، برگه‌های چاپی A4 و فایل‌های صوتی آفلاین به‌صورت مستقل و اصلی ساخته شده‌اند.
+> **سلب مسئولیت استقلال حقوقی**: این پروژه یک **همراه آموزشی مستقل** است و هیچ وابستگی، نمایندگی یا تأییدیه رسمی از انتشارات **Pearson Education** یا **Cambridge University Press & Assessment** ندارد. هیچ صفحه اسکن‌شده، تصویر، صوت ناشر یا آزمون کپی‌شده‌ای در این برنامه وجود ندارد؛ تمامی تمرین‌ها، داستانک‌ها، ۱۷۹ نقاشی اختصاصی Canvas، آواتارها، موسیقی پس‌زمینه، برگه‌های چاپی A4 و ۵۴۵ فایل صوتی آفلاین به‌صورت مستقل و اصلی ساخته شده‌اند.
 
 ---
 
-## تازه‌های نسخه ۲.۰.۰ (JoyWord Kids v2.0.0)
+## تازه‌های نسخه ۳.۰.۰ (Zabanino v3.0.0)
 
-- **هویت بصری و آیکون کاملاً جدید**: برند شاد و ماندگار **شادزبان / JoyWord Kids** با شخصیت اختصاصی **پیپو (Pipo the Joyful Songbird)** — پرنده طلایی-آبی خوش‌آواز با حباب ستاره‌دار و کتاب باز در آیکون تطبیقی (Adaptive & Monochrome).
-- **۶ آواتار تصویری حیوانات دوست‌داشتنی**: روباه کوچولو (Foxy)، خرگوش (Bunny)، پاندا (Panda)، شیر کوچولو (Leo)، پیشی (Kitty) و خرس کوچولو (Teddy) در شبکه ۳×۲ واکنش‌گرا در صفحه شروع و بخش والدین!
-- **پوشش کامل صوتی آفلاین برای همه واژگان و جملات (۴۸۲ فایل صوتی `.ogg`)**: تلفظ بومی انگلیسی آمریکایی نه‌تنها برای تک‌تک ۱۴۳ واژه، بلکه برای **همه جملات مثال، جملات گرامر، مکالمه‌ها، داستانک‌ها، تک‌واژه‌های آواشناسی (Phonics)، شعارهای ارزشی و کارت‌های مکالمه کمبریج استارترز** — همراه با حالت آهسته (Slow) و پخش پاسخ صحیح پس از پاسخ‌دهی!
-- **موسیقی پس‌زمینه ملایم و لوپ‌شونده (`bgm_joyful_loop.ogg`)**: موسیقی اختصاصی و بدون وقفه کودکانه با کاهش خودکار صدا هنگام پخش تلفظ (Audio Ducking) و توقف خودکار هنگام رفتن برنامه به پس‌زمینه.
-- **تمرین‌ها و بازی‌های بدون لو رفتن پاسخ (Zero Spoilers)**: حذف کامل پخش پاسخ قبل از جواب‌دادن، اصلاح کامل دیکته، مرتب‌سازی حروف، جمله‌ساز، بازی حافظه، بینگو ۳×۳ و پشتیبانی کامل از اعداد فارسی (`۲۸`) در دروازه والدین.
-- **طراحی واکنش‌گرا برای گوشی‌های باریک ۳۶۰dp (سامسونگ/شیائومی) تا تبلت ۱۲ اینچ**: بدون بریدگی متن، بدون فشرده‌شدن دکمه‌ها و با تست اسکرین‌شات واقعی در عرض `360dp`.
+- **برند جدید «زبانینو (Zabanino)» و کاراکتر زینو (Zino)**: آیکون تطبیقی جدید، پالت فیروزه‌ای-طلایی-مرجانی، لوگوی تازه و ۷ بسته PDF چاپی A4 با برند زبانینو.
+- **سیستم کامل مولتی‌پروفایل (Multi-Profile) با جداسازی ۱۰۰٪ داده‌ها**:
+  - ساخت، ویرایش (نام، سن ۶ تا ۱۲ سال، آواتار حیوان)، تغییر سریع با یک لمس از هدر صفحه خانه یا تنظیمات و حذف امن پروفایل‌های کاملاً مجزا.
+  - جداسازی ۱۰۰٪ ستاره‌ها، واژگان مسلط، صف مرور هوشمند، درس‌ها، امتیاز بازی‌ها، مدال‌ها و حتی قفل روزانه شهر بازی برای هر کودک.
+  - **کنترل کامل از پنل والدین**: والدین می‌توانند از تب «پروفایل‌ها» پروفایل جدید بسازند، برچسب «ساخته‌شده توسط کودک» یا «ساخته‌شده توسط والدین» هر پروفایل را ببینند، پیشرفت هر کودک را به‌صورت جداگانه بازنشانی کنند و هر پروفایلی (حتی پروفایل‌های ساخته‌شده توسط کودکان) را به‌طور کامل حذف نمایند.
+- **۱۷۹/۱۷۹ تصویر اختصاصی دست‌ساز Canvas**: نقاشی مستقل و رنگی برای تک‌تک واژگان، تصاویر CLIL، تمرین‌ها و کارت‌های بازی (صفر جایگزین عمومی ستاره؛ تضمین‌شده با تست خودکار).
+- **حالت غوطه‌وری ۱۰۰٪ انگلیسی (Zero Persian Leak) + راهنمای هوشمند (Hint)**: دکمه راهنما در تمام تمرین‌ها و هر ۱۰ بازی آموزشی، نوار Combo Streak، کارت توضیح آموزشی پاسخ و آزمایش خودکار «صفر حرف فارسی» در حالت انگلیسی.
+- **پنل تخصصی ۴ تبه کنترل والدین بدون سؤالات ریاضی**: دروازه امن با **رمز ۴ رقمی SHA-256 نمک‌دار**، تأیید **سال تولد شمسی/میلادی بزرگسال** و **سپر نگه‌داشتنی ۱٫۵ ثانیه‌ای**؛ همراه با تحلیل یادگیری، محدودیت زمان روزانه، ساعات استراحت شبانه (Quiet Hours)، قفل بازی‌ها تا اتمام درس روزانه و مدیریت کامل پروفایل‌ها.
+- **گزارش خطا و پیشنهاد کاملاً خصوصی + به‌روزرسان امن درون‌برنامه‌ای**: ارسال محرمانه از طریق رله HTTPS اختصاصی (بدون انتشار عمومی و بدون توکن در APK) با صف آفلاین Room، و بررسی/نصب امن نسخه‌های جدید از GitHub Releases با بررسی لحظه‌ای `SHA-256`.
 
 ---
 
-## گالری تصاویر واقعی نسخه ۲.۰.۰ (ثبت‌شده با Roborazzi Native Graphics در CI)
+## گالری تصاویر واقعی نسخه ۳.۰.۰ (ثبت‌شده با Roborazzi Native Graphics در CI)
 
-| صفحه ورود (Splash) | خوش‌آمدگویی و ۶ آواتار | داشبورد خانه (فارسی RTL) | گوشی باریک ۳۶۰dp |
+| صفحه ورود (Splash) | داشبورد خانه (فارسی RTL) | حالت انگلیسی ۱۰۰٪ خالص (LTR) | مدیریت مولتی‌پروفایل |
 | :---: | :---: | :---: | :---: |
-| ![Splash](docs/screenshots/01_splash_fa.png) | ![Onboarding](docs/screenshots/02_onboarding_fa.png) | ![Home](docs/screenshots/03_home_compact_fa.png) | ![Narrow360](docs/screenshots/24_narrow_360dp_onboarding_fa.png) |
+| ![Splash](docs/screenshots/01_splash_fa.png) | ![Home](docs/screenshots/03_home_compact_fa.png) | ![English](docs/screenshots/05_home_english_ltr.png) | ![Profiles](docs/screenshots/33_profiles_hub_fa.png) |
 
-| نقشه کل کتاب | درس تعاملی + صوت جمله | فلش‌کارت واژگان | تمرین بدون لو رفتن پاسخ |
+| فلش‌کارت + ۱۷۹ تصویر اختصاصی | تمرین هوشمند با Hint (فارسی) | تمرین ۱۰۰٪ انگلیسی بدون نشت | شهر بازی (حالت انگلیسی) |
 | :---: | :---: | :---: | :---: |
-| ![Map](docs/screenshots/07_curriculum_map_fa.png) | ![Lesson](docs/screenshots/09_lesson_interactive_fa.png) | ![Flashcards](docs/screenshots/10_vocab_flashcards_fa.png) | ![Exercises](docs/screenshots/11_exercise_runner_fa.png) |
+| ![Flashcards](docs/screenshots/10_vocab_flashcards_fa.png) | ![ExercisesFA](docs/screenshots/11_exercise_runner_fa.png) | ![ExercisesEN](docs/screenshots/29_exercise_runner_en.png) | ![GamesEN](docs/screenshots/32_games_hub_en.png) |
 
-| شهر ۱۰ بازی آموزشی | بازی حافظه کارت‌ها | تمرین کمبریج ۵ سپر | کاردستی و چاپ A4 |
+| دروازه غیرریاضی والدین | پنل والدین: مدیریت پروفایل‌ها | گزارش خطا و پیشنهاد خصوصی | به‌روزرسانی امن درون‌برنامه‌ای |
 | :---: | :---: | :---: | :---: |
-| ![Games](docs/screenshots/12_games_hub_fa.png) | ![Memory](docs/screenshots/13_game_memory_match_fa.png) | ![Starters](docs/screenshots/16_cambridge_starters_fa.png) | ![Cutouts](docs/screenshots/17_cutouts_printables_fa.png) |
+| ![ParentGate](docs/screenshots/28_parent_gate_non_math_fa.png) | ![ParentProfiles](docs/screenshots/34_parent_profiles_tab_fa.png) | ![Feedback](docs/screenshots/30_private_feedback_fa.png) | ![Updater](docs/screenshots/31_app_update_fa.png) |
 
-| حالت انگلیسی (LTR) | دسترس‌پذیری فونت ۱.۵ برابر | تبلت ۹۰۰×۱۰۰۰ (NavigationRail) | صفحه درباره شادزبان |
+| تنظیمات زبانینو | درباره زبانینو | گوشی باریک ۳۶۰dp | تبلت ۹۰۰×۱۰۰۰ (NavigationRail) |
 | :---: | :---: | :---: | :---: |
-| ![English](docs/screenshots/05_home_english_ltr.png) | ![Font15x](docs/screenshots/06_home_font_scale_1_5x.png) | ![Tablet](docs/screenshots/21_tablet_900x1000_fa.png) | ![About](docs/screenshots/20_about_screen_fa.png) |
+| ![Settings](docs/screenshots/19_settings_fa.png) | ![About](docs/screenshots/20_about_screen_fa.png) | ![Narrow360](docs/screenshots/24_narrow_360dp_onboarding_fa.png) | ![Tablet](docs/screenshots/21_tablet_900x1000_fa.png) |
 
 ---
 
@@ -70,6 +74,7 @@
 - [نقشه کامل محتوای آموزشی (`docs/content-map-fa.md`)](docs/content-map-fa.md)
 - [حریم خصوصی و ایمنی کودکان (`docs/privacy-fa.md`)](docs/privacy-fa.md)
 - [معماری فنی پروژه (`docs/architecture-fa.md`)](docs/architecture-fa.md)
+- [راهنمای راه‌اندازی رله خصوصی گزارش خطا (`docs/private-feedback-setup-fa.md`)](docs/private-feedback-setup-fa.md)
 - [راهنمای توسعه و ساخت محلی (`docs/development-fa.md`)](docs/development-fa.md)
 - [راهنمای تست و تضمین کیفیت (`docs/testing-fa.md`)](docs/testing-fa.md)
 - [گزارش راستی‌آزمایی خودکار CI (`docs/ci-verification-report-fa.md`)](docs/ci-verification-report-fa.md)

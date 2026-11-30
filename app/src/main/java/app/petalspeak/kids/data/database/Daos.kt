@@ -7,10 +7,18 @@ import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
+data class ProfileCountRow(
+    val profileId: Long,
+    val count: Int,
+)
+
 @Dao
 interface ProfileDao {
     @Query("SELECT * FROM learner_profiles ORDER BY id ASC")
     fun observeAll(): Flow<List<LearnerProfileEntity>>
+
+    @Query("SELECT * FROM learner_profiles ORDER BY id ASC")
+    suspend fun getAll(): List<LearnerProfileEntity>
 
     @Query("SELECT * FROM learner_profiles WHERE id = :id LIMIT 1")
     suspend fun getById(id: Long): LearnerProfileEntity?
@@ -36,6 +44,12 @@ interface WordProgressDao {
     @Query("SELECT * FROM word_progress WHERE profileId = :profileId")
     fun observeForProfile(profileId: Long): Flow<List<WordProgressEntity>>
 
+    @Query(
+        "SELECT profileId, COUNT(*) AS count FROM word_progress " +
+            "WHERE masteryState IN ('ALMOST_MASTERED', 'MASTERED') GROUP BY profileId",
+    )
+    fun observeMasteredCountsByProfile(): Flow<List<ProfileCountRow>>
+
     @Query("SELECT * FROM word_progress WHERE profileId = :profileId AND wordId = :wordId LIMIT 1")
     suspend fun get(profileId: Long, wordId: String): WordProgressEntity?
 
@@ -56,6 +70,12 @@ interface WordProgressDao {
 interface LessonProgressDao {
     @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId")
     fun observeForProfile(profileId: Long): Flow<List<LessonProgressEntity>>
+
+    @Query(
+        "SELECT profileId, COUNT(*) AS count FROM lesson_progress " +
+            "WHERE completed = 1 GROUP BY profileId",
+    )
+    fun observeCompletedCountsByProfile(): Flow<List<ProfileCountRow>>
 
     @Query("SELECT * FROM lesson_progress WHERE profileId = :profileId")
     suspend fun getAllForProfile(profileId: Long): List<LessonProgressEntity>
@@ -96,6 +116,9 @@ interface AchievementDao {
     @Query("SELECT * FROM achievements WHERE profileId = :profileId ORDER BY unlockedAtMs DESC")
     fun observeForProfile(profileId: Long): Flow<List<AchievementEntity>>
 
+    @Query("SELECT profileId, COUNT(*) AS count FROM achievements GROUP BY profileId")
+    fun observeBadgeCountsByProfile(): Flow<List<ProfileCountRow>>
+
     @Query("SELECT * FROM achievements WHERE profileId = :profileId ORDER BY unlockedAtMs DESC")
     suspend fun getAllForProfile(profileId: Long): List<AchievementEntity>
 
@@ -126,4 +149,3 @@ interface FeedbackReportDao {
     @Query("DELETE FROM feedback_reports WHERE id = :id")
     suspend fun deleteById(id: Long)
 }
-

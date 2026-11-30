@@ -3,6 +3,7 @@ package app.petalspeak.kids
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -112,6 +113,83 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("ساخته شده توسط سید مهراد و مرصاد حسینی").assertIsDisplayed()
+    }
+
+    @Test
+    fun multiProfileFlow_childCreatesProfileAndParentAddsAndDeletesChildProfile() {
+        val vm = createTestViewModel()
+        composeRule.setContent {
+            PetalSpeakAppRoot(
+                viewModel = vm,
+                initialRoute = Routes.HOME,
+                autoNavigateSplash = false,
+            )
+        }
+
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // 1. Open Multi-Profile Hub directly from Home header and create a child-created profile ("سارا")
+        composeRule.onNodeWithTag("home_profile_switcher").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("profiles_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_new_name_input"))
+        composeRule.onNodeWithTag("profile_new_name_input").performTextInput("سارا")
+        composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_create_button"))
+        composeRule.onNodeWithTag("profile_create_button").performClick()
+
+        // Verify child-created profile is active & visible on Home after going back
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            vm.uiState.value.profiles.any { it.nickname == "سارا" && !it.createdByParent }
+        }
+        composeRule.onNodeWithContentDescription("بازگشت").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("سلام سارا!", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // 2. Open Settings -> Non-Math Parent Gate -> Profiles Tab
+        composeRule.onNodeWithContentDescription("تنظیمات").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("پنل تخصصی کنترل والدین", substring = true))
+        composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("parent_birth_year_input").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("parent_birth_year_input").performTextInput("۱۳۶۵")
+        composeRule.onNodeWithText("ورود به پنل والدین").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("پروفایل‌ها").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("پروفایل‌ها").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("parent_profiles_list").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // 3. Parent creates a brand-new profile ("امیر") from Parent Panel
+        composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("parent_new_profile_name"))
+        composeRule.onNodeWithTag("parent_new_profile_name").performTextInput("امیر")
+        composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("parent_create_profile_btn"))
+        composeRule.onNodeWithTag("parent_create_profile_btn").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            vm.uiState.value.profiles.any { it.nickname == "امیر" && it.createdByParent }
+        }
+
+        // 4. Parent deletes the child-created profile ("سارا") with confirmation dialog
+        val saraId = vm.uiState.value.profiles.first { it.nickname == "سارا" }.id
+        composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("profile_delete_$saraId"))
+        composeRule.onNodeWithTag("profile_delete_$saraId").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("confirm_delete_profile_btn").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("confirm_delete_profile_btn").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            vm.uiState.value.profiles.none { it.id == saraId }
+        }
+        assertTrue(vm.uiState.value.profiles.any { it.nickname == "امیر" && it.createdByParent })
     }
 
     @Test
