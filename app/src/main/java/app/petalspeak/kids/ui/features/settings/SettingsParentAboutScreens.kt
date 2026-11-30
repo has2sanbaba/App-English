@@ -18,16 +18,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AdminPanelSettings
 import androidx.compose.material.icons.rounded.Analytics
 import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Feedback
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
@@ -41,7 +40,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -83,7 +81,6 @@ import app.petalspeak.kids.data.settings.ThemeMode
 import app.petalspeak.kids.data.settings.UiLanguage
 import app.petalspeak.kids.core.localization.EnglishText
 import app.petalspeak.kids.ui.components.ChildAvatarCircle
-import app.petalspeak.kids.ui.components.ChildAvatarPickerGrid
 import app.petalspeak.kids.ui.components.PetalCard
 import app.petalspeak.kids.ui.components.PetalTopBar
 import app.petalspeak.kids.ui.components.PipEmotion
@@ -108,6 +105,7 @@ fun SettingsScreen(
     onSetTextScale: (Float) -> Unit,
     onSetDailyGoal: (Int) -> Unit,
     onResetProgress: () -> Unit,
+    onOpenProfiles: () -> Unit = {},
     onOpenParentArea: () -> Unit,
     onOpenFeedback: () -> Unit,
     onOpenAppUpdate: () -> Unit,
@@ -133,6 +131,50 @@ fun SettingsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            // Multi-Profile Management Card (Quick access to switch/add/delete completely separate profiles)
+            item {
+                val activeProf = state.activeProfile
+                PetalCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("settings_profiles_card"),
+                    containerColor = PetalColors.SkyBlueLight.copy(alpha = 0.52f),
+                    borderColor = PetalColors.SkyBlue.copy(alpha = 0.4f),
+                    onClick = onOpenProfiles,
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        ChildAvatarCircle(
+                            avatarId = activeProf?.avatarId ?: 0,
+                            name = activeProf?.nickname ?: "",
+                            sizeDp = 46,
+                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                tr("مدیریت پروفایل‌ها (مولتی‌پروفایل)", "Learner Profiles (Multi-Profile)"),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                tr(
+                                    "پروفایل فعال: ${activeProf?.nickname ?: "—"} • ساخت، انتخاب یا حذف پروفایل‌های کاملاً مجزا",
+                                    "Active: ${activeProf?.nickname ?: "—"} • Add, switch or remove isolated profiles",
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        TagPill(
+                            text = tr("${state.profiles.size} پروفایل", "${state.profiles.size}"),
+                            color = PetalColors.SkyBlue,
+                        )
+                    }
+                }
+            }
+
             // Language & Theme
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
@@ -465,9 +507,11 @@ private fun SettingSwitchRow(
 fun ParentAreaScreen(
     state: AppUiState,
     onBack: () -> Unit,
-    onCreateProfile: (name: String, avatarId: Int) -> Unit,
+    onCreateProfile: (name: String, avatarId: Int, age: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
+    onUpdateProfile: (profileId: Long, name: String, age: Int, avatarId: Int) -> Unit = { _, _, _, _ -> },
     onSwitchProfile: (Long) -> Unit,
     onDeleteProfile: (LearnerProfileEntity) -> Unit,
+    onResetProfileProgress: (Long) -> Unit = {},
     onSetParentPin: (String) -> Unit,
     onClearParentPin: () -> Unit,
     onSetDailyTimeLimit: (Int) -> Unit,
@@ -476,10 +520,12 @@ fun ParentAreaScreen(
     onSetMaxUnlockedUnitOrder: (Int) -> Unit,
     onOpenFeedback: () -> Unit,
     onOpenAppUpdate: () -> Unit,
+    initialUnlocked: Boolean = false,
+    initialTab: Int = 0,
 ) {
     val settings = state.settings
-    var unlocked by remember { mutableStateOf(false) }
-    var selectedTab by remember { mutableIntStateOf(0) }
+    var unlocked by remember { mutableStateOf(initialUnlocked) }
+    var selectedTab by remember { mutableIntStateOf(initialTab) }
 
     Column(
         modifier = Modifier
@@ -535,8 +581,10 @@ fun ParentAreaScreen(
             2 -> ParentProfilesTab(
                 state = state,
                 onCreateProfile = onCreateProfile,
+                onUpdateProfile = onUpdateProfile,
                 onSwitchProfile = onSwitchProfile,
                 onDeleteProfile = onDeleteProfile,
+                onResetProfileProgress = onResetProfileProgress,
             )
             else -> ParentSecurityTab(
                 hasPin = settings.hasParentPin,
@@ -1166,88 +1214,195 @@ private fun ParentControlsTab(
 @Composable
 private fun ParentProfilesTab(
     state: AppUiState,
-    onCreateProfile: (name: String, avatarId: Int) -> Unit,
+    onCreateProfile: (name: String, avatarId: Int, age: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
+    onUpdateProfile: (profileId: Long, name: String, age: Int, avatarId: Int) -> Unit,
     onSwitchProfile: (Long) -> Unit,
     onDeleteProfile: (LearnerProfileEntity) -> Unit,
+    onResetProfileProgress: (Long) -> Unit,
 ) {
     var newChildName by remember { mutableStateOf("") }
-    var newAvatarId by remember { mutableIntStateOf(1) }
+    var newChildAge by remember { mutableIntStateOf(9) }
+    var newAvatarId by remember { mutableIntStateOf((state.profiles.size) % 6) }
+    var switchImmediately by remember { mutableStateOf(true) }
+    var editingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
+    var deletingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
+    var resettingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
+
+    val childCreatedCount = state.profiles.count { !it.createdByParent }
+    val parentCreatedCount = state.profiles.count { it.createdByParent }
+    val parentCreateHeading = tr("ساخت پروفایل جدید توسط والدین", "Create New Child Profile (Parent)")
+    val parentCreateSubtitle = tr(
+        "پیشرفت، واژگان، ستاره‌ها و محدودیت روزانه بازی این پروفایل کاملاً جدا از سایر پروفایل‌ها نگهداری می‌شود.",
+        "Stars, words, lessons, badges, and daily game lock for this profile stay 100% separate.",
+    )
+    val parentCreateSubmitLabel = tr("افزودن پروفایل جدید", "Add New Profile")
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("parent_profiles_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item {
-            PetalCard(modifier = Modifier.fillMaxWidth()) {
-                Text(tr("پروفایل‌های کودکان", "Child Profiles"), style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(8.dp))
-                state.profiles.forEach { prof ->
-                    val isActive = prof.id == state.activeProfile?.id
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        ChildAvatarCircle(avatarId = prof.avatarId, name = prof.nickname, sizeDp = 42)
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(prof.nickname, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                            Text(
-                                tr("⭐ ${prof.totalStars} ستاره • ${prof.streakDays} روز", "⭐ ${prof.totalStars} stars • ${prof.streakDays}d"),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        if (isActive) {
-                            TagPill(text = tr("فعال", "Active"), color = PetalColors.MeadowGreen)
-                        } else {
-                            TextButton(onClick = { onSwitchProfile(prof.id) }) {
-                                Text(tr("انتخاب", "Switch"))
-                            }
-                        }
-                        if (state.profiles.size > 1) {
-                            IconButton(onClick = { onDeleteProfile(prof) }) {
-                                Icon(Icons.Rounded.Delete, contentDescription = null, tint = PetalColors.Coral)
-                            }
-                        }
+            PetalCard(
+                modifier = Modifier.fillMaxWidth(),
+                containerColor = PetalColors.TealLight.copy(alpha = 0.45f),
+                borderColor = PetalColors.Teal.copy(alpha = 0.35f),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Icon(Icons.Rounded.People, contentDescription = null, tint = PetalColors.Teal, modifier = Modifier.size(28.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            tr(
+                                "مدیریت کامل پروفایل‌های مجزا (${state.profiles.size} پروفایل)",
+                                "Full Multi-Profile Control (${state.profiles.size} Profiles)",
+                            ),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            tr(
+                                "از اینجا می‌توانید پروفایل جدید بسازید یا هر پروفایلی (حتی پروفایل‌های ساخته‌شده توسط کودکان) را ویرایش، بازنشانی یا حذف کنید.",
+                                "Create new profiles or edit, reset, and remove ANY profile — including profiles created by children.",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TagPill(
+                        text = tr("ساخته والدین: $parentCreatedCount", "Parent: $parentCreatedCount"),
+                        color = PetalColors.Teal,
+                    )
+                    TagPill(
+                        text = tr("ساخته کودک: $childCreatedCount", "Child: $childCreatedCount"),
+                        color = PetalColors.WarmOrange,
+                    )
                 }
             }
         }
 
-        item {
-            PetalCard(modifier = Modifier.fillMaxWidth()) {
-                Text(tr("افزودن پروفایل جدید برای خواهر/برادر", "Add Another Child Profile"), style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = newChildName,
-                    onValueChange = { if (it.length <= 24) newChildName = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    placeholder = { Text(tr("نام کودک...", "Child name...")) },
-                    shape = RoundedCornerShape(16.dp),
-                )
-                Spacer(Modifier.height(10.dp))
-                ChildAvatarPickerGrid(
-                    selectedAvatarId = newAvatarId,
-                    onSelect = { newAvatarId = it },
-                )
-                Spacer(Modifier.height(12.dp))
-                PrimaryPillButton(
-                    text = tr("ایجاد پروفایل", "Create Profile"),
-                    icon = Icons.Rounded.Add,
-                    modifier = Modifier.fillMaxWidth(),
-                    onClick = {
-                        if (newChildName.isNotBlank()) {
-                            onCreateProfile(newChildName, newAvatarId)
-                            newChildName = ""
-                        }
-                    },
+        items(state.profiles, key = { it.id }) { prof ->
+            val isActive = prof.id == state.activeProfile?.id
+            val summary = state.summaryFor(prof.id)
+            IsolatedProfileCard(
+                profile = prof,
+                summary = summary,
+                isActive = isActive,
+                canDelete = state.profiles.size > 1,
+                showResetButton = true,
+                onSwitch = { onSwitchProfile(prof.id) },
+                onEdit = { editingProfile = prof },
+                onResetProgress = { resettingProfile = prof },
+                onRequestDelete = { deletingProfile = prof },
+            )
+        }
+
+        if (state.profiles.size <= 1) {
+            item {
+                Text(
+                    tr(
+                        "نکته: حداقل یک پروفایل باید در برنامه باقی بماند؛ پس از ساخت پروفایل دوم می‌توانید هر پروفایل دیگری را حذف کنید.",
+                        "Note: At least one profile must remain active. Once a second profile exists, any profile can be deleted.",
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp),
                 )
             }
         }
+
+        createProfileFormItems(
+            heading = parentCreateHeading,
+            subtitle = parentCreateSubtitle,
+            name = newChildName,
+            onNameChange = { if (it.length <= 24) newChildName = it },
+            age = newChildAge,
+            onAgeChange = { newChildAge = it },
+            avatarId = newAvatarId,
+            onAvatarChange = { newAvatarId = it },
+            nameInputTag = "parent_new_profile_name",
+            submitButtonTag = "parent_create_profile_btn",
+            submitLabel = parentCreateSubmitLabel,
+            extraContent = {
+                SettingSwitchRow(
+                    title = tr("بلافاصله به این پروفایل سوییچ شود", "Switch to this profile immediately"),
+                    checked = switchImmediately,
+                    onCheckedChange = { switchImmediately = it },
+                )
+            },
+            onSubmit = {
+                if (newChildName.isNotBlank()) {
+                    onCreateProfile(newChildName.trim(), newAvatarId, newChildAge, true, switchImmediately)
+                    newChildName = ""
+                    newAvatarId = (newAvatarId + 1) % 6
+                }
+            },
+        )
+    }
+
+    editingProfile?.let { target ->
+        ProfileEditDialog(
+            profile = target,
+            onDismiss = { editingProfile = null },
+            onSave = { name, age, avatar ->
+                onUpdateProfile(target.id, name, age, avatar)
+                editingProfile = null
+            },
+        )
+    }
+
+    deletingProfile?.let { target ->
+        ProfileDeleteConfirmDialog(
+            profile = target,
+            isParentAction = true,
+            onDismiss = { deletingProfile = null },
+            onConfirmDelete = {
+                onDeleteProfile(target)
+                deletingProfile = null
+            },
+        )
+    }
+
+    resettingProfile?.let { target ->
+        AlertDialog(
+            onDismissRequest = { resettingProfile = null },
+            title = {
+                Text(
+                    tr("بازنشانی پیشرفت «${target.nickname}»؟", "Reset Progress for \"${target.nickname}\"?"),
+                    fontWeight = FontWeight.Bold,
+                )
+            },
+            text = {
+                Text(
+                    tr(
+                        "ستاره‌ها، درس‌ها، واژگان و مدال‌های «${target.nickname}» صفر می‌شوند، ولی خود پروفایل و سایر پروفایل‌ها حفظ می‌گردند.",
+                        "Stars, lessons, words, and badges for \"${target.nickname}\" will be reset to zero while keeping the profile and all other profiles intact.",
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onResetProfileProgress(target.id)
+                        resettingProfile = null
+                    },
+                ) {
+                    Text(tr("بله، بازنشانی شود", "Yes, Reset"), color = PetalColors.Coral, fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { resettingProfile = null }) {
+                    Text(tr("انصراف", "Cancel"))
+                }
+            },
+        )
     }
 }
 

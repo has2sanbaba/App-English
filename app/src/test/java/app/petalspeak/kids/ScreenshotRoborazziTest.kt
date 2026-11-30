@@ -6,13 +6,17 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
+import app.petalspeak.kids.core.localization.LocalAppLanguage
+import app.petalspeak.kids.core.theme.PetalSpeakTheme
 import app.petalspeak.kids.data.content.AssetContentDataSource
 import app.petalspeak.kids.data.content.ContentRepository
 import app.petalspeak.kids.data.database.LearnerProfileEntity
@@ -21,11 +25,13 @@ import app.petalspeak.kids.data.model.EducationalGameType
 import app.petalspeak.kids.data.settings.AppSettings
 import app.petalspeak.kids.data.settings.ThemeMode
 import app.petalspeak.kids.data.settings.UiLanguage
+import app.petalspeak.kids.ui.features.settings.ParentAreaScreen
 import app.petalspeak.kids.ui.navigation.PetalSpeakAppShell
 import app.petalspeak.kids.ui.navigation.Routes
 import app.petalspeak.kids.ui.state.AppContainer
 import app.petalspeak.kids.ui.state.AppUiState
 import app.petalspeak.kids.ui.state.AppViewModel
+import app.petalspeak.kids.ui.state.ProfileSummaryStats
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
@@ -219,8 +225,92 @@ class ScreenshotRoborazziTest {
     @Test
     fun capture_31_app_update() = captureScreen("31_app_update_fa.png", Routes.APP_UPDATE)
 
+    private fun multiProfileState(): AppUiState {
+        val p1 = LearnerProfileEntity(
+            id = 1L,
+            nickname = "آریا",
+            age = 9,
+            avatarId = 1,
+            createdByParent = true,
+            totalStars = 42,
+            streakDays = 4,
+        )
+        val p2 = LearnerProfileEntity(
+            id = 2L,
+            nickname = "سارا",
+            age = 8,
+            avatarId = 3,
+            createdByParent = false,
+            totalStars = 14,
+            streakDays = 2,
+        )
+        return sampleState().copy(
+            profiles = listOf(p1, p2),
+            activeProfile = p1,
+            profileSummaries = mapOf(
+                1L to ProfileSummaryStats(masteredWords = 18, completedLessons = 5, badgeCount = 3),
+                2L to ProfileSummaryStats(masteredWords = 4, completedLessons = 1, badgeCount = 1),
+            ),
+        )
+    }
+
     @Test
     fun capture_32_games_hub_english() = captureScreen("32_games_hub_en.png", Routes.GAMES, language = UiLanguage.ENGLISH)
+
+    @Test
+    fun capture_33_profiles_hub() {
+        val state = multiProfileState()
+        composeRule.setContent {
+            Box(modifier = Modifier.size(412.dp, 892.dp)) {
+                PetalSpeakAppShell(
+                    state = state,
+                    viewModel = viewModel,
+                    navController = rememberNavController(),
+                    initialRoute = Routes.PROFILES,
+                    autoNavigateSplash = false,
+                )
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage("src/test/snapshots/33_profiles_hub_fa.png")
+    }
+
+    @Test
+    fun capture_34_parent_profiles_tab() {
+        val state = multiProfileState()
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                PetalSpeakTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(modifier = Modifier.size(412.dp, 892.dp)) {
+                        ParentAreaScreen(
+                            state = state,
+                            onBack = {},
+                            onCreateProfile = { _, _, _, _, _ -> },
+                            onUpdateProfile = { _, _, _, _ -> },
+                            onSwitchProfile = {},
+                            onDeleteProfile = {},
+                            onResetProfileProgress = {},
+                            onSetParentPin = {},
+                            onClearParentPin = {},
+                            onSetDailyTimeLimit = {},
+                            onSetQuietHours = { _, _, _ -> },
+                            onSetLockGamesUntilLesson = {},
+                            onSetMaxUnlockedUnitOrder = {},
+                            onOpenFeedback = {},
+                            onOpenAppUpdate = {},
+                            initialUnlocked = true,
+                            initialTab = 2,
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage("src/test/snapshots/34_parent_profiles_tab_fa.png")
+    }
 
     /**
      * Verifies all required responsive window sizes (including 360dp narrow phones + 9-size matrix):

@@ -16,10 +16,13 @@ enum class WordMasteryState {
 data class LearnerProfileEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0L,
     val nickname: String,
+    val age: Int = 9,
     val avatarId: Int = 0,
+    val createdByParent: Boolean = false,
     val totalStars: Int = 0,
     val streakDays: Int = 1,
     val lastActiveDayEpoch: Long = 0L,
+    val lastLessonCompletedDayEpoch: Long = 0L,
     val lastUnitId: String = "welcome",
     val lastLessonId: String = "welcome_l1",
     val createdAtMs: Long = System.currentTimeMillis(),
@@ -114,4 +117,3 @@ data class FeedbackReportEntity(
     val remoteReference: String = "",
     val createdAtMs: Long = System.currentTimeMillis(),
 )
-

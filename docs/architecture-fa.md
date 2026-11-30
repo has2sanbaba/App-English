@@ -1,42 +1,43 @@
-# معماری فنی — زبانینو (Zabanino)
+# معماری فنی — زبانینو (Zabanino v3.0.0)
 
 ## نمای کلی معماری
-اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و بدون وابستگی به سرور بیرونی (100% Offline-First) ساخته شده است:
+اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و رویکرد **Offline-First** (یادگیری ۱۰۰٪ آفلاین + ارتباط HTTPS صرفاً دستی برای آپدیت و گزارش خصوصی) ساخته شده است:
 
 ```
 app/src/main/java/app/petalspeak/kids/
 ├── core/
 │   ├── adaptive/        # سیستم ۵ رده عرض صفحه (Compact..ExtraLarge) + ۳ رده ارتفاع
-│   ├── audio/           # موتور صوتی آفلاین (MediaPlayer روی assets/audio + TTS آفلاین)
-│   ├── localization/    # سوئیچ دوزبانه FA/EN + کامپوننت‌های EnglishText (LTR) و PersianText (RTL)
-│   ├── security/        # IntentValidator + PrintablePdfExporter (FileProvider محدود و PrintManager)
-│   └── theme/           # سیستم رنگ WCAG-AA (روشن/تیره) + فونت‌های استاتیک Vazirmatn و Nunito
+│   ├── audio/           # موتور صوتی آفلاین (۵۴۵ فایل OGG + موسیقی پس‌زمینه + TTS آفلاین)
+│   ├── localization/    # سوئیچ دوزبانه FA/EN بدون نشت فارسی + EnglishText (LTR) / PersianText (RTL)
+│   ├── network/         # AppUpdateManager (بررسی SHA-256 گیت‌هاب) + PrivateFeedbackClient (رله HTTPS)
+│   ├── security/        # ParentGateCrypto (SHA-256 PIN + سال تولد + ساعات آرامش) + IntentValidator + PrintablePdfExporter
+│   └── theme/           # پالت فیروزه‌ای-طلایی-مرجانی WCAG-AA (روشن/تیره) + فونت‌های Vazirmatn و Nunito
 ├── data/
 │   ├── content/         # ContentRepository (بازیابی ایمن از JSON خراب) + ContentValidator
-│   ├── database/        # Room Database (پروفایل، پیشرفت واژگان SRS، درس‌ها، ارزیابی‌ها، مدال‌ها)
-│   ├── model/           # مدل‌های Kotlinx Serialization برای کل برنامه درسی
-│   └── settings/        # DataStore Preferences (زبان، تم، صدا، اندازه متن، هدف روزانه)
+│   ├── database/        # Room v3 (MIGRATION_1_2, MIGRATION_2_3): پروفایل‌های کاملاً مجزا، واژگان SRS، درس‌ها، ارزیابی‌ها، مدال‌ها، صف گزارش خصوصی
+│   ├── model/           # مدل‌های Kotlinx Serialization نسخه ۳ (دوزبانه کامل)
+│   └── settings/        # DataStore Preferences (زبان، تم، صدا، تنظیمات کنترل والدین و PIN هش‌شده)
 ├── domain/
-│   ├── exercisegenerator/ # CustomExerciseGenerator (قاعده‌مند) + QuizEvaluator
+│   ├── exercisegenerator/ # CustomExerciseGenerator (قاعده‌مند دوزبانه) + QuizEvaluator
 │   ├── gamification/      # GamificationEngine (مدال‌های تشویقی، سطح‌سنج، استریک بدون تنبیه)
 │   └── spacedrepetition/  # SpacedRepetitionEngine (الهام‌گرفته از SM-2) + AdaptiveDifficultyState
 └── ui/
-    ├── components/      # شخصیت وکتوری PipMascot (۱۰ احساس)، WordIllustration، کارت‌ها و دکمه‌ها
-    ├── features/        # ۱۷ صفحه عملکردی در ماژول‌های مستقل (onboarding, home, curriculum, ...)
+    ├── components/      # شخصیت وکتوری زینو (PipMascot)، ۱۷۹ تصویر اختصاصی (WordIllustrationCatalogA..D)، ۶ آواتار حیوانات
+    ├── features/        # ۲۱ صفحه عملکردی (از جمله ProfilesScreen، ParentAreaScreen ۴تبه، PrivateFeedbackScreen، AppUpdateScreen)
     ├── navigation/      # Compose Navigation + پوسته واکنش‌گرا (NavigationBar / NavigationRail)
-    └── state/           # AppContainer (تزریق وابستگی دستی سبک) + AppViewModel (StateFlow واحد)
+    └── state/           # AppContainer (تزریق وابستگی دستی سبک) + AppViewModel (StateFlow واحد + آمار مجزای هر پروفایل)
 ```
 
-## لایه داده جدا از رابط کاربری (Data-Driven Curriculum)
-- کل محتوای آموزشی در فایل‌های JSON مستقل داخل `app/src/main/assets/content/` (و آینه آن در پوشه `content/`) نگهداری می‌شود.
-- هنگام بارگذاری برنامه، `ContentValidator` یکتا بودن شناسه‌ها، صحت ارجاعات و کامل بودن گزینه‌ها را بررسی می‌کند و در صورت آسیب‌دیدن هر فایل، `ContentRepository` بدون کرش بازیابی امن انجام می‌دهد.
+## معماری چندپروفایله با جداسازی ۱۰۰٪ داده‌ها (Multi-Profile Isolation)
+- جدول `learner_profiles` در **Room v3** (`MIGRATION_2_3`) مشخصات کامل هر کودک شامل `nickname`، `age`، `avatarId`، `createdByParent`، `totalStars`، `streakDays`، `lastActiveDayEpoch`، `lastLessonCompletedDayEpoch`، `lastUnitId` و `lastLessonId` را مجزا ذخیره می‌کند.
+- تمامی جداول پیشرفت (`word_progress`، `lesson_progress`، `assessment_results` و `achievements`) بر اساس کلید `profileId` تفکیک شده‌اند و `AppViewModel` با `flatMapLatest` فقط داده‌های پروفایل فعال را بارگذاری می‌کند؛ همچنین قفل بازی‌ها تا اتمام درس روزانه نیز کاملاً مجزا برای هر پروفایل بررسی می‌شود.
+- کوئری‌های تجمیعی `observeMasteredCountsByProfile`، `observeCompletedCountsByProfile` و `observeBadgeCountsByProfile` آمار مستقل هر پروفایل را به‌صورت زنده در صفحه `ProfilesScreen` و تب «پروفایل‌ها» در پنل والدین نمایش می‌دهند.
+- هنگام حذف هر پروفایل (از صفحه پروفایل‌ها یا توسط والدین در پنل والدین — شامل پروفایل‌های ساخته‌شده توسط کودکان)، تمام رکوردهای وابسته در هر ۵ جدول به‌صورت کامل پاک می‌شوند و در صورت حذف پروفایل فعال، برنامه به‌صورت خودکار به پروفایل بعدی سوییچ می‌کند (حذف آخرین پروفایل باقی‌مانده مسدود است).
 
-## استراتژی صوتی کاملاً آفلاین
-1. ۴ افکت صوتی (درست، تلاش دوباره، جشن، ضربه) به‌صورت WAV سبک در مخزن قرار دارند.
-2. در زمان ساخت CI توسط `scripts/generate_offline_audio.py` تمام ۱۸۰ فایل تلفظ انگلیسی آمریکایی به فرمت فشرده **Ogg Vorbis 22kHz Mono** داخل `assets/audio/` بسته‌بندی می‌شوند.
-3. در زمان اجرا، `AndroidOfflineAudioEngine` ابتدا فایل OGG داخلی را پخش می‌کند (با پشتیبانی از حالت آهسته `0.75x` در API 23+) و در صورت نبود فایل برای جملات آزاد، از `TextToSpeech(Locale.US)` آفلاین دستگاه استفاده می‌کند.
+## استراتژی صوتی و محتوای آموزشی
+- کل محتوای آموزشی در ۱۵ فایل JSON نسخه ۳ در `app/src/main/assets/content/` (و آینه `content/`) قرار دارد و در CI برای «صفر کاراکتر فارسی در حالت انگلیسی» و پوشش ۱۷۹/۱۷۹ تصویر اعتبارسنجی می‌شود.
+- ۵۴۵ فایل صوتی `.ogg` (تلفظ واژگان، جملات، داستان‌ها، آواشناسی و موسیقی پس‌زمینه) + ۴ افکت `.wav` به‌صورت کاملاً آفلاین در APK بسته‌بندی می‌شوند.
 
 ## واکنش‌گرایی و Edge-to-Edge
 - تمامی صفحات با `enableEdgeToEdge()` و رعایت `Scaffold` `innerPadding` و `consumeWindowInsets` طراحی شده‌اند.
-- هیچ قفل جهت صفحه (Orientation Lock) در `AndroidManifest.xml` وجود ندارد.
-- در عرض‌های زیر `600dp` از `NavigationBar` و در عرض‌های `600dp` به بالا (تبلت، تاشو، افقی) به‌طور خودکار از `NavigationRail` و شبکه چندستونه استفاده می‌شود.
+- هیچ قفل جهت صفحه (Orientation Lock) در `AndroidManifest.xml` وجود ندارد و چیدمان از گوشی باریک `360dp` تا تبلت `900×1000dp` (با `NavigationRail`) تست تصویری شده است.

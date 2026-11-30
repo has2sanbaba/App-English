@@ -1,6 +1,7 @@
 package app.petalspeak.kids.ui.features.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,6 +30,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -82,6 +85,7 @@ fun HomeDashboardScreen(
     onOpenProgress: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenCheckpoint: (String) -> Unit,
+    onOpenProfiles: () -> Unit = {},
 ) {
     val adaptive = currentAdaptiveInfo()
     val profile = state.activeProfile
@@ -189,7 +193,12 @@ fun HomeDashboardScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable(onClick = onOpenProfiles)
+                        .testTag("home_profile_switcher")
+                        .padding(vertical = 2.dp, horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
@@ -205,13 +214,31 @@ fun HomeDashboardScreen(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Text(
-                            text = tr("آماده یادگیری شاد هستی؟", "Ready for today's English adventure?"),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.SwapHoriz,
+                                contentDescription = tr("مدیریت پروفایل‌ها", "Manage Profiles"),
+                                tint = PetalColors.Teal,
+                                modifier = Modifier.size(15.dp),
+                            )
+                            Text(
+                                text = if (state.profiles.size > 1) {
+                                    tr(
+                                        "تغییر پروفایل (${state.profiles.size})",
+                                        "Switch profile (${state.profiles.size})",
+                                    )
+                                } else {
+                                    tr("پروفایل‌ها • آماده یادگیری هستی؟", "Profiles • Ready to learn?")
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                     }
                 }
                 Row(

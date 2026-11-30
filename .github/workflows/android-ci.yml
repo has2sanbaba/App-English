@@ -54,7 +54,7 @@ jobs:
       - name: Run Unit, Room, Compose UI, Navigation & 9-Size Responsive Tests + Coverage
         run: ./gradlew testDebugUnitTest jacocoTestReport --stacktrace
 
-      - name: Record Roborazzi Native-Graphics Screenshots (27 real screens/configs incl. 360dp narrow phones)
+      - name: Record Roborazzi Native-Graphics Screenshots (34 real screens/configs incl. Multi-Profile & 360dp narrow phones)
         run: ./gradlew recordRoborazziDebug --stacktrace
 
       - name: Run Android Lint Static Analysis
