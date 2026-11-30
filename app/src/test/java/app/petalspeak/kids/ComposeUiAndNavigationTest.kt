@@ -120,8 +120,7 @@ class ComposeUiAndNavigationTest {
 
     @Test
     fun multiProfileFlow_childCreatesProfileAndParentAddsAndDeletesChildProfile() {
-        val container = createTestContainer()
-        val vm = AppViewModel(container)
+        val vm = createTestViewModel()
         composeRule.setContent {
             PetalSpeakAppRoot(
                 viewModel = vm,
@@ -130,21 +129,11 @@ class ComposeUiAndNavigationTest {
             )
         }
 
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 15_000) {
-                !vm.uiState.value.isLoading &&
-                    vm.uiState.value.profiles.isNotEmpty() &&
-                    composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
-            }
-        }.onFailure { err ->
-            val st = vm.uiState.value
-            val dbProfiles = runBlocking { container.database.profileDao().getAll() }
-            throw AssertionError(
-                "STARTUP_DIAG isLoading=${st.isLoading} err=${st.contentError} hasCurr=${st.curriculum != null} " +
-                    "uiProfiles=${st.profiles.map { it.nickname }} dbProfiles=${dbProfiles.map { it.nickname }} " +
-                    "active=${st.activeProfile?.nickname} activeIdSetting=${st.settings.activeProfileId}",
-                err,
-            )
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            composeRule.waitForIdle()
+            !vm.uiState.value.isLoading &&
+                vm.uiState.value.profiles.isNotEmpty() &&
+                composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
         }
 
         // 1. Open Multi-Profile Hub directly from Home header and create a child-created profile ("سارا")
@@ -158,15 +147,9 @@ class ComposeUiAndNavigationTest {
         composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()
 
         // Verify child-created profile is active & visible on Home after going back
-        runCatching {
-            composeRule.waitUntil(timeoutMillis = 10_000) {
-                vm.uiState.value.profiles.any { it.nickname == "سارا" && !it.createdByParent }
-            }
-        }.onFailure { err ->
-            throw AssertionError(
-                "Child profile 'سارا' not found. profiles=${vm.uiState.value.profiles}, active=${vm.uiState.value.activeProfile}",
-                err,
-            )
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.waitForIdle()
+            vm.uiState.value.profiles.any { it.nickname == "سارا" && !it.createdByParent }
         }
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
@@ -199,6 +182,7 @@ class ComposeUiAndNavigationTest {
         composeRule.onNodeWithTag("parent_profiles_list").performScrollToNode(hasTestTag("parent_create_profile_btn"))
         composeRule.onNodeWithTag("parent_create_profile_btn").assertIsEnabled().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.waitForIdle()
             vm.uiState.value.profiles.any { it.nickname == "امیر" && it.createdByParent }
         }
 
@@ -211,6 +195,7 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithTag("confirm_delete_profile_btn").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.waitForIdle()
             vm.uiState.value.profiles.none { it.id == saraId }
         }
         assertTrue(vm.uiState.value.profiles.any { it.nickname == "امیر" && it.createdByParent })
