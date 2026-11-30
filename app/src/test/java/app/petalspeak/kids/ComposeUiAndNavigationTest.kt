@@ -45,10 +45,12 @@ class ComposeUiAndNavigationTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    private fun createTestViewModel(): AppViewModel {
+    private fun createTestContainer(): AppContainer {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
-        return AppViewModel(AppContainer.createForTest(ctx))
+        return AppContainer.createForTest(ctx)
     }
+
+    private fun createTestViewModel(): AppViewModel = AppViewModel(createTestContainer())
 
     @Test
     fun homeNavigation_visitsCurriculumGamesSettingsNonMathParentGateAndAboutZabanino() {
@@ -118,7 +120,8 @@ class ComposeUiAndNavigationTest {
 
     @Test
     fun multiProfileFlow_childCreatesProfileAndParentAddsAndDeletesChildProfile() {
-        val vm = createTestViewModel()
+        val container = createTestContainer()
+        val vm = AppViewModel(container)
         composeRule.setContent {
             PetalSpeakAppRoot(
                 viewModel = vm,
@@ -127,10 +130,21 @@ class ComposeUiAndNavigationTest {
             )
         }
 
-        composeRule.waitUntil(timeoutMillis = 15_000) {
-            !vm.uiState.value.isLoading &&
-                vm.uiState.value.profiles.isNotEmpty() &&
-                composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
+        runCatching {
+            composeRule.waitUntil(timeoutMillis = 15_000) {
+                !vm.uiState.value.isLoading &&
+                    vm.uiState.value.profiles.isNotEmpty() &&
+                    composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
+            }
+        }.onFailure { err ->
+            val st = vm.uiState.value
+            val dbProfiles = runBlocking { container.database.profileDao().getAll() }
+            throw AssertionError(
+                "STARTUP_DIAG isLoading=${st.isLoading} err=${st.contentError} hasCurr=${st.curriculum != null} " +
+                    "uiProfiles=${st.profiles.map { it.nickname }} dbProfiles=${dbProfiles.map { it.nickname }} " +
+                    "active=${st.activeProfile?.nickname} activeIdSetting=${st.settings.activeProfileId}",
+                err,
+            )
         }
 
         // 1. Open Multi-Profile Hub directly from Home header and create a child-created profile ("سارا")
