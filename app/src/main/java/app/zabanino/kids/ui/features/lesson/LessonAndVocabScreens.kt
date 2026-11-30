@@ -114,7 +114,7 @@ fun LessonScreen(
                                 emotion = PipEmotion.TEACHING,
                                 messageFa = lesson.instructionFa,
                                 messageEn = "Tap each word and sentence to hear native American English!",
-                                englishSubtitle = if (isEnStep0) null else lesson.titleEn,
+                                englishSubtitle = if (app.zabanino.kids.core.localization.LocalAppLanguage.current == app.zabanino.kids.core.localization.AppLanguage.EN) null else lesson.titleEn,
                             )
                         }
                         val lessonVocab = unit.vocabulary.filter { it.id in lesson.vocabularyIds }.ifEmpty { unit.vocabulary.take(6) }
