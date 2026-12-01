@@ -111,6 +111,10 @@ android {
             isReturnDefaultValues = true
             all {
                 it.systemProperties["robolectric.pixelCopyRenderMode"] = "hardware"
+                // Use Maven Central's canonical hostname for Robolectric's runtime android-all
+                // downloads; repo1.maven.org intermittently fails in fresh GitHub-hosted runners.
+                it.systemProperties["robolectric.dependency.repo.url"] =
+                    "https://repo.maven.apache.org/maven2"
                 it.jvmArgs("-Xmx2048m")
             }
         }
