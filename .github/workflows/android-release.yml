@@ -74,7 +74,12 @@ jobs:
           ZABANINO_FEEDBACK_APP_KEY: ${{ secrets.ZABANINO_FEEDBACK_APP_KEY }}
         run: |
           chmod +x gradlew
-          ./gradlew testDebugUnitTest lintRelease assembleRelease --stacktrace
+          # Run variant builds separately. Room KSP exports both debug and release
+          # schemas to the same directory; processing them in one parallel task graph
+          # can expose a partially-written schema JSON to the other variant.
+          ./gradlew testDebugUnitTest --stacktrace
+          ./gradlew lintRelease --stacktrace
+          ./gradlew assembleRelease --stacktrace
 
       - name: Verify APK Signatures with apksigner & Generate SHA-256 Checksums
         run: |
