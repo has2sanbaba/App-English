@@ -135,6 +135,15 @@ ksp {
     arg("room.incremental", "true")
 }
 
+// Room writes the same exported schema path for every build variant. Release CI builds
+// debug tests and release APKs in one Gradle invocation, so serialize these KSP tasks
+// to prevent one variant reading the shared schema JSON while the other is writing it.
+tasks.configureEach {
+    if (name == "kspReleaseKotlin") {
+        mustRunAfter("kspDebugKotlin")
+    }
+}
+
 roborazzi {
     outputDir.set(file("src/test/snapshots"))
 }
