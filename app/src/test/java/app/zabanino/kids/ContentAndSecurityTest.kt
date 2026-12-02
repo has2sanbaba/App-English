@@ -81,7 +81,7 @@ class ContentAndSecurityTest {
         bundle.units.forEach { unit ->
             unit.vocabulary.forEach { v ->
                 assertFalse("Missing exampleAudioAsset on ${v.id}", v.exampleAudioAsset.isNullOrBlank())
-                v.pronunciationHintFa.replace("\u200c", " ").split().forEach { syllable ->
+                v.pronunciationHintFa.replace("\u200c", " ").split(Regex("\\s+")).forEach { syllable ->
                     if (syllable.any { it in '\u0600'..'\u06ff' }) {
                         assertTrue(
                             "Missing vowel marks in ${v.id} pronunciation '$syllable'",

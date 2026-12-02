@@ -112,8 +112,8 @@ fun SplashScreen(
             )
             Text(
                 text = tr(
-                    "همراه شاد، ایمن و آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۰ سال",
-                    "A joyful, safe, offline English learning companion for kids ages 8–10",
+                    "همراه شاد، ایمن و آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۱ سال",
+                    "A joyful, safe, offline English learning companion for kids ages 8–11",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
