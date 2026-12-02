@@ -166,11 +166,11 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithTag("profiles_list").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_new_name_input"))
-        (8..11).forEach { age ->
+        (8..10).forEach { age ->
             composeRule.onAllNodesWithTag("profile_new_name_input_age_$age").assertCountEquals(1)
         }
         assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_7").fetchSemanticsNodes().isEmpty())
-        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_12").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_11").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("profile_new_name_input").performTextInput("سارا")
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_create_button"))
         composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()

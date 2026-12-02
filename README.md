@@ -22,7 +22,7 @@
 
 ## Overview
 
-**زبانینو (Zabanino)** is a complete, offline-first, child-safe native Android English learning app crafted for young learners (ages 8–11) mastering beginner American English (CEFR Pre-A1, independently aligned with Level 1 themes of *Big English 1 – Second Edition* plus original *Pre A1 Starters* practice and 7 printable A4 Cutouts PDFs).
+**زبانینو (Zabanino)** is a complete, offline-first, child-safe native Android English learning app crafted for young learners (ages 8–10) mastering beginner American English (CEFR Pre-A1, independently aligned with Level 1 themes of *Big English 1 – Second Edition* plus original *Pre A1 Starters* practice and 7 printable A4 Cutouts PDFs).
 
 - **Bilingual Zero-Leak Modes**: Default UI is Persian (RTL, `Vazirmatn` font), switchable anytime to **100% Full-Immersion English (LTR, `Nunito` font)** with **zero Persian text leakage** across all 252 exercises, 10 games, flashcards, stories, phonics, and Starters exams.
 - **Creators**: `ساخته شده توسط سید مهراد و مرصاد حسینی` (displayed verbatim on the About screen & A4 printables).
@@ -32,7 +32,7 @@
 
 - **All-New Brand Identity (`زبانینو / Zabanino`) & Persian-Turquoise Theme**: Redesigned app icon (`design/icons/zabanino_icon_512.png`), bilingual brand banner (`design/brand/zabanino_logo.png`), explorer mascot **Zino (زینو)** with Persian-turquoise scarf (`#0891B2`), and 7 refreshed A4 printable PDFs.
 - **Complete Multi-Profile Isolation (`Room v3`, `MIGRATION_2_3`)**:
-  - Dedicated **Multi-Profile Hub** (`ProfilesScreen`) reachable in 1 tap from the Home header or Settings — create, edit (name, age 8–11, animal avatar), switch, and delete completely isolated learner profiles.
+  - Dedicated **Multi-Profile Hub** (`ProfilesScreen`) reachable in 1 tap from the Home header or Settings — create, edit (name, age 8–10, animal avatar), switch, and delete completely isolated learner profiles.
   - Every profile maintains 100% independent stars, streaks, mastered words, SRS review queues, completed lessons, game scores, badges, and daily-lesson game lock state.
   - **Full Parental Profile Control**: Inside the Parental Control Center (`Profiles` tab), parents can create new child profiles, see clear `Child-created` vs `Parent-created` badges, edit or reset any child's progress, and delete ANY profile — including profiles created by children — with safe confirmation dialogs and complete cascade cleanup.
 - **179/179 Dedicated Hand-Crafted Canvas Illustrations**: Replaced generic star placeholders with 179 unique, colorful 2D Compose Canvas illustrations covering every single vocabulary word, CLIL pair, exercise, and game card — verified 100% by automated tests.

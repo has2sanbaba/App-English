@@ -1602,8 +1602,8 @@ fun AboutScreen(
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = tr(
-                            "زبانینو یک همراه آموزشی مستقل، امن و دوزبانه برای کودکان ۸ تا ۱۱ سال است که مسیر یادگیری انگلیسی را از سطح مبتدی تا آمادگی Cambridge Starters با ۱۷۹ تصویر اختصاصی، ۵۴۵ فایل صوتی آفلاین، ۱۰ بازی آموزشی و ۷ بسته کاردستی چاپی A4 پوشش می‌دهد.",
-                            "Zabanino is an independent, child-safe bilingual English learning companion for ages 8–11, guiding learners from first words to Cambridge Starters readiness with 179 custom illustrations, 545 offline audio clips, 10 educational games, and 7 printable A4 craft packs.",
+                            "زبانینو یک همراه آموزشی مستقل، امن و دوزبانه برای کودکان ۸ تا ۱۰ سال است که مسیر یادگیری انگلیسی را از سطح مبتدی تا آمادگی Cambridge Starters با ۱۷۹ تصویر اختصاصی، ۵۴۵ فایل صوتی آفلاین، ۱۰ بازی آموزشی و ۷ بسته کاردستی چاپی A4 پوشش می‌دهد.",
+                            "Zabanino is an independent, child-safe bilingual English learning companion for ages 8–10, guiding learners from first words to Cambridge Starters readiness with 179 custom illustrations, 545 offline audio clips, 10 educational games, and 7 printable A4 craft packs.",
                         ),
                         style = MaterialTheme.typography.bodyMedium,
                     )

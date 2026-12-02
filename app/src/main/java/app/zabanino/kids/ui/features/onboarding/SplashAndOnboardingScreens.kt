@@ -112,8 +112,8 @@ fun SplashScreen(
             )
             Text(
                 text = tr(
-                    "همراه شاد، ایمن و آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۱ سال",
-                    "A joyful, safe, offline English learning companion for kids ages 8–11",
+                    "همراه شاد، ایمن و آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۰ سال",
+                    "A joyful, safe, offline English learning companion for kids ages 8–10",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -144,7 +144,7 @@ fun OnboardingScreen(
     var avatarId by rememberSaveable { mutableIntStateOf(0) }
     var selectedLang by rememberSaveable { mutableStateOf(initialLanguage) }
 
-    val ageLabelsFa = mapOf(8 to "۸ سال", 9 to "۹ سال", 10 to "۱۰ سال", 11 to "۱۱ سال")
+    val ageLabelsFa = mapOf(8 to "۸ سال", 9 to "۹ سال", 10 to "۱۰ سال")
 
     Box(
         modifier = Modifier
