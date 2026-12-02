@@ -12,6 +12,11 @@ import android.util.Log
 import java.util.Locale
 import java.util.UUID
 
+object SpeechPlaybackRate {
+    const val NORMAL = 1.0f
+    const val SLOW = 0.68f
+}
+
 enum class SfxKind(val assetPath: String) {
     CORRECT("audio/sfx_correct.wav"),
     TRY_AGAIN("audio/sfx_try_again.wav"),
@@ -252,6 +257,9 @@ class AndroidOfflineAudioEngine(private val context: Context) : OfflineAudioEngi
     }
 
     private fun tryPlayAsset(assetPath: String, slow: Boolean): Boolean {
+        // PlaybackParams are unavailable below API 23. Use the speech synthesizer instead of
+        // silently playing the ordinary-speed bundled clip on supported API 21–22 devices.
+        if (slow && Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return false
         return runCatching {
             val mp = context.assets.openFd(assetPath).use { afd ->
                 MediaPlayer().apply {
@@ -275,12 +283,10 @@ class AndroidOfflineAudioEngine(private val context: Context) : OfflineAudioEngi
                     }
                     prepare()
                     duckMusicForSpeech()
-                    if (slow && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        runCatching {
-                            val params = playbackParams
-                            params.speed = 0.74f
-                            playbackParams = params
-                        }
+                    if (slow) {
+                        playbackParams = android.media.PlaybackParams()
+                            .setSpeed(SpeechPlaybackRate.SLOW)
+                            .setPitch(1.0f)
                     }
                     if (!isPlaying) {
                         start()
@@ -299,7 +305,7 @@ class AndroidOfflineAudioEngine(private val context: Context) : OfflineAudioEngi
         if (!ttsReady) return
         runCatching {
             duckMusicForSpeech()
-            tts?.setSpeechRate(if (slow) 0.68f else 0.94f)
+            tts?.setSpeechRate(if (slow) SpeechPlaybackRate.SLOW else SpeechPlaybackRate.NORMAL)
             tts?.setPitch(1.04f)
             tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "zabanino_${UUID.randomUUID()}")
         }

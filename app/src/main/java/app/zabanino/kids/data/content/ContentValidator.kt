@@ -74,6 +74,14 @@ object ContentValidator {
             if (v.wordEn.isBlank() || v.meaningFa.isBlank()) {
                 issues.add("Blank word or translation in '${v.id}'")
             }
+            if (v.pronunciationHintFa.isBlank()) {
+                issues.add("Missing Persian pronunciation hint in '${v.id}'")
+            } else {
+                v.pronunciationHintFa.replace('\u200C', ' ').split(Regex("\\s+"))
+                    .filter { token -> token.any { it in '\u0600'..'\u06FF' } }
+                    .filter { token -> token.none { it in '\u064B'..'\u065F' } }
+                    .forEach { token -> issues.add("Pronunciation hint needs vowel marks in '${v.id}': $token") }
+            }
             if (v.unitId != unit.id) {
                 issues.add("Unit mismatch for vocabulary '${v.id}': expected '${unit.id}', found '${v.unitId}'")
             }

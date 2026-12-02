@@ -1,9 +1,9 @@
 package app.zabanino.kids.ui.features.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,8 +15,11 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -32,12 +35,10 @@ import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Security
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -51,11 +52,10 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -63,7 +63,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -497,10 +496,8 @@ private fun SettingSwitchRow(
 }
 
 /**
- * Specialized 4-Tab Parental Control Center gated by a NON-MULTIPLICATION Adult Gate:
- * - If a 4-digit Parent PIN is configured -> secure salted SHA-256 PIN keypad (+ birth-year recovery).
- * - First visit (no PIN yet) -> Adult Birth-Year check (Solar Hijri 1320–1386 OR Gregorian 1940–2006)
- *   OR 1.5-second Hold-Shield adult gesture!
+ * Four-tab parent center. First use creates a private PIN; every later entry requires it.
+ * Tabs can be changed either with the tab strip or by swiping horizontally.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -525,7 +522,22 @@ fun ParentAreaScreen(
 ) {
     val settings = state.settings
     var unlocked by remember { mutableStateOf(initialUnlocked) }
-    var selectedTab by remember { mutableIntStateOf(initialTab) }
+    val pagerState = rememberPagerState(
+        initialPage = initialTab.coerceIn(0, 3),
+        pageCount = { 4 },
+    )
+    val scope = rememberCoroutineScope()
+    val tabs = listOf(
+        Triple(0, tr("تحلیل یادگیری", "Analytics"), Icons.Rounded.Analytics),
+        Triple(1, tr("زمان و محدودیت", "Controls"), Icons.Rounded.Tune),
+        Triple(2, tr("پروفایل‌ها", "Profiles"), Icons.Rounded.People),
+        Triple(3, tr("امنیت و رمز", "Security"), Icons.Rounded.Security),
+    )
+
+    BackHandler(enabled = unlocked) {
+        unlocked = false
+        onBack()
+    }
 
     Column(
         modifier = Modifier
@@ -534,7 +546,10 @@ fun ParentAreaScreen(
     ) {
         PetalTopBar(
             title = tr("پنل تخصصی والدین", "Parental Control Center"),
-            onBack = onBack,
+            onBack = {
+                unlocked = false
+                onBack()
+            },
         )
 
         if (!unlocked) {
@@ -543,56 +558,54 @@ fun ParentAreaScreen(
                 pinSalt = settings.parentPinSalt,
                 pinHash = settings.parentPinHash,
                 onUnlocked = { unlocked = true },
+                onSetPin = onSetParentPin,
                 onClearPinAfterRecovery = onClearParentPin,
             )
-            return
-        }
-
-        val tabs = listOf(
-            Triple(0, tr("تحلیل یادگیری", "Analytics"), Icons.Rounded.Analytics),
-            Triple(1, tr("زمان و محدودیت", "Controls"), Icons.Rounded.Tune),
-            Triple(2, tr("پروفایل‌ها", "Profiles"), Icons.Rounded.People),
-            Triple(3, tr("امنیت و رمز", "Security"), Icons.Rounded.Security),
-        )
-
-        ScrollableTabRow(
-            selectedTabIndex = selectedTab,
-            edgePadding = 12.dp,
-        ) {
-            tabs.forEach { (idx, label, icon) ->
-                Tab(
-                    selected = selectedTab == idx,
-                    onClick = { selectedTab = idx },
-                    text = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                    icon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
-                )
+        } else {
+            ScrollableTabRow(
+                selectedTabIndex = pagerState.currentPage,
+                edgePadding = 12.dp,
+            ) {
+                tabs.forEach { (idx, label, icon) ->
+                    Tab(
+                        selected = pagerState.currentPage == idx,
+                        onClick = { scope.launch { pagerState.animateScrollToPage(idx) } },
+                        text = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        icon = { Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                    )
+                }
             }
-        }
 
-        when (selectedTab) {
-            0 -> ParentAnalyticsTab(state = state)
-            1 -> ParentControlsTab(
-                state = state,
-                onSetDailyTimeLimit = onSetDailyTimeLimit,
-                onSetQuietHours = onSetQuietHours,
-                onSetLockGamesUntilLesson = onSetLockGamesUntilLesson,
-                onSetMaxUnlockedUnitOrder = onSetMaxUnlockedUnitOrder,
-            )
-            2 -> ParentProfilesTab(
-                state = state,
-                onCreateProfile = onCreateProfile,
-                onUpdateProfile = onUpdateProfile,
-                onSwitchProfile = onSwitchProfile,
-                onDeleteProfile = onDeleteProfile,
-                onResetProfileProgress = onResetProfileProgress,
-            )
-            else -> ParentSecurityTab(
-                hasPin = settings.hasParentPin,
-                onSetParentPin = onSetParentPin,
-                onClearParentPin = onClearParentPin,
-                onOpenFeedback = onOpenFeedback,
-                onOpenAppUpdate = onOpenAppUpdate,
-            )
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize().testTag("parent_tabs_pager"),
+            ) { page ->
+                when (page) {
+                    0 -> ParentAnalyticsTab(state = state)
+                    1 -> ParentControlsTab(
+                        state = state,
+                        onSetDailyTimeLimit = onSetDailyTimeLimit,
+                        onSetQuietHours = onSetQuietHours,
+                        onSetLockGamesUntilLesson = onSetLockGamesUntilLesson,
+                        onSetMaxUnlockedUnitOrder = onSetMaxUnlockedUnitOrder,
+                    )
+                    2 -> ParentProfilesTab(
+                        state = state,
+                        onCreateProfile = onCreateProfile,
+                        onUpdateProfile = onUpdateProfile,
+                        onSwitchProfile = onSwitchProfile,
+                        onDeleteProfile = onDeleteProfile,
+                        onResetProfileProgress = onResetProfileProgress,
+                    )
+                    else -> ParentSecurityTab(
+                        hasPin = settings.hasParentPin,
+                        onSetParentPin = onSetParentPin,
+                        onClearParentPin = onClearParentPin,
+                        onOpenFeedback = onOpenFeedback,
+                        onOpenAppUpdate = onOpenAppUpdate,
+                    )
+                }
+            }
         }
     }
 }
@@ -603,37 +616,21 @@ private fun ParentNonMathGateContent(
     pinSalt: String,
     pinHash: String,
     onUnlocked: () -> Unit,
+    onSetPin: (String) -> Unit,
     onClearPinAfterRecovery: () -> Unit,
 ) {
     var enteredPin by remember { mutableStateOf("") }
+    var setupPin by remember { mutableStateOf("") }
+    var confirmPin by remember { mutableStateOf("") }
     var pinError by remember { mutableStateOf(false) }
+    var setupError by remember { mutableStateOf<String?>(null) }
     var recoveryMode by remember { mutableStateOf(false) }
+    var setupBirthYear by remember { mutableStateOf("") }
     var birthYearInput by remember { mutableStateOf("") }
     var birthYearError by remember { mutableStateOf(false) }
-    var isHoldingShield by remember { mutableStateOf(false) }
-    var holdProgress by remember { mutableFloatStateOf(0f) }
-
-    LaunchedEffect(isHoldingShield) {
-        if (isHoldingShield) {
-            val steps = 30
-            for (i in 1..steps) {
-                delay(50)
-                if (!isHoldingShield) {
-                    holdProgress = 0f
-                    return@LaunchedEffect
-                }
-                holdProgress = i / steps.toFloat()
-            }
-            isHoldingShield = false
-            holdProgress = 0f
-            onUnlocked()
-        } else {
-            holdProgress = 0f
-        }
-    }
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().imePadding(),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -647,28 +644,26 @@ private fun ParentNonMathGateContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    Icon(
-                        Icons.Rounded.Lock,
-                        contentDescription = null,
-                        tint = PetalColors.Teal,
-                        modifier = Modifier.size(32.dp),
-                    )
+                    Icon(Icons.Rounded.Lock, contentDescription = null, tint = PetalColors.Teal, modifier = Modifier.size(32.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            tr("ورود امن والدین", "Secure Parent Verification"),
+                            tr("ورود امن والدین", "Secure Parent Access"),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                         )
                         Text(
-                            if (hasPin && !recoveryMode) {
-                                tr(
+                            when {
+                                !hasPin -> tr(
+                                    "برای اولین ورود، سال تولد بزرگسال و رمز ۴ رقمی را ثبت کنید؛ دفعات بعد فقط رمز لازم است.",
+                                    "For first access, verify an adult birth year and create a 4-digit PIN. Later visits need only the PIN.",
+                                )
+                                recoveryMode -> tr(
+                                    "برای بازیابی رمز، سال تولد بزرگسال را وارد کنید.",
+                                    "Enter an adult birth year to reset your PIN.",
+                                )
+                                else -> tr(
                                     "رمز ۴ رقمی والدین را وارد کنید تا تنظیمات کودک محفوظ بماند.",
                                     "Enter your 4-digit Parent PIN to access parental controls.",
-                                )
-                            } else {
-                                tr(
-                                    "برای ورود بدون سوالات ریاضی: سال تولد خود را وارد کنید یا دکمه سپر را ۱.۵ ثانیه نگه دارید.",
-                                    "No multiplication puzzles! Enter your adult birth year or press & hold the shield for 1.5 seconds.",
                                 )
                             },
                             style = MaterialTheme.typography.bodySmall,
@@ -679,57 +674,113 @@ private fun ParentNonMathGateContent(
             }
         }
 
-        if (hasPin && !recoveryMode) {
+        if (!hasPin) {
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
-                    // 4 PIN indicator dots
+                    OutlinedTextField(
+                        value = setupPin,
+                        onValueChange = { value ->
+                            val digits = ParentGateCrypto.normalizeDigits(value).filter(Char::isDigit).take(4)
+                            setupPin = digits
+                            setupError = null
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("parent_pin_setup_input"),
+                        singleLine = true,
+                        label = { Text(tr("رمز جدید ۴ رقمی", "New 4-digit PIN")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        visualTransformation = PasswordVisualTransformation(),
+                        shape = RoundedCornerShape(16.dp),
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = confirmPin,
+                        onValueChange = { value ->
+                            val digits = ParentGateCrypto.normalizeDigits(value).filter(Char::isDigit).take(4)
+                            confirmPin = digits
+                            setupError = null
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("parent_pin_confirm_input"),
+                        singleLine = true,
+                        label = { Text(tr("تکرار رمز", "Confirm PIN")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                        visualTransformation = PasswordVisualTransformation(),
+                        shape = RoundedCornerShape(16.dp),
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    OutlinedTextField(
+                        value = setupBirthYear,
+                        onValueChange = { value ->
+                            setupBirthYear = ParentGateCrypto.normalizeDigits(value).filter(Char::isDigit).take(4)
+                            setupError = null
+                        },
+                        modifier = Modifier.fillMaxWidth().testTag("parent_setup_birth_year_input"),
+                        singleLine = true,
+                        label = { Text(tr("سال تولد والد (شمسی یا میلادی)", "Parent birth year (Solar Hijri or Gregorian)")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        placeholder = { Text(tr("مثلاً ۱۳۶۸ یا 1989", "e.g., 1989")) },
+                        shape = RoundedCornerShape(16.dp),
+                    )
+                    setupError?.let { message ->
+                        Spacer(Modifier.height(8.dp))
+                        Text(message, color = PetalColors.Coral, style = MaterialTheme.typography.bodySmall)
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    PrimaryPillButton(
+                        text = tr("ذخیره رمز و ورود", "Save PIN & Continue"),
+                        icon = Icons.Rounded.VerifiedUser,
+                        enabled = setupPin.length == 4 && confirmPin.length == 4 && setupBirthYear.length == 4,
+                        modifier = Modifier.fillMaxWidth().testTag("parent_pin_setup_submit"),
+                        onClick = {
+                            when {
+                                setupPin.length != 4 -> setupError = tr("رمز باید ۴ رقم باشد.", "PIN must contain 4 digits.")
+                                !ParentGateCrypto.isValidAdultBirthYear(setupBirthYear) -> setupError = tr("سال تولد بزرگسال معتبر نیست.", "Enter a valid adult birth year.")
+                                setupPin != confirmPin -> {
+                                    setupError = tr("دو رمز یکسان نیستند.", "The two PIN entries do not match.")
+                                    confirmPin = ""
+                                }
+                                else -> {
+                                    onSetPin(setupPin)
+                                    onUnlocked()
+                                }
+                            }
+                        },
+                    )
+                }
+            }
+        } else if (!recoveryMode) {
+            item {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        repeat(4) { idx ->
-                            val filled = idx < enteredPin.length
+                        repeat(4) { index ->
                             Box(
                                 modifier = Modifier
                                     .padding(horizontal = 8.dp)
                                     .size(18.dp)
                                     .clip(CircleShape)
-                                    .background(if (filled) PetalColors.Teal else Color.Transparent)
-                                    .border(
-                                        2.dp,
-                                        if (pinError) PetalColors.Coral else PetalColors.Teal,
-                                        CircleShape,
-                                    ),
+                                    .background(if (index < enteredPin.length) PetalColors.Teal else Color.Transparent)
+                                    .border(2.dp, if (pinError) PetalColors.Coral else PetalColors.Teal, CircleShape),
                             )
                         }
                     }
-
                     if (pinError) {
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = tr("رمز وارد شده صحیح نیست. دوباره تلاش کنید.", "Incorrect PIN. Please try again."),
+                            tr("رمز واردشده صحیح نیست. دوباره تلاش کنید.", "Incorrect PIN. Please try again."),
                             style = MaterialTheme.typography.bodySmall,
                             color = PetalColors.Coral,
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
-
                     Spacer(Modifier.height(16.dp))
-
-                    val rows = listOf(
-                        listOf("1", "2", "3"),
-                        listOf("4", "5", "6"),
-                        listOf("7", "8", "9"),
-                        listOf("C", "0", "⌫"),
-                    )
+                    val rows = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("C", "0", "⌫"))
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         rows.forEach { row ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                 row.forEach { key ->
                                     Box(
                                         modifier = Modifier
@@ -741,17 +792,15 @@ private fun ParentNonMathGateContent(
                                                 pinError = false
                                                 when (key) {
                                                     "C" -> enteredPin = ""
-                                                    "⌫" -> if (enteredPin.isNotEmpty()) enteredPin = enteredPin.dropLast(1)
-                                                    else -> {
-                                                        if (enteredPin.length < 4) {
-                                                            enteredPin += key
-                                                            if (enteredPin.length == 4) {
-                                                                if (ParentGateCrypto.verifyPin(enteredPin, pinSalt, pinHash)) {
-                                                                    onUnlocked()
-                                                                } else {
-                                                                    pinError = true
-                                                                    enteredPin = ""
-                                                                }
+                                                    "⌫" -> enteredPin = enteredPin.dropLast(1)
+                                                    else -> if (enteredPin.length < 4) {
+                                                        enteredPin += key
+                                                        if (enteredPin.length == 4) {
+                                                            if (ParentGateCrypto.verifyPin(enteredPin, pinSalt, pinHash)) {
+                                                                onUnlocked()
+                                                            } else {
+                                                                pinError = true
+                                                                enteredPin = ""
                                                             }
                                                         }
                                                     }
@@ -760,154 +809,67 @@ private fun ParentNonMathGateContent(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         if (key == "⌫") {
-                                            Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = null)
+                                            Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = tr("حذف رقم", "Delete digit"))
                                         } else {
-                                            Text(
-                                                text = key,
-                                                style = MaterialTheme.typography.titleLarge,
-                                                fontWeight = FontWeight.Bold,
-                                            )
+                                            Text(key, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                                         }
                                     }
                                 }
                             }
                         }
                     }
-
                     Spacer(Modifier.height(10.dp))
-                    TextButton(
-                        onClick = { recoveryMode = true },
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    ) {
+                    TextButton(onClick = { recoveryMode = true }) {
                         Text(tr("رمز را فراموش کرده‌اید؟ بازیابی با سال تولد", "Forgot PIN? Recover with birth year"))
                     }
                 }
             }
         } else {
-            // Method 1: Adult Birth-Year verification (Solar Hijri 1320–1386 OR Gregorian 1940–2006)
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        tr("روش اول: وارد کردن سال تولد والدین", "Option 1: Enter Parent Birth Year"),
+                        tr("سال تولد شمسی یا میلادی والد را وارد کنید:", "Enter the parent's Solar Hijri or Gregorian birth year:"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        tr(
-                            "سال تولد شمسی (مثلاً ۱۳۶۵) یا میلادی (مثلاً 1986) را وارد کنید:",
-                            "Enter your adult birth year (e.g. 1985 — or Solar Hijri 1364):",
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
                         value = birthYearInput,
-                        onValueChange = {
-                            if (it.length <= 4) {
-                                birthYearInput = it
-                                birthYearError = false
-                            }
+                        onValueChange = { value ->
+                            val digits = ParentGateCrypto.normalizeDigits(value).filter(Char::isDigit).take(4)
+                            birthYearInput = digits
+                            birthYearError = false
                         },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("parent_birth_year_input"),
+                        modifier = Modifier.fillMaxWidth().testTag("parent_birth_year_input"),
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        placeholder = { Text(tr("مثلاً ۱۳۶۸ یا 1989", "e.g. 1988")) },
+                        placeholder = { Text(tr("مثلاً ۱۳۶۸ یا 1989", "e.g., 1989")) },
                         shape = RoundedCornerShape(16.dp),
                     )
                     if (birthYearError) {
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            tr(
-                                "لطفاً یک سال تولد معتبر برای بزرگسالان وارد کنید (۱۳۲۰ تا ۱۳۸۶ شمسی یا 1940 تا 2006 میلادی).",
-                                "Please enter a valid adult birth year (1940–2006 or 1320–1386).",
-                            ),
+                            tr("سال تولد بزرگسال معتبر وارد کنید.", "Enter a valid adult birth year."),
                             color = PetalColors.Coral,
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(10.dp))
                     PrimaryPillButton(
-                        text = if (recoveryMode) {
-                            tr("تأیید و حذف رمز قبلی", "Verify & Reset Old PIN")
-                        } else {
-                            tr("ورود به پنل والدین", "Unlock Parent Panel")
-                        },
+                        text = tr("تأیید و بازنشانی رمز", "Verify & Reset PIN"),
                         icon = Icons.Rounded.VerifiedUser,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             if (ParentGateCrypto.isValidAdultBirthYear(birthYearInput)) {
-                                if (recoveryMode) onClearPinAfterRecovery()
+                                onClearPinAfterRecovery()
                                 onUnlocked()
                             } else {
                                 birthYearError = true
                             }
                         },
                     )
-                }
-            }
-
-            // Method 2: 1.5-second Hold-Shield gesture (only when not recovering an existing PIN)
-            if (!recoveryMode) {
-                item {
-                    PetalCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        containerColor = PetalColors.PurpleLight.copy(alpha = 0.35f),
-                        borderColor = PetalColors.Purple.copy(alpha = 0.3f),
-                    ) {
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(10.dp),
-                        ) {
-                            Text(
-                                tr("روش دوم: نگه داشتن دکمه سپر", "Option 2: Press & Hold Shield"),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                tr(
-                                    "انگشت خود را ۱.۵ ثانیه روی سپر نگه دارید تا پنل باز شود.",
-                                    "Press and hold the shield for 1.5 seconds to unlock.",
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center,
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .size(92.dp)
-                                    .clip(CircleShape)
-                                    .background(PetalColors.Teal.copy(alpha = if (isHoldingShield) 0.25f else 0.14f))
-                                    .pointerInput(Unit) {
-                                        detectTapGestures(
-                                            onPress = {
-                                                isHoldingShield = true
-                                                tryAwaitRelease()
-                                                isHoldingShield = false
-                                            },
-                                        )
-                                    },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                CircularProgressIndicator(
-                                    progress = { holdProgress },
-                                    modifier = Modifier.size(84.dp),
-                                    color = PetalColors.Teal,
-                                    trackColor = PetalColors.Teal.copy(alpha = 0.2f),
-                                    strokeWidth = 6.dp,
-                                )
-                                Icon(
-                                    imageVector = Icons.Rounded.Shield,
-                                    contentDescription = tr("نگه دارید تا باز شود", "Hold to unlock"),
-                                    tint = PetalColors.Teal,
-                                    modifier = Modifier.size(38.dp),
-                                )
-                            }
-                        }
+                    TextButton(onClick = { recoveryMode = false; birthYearInput = "" }) {
+                        Text(tr("بازگشت به ورود با رمز", "Back to PIN entry"))
                     }
                 }
             }
@@ -1240,6 +1202,7 @@ private fun ParentProfilesTab(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
+            .imePadding()
             .testTag("parent_profiles_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),

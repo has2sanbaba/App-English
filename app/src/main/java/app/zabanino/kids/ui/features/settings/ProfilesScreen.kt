@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -48,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.data.database.LearnerProfileEntity
+import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.ui.components.ChildAvatarCircle
 import app.zabanino.kids.ui.components.ChildAvatarPickerGrid
 import app.zabanino.kids.ui.components.PetalCard
@@ -103,6 +105,7 @@ fun ProfilesScreen(
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
+                .imePadding()
                 .testTag("profiles_list"),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -439,8 +442,9 @@ internal fun LazyListScope.createProfileFormItems(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                (6..12).forEach { y ->
+                LearnerAgePolicy.supportedAges.forEach { y ->
                     FilterChip(
+                        modifier = Modifier.testTag("${nameInputTag}_age_$y"),
                         selected = age == y,
                         onClick = { onAgeChange(y) },
                         label = { Text(tr("$y سال", "$y")) },
@@ -510,8 +514,9 @@ internal fun ProfileEditDialog(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    (6..12).forEach { y ->
+                    LearnerAgePolicy.supportedAges.forEach { y ->
                         FilterChip(
+                            modifier = Modifier.testTag("profile_edit_age_$y"),
                             selected = editAge == y,
                             onClick = { editAge = y },
                             label = { Text(tr("$y سال", "$y")) },

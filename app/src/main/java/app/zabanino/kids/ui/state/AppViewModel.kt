@@ -20,6 +20,7 @@ import app.zabanino.kids.data.database.WordProgressEntity
 import app.zabanino.kids.data.model.CurriculumBundle
 import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.model.Exercise
+import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.data.model.UnitContent
 import app.zabanino.kids.data.model.VocabularyItem
 import app.zabanino.kids.data.settings.AppSettings
@@ -311,9 +312,14 @@ class AppViewModel(
         }
     }
 
-    fun playAudio(assetPath: String?, fallbackEn: String, slow: Boolean = false) {
-        val useSlow = slow || uiState.value.settings.slowSpeechDefault
-        container.audioEngine.playWordOrText(assetPath, fallbackEn, useSlow)
+    /** Uses the saved preference only when a caller does not offer an explicit speed choice. */
+    fun playAudio(assetPath: String?, fallbackEn: String) {
+        playAudio(assetPath, fallbackEn, uiState.value.settings.slowSpeechDefault)
+    }
+
+    /** Explicit normal/slow controls always take precedence over the default-speed preference. */
+    fun playAudio(assetPath: String?, fallbackEn: String, slow: Boolean) {
+        container.audioEngine.playWordOrText(assetPath, fallbackEn, slow)
     }
 
     fun playSfx(kind: SfxKind) {
@@ -336,7 +342,7 @@ class AppViewModel(
             val cleanName = childName.trim().take(24).ifEmpty {
                 if (language == UiLanguage.PERSIAN) "زبان‌آموز کوچولو" else "Little Explorer"
             }
-            val safeAge = age.coerceIn(5, 14)
+            val safeAge = LearnerAgePolicy.normalize(age)
             val profileId = if (existing != null) {
                 profileDao.update(existing.copy(nickname = cleanName, age = safeAge, avatarId = avatarId))
                 existing.id
@@ -367,7 +373,7 @@ class AppViewModel(
             val cleanName = name.trim().take(24).ifEmpty {
                 if (isEn) "New Explorer" else "کودک جدید"
             }
-            val safeAge = age.coerceIn(5, 14)
+            val safeAge = LearnerAgePolicy.normalize(age)
             val id = profileDao.insert(
                 LearnerProfileEntity(
                     nickname = cleanName,
@@ -400,7 +406,7 @@ class AppViewModel(
             profileDao.update(
                 existing.copy(
                     nickname = cleanName,
-                    age = age.coerceIn(5, 14),
+                    age = LearnerAgePolicy.normalize(age),
                     avatarId = avatarId.coerceIn(0, 5),
                 ),
             )

@@ -46,6 +46,7 @@ import app.zabanino.kids.core.adaptive.currentAdaptiveInfo
 import app.zabanino.kids.core.localization.EnglishText
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
+import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.components.ChildAvatarPickerGrid
 import app.zabanino.kids.ui.components.PetalCard
@@ -263,7 +264,7 @@ fun OnboardingScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    listOf(8, 9, 10, 11).forEach { candidate ->
+                    LearnerAgePolicy.supportedAges.forEach { candidate ->
                         FilterChip(
                             selected = age == candidate,
                             onClick = { age = candidate },

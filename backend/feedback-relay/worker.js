@@ -119,7 +119,7 @@ export default {
       .replace(/[^A-Za-z0-9_-]/g, "")
       .slice(0, 40) || "BUG_REPORT";
     const screen = String(payload.screenContext || "Unspecified").replace(/[\r\n]+/g, " ").trim().slice(0, 80);
-    const appVersion = String(payload.appVersion || "3.0.0").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
+    const appVersion = String(payload.versionName || payload.appVersion || "3.0.0").replace(/[\r\n]+/g, " ").trim().slice(0, 40);
     const deviceSummary = String(payload.deviceSummary || "Android").replace(/[\r\n]+/g, " ").trim().slice(0, 100);
 
     if (title.length < 3 || description.length < 5) {
@@ -149,10 +149,12 @@ export default {
           "X-GitHub-Api-Version": "2022-11-28",
           "Content-Type": "application/json",
         },
+        // Do not assign labels here: GitHub rejects issue creation when either label
+        // has not already been created in the private inbox repository. Category is
+        // preserved in the title and body so a fresh relay works out of the box.
         body: JSON.stringify({
           title: `[${category}] ${title}`,
           body: issueBody,
-          labels: ["in-app-feedback", category.toLowerCase()],
         }),
       });
     } catch {

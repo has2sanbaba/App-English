@@ -39,6 +39,10 @@ jobs:
       - name: Validate curriculum JSON bundle
         run: python3 scripts/build_and_validate_content.py
 
+      - name: Test private feedback relay
+        working-directory: backend/feedback-relay
+        run: npm test
+
       - name: Synthesize offline American English pronunciation audio (.ogg)
         run: |
           sudo apt-get update -qq

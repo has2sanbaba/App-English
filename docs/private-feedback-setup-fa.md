@@ -57,6 +57,8 @@
    {"ok":true,"service":"zabanino-private-feedback-relay","version":"3.0.0","configured":true}
    ```
 
+> **نکتهٔ ارسال گزارش:** نسخهٔ Worker گزارش را بدون وابستگی به برچسب‌های ازپیش‌ساخته‌شده در مخزن ثبت می‌کند؛ دسته‌بندی در عنوان و متن Issue باقی می‌ماند. هر بار که کد `backend/feedback-relay/worker.js` را تغییر می‌دهید، Worker را دوباره با `cd backend/feedback-relay && npx wrangler deploy` مستقر کنید. اگر برنامه پاسخ تأییدشده دریافت نکند، گزارش در صف دستگاه باقی می‌ماند و رابط برنامه خطای پیکربندی/اتصال را نشان می‌دهد.
+
 ---
 
 ## اتصال نهایی Worker به بیلدهای APK در GitHub Actions

@@ -323,7 +323,9 @@ async def synthesize_with_edge_tts(targets: dict[str, str], ffmpeg_exe: str) -> 
             for attempt in range(3):
                 tmp_mp3 = AUDIO_DIR / f".tmp_{fname}.mp3"
                 try:
-                    comm = edge_tts.Communicate(text=text, voice=VOICE_EN_US, rate="-6%")
+                    # Bundle clips at true normal speed; the in-app slow control applies a
+                    # perceptible 0.68x playback rate (or slow TTS on API 21–22).
+                    comm = edge_tts.Communicate(text=text, voice=VOICE_EN_US, rate="+0%")
                     await comm.save(str(tmp_mp3))
                     subprocess.run(
                         [
