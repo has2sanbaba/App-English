@@ -103,6 +103,8 @@ fun PrivateFeedbackScreen(
     val errShortTitle = tr("لطفاً عنوان کوتاه (حداقل ۳ کاراکتر) بنویسید.", "Please enter a short title (at least 3 characters).")
     val errShortDesc = tr("لطفاً توضیح کوتاه (حداقل ۵ کاراکتر) بنویسید.", "Please enter a brief description (at least 5 characters).")
     val sentOkPrefix = tr("گزارش شما با موفقیت و کاملاً خصوصی ارسال شد! کد پیگیری: ", "Submitted privately to the developer! Reference: ")
+    val sendFailedMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
+    val retryFailedMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
     val relayOnlineLabel = tr("ارسال مستقیم خصوصی فعال", "Private Relay Active")
     val relayOfflineLabel = tr("حالت صف آفلاین امن", "Secure Offline Outbox")
 
@@ -285,7 +287,7 @@ fun PrivateFeedbackScreen(
                                     }
                                 } catch (_: Exception) {
                                     bannerSuccess = false
-                                    bannerMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
+                                    bannerMessage = sendFailedMessage
                                 } finally {
                                     isSending = false
                                 }
@@ -363,7 +365,7 @@ fun PrivateFeedbackScreen(
                                                 }
                                             } catch (_: Exception) {
                                                 bannerSuccess = false
-                                                bannerMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
+                                                bannerMessage = retryFailedMessage
                                             } finally {
                                                 retryingReportId = 0L
                                             }
