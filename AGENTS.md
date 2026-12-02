@@ -1,7 +1,7 @@
 # AGENTS.md — Zabanino (زبانینو)
 
 ## Project Overview
-- **App**: Zabanino (زبانینو, `app.zabanino.kids`), 100% offline Android English learning app (Kotlin, Jetpack Compose, Material 3, Room, DataStore, `minSdk = 21`, `targetSdk = 35`) for Persian-speaking children ages 8–10.
+- **App**: Zabanino (زبانینو, `app.zabanino.kids`), 100% offline Android English learning app (Kotlin, Jetpack Compose, Material 3, Room, DataStore, `minSdk = 21`, `targetSdk = 35`) for Persian-speaking children ages 8–11.
 - **Curriculum Data**: Separated JSON bundle in `app/src/main/assets/content/` (mirrored in `content/`), generated & validated via `scripts/build_and_validate_content.py`.
 - **Printables**: 7 A4 PDFs in `app/src/main/assets/printables/`, generated via `scripts/generate_printables.py`.
 - **Offline Audio**: 4 WAV SFX bundled in `app/src/main/assets/audio/`; 180 American English `.ogg` clips generated at CI build time by `scripts/generate_offline_audio.py`, with offline Android `TextToSpeech(Locale.US)` runtime fallback.

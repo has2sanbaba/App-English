@@ -1,6 +1,7 @@
 package app.zabanino.kids.ui.features.settings
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -89,6 +90,7 @@ import app.zabanino.kids.ui.components.ProgressPillBar
 import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.state.AppUiState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -499,7 +501,7 @@ private fun SettingSwitchRow(
  * Four-tab parent center. First use creates a private PIN; every later entry requires it.
  * Tabs can be changed either with the tab strip or by swiping horizontally.
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalFoundationApi::class)
 @Composable
 fun ParentAreaScreen(
     state: AppUiState,
