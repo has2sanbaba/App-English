@@ -89,6 +89,7 @@ import app.zabanino.kids.ui.components.ProgressPillBar
 import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.state.AppUiState
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
