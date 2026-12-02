@@ -19,7 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
-import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.test.swipeRight
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import app.zabanino.kids.data.content.AssetContentDataSource
@@ -107,7 +107,8 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithTag("parent_tabs_pager").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("زمان و محدودیت").assertIsDisplayed()
-        composeRule.onNodeWithTag("parent_tabs_pager").performTouchInput { swipeLeft() }
+        // The app is in Persian RTL mode: moving from logical tab 0 to tab 1 swipes right physically.
+        composeRule.onNodeWithTag("parent_tabs_pager").performTouchInput { swipeRight() }
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("سقف زمان استفاده روزانه", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
@@ -165,11 +166,11 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithTag("profiles_list").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_new_name_input"))
-        (8..11).forEach { age ->
+        (8..10).forEach { age ->
             composeRule.onAllNodesWithTag("profile_new_name_input_age_$age").assertCountEquals(1)
         }
         assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_7").fetchSemanticsNodes().isEmpty())
-        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_12").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_11").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("profile_new_name_input").performTextInput("سارا")
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_create_button"))
         composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()

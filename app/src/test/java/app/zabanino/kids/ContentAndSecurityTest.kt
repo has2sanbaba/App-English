@@ -253,10 +253,11 @@ class ContentAndSecurityTest {
     @Test
     fun profileAgeBandAndSlowSpeechRatesStayConsistentAndDistinct() {
         assertEquals(8, LearnerAgePolicy.supportedAges.first)
-        assertEquals(11, LearnerAgePolicy.supportedAges.last)
+        assertEquals(10, LearnerAgePolicy.supportedAges.last)
         assertEquals(8, LearnerAgePolicy.normalize(6))
         assertEquals(9, LearnerAgePolicy.normalize(9))
-        assertEquals(11, LearnerAgePolicy.normalize(12))
+        assertEquals(10, LearnerAgePolicy.normalize(11))
+        assertEquals(10, LearnerAgePolicy.normalize(12))
         assertEquals(1.0f, SpeechPlaybackRate.NORMAL, 0.0f)
         assertTrue("Slow playback must be meaningfully slower", SpeechPlaybackRate.SLOW < 0.8f)
         assertTrue(SpeechPlaybackRate.SLOW < SpeechPlaybackRate.NORMAL)
