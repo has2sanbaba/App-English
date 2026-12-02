@@ -89,6 +89,87 @@ def scramble_tiles(items, seed_key: str):
     return list(reversed(orig))
 
 
+# Fully vowel-marked Persian phonetic hints for English words where the original
+# spelling left one or more syllables ambiguous to beginning readers. Keep this
+# canonical map in the content generator so both shipped JSON and public mirrors match.
+PRONUNCIATION_HINT_OVERRIDES = {
+    "book": "بُک",
+    "marker": "مارکِر",
+    "blue": "بِلُو",
+    "green": "گِرین",
+    "me": "مِی",
+    "photo album": "فُوتُو آلبُوم",
+    "boy": "بُوی",
+    "eye": "اَی",
+    "mouth": "مَاوْث",
+    "arm": "آرْم",
+    "foot": "فُت",
+    "big": "بِگ",
+    "small": "اِسْمَال",
+    "long": "لَانگ",
+    "short": "شُورْت",
+    "t-shirt": "تِی‌شِرت",
+    "blouse": "بْلاوْز",
+    "shorts": "شُورْتْس",
+    "shoes": "شُوز",
+    "boots": "بُوتْس",
+    "gloves": "گْلاوْز",
+    "new": "نِیو",
+    "brushing my teeth": "بْرَشینگ مَای تِیث",
+    "combing my hair": "کُومینگ مَای هِیر",
+    "drawing": "دْراوینگ",
+    "drinking": "دْرینکینگ",
+    "eating": "اِیتینگ",
+    "making lunch": "مِیکینگ لَنْچ",
+    "reading": "رِیدینگ",
+    "taking a bath": "تِیکینگ اِ بَث",
+    "talking on the phone": "تُاکینگ اَنْ دِ فُون",
+    "washing": "وَشینگ",
+    "living room": "لِیوینگ رُوم",
+    "dining room": "دَیینینگ رُوم",
+    "cow": "کَاو",
+    "dog": "دُگ",
+    "duck": "دَک",
+    "frog": "فْراگ",
+    "horse": "هُورس",
+    "sheep": "شِیپ",
+    "flying": "فْلایینگ",
+    "jumping": "جَمپینگ",
+    "running": "رَنینگ",
+    "sleeping": "اِسْلیپینگ",
+    "swimming": "سْویمینگ",
+    "fruit": "فْرُوت",
+    "hot dog": "هَت دُگ",
+    "ice cream": "آیسْ کْریم",
+    "juice": "جُوس",
+    "milk": "مِلک",
+    "pizza": "پیتْزَ",
+    "ball": "بَال",
+    "bike": "بَایک",
+    "blocks": "بْلاکس",
+    "cars": "کارْز",
+    "doll": "دَال",
+    "stuffed animals": "اِستافْت اَنیمالز",
+    "couch": "کَاوْچ",
+    "toy box": "تُوی بَاکس",
+    "hitting": "هِیتینگ",
+    "kicking": "کِیکینگ",
+    "riding": "رَیدینگ",
+    "singing": "سِنگینگ",
+    "throwing": "ثْرُوینگ",
+    "rock": "رَک",
+    "student": "اِسْتیودِنت",
+    "teacher": "تِیچِر",
+    "door": "دُور",
+    "window": "وِندو",
+    "stand up": "اِسْتَند اَپ",
+    "sit down": "سِت داوْن",
+    "raise your hand": "رِیز یُور هَند",
+    "clap your hands": "کْلَپ یُور هَندْز",
+    "goodbye": "گُدبای",
+}
+
+
 def vocab(uid, word_en, meaning_fa, pron_fa, ex_en, ex_fa, category, source="CORE_CURRICULUM", image_key=None):
     wid = f"{uid}_v_{slug(word_en)}"
     return {
@@ -96,7 +177,7 @@ def vocab(uid, word_en, meaning_fa, pron_fa, ex_en, ex_fa, category, source="COR
         "unitId": uid,
         "wordEn": word_en,
         "meaningFa": meaning_fa,
-        "pronunciationHintFa": pron_fa,
+        "pronunciationHintFa": PRONUNCIATION_HINT_OVERRIDES.get(word_en.casefold(), pron_fa),
         "audioAsset": f"audio/{wid}.ogg",
         "exampleAudioAsset": f"audio/{uid}_ex_{slug(word_en)}.ogg",
         "imageKey": image_key or slug(word_en),
@@ -2196,6 +2277,15 @@ def validate_all(units, checkpoints, starters, cutouts):
             vocab_ids.add(v["id"])
             if not v["wordEn"] or not v["meaningFa"]:
                 errors.append(f"Empty word/meaning in {v['id']}")
+            hint = v.get("pronunciationHintFa", "")
+            if not hint.strip():
+                errors.append(f"Missing Persian pronunciation hint in {v['id']}")
+            else:
+                for token in hint.replace("\u200c", " ").split():
+                    has_persian_letters = any("\u0600" <= char <= "\u06ff" for char in token)
+                    has_vowel_mark = any("\u064b" <= char <= "\u065f" for char in token)
+                    if has_persian_letters and not has_vowel_mark:
+                        errors.append(f"Pronunciation hint needs vowel marks in {v['id']}: {token}")
             if v["unitId"] != u["id"]:
                 errors.append(f"Unit mismatch in {v['id']}")
             if not v.get("exampleAudioAsset"):

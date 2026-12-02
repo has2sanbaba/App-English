@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import app.zabanino.kids.core.adaptive.HeightSizeClass
 import app.zabanino.kids.core.adaptive.WidthSizeClass
 import app.zabanino.kids.core.adaptive.calculateAdaptiveLayoutInfo
+import app.zabanino.kids.core.audio.SpeechPlaybackRate
 import app.zabanino.kids.core.network.AppUpdateManager
 import app.zabanino.kids.core.network.PrivateFeedbackClient
 import app.zabanino.kids.core.network.SemVer
@@ -17,6 +18,7 @@ import app.zabanino.kids.data.content.ContentRepository
 import app.zabanino.kids.data.database.FeedbackCategory
 import app.zabanino.kids.data.database.FeedbackReportEntity
 import app.zabanino.kids.data.model.ExerciseType
+import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.ui.components.WordIllustrationRegistry
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -79,6 +81,14 @@ class ContentAndSecurityTest {
         bundle.units.forEach { unit ->
             unit.vocabulary.forEach { v ->
                 assertFalse("Missing exampleAudioAsset on ${v.id}", v.exampleAudioAsset.isNullOrBlank())
+                v.pronunciationHintFa.replace("\u200c", " ").split().forEach { syllable ->
+                    if (syllable.any { it in '\u0600'..'\u06ff' }) {
+                        assertTrue(
+                            "Missing vowel marks in ${v.id} pronunciation '$syllable'",
+                            syllable.any { it in '\u064b'..'\u065f' },
+                        )
+                    }
+                }
                 if (!WordIllustrationRegistry.hasIllustration(v.imageKey)) {
                     missingIllustrations += "${unit.id}:${v.imageKey}"
                 }
@@ -241,10 +251,23 @@ class ContentAndSecurityTest {
     }
 
     @Test
+    fun profileAgeBandAndSlowSpeechRatesStayConsistentAndDistinct() {
+        assertEquals(8, LearnerAgePolicy.supportedAges.first)
+        assertEquals(11, LearnerAgePolicy.supportedAges.last)
+        assertEquals(8, LearnerAgePolicy.normalize(6))
+        assertEquals(9, LearnerAgePolicy.normalize(9))
+        assertEquals(11, LearnerAgePolicy.normalize(12))
+        assertEquals(1.0f, SpeechPlaybackRate.NORMAL, 0.0f)
+        assertTrue("Slow playback must be meaningfully slower", SpeechPlaybackRate.SLOW < 0.8f)
+        assertTrue(SpeechPlaybackRate.SLOW < SpeechPlaybackRate.NORMAL)
+    }
+
+    @Test
     fun privateFeedbackClient_formatsCleanReportWithoutChildPii() {
         assertFalse(PrivateFeedbackClient.isRelayConfigured(""))
-        assertFalse(PrivateFeedbackClient.isRelayConfigured("http://insecure.example.com"))
-        assertTrue(PrivateFeedbackClient.isRelayConfigured("https://relay.zabanino.workers.dev"))
+        assertFalse(PrivateFeedbackClient.isRelayConfigured("http://insecure.example.com", "key"))
+        assertFalse(PrivateFeedbackClient.isRelayConfigured("https://relay.zabanino.workers.dev", ""))
+        assertTrue(PrivateFeedbackClient.isRelayConfigured("https://relay.zabanino.workers.dev", "configured-key"))
 
         val report = FeedbackReportEntity(
             id = 1L,

@@ -1,0 +1,72 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import worker from "../worker.js";
+
+const env = {
+  PRIVATE_GITHUB_REPO: "owner/private-feedback",
+  GITHUB_TOKEN: "test-token",
+  APP_INTAKE_KEY: "test-intake-key",
+};
+
+function makeRequest(body, key = env.APP_INTAKE_KEY) {
+  return new Request("https://relay.example/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Zabanino-App-Key": key,
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+test("health check reports configured status without exposing secrets", async () => {
+  const response = await worker.fetch(new Request("https://relay.example/health"), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    ok: true,
+    service: "zabanino-private-feedback-relay",
+    version: "3.0.0",
+    configured: true,
+  });
+});
+
+test("creates private inbox issue without depending on pre-created labels", async (t) => {
+  let sentIssue;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "https://api.github.com/repos/owner/private-feedback/issues");
+    sentIssue = JSON.parse(options.body);
+    return Response.json({ number: 42 }, { status: 201 });
+  });
+
+  const response = await worker.fetch(makeRequest({
+    title: "Audio playback issue",
+    description: "Slow playback is indistinguishable.",
+    category: "BUG_REPORT",
+    screenContext: "Listening Studio",
+    versionName: "3.0.0",
+    deviceSummary: "Android test device",
+  }), env);
+
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { ok: true, reference: "ZBN-42" });
+  assert.equal(sentIssue.title, "[BUG_REPORT] Audio playback issue");
+  assert.ok(sentIssue.body.includes("**App Version**: 3.0.0"));
+  assert.equal("labels" in sentIssue, false);
+});
+
+test("rejects a mismatched intake key without contacting GitHub", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("GitHub must not be called for unauthorized requests");
+  });
+  const response = await worker.fetch(makeRequest({ title: "A bug", description: "Details" }, "wrong-key"), env);
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { ok: false, error: "Unauthorized" });
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("rejects incomplete reports before opening a GitHub issue", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json({ number: 1 }, { status: 201 }));
+  const response = await worker.fetch(makeRequest({ title: "x", description: "tiny" }), env);
+  assert.equal(response.status, 400);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});

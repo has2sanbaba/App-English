@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -95,6 +96,7 @@ fun PrivateFeedbackScreen(
     var description by remember { mutableStateOf("") }
     var section by remember { mutableStateOf("") }
     var isSending by remember { mutableStateOf(false) }
+    var retryingReportId by remember { mutableLongStateOf(0L) }
     var bannerMessage by remember { mutableStateOf<String?>(null) }
     var bannerSuccess by remember { mutableStateOf(false) }
 
@@ -115,7 +117,7 @@ fun PrivateFeedbackScreen(
         )
 
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().imePadding(),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -260,9 +262,9 @@ fun PrivateFeedbackScreen(
                             isSending = true
                             bannerMessage = null
                             scope.launch {
-                                val res = onSubmitReport(category, title, description, section)
-                                isSending = false
-                                when (res) {
+                                try {
+                                    val res = onSubmitReport(category, title, description, section)
+                                    when (res) {
                                     is FeedbackDispatchResult.SentPrivately -> {
                                         bannerSuccess = true
                                         bannerMessage = "$sentOkPrefix${res.reference}"
@@ -271,16 +273,21 @@ fun PrivateFeedbackScreen(
                                         section = ""
                                     }
                                     is FeedbackDispatchResult.SavedLocally -> {
-                                        bannerSuccess = true
+                                        // Keep the draft visible until delivery is confirmed. The report
+                                        // is also safely queued below for an explicit retry.
+                                        bannerSuccess = false
                                         bannerMessage = if (state.settings.language == app.zabanino.kids.data.settings.UiLanguage.PERSIAN) {
                                             res.reasonFa
                                         } else {
                                             res.reasonEn
                                         }
-                                        title = ""
-                                        description = ""
-                                        section = ""
                                     }
+                                    }
+                                } catch (_: Exception) {
+                                    bannerSuccess = false
+                                    bannerMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
+                                } finally {
+                                    isSending = false
                                 }
                             }
                         },
@@ -342,20 +349,29 @@ fun PrivateFeedbackScreen(
                         ) {
                             if (!sent) {
                                 TextButton(
+                                    enabled = retryingReportId != report.id,
                                     onClick = {
+                                        retryingReportId = report.id
                                         scope.launch {
-                                            val res = onRetryReport(report)
-                                            bannerSuccess = res is FeedbackDispatchResult.SentPrivately
-                                            bannerMessage = when (res) {
-                                                is FeedbackDispatchResult.SentPrivately -> "$sentOkPrefix${res.reference}"
-                                                is FeedbackDispatchResult.SavedLocally ->
-                                                    if (state.settings.language == app.zabanino.kids.data.settings.UiLanguage.PERSIAN) res.reasonFa else res.reasonEn
+                                            try {
+                                                val res = onRetryReport(report)
+                                                bannerSuccess = res is FeedbackDispatchResult.SentPrivately
+                                                bannerMessage = when (res) {
+                                                    is FeedbackDispatchResult.SentPrivately -> "$sentOkPrefix${res.reference}"
+                                                    is FeedbackDispatchResult.SavedLocally ->
+                                                        if (state.settings.language == app.zabanino.kids.data.settings.UiLanguage.PERSIAN) res.reasonFa else res.reasonEn
+                                                }
+                                            } catch (_: Exception) {
+                                                bannerSuccess = false
+                                                bannerMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
+                                            } finally {
+                                                retryingReportId = 0L
                                             }
                                         }
                                     },
                                 ) {
                                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Text(" " + tr("تلاش مجدد", "Retry"))
+                                    Text(" " + if (retryingReportId == report.id) tr("در حال تلاش...", "Retrying...") else tr("تلاش مجدد", "Retry"))
                                 }
                             }
                             TextButton(

@@ -30,6 +30,7 @@ data class PrivateFeedbackPayload(
 private data class FeedbackRelayResponse(
     val ok: Boolean = false,
     val reference: String = "",
+    val error: String = "",
 )
 
 sealed class FeedbackDispatchResult {
@@ -52,9 +53,12 @@ object PrivateFeedbackClient {
         return "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) • ${Build.MANUFACTURER} ${Build.MODEL}"
     }
 
-    fun isRelayConfigured(endpointUrl: String = BuildConfig.FEEDBACK_ENDPOINT_URL): Boolean {
-        val trimmed = endpointUrl.trim()
-        return trimmed.startsWith("https://") && trimmed.length > 12
+    fun isRelayConfigured(
+        endpointUrl: String = BuildConfig.FEEDBACK_ENDPOINT_URL,
+        appKey: String = BuildConfig.FEEDBACK_APP_KEY,
+    ): Boolean {
+        val url = runCatching { URL(endpointUrl.trim()) }.getOrNull() ?: return false
+        return url.protocol.equals("https", ignoreCase = true) && url.host.isNotBlank() && appKey.isNotBlank()
     }
 
     suspend fun sendPrivately(
@@ -62,7 +66,7 @@ object PrivateFeedbackClient {
         endpointUrl: String = BuildConfig.FEEDBACK_ENDPOINT_URL,
         appKey: String = BuildConfig.FEEDBACK_APP_KEY,
     ): FeedbackDispatchResult = withContext(Dispatchers.IO) {
-        if (!isRelayConfigured(endpointUrl)) {
+        if (!isRelayConfigured(endpointUrl, appKey)) {
             return@withContext FeedbackDispatchResult.SavedLocally(
                 reasonFa = "گزارش با امنیت کامل در حافظه دستگاه ذخیره شد! به محض فعال شدن سرویس ارسال خصوصی، می‌توانید آن را ارسال یا مستقیم به توسعه‌دهنده بفرستید.",
                 reasonEn = "Saved privately in your local outbox! Once the private feedback relay is enabled, tap Retry or share privately with the developer.",
@@ -90,6 +94,7 @@ object PrivateFeedbackClient {
                     setRequestProperty("X-Zabanino-App-Key", appKey)
                 }
             }
+            conn.setRequestProperty("Accept", "application/json")
             conn.outputStream.use { it.write(bodyBytes) }
             val code = conn.responseCode
             val responseBody = runCatching {
@@ -99,15 +104,20 @@ object PrivateFeedbackClient {
             }.getOrDefault("")
             conn.disconnect()
 
-            if (code in 200..299) {
-                val parsed = runCatching { json.decodeFromString<FeedbackRelayResponse>(responseBody) }.getOrNull()
-                val ref = parsed?.reference?.takeIf { it.isNotBlank() } ?: "ZBN-${report.id}"
-                FeedbackDispatchResult.SentPrivately(ref)
+            val parsed = runCatching { json.decodeFromString<FeedbackRelayResponse>(responseBody) }.getOrNull()
+            if (code in 200..299 && parsed?.ok == true && parsed.reference.isNotBlank()) {
+                FeedbackDispatchResult.SentPrivately(parsed.reference)
             } else {
-                FeedbackDispatchResult.SavedLocally(
-                    reasonFa = "ارسال در این لحظه انجام نشد (کد $code). گزارش در صف محلی ذخیره شد تا بعداً دوباره ارسال شود.",
-                    reasonEn = "Temporary delivery error (HTTP $code). Saved in your local outbox for retry.",
-                )
+                val (reasonFa, reasonEn) = when {
+                    code == 401 -> "کلید امنیتی سرویس با برنامه هماهنگ نیست." to "The app's intake key does not match the feedback relay."
+                    code == 404 -> "نشانی سرویس گزارش‌دهی اشتباه است." to "The feedback relay URL or route was not found."
+                    code == 413 -> "گزارش بیش از اندازه بزرگ است؛ متن را کوتاه‌تر کنید." to "The report is too large. Please shorten it."
+                    code == 503 -> "سرویس دریافت گزارش هنوز پیکربندی نشده است." to "The feedback relay is not configured yet."
+                    code == 502 -> "مخزن خصوصی گزارش، درخواست را نپذیرفت؛ دسترسی توکن و تنظیمات Worker باید بررسی شود." to "The private inbox rejected delivery; check the relay's GitHub token and repository configuration."
+                    code !in 200..299 -> "ارسال انجام نشد (کد $code). گزارش در صف دستگاه نگه داشته شد." to "Delivery failed (HTTP $code). The report remains queued on this device."
+                    else -> "پاسخ سرویس قابل تأیید نبود؛ گزارش در صف دستگاه نگه داشته شد." to "The relay returned an unconfirmed response; the report remains queued on this device."
+                }
+                FeedbackDispatchResult.SavedLocally(reasonFa, reasonEn)
             }
         } catch (_: Exception) {
             FeedbackDispatchResult.SavedLocally(

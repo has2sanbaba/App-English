@@ -2,6 +2,7 @@ package app.zabanino.kids
 
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
@@ -17,6 +18,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
 import androidx.navigation.compose.rememberNavController
 import androidx.test.core.app.ApplicationProvider
 import app.zabanino.kids.data.content.AssetContentDataSource
@@ -90,20 +92,40 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithText("تنظیمات زبانینو").fetchSemanticsNodes().isNotEmpty()
         }
 
-        // Open Non-Multiplication Parent Gate and verify Solar Hijri adult birth year ("۱۳۶۵") unlocks 4-tab Parent Panel
+        // First parent entry requires creating and confirming a PIN; the tabs support horizontal swipes.
         composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("پنل تخصصی کنترل والدین", substring = true))
         composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("ورود امن والدین").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("parent_birth_year_input").performTextInput("۱۳۶۵")
-        composeRule.onNodeWithText("ورود به پنل والدین").performClick()
+        composeRule.onNodeWithTag("parent_pin_setup_input").performTextInput("2468")
+        composeRule.onNodeWithTag("parent_pin_confirm_input").performTextInput("2468")
+        composeRule.onNodeWithTag("parent_setup_birth_year_input").performTextInput("۱۳۶۵")
+        composeRule.onNodeWithTag("parent_pin_setup_submit").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithText("تحلیل یادگیری").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("parent_tabs_pager").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("زمان و محدودیت").assertIsDisplayed()
-        composeRule.onNodeWithText("پروفایل‌ها").assertIsDisplayed()
-        composeRule.onNodeWithText("امنیت و رمز").assertIsDisplayed()
+        composeRule.onNodeWithTag("parent_tabs_pager").performTouchInput { swipeLeft() }
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("سقف زمان استفاده روزانه", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // Closing the panel locks it again; reopening must ask for the saved PIN.
+        composeRule.onNodeWithContentDescription("بازگشت").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("پنل تخصصی کنترل والدین", substring = true))
+        composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("ورود امن والدین").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("parent_pin_setup_input").fetchSemanticsNodes().isEmpty()
+        }
+        "2468".forEach { digit -> composeRule.onNodeWithText(digit.toString()).performClick() }
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("parent_tabs_pager").fetchSemanticsNodes().isNotEmpty()
+        }
 
         // Navigate back to Settings -> About Zabanino and verify verbatim required creator attribution
         composeRule.onNodeWithContentDescription("بازگشت").performClick()
@@ -142,6 +164,11 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithTag("profiles_list").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_new_name_input"))
+        (8..11).forEach { age ->
+            composeRule.onAllNodesWithTag("profile_new_name_input_age_$age").assertCountEquals(1)
+        }
+        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_7").fetchSemanticsNodes().isEmpty())
+        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_12").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("profile_new_name_input").performTextInput("سارا")
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_create_button"))
         composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()
@@ -156,7 +183,7 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithText("سلام سارا!", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
 
-        // 2. Open Settings -> Non-Math Parent Gate -> Profiles Tab
+        // 2. Open Settings -> create the first Parent PIN -> Profiles Tab
         composeRule.onNodeWithContentDescription("تنظیمات").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("settings_list").fetchSemanticsNodes().isNotEmpty()
@@ -164,10 +191,12 @@ class ComposeUiAndNavigationTest {
         composeRule.onNodeWithTag("settings_list").performScrollToNode(hasText("پنل تخصصی کنترل والدین", substring = true))
         composeRule.onNodeWithText("پنل تخصصی کنترل والدین", substring = true).performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithTag("parent_birth_year_input").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("parent_pin_setup_input").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("parent_birth_year_input").performTextInput("۱۳۶۵")
-        composeRule.onNodeWithText("ورود به پنل والدین").performClick()
+        composeRule.onNodeWithTag("parent_pin_setup_input").performTextInput("1357")
+        composeRule.onNodeWithTag("parent_pin_confirm_input").performTextInput("1357")
+        composeRule.onNodeWithTag("parent_setup_birth_year_input").performTextInput("1989")
+        composeRule.onNodeWithTag("parent_pin_setup_submit").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("پروفایل‌ها").fetchSemanticsNodes().isNotEmpty()
         }
@@ -231,6 +260,13 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithTag("parental_rest_guard").assertIsDisplayed()
         composeRule.onNodeWithText("ورود به پنل والدین").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("parent_pin_setup_input").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("parent_pin_setup_input").performTextInput("1111")
+        composeRule.onNodeWithTag("parent_pin_confirm_input").performTextInput("1111")
+        composeRule.onNodeWithTag("parent_setup_birth_year_input").performTextInput("1989")
+        composeRule.onNodeWithTag("parent_pin_setup_submit").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("parental_rest_guard").fetchSemanticsNodes().isEmpty()
         }
