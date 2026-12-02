@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -727,6 +728,9 @@ private fun ParentNonMathGateContent(
                         Text(message, color = PetalColors.Coral, style = MaterialTheme.typography.bodySmall)
                     }
                     Spacer(Modifier.height(12.dp))
+                    val pinLengthError = tr("رمز باید ۴ رقم باشد.", "PIN must contain 4 digits.")
+                    val invalidBirthYearError = tr("سال تولد بزرگسال معتبر نیست.", "Enter a valid adult birth year.")
+                    val pinMismatchError = tr("دو رمز یکسان نیستند.", "The two PIN entries do not match.")
                     PrimaryPillButton(
                         text = tr("ذخیره رمز و ورود", "Save PIN & Continue"),
                         icon = Icons.Rounded.VerifiedUser,
@@ -734,10 +738,10 @@ private fun ParentNonMathGateContent(
                         modifier = Modifier.fillMaxWidth().testTag("parent_pin_setup_submit"),
                         onClick = {
                             when {
-                                setupPin.length != 4 -> setupError = tr("رمز باید ۴ رقم باشد.", "PIN must contain 4 digits.")
-                                !ParentGateCrypto.isValidAdultBirthYear(setupBirthYear) -> setupError = tr("سال تولد بزرگسال معتبر نیست.", "Enter a valid adult birth year.")
+                                setupPin.length != 4 -> setupError = pinLengthError
+                                !ParentGateCrypto.isValidAdultBirthYear(setupBirthYear) -> setupError = invalidBirthYearError
                                 setupPin != confirmPin -> {
-                                    setupError = tr("دو رمز یکسان نیستند.", "The two PIN entries do not match.")
+                                    setupError = pinMismatchError
                                     confirmPin = ""
                                 }
                                 else -> {
