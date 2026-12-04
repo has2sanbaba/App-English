@@ -1,9 +1,8 @@
-"""Unit tests for release ZIP and notes preparation."""
+"""Unit tests for release asset validation and notes preparation."""
 
 import hashlib
 import tempfile
 import unittest
-import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
@@ -36,17 +35,17 @@ class PrepareReleaseTests(unittest.TestCase):
         self.addCleanup(self.patch_changelog.stop)
         self.addCleanup(self.temp_dir.cleanup)
 
-    def test_archive_contains_all_apks_and_checksums_and_notes_match_version(self):
-        archive, notes = release.prepare_release(self.version, self.assets)
-        with zipfile.ZipFile(archive) as bundle:
-            self.assertEqual(
-                set(bundle.namelist()),
-                {apk.name for apk in self.apks} | {"SHA256SUMS.txt"},
-            )
+    def test_notes_match_version_and_describe_only_github_release_assets(self):
+        notes = release.prepare_release(self.version, self.assets)
         body = notes.read_text(encoding="utf-8")
         self.assertIn("## نسخه `3.0.0`", body)
         self.assertIn("Tested release note", body)
-        self.assertIn(archive.name, body)
+        for apk in self.apks:
+            self.assertIn(apk.name, body)
+        self.assertIn("SHA256SUMS.txt", body)
+        self.assertIn("Source code (zip)", body)
+        self.assertNotIn("android-apks.zip", body)
+        self.assertFalse((self.assets / "zabanino-v3.0.0-android-apks.zip").exists())
 
     def test_rejects_checksum_manifest_that_does_not_match_artifacts(self):
         (self.assets / "SHA256SUMS.txt").write_text("0" * 64 + "  wrong.apk\n", encoding="utf-8")

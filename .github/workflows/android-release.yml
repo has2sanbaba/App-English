@@ -63,8 +63,10 @@ jobs:
             echo "Preparing new release $RELEASE_TAG."
           fi
 
-      - name: Test Release packaging helper
-        run: python3 scripts/test_prepare_github_release.py
+      - name: Test Release packaging and tag helpers
+        run: |
+          python3 scripts/test_prepare_github_release.py
+          python3 scripts/test_update_github_release_tag.py
 
       - name: Set up JDK 17 (Temurin)
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5.2.0
@@ -152,7 +154,7 @@ jobs:
           sha256sum *.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
-      - name: Build combined APK archive and versioned Release notes
+      - name: Validate release APKs and generate versioned Release notes
         run: python3 scripts/prepare_github_release.py --version "$APP_VERSION"
 
       - name: Cleanup Ephemeral Keystore
@@ -173,9 +175,32 @@ jobs:
           prerelease: false
           files: |
             release_assets/*.apk
-            release_assets/*.zip
             release_assets/SHA256SUMS.txt
           body_path: release_assets/RELEASE_NOTES.md
           append_body: false
           overwrite_files: true
           fail_on_unmatched_files: true
+
+      - name: Remove obsolete custom APK-bundle ZIP from existing Release
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_version="${RELEASE_TAG#v}"
+          obsolete_asset="zabanino-v${app_version}-android-apks.zip"
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$obsolete_asset"; then
+            gh release delete-asset "$RELEASE_TAG" "$obsolete_asset" --yes --repo "$GITHUB_REPOSITORY"
+            echo "Removed obsolete generated APK bundle: $obsolete_asset"
+          else
+            echo "No obsolete custom APK bundle found. GitHub's built-in source-code archives are retained."
+          fi
+
+      - name: Point existing release tag to this build for GitHub source-code archives
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: bash scripts/update_github_release_tag.sh
