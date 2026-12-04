@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Semantic version tag (e.g. v3.0.0)"
+        description: "Tag to publish/update (e.g. v3.0.0). Re-running an existing tag replaces its release assets and notes."
         required: true
         default: "v3.0.0"
 
@@ -39,6 +39,32 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.2
+
+      - name: Validate release tag and app version
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tag must use semantic version format vMAJOR.MINOR.PATCH."
+            exit 1
+          fi
+          APP_VERSION=$(sed -nE 's/^[[:space:]]*versionName = "([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' app/build.gradle.kts | head -n 1)
+          if [ -z "$APP_VERSION" ] || [ "${RELEASE_TAG#v}" != "$APP_VERSION" ]; then
+            echo "::error::Release tag $RELEASE_TAG must match app versionName ${APP_VERSION:-<not-found>} in app/build.gradle.kts."
+            exit 1
+          fi
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Selected existing release $RELEASE_TAG; this run will replace matching assets and refresh its notes."
+          else
+            echo "Preparing new release $RELEASE_TAG."
+          fi
+
+      - name: Test Release packaging helper
+        run: python3 scripts/test_prepare_github_release.py
 
       - name: Set up JDK 17 (Temurin)
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v5.2.0
@@ -126,6 +152,9 @@ jobs:
           sha256sum *.apk > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
+      - name: Build combined APK archive and versioned Release notes
+        run: python3 scripts/prepare_github_release.py --version "$APP_VERSION"
+
       - name: Cleanup Ephemeral Keystore
         if: always()
         run: rm -f "${RUNNER_TEMP}/release.jks"
@@ -144,23 +173,9 @@ jobs:
           prerelease: false
           files: |
             release_assets/*.apk
+            release_assets/*.zip
             release_assets/SHA256SUMS.txt
-          body: |
-            ## زبانینو (Zabanino) — نسخه رسمی امضاشده (v3.0.0)
-            ساخته شده توسط سید مهراد و مرصاد حسینی
-
-            - برند جدید **زبانینو (Zabanino)** با آیکون فیروزه‌ای و کاراکتر **زینو (Zino)**
-            - **قابلیت کامل مولتی‌پروفایل (Multi-Profile) با جداسازی ۱۰۰٪ داده‌ها**: افزودن، ویرایش، تغییر سریع از صفحه خانه/تنظیمات و حذف پروفایل‌های کاملاً مجزا + ساخت پروفایل جدید و حذف پروفایل‌های ساخته‌شده توسط کودکان از پنل والدین
-            - **۱۷۹ تصویر اختصاصی دست‌ساز** برای تک‌تک واژه‌ها، تصاویر CLIL و تمرین‌ها (صفر جایگزین عمومی)
-            - **۵۴۵ فایل صوتی آفلاین** تلفظ انگلیسی آمریکایی + موسیقی پس‌زمینه + ۷ بسته کاردستی چاپی A4
-            - **حالت انگلیسی ۱۰۰٪ خالص (English Immersion)** بدون حتی یک حرف فارسی + سیستم راهنمای هوشمند (Hint) در تمام تمرین‌ها و ۱۰ بازی
-            - **پنل تخصصی ۴ تبه کنترل والدین** با ساخت رمز ۴ رقمی امن SHA-256 نمک‌دار پس از تأیید سال تولد بزرگسال و ورودهای بعدی فقط با رمز (بدون سؤالات ریاضی ضرب!)
-            - **ارسال گزارش خطا و پیشنهاد کاملاً خصوصی** (با صف آفلاین محلی) + **به‌روزرسانی امن درون‌برنامه‌ای** با بررسی خودکار `SHA-256`
-
-            ### راهنمای انتخاب فایل نصب (APK)
-            - **`zabanino-v3.0.0-universal-release.apk`**: مناسب برای همه گوشی‌ها و تبلت‌های اندرویدی (اندروید ۵.۰ به بالا / API 21+).
-            - **`zabanino-v3.0.0-arm64-v8a-release.apk`**: نسخه کم‌حجم‌تر برای اکثر گوشی‌های جدید ۶۴ بیتی.
-            - **`zabanino-v3.0.0-armeabi-v7a-release.apk`**: نسخه کم‌حجم‌تر برای گوشی‌ها و تبلت‌های قدیمی‌تر ۳۲ بیتی.
-            - **`SHA256SUMS.txt`**: کد صحت‌سنجی `SHA-256` فایل‌ها برای اطمینان از اصالت بسته نصب (مورد استفاده در به‌روزرسان درون‌برنامه‌ای).
-
-            > ساخته شده توسط سید مهراد و مرصاد حسینی — همراه آموزشی مستقل و بدون وابستگی به Pearson یا Cambridge.
+          body_path: release_assets/RELEASE_NOTES.md
+          append_body: false
+          overwrite_files: true
+          fail_on_unmatched_files: true

@@ -214,6 +214,7 @@ class ContentAndSecurityTest {
         )
         assertEquals("zabanino-v3.1.0-arm64-v8a-release.apk", AppUpdateManager.selectBestApkAsset(assets, listOf("arm64-v8a"))?.first)
         assertEquals("zabanino-v3.1.0-universal-release.apk", AppUpdateManager.selectBestApkAsset(assets, listOf("riscv64"))?.first)
+        assertNull("Never fall back to debug/unsigned APKs", AppUpdateManager.selectBestApkAsset(assets.take(2), listOf("arm64-v8a")))
 
         // Relative and absolute redirect URL resolution
         assertEquals(

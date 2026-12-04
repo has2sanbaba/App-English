@@ -69,7 +69,7 @@ data class ReleaseUpdateInfo(
     val apkName: String,
     val apkDownloadUrl: String,
     val apkSizeBytes: Long,
-    val checksumUrl: String?,
+    val checksumUrl: String,
     val isNewerThanInstalled: Boolean,
 )
 
@@ -126,7 +126,8 @@ object AppUpdateManager {
             val low = name.lowercase()
             !low.contains("debug") && !low.contains("unsigned")
         }
-        val pool = releaseApks.ifEmpty { apks }
+        if (releaseApks.isEmpty()) return null
+        val pool = releaseApks
         // Prefer ABI-specific release match if present, else universal release APK
         for (abi in supportedAbis) {
             val match = pool.firstOrNull { it.first.contains(abi, ignoreCase = true) }
@@ -221,6 +222,15 @@ object AppUpdateManager {
             val checksumAsset = dto.assets.firstOrNull {
                 it.name.equals("SHA256SUMS.txt", ignoreCase = true) ||
                     it.name.endsWith(".sha256", ignoreCase = true)
+            } ?: return@withContext UpdateCheckResult.Error(
+                "فایل checksum امن برای نسخهٔ جدید پیدا نشد؛ دانلود به‌روزرسانی متوقف شد.",
+                "The release has no SHA-256 checksum manifest; update download was rejected.",
+            )
+            if (!isAllowedHttpsUrl(checksumAsset.downloadUrl)) {
+                return@withContext UpdateCheckResult.Error(
+                    "نشانی امن checksum نسخهٔ جدید معتبر نیست.",
+                    "The release checksum URL is not trusted.",
+                )
             }
 
             UpdateCheckResult.Available(
@@ -234,7 +244,7 @@ object AppUpdateManager {
                     apkName = apkAsset.name,
                     apkDownloadUrl = apkAsset.downloadUrl,
                     apkSizeBytes = apkAsset.size,
-                    checksumUrl = checksumAsset?.downloadUrl,
+                    checksumUrl = checksumAsset.downloadUrl,
                     isNewerThanInstalled = true,
                 ),
             )
@@ -266,16 +276,19 @@ object AppUpdateManager {
         val destFile = File(updatesDir, safeName)
 
         try {
-            // 1. Fetch optional SHA256SUMS.txt for cryptographic integrity check
-            val expectedSha256: String? = info.checksumUrl?.takeIf { isAllowedHttpsUrl(it) }?.let { url ->
-                runCatching {
-                    openFollowingAllowedRedirects(url).useConnection { conn ->
-                        if (conn.responseCode in 200..299) {
-                            val text = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
-                            parseSha256ForFile(text, info.apkName)
-                        } else null
-                    }
-                }.getOrNull()
+            // 1. Require a valid SHA-256 entry before downloading any executable APK.
+            val expectedSha256 = runCatching {
+                openFollowingAllowedRedirects(info.checksumUrl).useConnection { conn ->
+                    if (conn.responseCode !in 200..299) return@useConnection null
+                    val text = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+                    parseSha256ForFile(text, info.apkName)
+                }
+            }.getOrNull()
+            if (expectedSha256 == null) {
+                return@withContext UpdateDownloadResult.Error(
+                    "راستی‌آزمایی SHA-256 برای این APK ممکن نشد؛ دانلود یا نصب انجام نشد.",
+                    "A matching SHA-256 checksum could not be verified; download and installation were stopped.",
+                )
             }
 
             // 2. Stream APK to cacheDir/updates/ while computing live SHA-256
@@ -362,7 +375,7 @@ object AppUpdateManager {
             UpdateDownloadResult.ReadyToInstall(
                 apkFile = destFile,
                 sha256Hex = actualSha256,
-                verifiedChecksum = expectedSha256 != null,
+                verifiedChecksum = true,
             )
         } catch (_: Exception) {
             if (destFile.exists()) destFile.delete()
