@@ -41,7 +41,11 @@ base64 -w 0 zabanino-release.jks > keystore.b64
    git tag v3.0.0
    git push origin v3.0.0
    ```
-2. یا اجرای دستی ورک‌فلو از تب **Actions → Android Release — Signed APK & GitHub Release → Run workflow** و وارد کردن تگ (مثلاً `v3.0.0`).
+2. یا اجرای دستی ورک‌فلو از تب **Actions → Android Release — Signed APK & GitHub Release → Run workflow** و وارد کردن تگ دقیقاً مطابق `versionName` در `app/build.gradle.kts` (پیش‌فرض فعلی `v3.0.0` است).
+
+اجرای مجدد با تگ موجود مجاز است: workflow همان Release را با APKهای تازه و توضیحات متناظر از `CHANGELOG.fa.md` به‌روزرسانی و assetهای هم‌نام را جایگزین می‌کند. تگ باید با نسخهٔ فعلی برنامه برابر باشد؛ این بررسی مانع اجرای دوباره روی همان تگ نمی‌شود.
+
+**برای نسخهٔ جدید:** `versionName` و `versionCode` را افزایش دهید، یک بخش همان نسخه به ابتدای `CHANGELOG.fa.md` اضافه کنید، سپس تگ متناظر را وارد کنید. در این درخواست نسخه روی `3.0.0` می‌ماند.
 
 ## پایپ‌لاین انتشار چه کارهایی انجام می‌دهد؟
 1. وجود هر ۴ Secret امضا را بررسی می‌کند (در صورت نبود، از انتشار نسخه نامعتبر جلوگیری می‌کند).
@@ -49,4 +53,5 @@ base64 -w 0 zabanino-release.jks > keystore.b64
 3. تمام تست‌های خودکار و `lintRelease` را اجرا می‌کند.
 4. APKهای Release بهینه‌شده با R8 (هم نسخه **Universal** و هم **ABI Splits** برای `armeabi-v7a`, `arm64-v8a`, `x86`, `x86_64`) را امضا می‌کند.
 5. امضای تمام APKها را با ابزار رسمی `apksigner verify` تأیید می‌کند.
-6. فایل `SHA256SUMS.txt` و گواهی اصالت ساخت (`attest-build-provenance`) تولید کرده و **GitHub Release** عمومی را منتشر می‌کند.
+6. فایل `SHA256SUMS.txt`، آرشیو ZIP شامل همه APKهای ABI و متن توضیحات نسخه از بخش هم‌نام `CHANGELOG.fa.md` را تولید می‌کند؛ در اجرای دوبارهٔ یک تگ، assetهای هم‌نام و متن Release به‌روزرسانی می‌شوند.
+7. گواهی اصالت ساخت (`attest-build-provenance`) را تولید و **GitHub Release** عمومی را منتشر/به‌روزرسانی می‌کند.
