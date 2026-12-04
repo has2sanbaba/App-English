@@ -31,7 +31,6 @@ data class AppSettings(
     val language: UiLanguage = UiLanguage.PERSIAN,
     val themeMode: ThemeMode = ThemeMode.LIGHT,
     val soundEffectsEnabled: Boolean = true,
-    val musicEnabled: Boolean = false,
     val slowSpeechDefault: Boolean = false,
     val reduceMotion: Boolean = false,
     val textScaleMultiplier: Float = 1.0f,
@@ -42,6 +41,8 @@ data class AppSettings(
     // Specialized Parental Control & Security fields (v3.0.0)
     val parentPinHash: String = "",
     val parentPinSalt: String = "",
+    val parentRecoveryAnswerHash: String = "",
+    val parentRecoveryAnswerSalt: String = "",
     val dailyTimeLimitMinutes: Int = 0, // 0 = No hard limit; >0 enforces gentle break prompt
     val quietHoursEnabled: Boolean = false,
     val quietHoursStartHour: Int = 21,
@@ -67,7 +68,6 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
                 runCatching { ThemeMode.valueOf(name) }.getOrNull()
             } ?: ThemeMode.LIGHT,
             soundEffectsEnabled = prefs[KEY_SOUND] ?: true,
-            musicEnabled = prefs[KEY_MUSIC] ?: false,
             slowSpeechDefault = prefs[KEY_SLOW_SPEECH] ?: false,
             reduceMotion = prefs[KEY_REDUCE_MOTION] ?: false,
             textScaleMultiplier = (prefs[KEY_TEXT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.4f),
@@ -77,6 +77,8 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             maxUnlockedUnitOrder = (prefs[KEY_MAX_UNIT] ?: 9).coerceIn(0, 9),
             parentPinHash = prefs[KEY_PARENT_PIN_HASH] ?: "",
             parentPinSalt = prefs[KEY_PARENT_PIN_SALT] ?: "",
+            parentRecoveryAnswerHash = prefs[KEY_PARENT_RECOVERY_HASH] ?: "",
+            parentRecoveryAnswerSalt = prefs[KEY_PARENT_RECOVERY_SALT] ?: "",
             dailyTimeLimitMinutes = (prefs[KEY_DAILY_TIME_LIMIT] ?: 0).coerceIn(0, 120),
             quietHoursEnabled = prefs[KEY_QUIET_HOURS_ENABLED] ?: false,
             quietHoursStartHour = (prefs[KEY_QUIET_START] ?: 21).coerceIn(0, 23),
@@ -98,10 +100,6 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
 
     suspend fun setSoundEffects(enabled: Boolean) {
         dataStore.edit { it[KEY_SOUND] = enabled }
-    }
-
-    suspend fun setMusicEnabled(enabled: Boolean) {
-        dataStore.edit { it[KEY_MUSIC] = enabled }
     }
 
     suspend fun setSlowSpeechDefault(enabled: Boolean) {
@@ -132,14 +130,17 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         dataStore.edit { it[KEY_MAX_UNIT] = order.coerceIn(0, 9) }
     }
 
-    suspend fun setParentPin(pin: String) {
-        val clean = ParentGateCrypto.normalizeDigits(pin.trim())
-        if (clean.length != 4 || !clean.all { it.isDigit() }) return
-        val salt = ParentGateCrypto.generateSalt()
-        val hash = ParentGateCrypto.hashPin(clean, salt)
+    suspend fun setParentPin(pin: String, recoveryAnswer: String) {
+        val cleanPin = ParentGateCrypto.normalizeDigits(pin.trim())
+        val cleanAnswer = ParentGateCrypto.normalizeRecoveryAnswer(recoveryAnswer)
+        if (cleanPin.length != 4 || !cleanPin.all { it.isDigit() } || cleanAnswer.length < 2) return
+        val pinSalt = ParentGateCrypto.generateSalt()
+        val answerSalt = ParentGateCrypto.generateSalt()
         dataStore.edit {
-            it[KEY_PARENT_PIN_SALT] = salt
-            it[KEY_PARENT_PIN_HASH] = hash
+            it[KEY_PARENT_PIN_SALT] = pinSalt
+            it[KEY_PARENT_PIN_HASH] = ParentGateCrypto.hashPin(cleanPin, pinSalt)
+            it[KEY_PARENT_RECOVERY_SALT] = answerSalt
+            it[KEY_PARENT_RECOVERY_HASH] = ParentGateCrypto.hashRecoveryAnswer(cleanAnswer, answerSalt)
         }
     }
 
@@ -147,6 +148,8 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         dataStore.edit {
             it.remove(KEY_PARENT_PIN_SALT)
             it.remove(KEY_PARENT_PIN_HASH)
+            it.remove(KEY_PARENT_RECOVERY_SALT)
+            it.remove(KEY_PARENT_RECOVERY_HASH)
         }
     }
 
@@ -188,7 +191,6 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         private val KEY_LANGUAGE = stringPreferencesKey("ui_language")
         private val KEY_THEME = stringPreferencesKey("theme_mode")
         private val KEY_SOUND = booleanPreferencesKey("sound_enabled")
-        private val KEY_MUSIC = booleanPreferencesKey("music_enabled")
         private val KEY_SLOW_SPEECH = booleanPreferencesKey("slow_speech")
         private val KEY_REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
         private val KEY_TEXT_SCALE = floatPreferencesKey("text_scale")
@@ -198,6 +200,8 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         private val KEY_MAX_UNIT = intPreferencesKey("max_unlocked_unit_order")
         private val KEY_PARENT_PIN_HASH = stringPreferencesKey("parent_pin_hash")
         private val KEY_PARENT_PIN_SALT = stringPreferencesKey("parent_pin_salt")
+        private val KEY_PARENT_RECOVERY_HASH = stringPreferencesKey("parent_recovery_hash")
+        private val KEY_PARENT_RECOVERY_SALT = stringPreferencesKey("parent_recovery_salt")
         private val KEY_DAILY_TIME_LIMIT = intPreferencesKey("daily_time_limit_minutes")
         private val KEY_QUIET_HOURS_ENABLED = booleanPreferencesKey("quiet_hours_enabled")
         private val KEY_QUIET_START = intPreferencesKey("quiet_hours_start_hour")

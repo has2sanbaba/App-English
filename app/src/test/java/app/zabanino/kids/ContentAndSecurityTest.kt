@@ -69,13 +69,6 @@ class ContentAndSecurityTest {
             }
         }
 
-        // Verify seamless looping BGM exists inside assets/audio/
-        context.assets.open("audio/bgm_joyful_loop.ogg").use { stream ->
-            val header = ByteArray(4)
-            stream.read(header)
-            assertEquals("OggS", String(header))
-        }
-
         // Verify 100% custom illustration coverage across every imageKey (zero star fallbacks!)
         val missingIllustrations = mutableListOf<String>()
         bundle.units.forEach { unit ->
@@ -170,7 +163,7 @@ class ContentAndSecurityTest {
     }
 
     @Test
-    fun parentGateCrypto_verifiesSaltedPin_adultBirthYear_andQuietHours() {
+    fun parentGateCrypto_verifiesSaltedPin_recoveryAnswer_andQuietHours() {
         val salt1 = ParentGateCrypto.generateSalt()
         val salt2 = ParentGateCrypto.generateSalt()
         assertNotEquals(salt1, salt2)
@@ -185,13 +178,11 @@ class ContentAndSecurityTest {
         assertFalse(ParentGateCrypto.verifyPin("24ab", salt1, hash))
         assertFalse(ParentGateCrypto.verifyPin("2486", "", hash))
 
-        // Adult birth years (Solar Hijri & Gregorian, including Persian digits!)
-        assertTrue(ParentGateCrypto.isValidAdultBirthYear("۱۳۶۵"))
-        assertTrue(ParentGateCrypto.isValidAdultBirthYear("1365"))
-        assertTrue(ParentGateCrypto.isValidAdultBirthYear("1988"))
-        assertFalse(ParentGateCrypto.isValidAdultBirthYear("1396")) // child
-        assertFalse(ParentGateCrypto.isValidAdultBirthYear("2017")) // child
-        assertFalse(ParentGateCrypto.isValidAdultBirthYear("abcd"))
+        val recoverySalt = ParentGateCrypto.generateSalt()
+        val recoveryHash = ParentGateCrypto.hashRecoveryAnswer("  Volvo  XC90 ", recoverySalt)
+        assertTrue(ParentGateCrypto.verifyRecoveryAnswer("volvo   xc90", recoverySalt, recoveryHash))
+        assertFalse(ParentGateCrypto.verifyRecoveryAnswer("Tesla", recoverySalt, recoveryHash))
+        assertFalse(ParentGateCrypto.verifyRecoveryAnswer(" ", recoverySalt, recoveryHash))
 
         // Overnight quiet hours 21:00 -> 07:00
         assertTrue(ParentGateCrypto.isWithinQuietHours(22, 21, 7))

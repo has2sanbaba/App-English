@@ -49,7 +49,6 @@ import androidx.compose.ui.unit.dp
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.data.database.LearnerProfileEntity
-import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.ui.components.ChildAvatarCircle
 import app.zabanino.kids.ui.components.ChildAvatarPickerGrid
 import app.zabanino.kids.ui.components.PetalCard
@@ -62,22 +61,21 @@ import app.zabanino.kids.ui.state.AppUiState
 import app.zabanino.kids.ui.state.ProfileSummaryStats
 
 /**
- * Dedicated kid & family Multi-Profile Hub.
+ * Dedicated learner profile manager.
  * Allows switching between completely isolated child profiles, adding new profiles,
- * editing name/age/avatar, and safely deleting non-last profiles.
+ * editing name and avatar, and safely deleting non-last profiles.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ProfilesScreen(
     state: AppUiState,
     onBack: () -> Unit,
-    onCreateProfile: (name: String, avatarId: Int, age: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
-    onUpdateProfile: (profileId: Long, name: String, age: Int, avatarId: Int) -> Unit,
+    onCreateProfile: (name: String, avatarId: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
+    onUpdateProfile: (profileId: Long, name: String, avatarId: Int) -> Unit,
     onSwitchProfile: (Long) -> Unit,
     onDeleteProfile: (LearnerProfileEntity) -> Unit,
 ) {
     var newName by remember { mutableStateOf("") }
-    var newAge by remember { mutableIntStateOf(9) }
     var newAvatarId by remember { mutableIntStateOf((state.profiles.size) % 6) }
     var editingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
     var deletingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
@@ -162,8 +160,6 @@ fun ProfilesScreen(
                 subtitle = createSubtitle,
                 name = newName,
                 onNameChange = { if (it.length <= 24) newName = it },
-                age = newAge,
-                onAgeChange = { newAge = it },
                 avatarId = newAvatarId,
                 onAvatarChange = { newAvatarId = it },
                 nameInputTag = "profile_new_name_input",
@@ -171,7 +167,7 @@ fun ProfilesScreen(
                 submitLabel = createSubmitLabel,
                 onSubmit = {
                     if (newName.isNotBlank()) {
-                        onCreateProfile(newName.trim(), newAvatarId, newAge, false, true)
+                        onCreateProfile(newName.trim(), newAvatarId, false, true)
                         newName = ""
                         newAvatarId = (newAvatarId + 1) % 6
                     }
@@ -184,8 +180,8 @@ fun ProfilesScreen(
         ProfileEditDialog(
             profile = target,
             onDismiss = { editingProfile = null },
-            onSave = { name, age, avatar ->
-                onUpdateProfile(target.id, name, age, avatar)
+            onSave = { name, avatar ->
+                onUpdateProfile(target.id, name, avatar)
                 editingProfile = null
             },
         )
@@ -394,8 +390,6 @@ internal fun LazyListScope.createProfileFormItems(
     subtitle: String,
     name: String,
     onNameChange: (String) -> Unit,
-    age: Int,
-    onAgeChange: (Int) -> Unit,
     avatarId: Int,
     onAvatarChange: (Int) -> Unit,
     nameInputTag: String,
@@ -432,25 +426,6 @@ internal fun LazyListScope.createProfileFormItems(
                 shape = RoundedCornerShape(16.dp),
             )
             Spacer(Modifier.height(10.dp))
-            Text(
-                tr("سن کودک:", "Child Age:"),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-            )
-            Spacer(Modifier.height(6.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                LearnerAgePolicy.supportedAges.forEach { y ->
-                    FilterChip(
-                        modifier = Modifier.testTag("${nameInputTag}_age_$y"),
-                        selected = age == y,
-                        onClick = { onAgeChange(y) },
-                        label = { Text(tr("$y سال", "$y")) },
-                    )
-                }
-            }
         }
     }
 
@@ -491,10 +466,9 @@ internal fun LazyListScope.createProfileFormItems(
 internal fun ProfileEditDialog(
     profile: LearnerProfileEntity,
     onDismiss: () -> Unit,
-    onSave: (name: String, age: Int, avatarId: Int) -> Unit,
+    onSave: (name: String, avatarId: Int) -> Unit,
 ) {
     var editName by remember(profile.id) { mutableStateOf(profile.nickname) }
-    var editAge by remember(profile.id) { mutableIntStateOf(profile.age) }
     var editAvatar by remember(profile.id) { mutableIntStateOf(profile.avatarId) }
 
     AlertDialog(
@@ -510,19 +484,6 @@ internal fun ProfileEditDialog(
                     label = { Text(tr("نام", "Name")) },
                     shape = RoundedCornerShape(14.dp),
                 )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    LearnerAgePolicy.supportedAges.forEach { y ->
-                        FilterChip(
-                            modifier = Modifier.testTag("profile_edit_age_$y"),
-                            selected = editAge == y,
-                            onClick = { editAge = y },
-                            label = { Text(tr("$y سال", "$y")) },
-                        )
-                    }
-                }
                 ChildAvatarPickerGrid(
                     selectedAvatarId = editAvatar,
                     onSelect = { editAvatar = it },
@@ -533,7 +494,7 @@ internal fun ProfileEditDialog(
             TextButton(
                 onClick = {
                     if (editName.isNotBlank()) {
-                        onSave(editName.trim(), editAge, editAvatar)
+                        onSave(editName.trim(), editAvatar)
                     }
                 },
             ) {
@@ -594,3 +555,5 @@ internal fun ProfileDeleteConfirmDialog(
         },
     )
 }
+
+// Drm4soudHK

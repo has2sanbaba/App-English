@@ -456,13 +456,15 @@ fun UnitOverviewScreen(
                 PetalCard(containerColor = PetalColors.TealLight.copy(alpha = 0.45f), borderColor = PetalColors.Teal.copy(alpha = 0.3f)) {
                     Text(
                         text = tr("ارتباط علمی، فرهنگی و ارزشی این یونیت", "Content, Culture & Values"),
+                        modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.titleMedium,
                         color = PetalColors.Teal,
+                        textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Text("• ${tr(unit.clil.titleFa, unit.clil.titleEn)}", style = MaterialTheme.typography.bodyMedium)
-                    Text("• ${tr(unit.culture.titleFa, unit.culture.titleEn)}", style = MaterialTheme.typography.bodyMedium)
-                    Text("• ${tr(unit.values.titleFa, unit.values.titleEn)}", style = MaterialTheme.typography.bodyMedium)
+                    Text("• ${tr(unit.clil.titleFa, unit.clil.titleEn)}", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    Text("• ${tr(unit.culture.titleFa, unit.culture.titleEn)}", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    Text("• ${tr(unit.values.titleFa, unit.values.titleEn)}", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 }
             }
         }

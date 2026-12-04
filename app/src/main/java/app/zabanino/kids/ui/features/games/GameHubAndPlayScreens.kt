@@ -296,7 +296,7 @@ private fun MemoryMatchGame(
     val matchedKeys = remember(unit.id) { mutableStateListOf<String>() }
     val flippedIds = remember(unit.id) { mutableStateListOf<Int>() }
     var moves by rememberSaveable { mutableIntStateOf(0) }
-    var hintPairKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var hintCardId by rememberSaveable { mutableStateOf<Int?>(null) }
     var reported by rememberSaveable { mutableStateOf(false) }
 
     val allMatched = deck.isNotEmpty() && matchedKeys.size == deck.size / 2
@@ -324,7 +324,7 @@ private fun MemoryMatchGame(
             items(items = deck, key = { it.id }) { card ->
                 val isMatched = card.pairKey in matchedKeys
                 val isFaceUp = isMatched || card.id in flippedIds
-                val isHinted = hintPairKey == card.pairKey && !isMatched
+                val isHinted = hintCardId == card.id && !isMatched
                 Box(
                     modifier = Modifier
                         .aspectRatio(1.08f)
@@ -358,7 +358,7 @@ private fun MemoryMatchGame(
                                 if (first.pairKey == second.pairKey) {
                                     matchedKeys.add(first.pairKey)
                                     flippedIds.clear()
-                                    if (hintPairKey == first.pairKey) hintPairKey = null
+                                    if (hintCardId == first.id || hintCardId == second.id) hintCardId = null
                                     onPlaySfx(SfxKind.CORRECT)
                                 } else {
                                     onPlaySfx(SfxKind.TRY_AGAIN)
@@ -403,13 +403,13 @@ private fun MemoryMatchGame(
 
         if (!allMatched) {
             SecondaryPillButton(
-                text = tr("راهنمایی: نمایش یک جفت", "Hint: Highlight a Pair"),
+                text = tr("راهنمایی: یک کارت را بررسی کن", "Hint: Focus on one card"),
                 icon = Icons.Rounded.Lightbulb,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
                     val unmatched = deck.firstOrNull { it.pairKey !in matchedKeys }
                     if (unmatched != null) {
-                        hintPairKey = unmatched.pairKey
+                        hintCardId = unmatched.id
                         onPlaySfx(SfxKind.TAP)
                     }
                 },
@@ -512,7 +512,7 @@ private fun VocabBingoGame(
             items(count = board.size, key = { it }) { idx ->
                 val item = board[idx]
                 val isMarked = idx in markedIndices
-                val isHinted = showHint && idx == targetIndex && !isMarked
+                val isHinted = false
                 val isWrong = wrongTapIdx == idx && !isMarked
                 Box(
                     modifier = Modifier
@@ -570,9 +570,17 @@ private fun VocabBingoGame(
             }
         }
 
+        if (showHint && !won) {
+            PipSpeechCard(
+                emotion = PipEmotion.FRIENDLY_HINT,
+                messageFa = "به واژه‌ای که شنیدی دقت کن و تصویرهای صفحه را با آن مقایسه کن.",
+                messageEn = "Remember the word you heard and compare it with the pictures on the board.",
+            )
+        }
+
         if (!won) {
             SecondaryPillButton(
-                text = tr("راهنمایی: خانه درست را نشان بده", "Hint: Highlight Square"),
+                text = tr("راهنمایی", "Hint"),
                 icon = Icons.Rounded.Lightbulb,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
@@ -615,6 +623,7 @@ private fun SpellingRaceGame(
     var score by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable(round) { mutableStateOf(false) }
     var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
+    var hintShown by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val active = words.getOrNull(round)
@@ -655,6 +664,14 @@ private fun SpellingRaceGame(
             AudioActionRow(
                 onPlayNormal = { onPlayAudio(active.audioAsset, active.wordEn, false) },
                 onPlaySlow = { onPlayAudio(active.audioAsset, active.wordEn, true) },
+            )
+        }
+
+        if (hintShown && !checked) {
+            PipSpeechCard(
+                emotion = PipEmotion.FRIENDLY_HINT,
+                messageFa = "به تصویر و صدای واژه توجه کن و حروف را یکی‌یکی کنار هم بگذار.",
+                messageEn = "Use the picture and word sound, then arrange the letters one at a time.",
             )
         }
 
@@ -708,16 +725,8 @@ private fun SpellingRaceGame(
                     text = tr("راهنما", "Hint"),
                     icon = Icons.Rounded.Lightbulb,
                     onClick = {
-                        // Auto-place the next correct letter tile!
-                        val nextPos = chosen.size
-                        val expectedChar = targetLetters.getOrNull(nextPos)?.toString()
-                        if (expectedChar != null) {
-                            val idx = pool.indices.firstOrNull { it !in chosen && pool[it].equals(expectedChar, ignoreCase = true) }
-                            if (idx != null) {
-                                chosen.add(idx)
-                                onPlaySfx(SfxKind.TAP)
-                            }
-                        }
+                        hintShown = true
+                        onPlaySfx(SfxKind.TAP)
                     },
                 )
                 SecondaryPillButton(
@@ -783,6 +792,7 @@ private fun SentenceBuilderGame(
     var score by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable(round) { mutableStateOf(false) }
     var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
+    var hintShown by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val active = sentences.getOrNull(round)
@@ -820,6 +830,14 @@ private fun SentenceBuilderGame(
                 onPlaySlow = { onPlayAudio(active.audioAsset, active.en, true) },
                 normalLabelFa = "بشنو جمله",
                 normalLabelEn = "Listen Sentence",
+            )
+        }
+
+        if (hintShown && !checked) {
+            PipSpeechCard(
+                emotion = PipEmotion.FRIENDLY_HINT,
+                messageFa = "اول به معنی جمله و ترتیب معمول واژه‌ها فکر کن.",
+                messageEn = "Think about the sentence meaning and usual word order.",
             )
         }
 
@@ -867,14 +885,8 @@ private fun SentenceBuilderGame(
                     text = tr("راهنما", "Hint"),
                     icon = Icons.Rounded.Lightbulb,
                     onClick = {
-                        val expectedToken = tokens.getOrNull(picked.size)
-                        if (expectedToken != null) {
-                            val idx = pool.indices.firstOrNull { it !in picked && pool[it].equals(expectedToken, ignoreCase = true) }
-                            if (idx != null) {
-                                picked.add(idx)
-                                onPlaySfx(SfxKind.TAP)
-                            }
-                        }
+                        hintShown = true
+                        onPlaySfx(SfxKind.TAP)
                     },
                 )
                 SecondaryPillButton(
@@ -978,8 +990,8 @@ private fun DialogueTheaterGame(
         AnimatedVisibility(visible = showHint && !submitted) {
             PipSpeechCard(
                 emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "راهنمایی زینو: پاسخ درست با «${correctReply.textEn.split(" ").take(2).joinToString(" ")} ...» شروع می‌شود!",
-                messageEn = "Zino's Hint: The best reply starts with \"${correctReply.textEn.split(" ").take(2).joinToString(" ")} ...\"",
+                messageFa = "راهنمایی زینو: به جمله و موقعیت مکالمه دقت کن؛ کدام پاسخ طبیعی‌تر است؟",
+                messageEn = "Zino's Hint: Use the conversation context to choose a natural reply.",
             )
         }
 
@@ -1191,8 +1203,8 @@ private fun MultiRoundVocabGame(
         AnimatedVisibility(visible = hintUsed && !submitted) {
             PipSpeechCard(
                 emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "راهنمایی زینو: دو گزینه نادرست حذف شدند! پاسخ درست با حرف «${target.wordEn.take(1).uppercase()}» شروع می‌شود.",
-                messageEn = "Zino's Hint: Two distractors removed! The right word starts with '${target.wordEn.take(1).uppercase()}'.",
+                messageFa = "راهنمایی زینو: تصویر و صدای واژه را با گزینه‌ها مقایسه کن.",
+                messageEn = "Zino's Hint: Compare the picture and word sound with the choices.",
             )
         }
 

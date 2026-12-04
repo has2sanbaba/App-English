@@ -101,7 +101,6 @@ fun SettingsScreen(
     onSetLanguage: (UiLanguage) -> Unit,
     onSetTheme: (ThemeMode) -> Unit,
     onSetSound: (Boolean) -> Unit,
-    onSetMusic: (Boolean) -> Unit,
     onSetSlowSpeech: (Boolean) -> Unit,
     onSetReduceMotion: (Boolean) -> Unit,
     onSetTextScale: (Float) -> Unit,
@@ -133,7 +132,7 @@ fun SettingsScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            // Multi-Profile Management Card (Quick access to switch/add/delete completely separate profiles)
+            // Learner profile management card: switch, add, and delete isolated profiles.
             item {
                 val activeProf = state.activeProfile
                 PetalCard(
@@ -156,7 +155,7 @@ fun SettingsScreen(
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                tr("مدیریت پروفایل‌ها (مولتی‌پروفایل)", "Learner Profiles (Multi-Profile)"),
+                                tr("مدیریت پروفایل‌های زبان‌آموزان", "Learner Profiles"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -225,11 +224,6 @@ fun SettingsScreen(
                         title = tr("جلوه‌های صوتی و تشویق", "Sound Effects & Celebrations"),
                         checked = s.soundEffectsEnabled,
                         onCheckedChange = onSetSound,
-                    )
-                    SettingSwitchRow(
-                        title = tr("موسیقی آرام پس‌زمینه", "Calm Background Music"),
-                        checked = s.musicEnabled,
-                        onCheckedChange = onSetMusic,
                     )
                     SettingSwitchRow(
                         title = tr("پخش پیش‌فرض با سرعت آهسته", "Slow Speech Pronunciation by Default"),
@@ -507,12 +501,12 @@ private fun SettingSwitchRow(
 fun ParentAreaScreen(
     state: AppUiState,
     onBack: () -> Unit,
-    onCreateProfile: (name: String, avatarId: Int, age: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
-    onUpdateProfile: (profileId: Long, name: String, age: Int, avatarId: Int) -> Unit = { _, _, _, _ -> },
+    onCreateProfile: (name: String, avatarId: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
+    onUpdateProfile: (profileId: Long, name: String, avatarId: Int) -> Unit = { _, _, _ -> },
     onSwitchProfile: (Long) -> Unit,
     onDeleteProfile: (LearnerProfileEntity) -> Unit,
     onResetProfileProgress: (Long) -> Unit = {},
-    onSetParentPin: (String) -> Unit,
+    onSetParentPin: (String, String) -> Unit,
     onClearParentPin: () -> Unit,
     onSetDailyTimeLimit: (Int) -> Unit,
     onSetQuietHours: (enabled: Boolean, startHour: Int, endHour: Int) -> Unit,
@@ -560,6 +554,8 @@ fun ParentAreaScreen(
                 hasPin = settings.hasParentPin,
                 pinSalt = settings.parentPinSalt,
                 pinHash = settings.parentPinHash,
+                recoveryAnswerSalt = settings.parentRecoveryAnswerSalt,
+                recoveryAnswerHash = settings.parentRecoveryAnswerHash,
                 onUnlocked = { unlocked = true },
                 onSetPin = onSetParentPin,
                 onClearPinAfterRecovery = onClearParentPin,
@@ -618,8 +614,10 @@ private fun ParentNonMathGateContent(
     hasPin: Boolean,
     pinSalt: String,
     pinHash: String,
+    recoveryAnswerSalt: String,
+    recoveryAnswerHash: String,
     onUnlocked: () -> Unit,
-    onSetPin: (String) -> Unit,
+    onSetPin: (String, String) -> Unit,
     onClearPinAfterRecovery: () -> Unit,
 ) {
     var enteredPin by remember { mutableStateOf("") }
@@ -628,9 +626,9 @@ private fun ParentNonMathGateContent(
     var pinError by remember { mutableStateOf(false) }
     var setupError by remember { mutableStateOf<String?>(null) }
     var recoveryMode by remember { mutableStateOf(false) }
-    var setupBirthYear by remember { mutableStateOf("") }
-    var birthYearInput by remember { mutableStateOf("") }
-    var birthYearError by remember { mutableStateOf(false) }
+    var setupRecoveryAnswer by remember { mutableStateOf("") }
+    var recoveryAnswerInput by remember { mutableStateOf("") }
+    var recoveryAnswerError by remember { mutableStateOf(false) }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().imePadding(),
@@ -657,12 +655,12 @@ private fun ParentNonMathGateContent(
                         Text(
                             when {
                                 !hasPin -> tr(
-                                    "برای اولین ورود، سال تولد بزرگسال و رمز ۴ رقمی را ثبت کنید؛ دفعات بعد فقط رمز لازم است.",
-                                    "For first access, verify an adult birth year and create a 4-digit PIN. Later visits need only the PIN.",
+                                    "یک رمز ۴ رقمی و پاسخ پرسش امنیتی را برای بازیابی تنظیم کنید.",
+                                    "Create a 4-digit PIN and a security-answer recovery phrase.",
                                 )
                                 recoveryMode -> tr(
-                                    "برای بازیابی رمز، سال تولد بزرگسال را وارد کنید.",
-                                    "Enter an adult birth year to reset your PIN.",
+                                    "پاسخ پرسش امنیتی را وارد کنید تا قفل PIN پاک شود.",
+                                    "Answer your security question to clear the forgotten PIN.",
                                 )
                                 else -> tr(
                                     "رمز ۴ رقمی والدین را وارد کنید تا تنظیمات کودک محفوظ بماند.",
@@ -711,16 +709,14 @@ private fun ParentNonMathGateContent(
                     )
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(
-                        value = setupBirthYear,
+                        value = setupRecoveryAnswer,
                         onValueChange = { value ->
-                            setupBirthYear = ParentGateCrypto.normalizeDigits(value).filter(Char::isDigit).take(4)
+                            setupRecoveryAnswer = value.take(80)
                             setupError = null
                         },
-                        modifier = Modifier.fillMaxWidth().testTag("parent_setup_birth_year_input"),
+                        modifier = Modifier.fillMaxWidth().testTag("parent_setup_recovery_answer_input"),
                         singleLine = true,
-                        label = { Text(tr("سال تولد والد (شمسی یا میلادی)", "Parent birth year (Solar Hijri or Gregorian)")) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        placeholder = { Text(tr("مثلاً ۱۳۶۸ یا 1989", "e.g., 1989")) },
+                        label = { Text(tr("پاسخ پرسش امنیتی: خودروی مورد علاقه", "Security answer: favorite car")) },
                         shape = RoundedCornerShape(16.dp),
                     )
                     setupError?.let { message ->
@@ -729,23 +725,23 @@ private fun ParentNonMathGateContent(
                     }
                     Spacer(Modifier.height(12.dp))
                     val pinLengthError = tr("رمز باید ۴ رقم باشد.", "PIN must contain 4 digits.")
-                    val invalidBirthYearError = tr("سال تولد بزرگسال معتبر نیست.", "Enter a valid adult birth year.")
+                    val recoveryAnswerErrorText = tr("پاسخ بازیابی را حداقل با ۲ نویسه وارد کنید.", "Enter a recovery answer with at least 2 characters.")
                     val pinMismatchError = tr("دو رمز یکسان نیستند.", "The two PIN entries do not match.")
                     PrimaryPillButton(
                         text = tr("ذخیره رمز و ورود", "Save PIN & Continue"),
                         icon = Icons.Rounded.VerifiedUser,
-                        enabled = setupPin.length == 4 && confirmPin.length == 4 && setupBirthYear.length == 4,
+                        enabled = setupPin.length == 4 && confirmPin.length == 4 && setupRecoveryAnswer.trim().length >= 2,
                         modifier = Modifier.fillMaxWidth().testTag("parent_pin_setup_submit"),
                         onClick = {
                             when {
                                 setupPin.length != 4 -> setupError = pinLengthError
-                                !ParentGateCrypto.isValidAdultBirthYear(setupBirthYear) -> setupError = invalidBirthYearError
+                                setupRecoveryAnswer.trim().length < 2 -> setupError = recoveryAnswerErrorText
                                 setupPin != confirmPin -> {
                                     setupError = pinMismatchError
                                     confirmPin = ""
                                 }
                                 else -> {
-                                    onSetPin(setupPin)
+                                    onSetPin(setupPin, setupRecoveryAnswer)
                                     onUnlocked()
                                 }
                             }
@@ -825,8 +821,16 @@ private fun ParentNonMathGateContent(
                         }
                     }
                     Spacer(Modifier.height(10.dp))
-                    TextButton(onClick = { recoveryMode = true }) {
-                        Text(tr("رمز را فراموش کرده‌اید؟ بازیابی با سال تولد", "Forgot PIN? Recover with birth year"))
+                    if (recoveryAnswerHash.isNotBlank() && recoveryAnswerSalt.isNotBlank()) {
+                        TextButton(onClick = { recoveryMode = true }) {
+                            Text(tr("رمز را فراموش کرده‌اید؟ پرسش امنیتی", "Forgot PIN? Use security question"))
+                        }
+                    } else {
+                        Text(
+                            tr("برای این PIN قدیمی پرسش بازیابی ثبت نشده است. پس از ورود با PIN، در بخش امنیت پاسخ را ثبت کنید.", "This older PIN has no recovery answer. Sign in with the PIN and add one in Security settings."),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
@@ -834,47 +838,45 @@ private fun ParentNonMathGateContent(
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        tr("سال تولد شمسی یا میلادی والد را وارد کنید:", "Enter the parent's Solar Hijri or Gregorian birth year:"),
+                        tr("خودروی مورد علاقه‌تان چیست؟", "What is your favorite car?"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )
                     Spacer(Modifier.height(8.dp))
                     OutlinedTextField(
-                        value = birthYearInput,
+                        value = recoveryAnswerInput,
                         onValueChange = { value ->
-                            val digits = ParentGateCrypto.normalizeDigits(value).filter(Char::isDigit).take(4)
-                            birthYearInput = digits
-                            birthYearError = false
+                            recoveryAnswerInput = value.take(80)
+                            recoveryAnswerError = false
                         },
-                        modifier = Modifier.fillMaxWidth().testTag("parent_birth_year_input"),
+                        modifier = Modifier.fillMaxWidth().testTag("parent_recovery_answer_input"),
                         singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        placeholder = { Text(tr("مثلاً ۱۳۶۸ یا 1989", "e.g., 1989")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
                         shape = RoundedCornerShape(16.dp),
                     )
-                    if (birthYearError) {
+                    if (recoveryAnswerError) {
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            tr("سال تولد بزرگسال معتبر وارد کنید.", "Enter a valid adult birth year."),
+                            tr("پاسخ درست نیست. دوباره تلاش کنید.", "That answer did not match. Try again."),
                             color = PetalColors.Coral,
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
                     Spacer(Modifier.height(10.dp))
                     PrimaryPillButton(
-                        text = tr("تأیید و بازنشانی رمز", "Verify & Reset PIN"),
+                        text = tr("تأیید پاسخ و پاک‌کردن PIN", "Verify Answer & Clear PIN"),
                         icon = Icons.Rounded.VerifiedUser,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
-                            if (ParentGateCrypto.isValidAdultBirthYear(birthYearInput)) {
+                            if (ParentGateCrypto.verifyRecoveryAnswer(recoveryAnswerInput, recoveryAnswerSalt, recoveryAnswerHash)) {
                                 onClearPinAfterRecovery()
                                 onUnlocked()
                             } else {
-                                birthYearError = true
+                                recoveryAnswerError = true
                             }
                         },
                     )
-                    TextButton(onClick = { recoveryMode = false; birthYearInput = "" }) {
+                    TextButton(onClick = { recoveryMode = false; recoveryAnswerInput = "" }) {
                         Text(tr("بازگشت به ورود با رمز", "Back to PIN entry"))
                     }
                 }
@@ -1182,14 +1184,13 @@ private fun ParentControlsTab(
 @Composable
 private fun ParentProfilesTab(
     state: AppUiState,
-    onCreateProfile: (name: String, avatarId: Int, age: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
-    onUpdateProfile: (profileId: Long, name: String, age: Int, avatarId: Int) -> Unit,
+    onCreateProfile: (name: String, avatarId: Int, createdByParent: Boolean, switchImmediately: Boolean) -> Unit,
+    onUpdateProfile: (profileId: Long, name: String, avatarId: Int) -> Unit,
     onSwitchProfile: (Long) -> Unit,
     onDeleteProfile: (LearnerProfileEntity) -> Unit,
     onResetProfileProgress: (Long) -> Unit,
 ) {
     var newChildName by remember { mutableStateOf("") }
-    var newChildAge by remember { mutableIntStateOf(9) }
     var newAvatarId by remember { mutableIntStateOf((state.profiles.size) % 6) }
     var switchImmediately by remember { mutableStateOf(true) }
     var editingProfile by remember { mutableStateOf<LearnerProfileEntity?>(null) }
@@ -1227,8 +1228,8 @@ private fun ParentProfilesTab(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             tr(
-                                "مدیریت کامل پروفایل‌های مجزا (${state.profiles.size} پروفایل)",
-                                "Full Multi-Profile Control (${state.profiles.size} Profiles)",
+                                "مدیریت پروفایل‌های زبان‌آموزان (${state.profiles.size} پروفایل)",
+                                "Learner Profiles (${state.profiles.size})",
                             ),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
@@ -1292,8 +1293,6 @@ private fun ParentProfilesTab(
             subtitle = parentCreateSubtitle,
             name = newChildName,
             onNameChange = { if (it.length <= 24) newChildName = it },
-            age = newChildAge,
-            onAgeChange = { newChildAge = it },
             avatarId = newAvatarId,
             onAvatarChange = { newAvatarId = it },
             nameInputTag = "parent_new_profile_name",
@@ -1308,7 +1307,7 @@ private fun ParentProfilesTab(
             },
             onSubmit = {
                 if (newChildName.isNotBlank()) {
-                    onCreateProfile(newChildName.trim(), newAvatarId, newChildAge, true, switchImmediately)
+                    onCreateProfile(newChildName.trim(), newAvatarId, true, switchImmediately)
                     newChildName = ""
                     newAvatarId = (newAvatarId + 1) % 6
                 }
@@ -1320,8 +1319,8 @@ private fun ParentProfilesTab(
         ProfileEditDialog(
             profile = target,
             onDismiss = { editingProfile = null },
-            onSave = { name, age, avatar ->
-                onUpdateProfile(target.id, name, age, avatar)
+            onSave = { name, avatar ->
+                onUpdateProfile(target.id, name, avatar)
                 editingProfile = null
             },
         )
@@ -1378,13 +1377,14 @@ private fun ParentProfilesTab(
 @Composable
 private fun ParentSecurityTab(
     hasPin: Boolean,
-    onSetParentPin: (String) -> Unit,
+    onSetParentPin: (String, String) -> Unit,
     onClearParentPin: () -> Unit,
     onOpenFeedback: () -> Unit,
     onOpenAppUpdate: () -> Unit,
 ) {
     var pin1 by remember { mutableStateOf("") }
     var pin2 by remember { mutableStateOf("") }
+    var recoveryAnswer by remember { mutableStateOf("") }
     var statusMsg by remember { mutableStateOf<String?>(null) }
     var statusIsError by remember { mutableStateOf(false) }
 
@@ -1439,6 +1439,15 @@ private fun ParentSecurityTab(
                     label = { Text(tr("تکرار رمز ۴ رقمی", "Confirm 4-digit PIN")) },
                     shape = RoundedCornerShape(16.dp),
                 )
+                Spacer(Modifier.height(8.dp))
+                OutlinedTextField(
+                    value = recoveryAnswer,
+                    onValueChange = { recoveryAnswer = it.take(80) },
+                    modifier = Modifier.fillMaxWidth().testTag("parent_security_answer_input"),
+                    singleLine = true,
+                    label = { Text(tr("پاسخ بازیابی: خودروی مورد علاقه", "Recovery answer: favorite car")) },
+                    shape = RoundedCornerShape(16.dp),
+                )
                 statusMsg?.let { msg ->
                     Spacer(Modifier.height(6.dp))
                     Text(
@@ -1451,6 +1460,7 @@ private fun ParentSecurityTab(
                 Spacer(Modifier.height(12.dp))
                 val pinErrLen = tr("رمز باید دقیقاً ۴ رقم باشد.", "PIN must be exactly 4 digits.")
                 val pinErrMatch = tr("تکرار رمز مطابقت ندارد.", "PIN confirmation does not match.")
+                val recoveryAnswerErr = tr("پاسخ بازیابی را حداقل با ۲ نویسه وارد کنید.", "Enter a recovery answer with at least 2 characters.")
                 val pinSavedMsg = tr("رمز والدین با موفقیت ذخیره شد!", "Parent PIN saved securely!")
                 PrimaryPillButton(
                     text = tr("ذخیره رمز والدین", "Save Parent PIN"),
@@ -1468,10 +1478,15 @@ private fun ParentSecurityTab(
                                 statusIsError = true
                                 statusMsg = pinErrMatch
                             }
+                            recoveryAnswer.trim().length < 2 -> {
+                                statusIsError = true
+                                statusMsg = recoveryAnswerErr
+                            }
                             else -> {
-                                onSetParentPin(c1)
+                                onSetParentPin(c1, recoveryAnswer)
                                 pin1 = ""
                                 pin2 = ""
+                                recoveryAnswer = ""
                                 statusIsError = false
                                 statusMsg = pinSavedMsg
                             }
@@ -1602,8 +1617,8 @@ fun AboutScreen(
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = tr(
-                            "زبانینو یک همراه آموزشی مستقل، امن و دوزبانه برای کودکان ۸ تا ۱۰ سال است که مسیر یادگیری انگلیسی را از سطح مبتدی تا آمادگی Cambridge Starters با ۱۷۹ تصویر اختصاصی، ۵۴۵ فایل صوتی آفلاین، ۱۰ بازی آموزشی و ۷ بسته کاردستی چاپی A4 پوشش می‌دهد.",
-                            "Zabanino is an independent, child-safe bilingual English learning companion for ages 8–10, guiding learners from first words to Cambridge Starters readiness with 179 custom illustrations, 545 offline audio clips, 10 educational games, and 7 printable A4 craft packs.",
+                            "زبانینو یک همراه آموزشی مستقل، امن و دوزبانه برای کودکان است که مسیر یادگیری انگلیسی را از سطح مبتدی تا آمادگی Cambridge Starters با ۱۷۹ تصویر اختصاصی، ۵۴۴ فایل گفتاری آفلاین، ۱۰ بازی آموزشی و ۷ بسته کاردستی چاپی A4 پوشش می‌دهد.",
+                            "Zabanino is an independent, child-safe bilingual English learning companion for young learners, guiding learners from first words to Cambridge Starters readiness with 179 custom illustrations, 544 offline speech clips, 10 educational games, and 7 printable A4 craft packs.",
                         ),
                         style = MaterialTheme.typography.bodyMedium,
                     )
@@ -1620,7 +1635,7 @@ fun AboutScreen(
                     Text(
                         tr(
                             "• تمامی درس‌ها، فایل‌های صوتی، تمرین‌ها و بازی‌ها ۱۰۰٪ آفلاین کار می‌کنند.\n• بدون تبلیغات، بدون ردیاب، بدون پرداخت درون‌برنامه‌ای و بدون جمع‌آوری اطلاعات کودک.\n• اینترنت فقط با لمس مستقیم والدین برای «بررسی آپدیت از گیت‌هاب» یا «ارسال گزارش خصوصی» استفاده می‌شود.",
-                            "• All lessons, 545 audio tracks, exercises, and games run 100% offline.\n• Zero ads, zero trackers, zero in-app purchases, and zero personal data collection.\n• Network access is used ONLY when a parent explicitly taps Check for Updates or Send Private Feedback.",
+                            "• All lessons, 544 audio tracks, exercises, and games run 100% offline.\n• Zero ads, zero trackers, zero in-app purchases, and zero personal data collection.\n• Network access is used ONLY when a parent explicitly taps Check for Updates or Send Private Feedback.",
                         ),
                         style = MaterialTheme.typography.bodySmall,
                     )

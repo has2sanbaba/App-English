@@ -1,5 +1,6 @@
 package app.zabanino.kids.ui.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -245,7 +246,11 @@ fun ZabaninoAppShell(
                 val showParentalRestGuard = (inQuietHours || timeLimitReached) && currentRoute !in parentSafeRoutes
                 val showTopChrome = !showParentalRestGuard && currentRoute in topNavItems.map { it.route }
 
+                LaunchedEffect(currentRoute) { viewModel.stopAudio() }
+
                 fun navigateTopTab(route: String) {
+                    if (currentRoute == route) return
+                    viewModel.stopAudio()
                     navController.navigate(route) {
                         popUpTo(navController.graph.findStartDestination().id) {
                             saveState = true
@@ -253,6 +258,10 @@ fun ZabaninoAppShell(
                         launchSingleTop = true
                         restoreState = true
                     }
+                }
+
+                BackHandler(enabled = currentRoute in topNavItems.map { it.route } && currentRoute != Routes.HOME) {
+                    navigateTopTab(Routes.HOME)
                 }
 
                 Scaffold(
@@ -436,8 +445,8 @@ private fun ZabaninoNavHost(
             OnboardingScreen(
                 initialLanguage = state.settings.language,
                 onSelectLanguage = viewModel::setLanguage,
-                onComplete = { name, age, avatarId, lang ->
-                    viewModel.completeOnboarding(name, avatarId, lang, age)
+                onComplete = { name, avatarId, lang ->
+                    viewModel.completeOnboarding(name, avatarId, lang)
                     navController.navigate(Routes.HOME) {
                         popUpTo(Routes.ONBOARDING) { inclusive = true }
                     }
@@ -700,7 +709,6 @@ private fun ZabaninoNavHost(
                 onSetLanguage = viewModel::setLanguage,
                 onSetTheme = viewModel::setThemeMode,
                 onSetSound = viewModel::setSoundEnabled,
-                onSetMusic = viewModel::setMusicEnabled,
                 onSetSlowSpeech = viewModel::setSlowSpeechDefault,
                 onSetReduceMotion = viewModel::setReduceMotion,
                 onSetTextScale = viewModel::setTextScale,

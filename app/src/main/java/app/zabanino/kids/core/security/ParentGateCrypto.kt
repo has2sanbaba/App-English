@@ -6,7 +6,7 @@ import java.security.SecureRandom
 /**
  * Cryptographic helpers for Zabanino's Parent Gate (zero multiplication questions!):
  * - Salted SHA-256 4-digit Parent PIN hashing with constant-time comparison
- * - Adult birth-year verification (supports both Iranian Solar Hijri 1320..1386 & Gregorian 1940..2006)
+ * - Salted SHA-256 hashing for recovery answers, with normalized, constant-time verification
  * - Quiet-hours window check (handles overnight windows such as 21:00 -> 07:00)
  */
 object ParentGateCrypto {
@@ -24,6 +24,22 @@ object ParentGateCrypto {
         return digest.digest(input).joinToString("") { "%02x".format(it) }
     }
 
+    fun normalizeRecoveryAnswer(answer: String): String = answer.trim().lowercase().replace(Regex("\\s+"), " ")
+
+    fun hashRecoveryAnswer(answer: String, salt: String): String {
+        val normalized = normalizeRecoveryAnswer(answer)
+        val digest = MessageDigest.getInstance("SHA-256")
+        return digest.digest("$salt:zabanino_parent_recovery:$normalized".toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    fun verifyRecoveryAnswer(answer: String, salt: String, expectedHash: String): Boolean {
+        val normalized = normalizeRecoveryAnswer(answer)
+        if (normalized.length < 2 || salt.isBlank() || expectedHash.isBlank()) return false
+        val candidate = hashRecoveryAnswer(normalized, salt)
+        return MessageDigest.isEqual(candidate.toByteArray(Charsets.UTF_8), expectedHash.toByteArray(Charsets.UTF_8))
+    }
+
     fun verifyPin(pin: String, salt: String, expectedHash: String): Boolean {
         val clean = normalizeDigits(pin.trim())
         if (clean.length != 4 || !clean.all { it in '0'..'9' } || salt.isBlank() || expectedHash.isBlank()) {
@@ -31,16 +47,6 @@ object ParentGateCrypto {
         }
         val candidate = hashPin(clean, salt)
         return MessageDigest.isEqual(candidate.toByteArray(Charsets.UTF_8), expectedHash.toByteArray(Charsets.UTF_8))
-    }
-
-    /**
-     * Converts Persian/Arabic-Indic numerals to ASCII digits and checks if the year belongs
-     * to an adult (either Iranian Solar Hijri 1320..1386 or Gregorian 1940..2006).
-     */
-    fun isValidAdultBirthYear(rawInput: String): Boolean {
-        val normalized = normalizeDigits(rawInput.trim())
-        val year = normalized.toIntOrNull() ?: return false
-        return (year in 1320..1386) || (year in 1940..2006)
     }
 
     fun normalizeDigits(input: String): String = buildString(input.length) {

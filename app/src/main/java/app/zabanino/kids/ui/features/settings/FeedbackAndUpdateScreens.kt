@@ -105,8 +105,9 @@ fun PrivateFeedbackScreen(
     val sentOkPrefix = tr("گزارش شما با موفقیت و کاملاً خصوصی ارسال شد! کد پیگیری: ", "Submitted privately to the developer! Reference: ")
     val sendFailedMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
     val retryFailedMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
-    val relayOnlineLabel = tr("ارسال مستقیم خصوصی فعال", "Private Relay Active")
-    val relayOfflineLabel = tr("حالت صف آفلاین امن", "Secure Offline Outbox")
+    val relayConfigured = PrivateFeedbackClient.isRelayConfigured()
+    val relayOnlineLabel = tr("نشانی رله پیکربندی شده", "Relay Endpoint Configured")
+    val relayOfflineLabel = tr("صف محلی؛ رله پیکربندی نیست", "Local Queue; Relay Not Configured")
 
     Column(
         modifier = Modifier
@@ -148,9 +149,20 @@ fun PrivateFeedbackScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                            if (!relayConfigured) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(
+                                    tr(
+                                        "در این نسخه نشانی رله تنظیم نشده است؛ گزارش‌ها فقط روی دستگاه می‌مانند تا رله در پیکربندی انتشار فعال شود.",
+                                        "This build has no relay endpoint configured. Reports will remain on this device until release configuration provides one.",
+                                    ),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = PetalColors.WarmOrange,
+                                )
+                            }
                         }
                         TagPill(
-                            text = if (PrivateFeedbackClient.isRelayConfigured()) relayOnlineLabel else relayOfflineLabel,
+                            text = if (relayConfigured) relayOnlineLabel else relayOfflineLabel,
                             color = PetalColors.Teal,
                         )
                     }

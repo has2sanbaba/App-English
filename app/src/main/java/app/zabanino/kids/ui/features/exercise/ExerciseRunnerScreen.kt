@@ -327,15 +327,9 @@ fun ExerciseRunnerScreen(
             }
         }
 
-        // Smart dynamic hint guaranteed on 100% of exercises!
-        val hintTextFa = remember(current.id) {
-            current.hintFa?.takeIf { it.isNotBlank() }
-                ?: "دقت کن! پاسخ درست با «${activeCorrectAnswer.take(1)}» شروع می‌شود."
-        }
-        val hintTextEn = remember(current.id, isEnglish) {
-            current.hintEn?.takeIf { it.isNotBlank() }
-                ?: "Look carefully — the right answer starts with '${activeCorrectAnswer.take(1).uppercase()}' (${activeCorrectAnswer.length} chars)."
-        }
+        // Hints give a brief strategy cue without exposing answer text or pre-filling choices.
+        val hintTextFa = "به تصویر، صدای واژه و نشانه‌های پرسش دقت کن."
+        val hintTextEn = "Look at the picture, listen, and use the clues in the prompt."
 
         val adaptive = currentAdaptiveInfo()
         Column(
@@ -464,12 +458,12 @@ fun ExerciseRunnerScreen(
                         PipSpeechCard(
                             emotion = PipEmotion.FRIENDLY_HINT,
                             messageFa = if (hintLevel >= 2) {
-                                "راهنمایی طلایی زینو: $hintTextFa ✨ (کمک هوشمند فعال شد!)"
+                                "یک بار دیگر نشانه‌های پرسش را با دقت مرور کن. ✨"
                             } else {
                                 "راهنمایی زینو: $hintTextFa"
                             },
                             messageEn = if (hintLevel >= 2) {
-                                "Zino's Super Hint: $hintTextEn ✨ (Smart Assist applied!)"
+                                "Take another careful look at the clues in the prompt. ✨"
                             } else {
                                 "Zino's Hint: $hintTextEn"
                             },
@@ -836,51 +830,7 @@ fun ExerciseRunnerScreen(
                             } else if (hintLevel == 1) {
                                 hintLevel = 2
                                 onPlaySfx(SfxKind.TAP)
-                                // Apply Level-2 Smart Assist based on exercise type!
-                                when {
-                                    current.type in setOf(ExerciseType.WORD_MATCHING, ExerciseType.MEMORY_CARDS, ExerciseType.DRAG_AND_DROP) && current.pairs.isNotEmpty() -> {
-                                        val remaining = current.pairs.firstOrNull { p -> matchedPairs.none { it.first == p.left } }
-                                        if (remaining != null) {
-                                            val matchKey = if (isEnglish) remaining.imageKey.ifBlank { remaining.left } else remaining.right
-                                            matchedPairs.add(remaining.left to matchKey)
-                                            selectedOption = matchedPairs.joinToString("|") { "${it.first}=${it.second}" }
-                                        }
-                                    }
-                                    isTileType -> {
-                                        val expectedTokens = if (isLetterMode) {
-                                            activeCorrectAnswer.replace(" ", "").map { it.toString() }
-                                        } else {
-                                            activeCorrectAnswer.split(" ").filter { it.isNotBlank() }
-                                        }
-                                        // Place the first mismatched or next missing tile cleanly!
-                                        val nextPos = selectedTiles.size
-                                        val wanted = expectedTokens.getOrNull(nextPos)
-                                        if (wanted != null) {
-                                            val candidateIdx = tiles.indices.firstOrNull { idx ->
-                                                idx !in selectedTiles && tiles[idx].equals(wanted, ignoreCase = true)
-                                            }
-                                            if (candidateIdx != null) {
-                                                selectedTiles.add(candidateIdx)
-                                                selectedOption = selectedTiles.mapNotNull { tiles.getOrNull(it) }
-                                                    .joinToString(if (isLetterMode) "" else " ")
-                                            }
-                                        }
-                                    }
-                                    current.type == ExerciseType.DICTATION || (current.type == ExerciseType.FILL_IN_BLANKS && activeOptions.isEmpty()) -> {
-                                        val prefix = activeCorrectAnswer.take(2.coerceAtMost(activeCorrectAnswer.length))
-                                        typedAnswer = prefix
-                                        selectedOption = prefix
-                                    }
-                                    else -> {
-                                        // 50/50 Elimination on Multiple Choice!
-                                        val wrongChoices = activeOptions.filter { !it.equals(activeCorrectAnswer, ignoreCase = true) }
-                                        val toRemove = (wrongChoices.size / 2).coerceAtLeast(if (wrongChoices.size >= 2) 1 else 0)
-                                        wrongChoices.take(toRemove).forEach { wOpt ->
-                                            if (wOpt !in eliminatedOptions) eliminatedOptions.add(wOpt)
-                                            if (selectedOption.equals(wOpt, ignoreCase = true)) selectedOption = ""
-                                        }
-                                    }
-                                }
+                                // A second brief strategy cue is available; never fill or eliminate answers.
                                 scope.launch { scrollState.animateScrollTo(0) }
                             } else {
                                 scope.launch { scrollState.animateScrollTo(0) }

@@ -101,7 +101,7 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithTag("parent_pin_setup_input").performTextInput("2468")
         composeRule.onNodeWithTag("parent_pin_confirm_input").performTextInput("2468")
-        composeRule.onNodeWithTag("parent_setup_birth_year_input").performTextInput("۱۳۶۵")
+        composeRule.onNodeWithTag("parent_setup_recovery_answer_input").performTextInput("Volvo")
         composeRule.onNodeWithTag("parent_pin_setup_submit").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("parent_tabs_pager").fetchSemanticsNodes().isNotEmpty()
@@ -166,11 +166,10 @@ class ComposeUiAndNavigationTest {
             composeRule.onAllNodesWithTag("profiles_list").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_new_name_input"))
-        (8..10).forEach { age ->
-            composeRule.onAllNodesWithTag("profile_new_name_input_age_$age").assertCountEquals(1)
+        // Profile creation no longer asks for or exposes a learner age.
+        (7..11).forEach { age ->
+            composeRule.onAllNodesWithTag("profile_new_name_input_age_$age").assertCountEquals(0)
         }
-        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_7").fetchSemanticsNodes().isEmpty())
-        assertTrue(composeRule.onAllNodesWithTag("profile_new_name_input_age_11").fetchSemanticsNodes().isEmpty())
         composeRule.onNodeWithTag("profile_new_name_input").performTextInput("سارا")
         composeRule.onNodeWithTag("profiles_list").performScrollToNode(hasTestTag("profile_create_button"))
         composeRule.onNodeWithTag("profile_create_button").assertIsEnabled().performClick()
