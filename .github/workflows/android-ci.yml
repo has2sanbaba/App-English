@@ -55,9 +55,12 @@ jobs:
             ls -la app/src/main/assets/audio | head -n 25
             echo "Total bundled audio files: $(ls -1 app/src/main/assets/audio | wc -l)"
           } >"$log_file" 2>&1; then
+            diagnostic_file="${RUNNER_TEMP}/audio-diagnostics.log"
+            grep -Ei '(^e: |error:|FAILURE:|What went wrong:|Execution failed|BUILD FAILED|Exception|Traceback)' "$log_file" | tail -n 40 >"$diagnostic_file" || true
+            if [ ! -s "$diagnostic_file" ]; then tail -n 30 "$log_file" >"$diagnostic_file"; fi
             while IFS= read -r line; do
               echo "::error title=Audio generation diagnostic::${line//%/%25}"
-            done < <(tail -n 45 "$log_file")
+            done < "$diagnostic_file"
             exit 1
           fi
           cat "$log_file"
