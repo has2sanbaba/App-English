@@ -157,11 +157,24 @@ export default {
           body: issueBody,
         }),
       });
-    } catch {
+    } catch (error) {
+      // Keep report contents and secrets out of logs; the error name is enough to
+      // distinguish network/runtime failures from GitHub's HTTP rejection.
+      console.error(JSON.stringify({
+        event: "github_issue_create_unreachable",
+        errorName: error instanceof Error ? error.name : "UnknownError",
+      }));
       return jsonResponse({ ok: false, error: "Upstream unreachable" }, 502);
     }
 
     if (!ghResp.ok) {
+      // The status and GitHub request ID pinpoint permission/repository/API issues
+      // in Cloudflare Logs without exposing the user's report or any credentials.
+      console.error(JSON.stringify({
+        event: "github_issue_create_rejected",
+        upstreamStatus: ghResp.status,
+        githubRequestId: ghResp.headers.get("x-github-request-id") || null,
+      }));
       return jsonResponse({ ok: false, error: "Upstream error" }, 502);
     }
 
