@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Prepare a version-specific ZIP archive and GitHub Release notes.
+"""Validate release assets and prepare version-specific GitHub Release notes.
 
-The signed APKs and SHA256SUMS.txt must already exist in release_assets/.
-Release notes come from the matching version section in CHANGELOG.fa.md.
+GitHub itself supplies the "Source code (zip)" and "Source code (tar.gz)" links
+from the release tag. This script deliberately does not create an APK bundle ZIP.
 """
 
 from __future__ import annotations
@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import re
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,7 +44,7 @@ def expected_apks(version: str, asset_dir: Path) -> list[Path]:
     return paths
 
 
-def prepare_release(version: str, asset_dir: Path = DEFAULT_ASSET_DIR) -> tuple[Path, Path]:
+def prepare_release(version: str, asset_dir: Path = DEFAULT_ASSET_DIR) -> Path:
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError(f"Invalid semantic app version: {version}")
 
@@ -53,24 +52,16 @@ def prepare_release(version: str, asset_dir: Path = DEFAULT_ASSET_DIR) -> tuple[
     apks = expected_apks(version, asset_dir)
     checksums = asset_dir / "SHA256SUMS.txt"
     if not checksums.is_file() or checksums.stat().st_size == 0:
-        raise FileNotFoundError("SHA256SUMS.txt must be generated before packaging the release.")
+        raise FileNotFoundError("SHA256SUMS.txt must be generated before publishing the release.")
     declared = {}
     for line in checksums.read_text(encoding="utf-8").splitlines():
         digest, separator, name = line.partition("  ")
         if not separator or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise ValueError(f"Invalid SHA-256 manifest line: {line!r}")
         declared[name] = digest
-    actual = {
-        path.name: hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in apks
-    }
+    actual = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in apks}
     if declared != actual:
         raise ValueError("SHA256SUMS.txt does not exactly match the five release APKs.")
-
-    archive = asset_dir / f"zabanino-v{version}-android-apks.zip"
-    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
-        for path in [*apks, checksums]:
-            bundle.write(path, arcname=path.name)
 
     apk_lines = "\n".join(f"- `{path.name}`" for path in apks)
     notes = (
@@ -78,14 +69,15 @@ def prepare_release(version: str, asset_dir: Path = DEFAULT_ASSET_DIR) -> tuple[
         f"{section}\n\n"
         "## فایل‌های انتشار\n"
         f"{apk_lines}\n"
-        f"- `{checksums.name}` — بررسی SHA-256 فایل‌ها\n"
-        f"- `{archive.name}` — آرشیو ZIP شامل همه APKها و SHA256SUMS.txt\n\n"
-        "این نسخه از طریق GitHub Releases توزیع می‌شود. برای بررسی اصالت، SHA-256 فایل دانلودشده را با "
+        f"- `{checksums.name}` — بررسی SHA-256 فایل‌ها\n\n"
+        "GitHub پیوندهای **Source code (zip)** و **Source code (tar.gz)** را خودکار از commit تگ انتشار می‌سازد؛ "
+        "در اجرای دستی مجدد، تگ پس از انتشار فایل‌ها به commit همین build منتقل می‌شود تا آرشیوهای منبع نیز به‌روز باشند.\n\n"
+        "این نسخه از طریق GitHub Releases توزیع می‌شود. برای بررسی اصالت، SHA-256 فایل APK دانلودشده را با "
         "SHA256SUMS.txt تطبیق دهید. اگر Play Protect هشدار داد، آن را دور نزنید و متن دقیق هشدار را بررسی کنید.\n"
     )
     notes_path = asset_dir / "RELEASE_NOTES.md"
     notes_path.write_text(notes, encoding="utf-8")
-    return archive, notes_path
+    return notes_path
 
 
 def main() -> None:
@@ -94,8 +86,7 @@ def main() -> None:
     parser.add_argument("--assets-dir", type=Path, default=DEFAULT_ASSET_DIR)
     args = parser.parse_args()
 
-    archive, notes = prepare_release(args.version, args.assets_dir)
-    print(f"Prepared {archive.name} ({archive.stat().st_size} bytes)")
+    notes = prepare_release(args.version, args.assets_dir)
     print(f"Prepared version-specific release notes: {notes}")
 
 
