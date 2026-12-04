@@ -13,11 +13,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.test.core.app.ApplicationProvider
 import app.zabanino.kids.core.localization.LocalAppLanguage
-import app.zabanino.kids.core.theme.ThemeMode
 import app.zabanino.kids.core.theme.ZabaninoTheme
 import app.zabanino.kids.data.content.AssetContentDataSource
 import app.zabanino.kids.data.content.ContentRepository
 import app.zabanino.kids.data.model.EducationalGameType
+import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.features.games.GamePlayScreen
 import kotlinx.coroutines.runBlocking
