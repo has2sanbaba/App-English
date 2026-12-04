@@ -196,7 +196,7 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithTag("parent_pin_setup_input").performTextInput("1357")
         composeRule.onNodeWithTag("parent_pin_confirm_input").performTextInput("1357")
-        composeRule.onNodeWithTag("parent_setup_birth_year_input").performTextInput("1989")
+        composeRule.onNodeWithTag("parent_setup_recovery_answer_input").performTextInput("Volvo")
         composeRule.onNodeWithTag("parent_pin_setup_submit").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("پروفایل‌ها").fetchSemanticsNodes().isNotEmpty()
@@ -266,7 +266,7 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithTag("parent_pin_setup_input").performTextInput("1111")
         composeRule.onNodeWithTag("parent_pin_confirm_input").performTextInput("1111")
-        composeRule.onNodeWithTag("parent_setup_birth_year_input").performTextInput("1989")
+        composeRule.onNodeWithTag("parent_setup_recovery_answer_input").performTextInput("Volvo")
         composeRule.onNodeWithTag("parent_pin_setup_submit").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("parental_rest_guard").fetchSemanticsNodes().isEmpty()
