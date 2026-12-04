@@ -163,8 +163,12 @@ class ComposeUiAndNavigationTest {
         // this startup wait on slower CI runners and obscures which readiness condition failed.
         try {
             composeRule.waitUntil(timeoutMillis = 30_000) {
+                // Querying semantics lets the Compose test clock/lifecycle advance while the
+                // main-dispatched ViewModel bootstrap and Room flows emit their first values.
+                val homeReady = composeRule.onAllNodesWithTag("home_profile_switcher")
+                    .fetchSemanticsNodes().isNotEmpty()
                 val state = vm.uiState.value
-                !state.isLoading && state.profiles.isNotEmpty()
+                homeReady && !state.isLoading && state.profiles.isNotEmpty()
             }
         } catch (timeout: androidx.compose.ui.test.ComposeTimeoutException) {
             val state = vm.uiState.value
