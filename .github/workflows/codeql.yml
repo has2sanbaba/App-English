@@ -40,7 +40,14 @@ jobs:
       - name: Build Debug for CodeQL
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          log_file="${RUNNER_TEMP}/codeql-gradle.log"
+          if ! ./gradlew assembleDebug --no-daemon >"$log_file" 2>&1; then
+            while IFS= read -r line; do
+              echo "::error title=Gradle build diagnostic::${line//%/%25}"
+            done < <(tail -n 60 "$log_file")
+            exit 1
+          fi
+          cat "$log_file"
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v3.29.5
