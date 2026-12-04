@@ -77,14 +77,15 @@ jobs:
             if [ ! -s "$diagnostic_file" ]; then tail -n 40 "$log_file" >"$diagnostic_file"; fi
             # Gradle's console summary can omit the JUnit assertion message. Include
             # the XML failure details so CI timeouts report the state that actually failed.
-            python3 - "$diagnostic_file" <<'PY'
+            junit_diagnostics="${RUNNER_TEMP}/android-junit-diagnostics.log"
+            python3 - "$junit_diagnostics" <<'PY'
           import glob
           import sys
           import xml.etree.ElementTree as ET
           from pathlib import Path
 
           diagnostic_path = Path(sys.argv[1])
-          with diagnostic_path.open("a", encoding="utf-8") as out:
+          with diagnostic_path.open("w", encoding="utf-8") as out:
               for report in glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml"):
                   try:
                       root = ET.parse(report).getroot()
@@ -95,6 +96,10 @@ jobs:
                           details = " ".join((failure.get("message", ""), failure.text or "")).split()
                           out.write(f"JUnit failure details: {case.get('classname', '')}.{case.get('name', '')}: {details[:3000]}\n")
           PY
+            if [ -s "$junit_diagnostics" ]; then
+              cat "$junit_diagnostics" "$diagnostic_file" >"${diagnostic_file}.combined"
+              mv "${diagnostic_file}.combined" "$diagnostic_file"
+            fi
             while IFS= read -r line; do
               echo "::error title=Android test diagnostic::${line//%/%25}"
             done < "$diagnostic_file"
