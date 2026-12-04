@@ -1,5 +1,6 @@
 package app.zabanino.kids
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertCountEquals
@@ -33,6 +34,7 @@ import app.zabanino.kids.ui.navigation.Routes
 import app.zabanino.kids.ui.state.AppContainer
 import app.zabanino.kids.ui.state.AppUiState
 import app.zabanino.kids.ui.state.AppViewModel
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -146,6 +148,9 @@ class ComposeUiAndNavigationTest {
     fun multiProfileFlow_childCreatesProfileAndParentAddsAndDeletesChildProfile() {
         val vm = createTestViewModel()
         composeRule.setContent {
+            // The test reads StateFlow.value directly; keep its WhileSubscribed upstream active
+            // even if Robolectric's LifecycleOwner has not reached STARTED yet.
+            LaunchedEffect(vm) { vm.uiState.collect { } }
             ZabaninoAppRoot(
                 viewModel = vm,
                 initialRoute = Routes.HOME,
@@ -153,11 +158,29 @@ class ComposeUiAndNavigationTest {
             )
         }
 
-        composeRule.waitUntil(timeoutMillis = 15_000) {
-            composeRule.waitForIdle()
-            !vm.uiState.value.isLoading &&
-                vm.uiState.value.profiles.isNotEmpty() &&
-                composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
+        // Wait for the asynchronous repository + Room bootstrap separately from Compose
+        // semantics. Calling waitForIdle() inside waitUntil's polling predicate can stall
+        // this startup wait on slower CI runners and obscures which readiness condition failed.
+        try {
+            composeRule.waitUntil(timeoutMillis = 30_000) {
+                // Querying semantics lets the Compose test clock/lifecycle advance while the
+                // main-dispatched ViewModel bootstrap and Room flows emit their first values.
+                val homeReady = composeRule.onAllNodesWithTag("home_profile_switcher")
+                    .fetchSemanticsNodes().isNotEmpty()
+                val state = vm.uiState.value
+                homeReady && !state.isLoading && state.profiles.isNotEmpty()
+            }
+        } catch (timeout: androidx.compose.ui.test.ComposeTimeoutException) {
+            val state = vm.uiState.value
+            throw AssertionError(
+                "App startup did not finish: isLoading=${state.isLoading}, " +
+                    "profiles=${state.profiles.size}, curriculumLoaded=${state.curriculum != null}, " +
+                    "contentError=${state.contentError}",
+                timeout,
+            )
+        }
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
         }
 
         // 1. Open Multi-Profile Hub directly from Home header and create a child-created profile ("سارا")

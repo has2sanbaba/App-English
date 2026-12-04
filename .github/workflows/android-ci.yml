@@ -33,6 +33,39 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Cache Robolectric Android 14 runtime
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7
+          key: ${{ runner.os }}-robolectric-android-all-instrumented-14-robolectric-10818077-i7
+
+      - name: Prefetch Robolectric Android 14 runtime with retries and checksum verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="14-robolectric-10818077-i7"
+          artifact="android-all-instrumented-${version}"
+          destination="$HOME/.m2/repository/org/robolectric/android-all-instrumented/${version}"
+          base_url="https://repo.maven.apache.org/maven2/org/robolectric/android-all-instrumented/${version}"
+          mkdir -p "$destination"
+          for extension in pom pom.sha512 jar jar.sha512; do
+            file="${artifact}.${extension}"
+            if [ ! -s "$destination/$file" ]; then
+              curl --fail --location --show-error --retry 5 --retry-all-errors --retry-delay 2 \
+                --connect-timeout 20 --max-time 180 "$base_url/$file" \
+                --output "$destination/$file.tmp"
+              mv "$destination/$file.tmp" "$destination/$file"
+            fi
+          done
+          for extension in pom jar; do
+            expected=$(tr -d '[:space:]' < "$destination/${artifact}.${extension}.sha512")
+            actual=$(sha512sum "$destination/${artifact}.${extension}" | cut -d ' ' -f 1)
+            if [ "$actual" != "$expected" ]; then
+              echo "::error::Robolectric ${extension} checksum mismatch for ${artifact}"
+              exit 1
+            fi
+          done
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.1.0
 
@@ -75,6 +108,31 @@ jobs:
             diagnostic_file="${RUNNER_TEMP}/android-test-diagnostics.log"
             grep -Ei '(FAILED|failure|AssertionError|expected:|but was:|Exception|error:|^e: |unresolved reference|No value passed|too many arguments|type mismatch|cannot infer|ambiguity|What went wrong:|Execution failed|BUILD FAILED)' "$log_file" | tail -n 60 >"$diagnostic_file" || true
             if [ ! -s "$diagnostic_file" ]; then tail -n 40 "$log_file" >"$diagnostic_file"; fi
+            # Gradle's console summary can omit the JUnit assertion message. Include
+            # the XML failure details so CI timeouts report the state that actually failed.
+            junit_diagnostics="${RUNNER_TEMP}/android-junit-diagnostics.log"
+            python3 - "$junit_diagnostics" <<'PY'
+          import glob
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          diagnostic_path = Path(sys.argv[1])
+          with diagnostic_path.open("w", encoding="utf-8") as out:
+              for report in glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml"):
+                  try:
+                      root = ET.parse(report).getroot()
+                  except (ET.ParseError, OSError):
+                      continue
+                  for case in root.iter("testcase"):
+                      for failure in list(case.findall("failure")) + list(case.findall("error")):
+                          details = " ".join((failure.get("message", ""), failure.text or "")).split()
+                          out.write(f"JUnit failure details: {case.get('classname', '')}.{case.get('name', '')}: {details[:3000]}\n")
+          PY
+            if [ -s "$junit_diagnostics" ]; then
+              cat "$junit_diagnostics" "$diagnostic_file" >"${diagnostic_file}.combined"
+              mv "${diagnostic_file}.combined" "$diagnostic_file"
+            fi
             while IFS= read -r line; do
               echo "::error title=Android test diagnostic::${line//%/%25}"
             done < "$diagnostic_file"
