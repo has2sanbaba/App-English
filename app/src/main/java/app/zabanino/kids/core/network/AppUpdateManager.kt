@@ -244,7 +244,7 @@ object AppUpdateManager {
                     apkName = apkAsset.name,
                     apkDownloadUrl = apkAsset.downloadUrl,
                     apkSizeBytes = apkAsset.size,
-                    checksumUrl = checksumAsset?.downloadUrl,
+                    checksumUrl = checksumAsset.downloadUrl,
                     isNewerThanInstalled = true,
                 ),
             )
