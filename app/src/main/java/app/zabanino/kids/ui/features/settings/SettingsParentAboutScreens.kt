@@ -143,34 +143,36 @@ fun SettingsScreen(
                     borderColor = PetalColors.SkyBlue.copy(alpha = 0.4f),
                     onClick = onOpenProfiles,
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        ChildAvatarCircle(
-                            avatarId = activeProf?.avatarId ?: 0,
-                            name = activeProf?.nickname ?: "",
-                            sizeDp = 46,
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
+                    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            ChildAvatarCircle(
+                                avatarId = activeProf?.avatarId ?: 0,
+                                name = activeProf?.nickname ?: "",
+                                sizeDp = 46,
+                            )
                             Text(
-                                tr("مدیریت پروفایل‌های زبان‌آموزان", "Learner Profiles"),
+                                text = tr("مدیریت پروفایل‌های زبان‌آموزان", "Learner Profiles"),
+                                modifier = Modifier.weight(1f),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
-                            Text(
-                                tr(
-                                    "پروفایل فعال: ${activeProf?.nickname ?: "—"} • ساخت، انتخاب یا حذف پروفایل‌های کاملاً مجزا",
-                                    "Active: ${activeProf?.nickname ?: "—"} • Add, switch or remove isolated profiles",
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            TagPill(
+                                text = tr("${state.profiles.size} پروفایل", "${state.profiles.size}"),
+                                color = PetalColors.SkyBlue,
                             )
                         }
-                        TagPill(
-                            text = tr("${state.profiles.size} پروفایل", "${state.profiles.size}"),
-                            color = PetalColors.SkyBlue,
+                        Text(
+                            text = tr(
+                                "پروفایل فعال: ${activeProf?.nickname ?: "—"} • ساخت، انتخاب یا حذف پروفایل‌های کاملاً مجزا",
+                                "Active: ${activeProf?.nickname ?: "—"} • Add, switch or remove isolated profiles",
+                            ),
+                            modifier = Modifier.fillMaxWidth(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
@@ -181,7 +183,11 @@ fun SettingsScreen(
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("زبان محیط برنامه", "App Interface Language"), style = MaterialTheme.typography.titleMedium)
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         FilterChip(
                             selected = s.language == UiLanguage.PERSIAN,
                             onClick = { onSetLanguage(UiLanguage.PERSIAN) },
@@ -190,7 +196,7 @@ fun SettingsScreen(
                         FilterChip(
                             selected = s.language == UiLanguage.ENGLISH,
                             onClick = { onSetLanguage(UiLanguage.ENGLISH) },
-                            label = { EnglishText("English (Full Immersion)") },
+                            label = { EnglishText("English (Full Immersion)", maxLines = 1) },
                         )
                     }
                     Spacer(Modifier.height(14.dp))

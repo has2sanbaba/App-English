@@ -66,6 +66,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -139,7 +140,7 @@ fun GameHubScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(16.dp),
+        contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 44.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -201,15 +202,31 @@ fun GameHubScreen(
                     }
                 }
                 Spacer(Modifier.height(10.dp))
-                Text(tr(entry.titleFa, entry.titleEn), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text(
+                    text = tr(entry.titleFa, entry.titleEn),
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 if (!isEnglish) {
-                    EnglishText(entry.titleEn, style = MaterialTheme.typography.labelSmall, color = entry.color)
+                    EnglishText(
+                        entry.titleEn,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = entry.color,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = tr(entry.descFa, entry.descEn),
+                    modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -308,7 +325,10 @@ private fun MemoryMatchGame(
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
         PipSpeechCard(
             emotion = if (allMatched) PipEmotion.CONGRATULATIONS else PipEmotion.THINKING,
             messageFa = if (allMatched) "هورا! همه جفت‌ها را در $moves حرکت پیدا کردی!" else "دو کارت را برگردان و کلمه انگلیسی را با معنی فارسی‌اش جفت کن! (${matchedKeys.size}/${deck.size / 2})",
@@ -317,7 +337,7 @@ private fun MemoryMatchGame(
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("memory_match_board"),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -405,7 +425,7 @@ private fun MemoryMatchGame(
             SecondaryPillButton(
                 text = tr("راهنمایی: یک کارت را بررسی کن", "Hint: Focus on one card"),
                 icon = Icons.Rounded.Lightbulb,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("memory_match_hint"),
                 onClick = {
                     val unmatched = deck.firstOrNull { it.pairKey !in matchedKeys }
                     if (unmatched != null) {
@@ -464,7 +484,10 @@ private fun VocabBingoGame(
         return lines.any { line -> line.all { it in marked } }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         if (won) {
             PipSpeechCard(
                 emotion = PipEmotion.CELEBRATING,
@@ -505,7 +528,7 @@ private fun VocabBingoGame(
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).testTag("vocab_bingo_board"),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -582,7 +605,7 @@ private fun VocabBingoGame(
             SecondaryPillButton(
                 text = tr("راهنمایی", "Hint"),
                 icon = Icons.Rounded.Lightbulb,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().testTag("vocab_bingo_hint"),
                 onClick = {
                     showHint = true
                     onPlaySfx(SfxKind.TAP)

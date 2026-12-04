@@ -748,6 +748,13 @@ fun ExerciseRunnerScreen(
 
                     // Educational Spotlight Mini-Card (shows pronunciation + example + illustration when available!)
                     if (correctVocab != null) {
+                        val answerAudio = resolveExerciseAnswerAudioCue(
+                            type = current.type,
+                            answerAsset = current.answerAudioAsset,
+                            answerText = current.answerAudioTextEn,
+                            correctVocabulary = correctVocab,
+                            expectedAnswer = activeCorrectAnswer,
+                        )
                         PetalCard(
                             containerColor = if (lastCorrect) PetalColors.MeadowGreenLight.copy(alpha = 0.45f)
                             else PetalColors.SkyBlueLight.copy(alpha = 0.55f),
@@ -788,20 +795,29 @@ fun ExerciseRunnerScreen(
                             }
                             Spacer(Modifier.height(8.dp))
                             AudioActionRow(
-                                onPlayNormal = { onPlayAudio(correctVocab.audioAsset, correctVocab.wordEn, false) },
-                                onPlaySlow = { onPlayAudio(correctVocab.audioAsset, correctVocab.wordEn, true) },
-                                normalLabelFa = "تلفظ پاسخ درست",
-                                normalLabelEn = "Hear Correct Word",
+                                onPlayNormal = { onPlayAudio(answerAudio.assetPath, answerAudio.text, false) },
+                                onPlaySlow = { onPlayAudio(answerAudio.assetPath, answerAudio.text, true) },
+                                normalLabelFa = if (answerAudio.isSentence) "شنیدن جمله کامل" else "تلفظ پاسخ درست",
+                                normalLabelEn = if (answerAudio.isSentence) "Hear Full Sentence" else "Hear Correct Word",
                             )
                         }
                     } else {
-                        val ansAudioText = current.answerAudioTextEn?.takeIf { it.isNotBlank() }
-                        if (!current.answerAudioAsset.isNullOrBlank() || ansAudioText != null) {
+                        val answerAudio = resolveExerciseAnswerAudioCue(
+                            type = current.type,
+                            answerAsset = current.answerAudioAsset,
+                            answerText = current.answerAudioTextEn,
+                            correctVocabulary = null,
+                            expectedAnswer = activeCorrectAnswer,
+                        )
+                        val shouldOfferAnswerAudio = answerAudio.isSentence ||
+                            !current.answerAudioAsset.isNullOrBlank() ||
+                            !current.answerAudioTextEn.isNullOrBlank()
+                        if (shouldOfferAnswerAudio && answerAudio.text.isNotBlank()) {
                             AudioActionRow(
-                                onPlayNormal = { onPlayAudio(current.answerAudioAsset, ansAudioText ?: "", false) },
-                                onPlaySlow = { onPlayAudio(current.answerAudioAsset, ansAudioText ?: "", true) },
-                                normalLabelFa = "بشنو پاسخ درست",
-                                normalLabelEn = "Listen Answer",
+                                onPlayNormal = { onPlayAudio(answerAudio.assetPath, answerAudio.text, false) },
+                                onPlaySlow = { onPlayAudio(answerAudio.assetPath, answerAudio.text, true) },
+                                normalLabelFa = if (answerAudio.isSentence) "شنیدن جمله کامل" else "بشنو پاسخ درست",
+                                normalLabelEn = if (answerAudio.isSentence) "Hear Full Sentence" else "Listen Answer",
                             )
                         }
                     }
