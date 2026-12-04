@@ -20,7 +20,6 @@ import app.zabanino.kids.data.database.WordProgressEntity
 import app.zabanino.kids.data.model.CurriculumBundle
 import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.model.Exercise
-import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.data.model.UnitContent
 import app.zabanino.kids.data.model.VocabularyItem
 import app.zabanino.kids.data.settings.AppSettings
@@ -278,7 +277,6 @@ class AppViewModel(
     init {
         settingsFlow.onEach { settings ->
             container.audioEngine.setSoundEnabled(settings.soundEffectsEnabled)
-            container.audioEngine.setMusicEnabled(settings.musicEnabled)
         }.launchIn(viewModelScope)
         loadCurriculumAndEnsureProfile()
     }
@@ -322,6 +320,10 @@ class AppViewModel(
         container.audioEngine.playWordOrText(assetPath, fallbackEn, slow)
     }
 
+    fun stopAudio() {
+        container.audioEngine.stopAll()
+    }
+
     fun playSfx(kind: SfxKind) {
         container.audioEngine.playSfx(kind)
     }
@@ -334,7 +336,6 @@ class AppViewModel(
         childName: String,
         avatarId: Int,
         language: UiLanguage,
-        age: Int = 9,
     ) {
         viewModelScope.launch(Dispatchers.IO) {
             container.settingsRepository.setLanguage(language)
@@ -342,15 +343,13 @@ class AppViewModel(
             val cleanName = childName.trim().take(24).ifEmpty {
                 if (language == UiLanguage.PERSIAN) "زبان‌آموز کوچولو" else "Little Explorer"
             }
-            val safeAge = LearnerAgePolicy.normalize(age)
             val profileId = if (existing != null) {
-                profileDao.update(existing.copy(nickname = cleanName, age = safeAge, avatarId = avatarId))
+                profileDao.update(existing.copy(nickname = cleanName, avatarId = avatarId))
                 existing.id
             } else {
                 profileDao.insert(
                     LearnerProfileEntity(
                         nickname = cleanName,
-                        age = safeAge,
                         avatarId = avatarId,
                         createdByParent = false,
                     ),
@@ -364,7 +363,6 @@ class AppViewModel(
     fun createProfile(
         name: String,
         avatarId: Int,
-        age: Int = 9,
         createdByParent: Boolean = false,
         switchImmediately: Boolean = true,
     ) {
@@ -373,11 +371,9 @@ class AppViewModel(
             val cleanName = name.trim().take(24).ifEmpty {
                 if (isEn) "New Explorer" else "کودک جدید"
             }
-            val safeAge = LearnerAgePolicy.normalize(age)
             val id = profileDao.insert(
                 LearnerProfileEntity(
                     nickname = cleanName,
-                    age = safeAge,
                     avatarId = avatarId.coerceIn(0, 5),
                     createdByParent = createdByParent,
                     totalStars = 0,
@@ -397,7 +393,6 @@ class AppViewModel(
     fun updateProfile(
         profileId: Long,
         name: String,
-        age: Int,
         avatarId: Int,
     ) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -406,7 +401,6 @@ class AppViewModel(
             profileDao.update(
                 existing.copy(
                     nickname = cleanName,
-                    age = LearnerAgePolicy.normalize(age),
                     avatarId = avatarId.coerceIn(0, 5),
                 ),
             )
@@ -458,11 +452,6 @@ class AppViewModel(
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setSoundEffects(enabled) }
     }
 
-    fun setMusicEnabled(enabled: Boolean) {
-        container.audioEngine.setMusicEnabled(enabled)
-        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setMusicEnabled(enabled) }
-    }
-
     fun setSlowSpeechDefault(enabled: Boolean) {
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setSlowSpeechDefault(enabled) }
     }
@@ -483,8 +472,8 @@ class AppViewModel(
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setMaxUnlockedUnitOrder(order) }
     }
 
-    fun setParentPin(pin: String) {
-        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setParentPin(pin) }
+    fun setParentPin(pin: String, recoveryAnswer: String) {
+        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setParentPin(pin, recoveryAnswer) }
     }
 
     fun clearParentPin() {

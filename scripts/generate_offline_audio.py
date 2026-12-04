@@ -2,9 +2,7 @@
 """
 Generates 100% offline audio assets for Zabanino (زبانینو):
 1. Four warm, child-friendly sound effects (WAV) for correct, gentle try-again, celebration, and tap.
-2. Gentle, soothing, seamless-looping instrumental background music (bgm_joyful_loop.ogg) —
-   composed programmatically with warm marimba/celesta pentatonic notes + soft harmonic pads.
-3. Clear American English speech (.ogg) for EVERY vocabulary word, example sentence, grammar
+2. Clear American English speech (.ogg) for EVERY vocabulary word, example sentence, grammar
    example, dialogue line, mini-story panel, phonics blend drill, value phrase, listening
    exercise stimulus, post-answer pronunciation, and Cambridge Starters listening/speaking prompt.
 
@@ -16,7 +14,6 @@ OGG Vorbis via ffmpeg (supported natively since Android API 21).
 import argparse
 import asyncio
 import json
-import math
 import os
 import shutil
 import struct
@@ -98,135 +95,6 @@ def generate_sfx():
     print("Generated 4 kid-friendly SFX chimes in assets/audio/")
 
 
-def midi_to_hz(midi: int) -> float:
-    return 440.0 * (2.0 ** ((midi - 69) / 12.0))
-
-
-def generate_gentle_bgm():
-    """
-    Composes a soothing, cheerful, child-friendly 8-bar (25.6s) C-major pentatonic
-    music-box + soft marimba + warm pad instrumental loop, seamlessly loopable with
-    zero clicks, encoded into compact OGG Vorbis (~180 KB).
-    """
-    AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    out_ogg = AUDIO_DIR / "bgm_joyful_loop.ogg"
-    ffmpeg_exe = resolve_ffmpeg()
-    if not ffmpeg_exe:
-        print("WARN: ffmpeg not found; cannot encode bgm_joyful_loop.ogg")
-        return
-
-    sr = 22050
-    beat_sec = 0.40  # 150 eighth-note pulse / gentle 75 BPM
-    total_beats = 64  # 8 bars of 8 eighth-notes = 25.60 seconds seamless loop
-    total_samples = int(sr * total_beats * beat_sec)
-    buf = [0.0] * total_samples
-
-    # 8-bar chord progression: C -> Am -> F -> G -> C -> Em -> F -> G (warm lullaby progression)
-    chords = [
-        (48, 55, 60, 64),  # C
-        (45, 52, 57, 60),  # Am
-        (41, 48, 53, 57),  # F
-        (43, 50, 55, 59),  # G
-        (48, 55, 60, 64),  # C
-        (40, 47, 52, 55),  # Em
-        (41, 48, 53, 57),  # F
-        (43, 50, 55, 59),  # G
-    ]
-
-    # Playful, gentle music-box / marimba melody (MIDI notes, None = gentle rest)
-    melody = [
-        # Bar 1 (C)
-        72, None, 76, None, 79, None, 76, None,
-        # Bar 2 (Am)
-        76, None, 72, None, 69, None, 72, None,
-        # Bar 3 (F)
-        69, None, 72, None, 77, None, 76, None,
-        # Bar 4 (G)
-        74, None, 71, None, 74, None, None, None,
-        # Bar 5 (C)
-        72, None, 76, None, 79, 81, 79, None,
-        # Bar 6 (Em)
-        76, None, 79, None, 76, None, 71, None,
-        # Bar 7 (F)
-        72, None, 74, None, 76, None, 72, None,
-        # Bar 8 (G -> gentle cadence back to C)
-        74, None, 71, None, 67, None, None, None,
-    ]
-
-    # 1. Warm soft pad chords (pure sine + gentle 2nd harmonic, smooth swell per bar)
-    bar_samples = int(sr * 8 * beat_sec)
-    for bar_idx, chord in enumerate(chords):
-        start = bar_idx * bar_samples
-        freqs = [midi_to_hz(m) for m in chord]
-        for i in range(bar_samples):
-            idx = start + i
-            if idx >= total_samples:
-                break
-            u = i / bar_samples
-            # Smooth Hann-like pad envelope per bar so chord changes breathe gently
-            pad_env = math.sin(math.pi * u) ** 0.65
-            t = idx / sr
-            val = 0.0
-            for f in freqs:
-                val += math.sin(2.0 * math.pi * f * t)
-            buf[idx] += (val / len(freqs)) * pad_env * 0.085
-
-    # 2. Gentle marimba / celesta melody plucks with soft harmonic shimmer
-    for step, note in enumerate(melody):
-        if note is None:
-            continue
-        start = int(step * beat_sec * sr)
-        dur = beat_sec * 2.1
-        n = int(dur * sr)
-        f0 = midi_to_hz(note)
-        for i in range(n):
-            idx = (start + i) % total_samples  # wrap tail cleanly around loop boundary!
-            t = i / sr
-            attack = min(1.0, i / (sr * 0.012))
-            decay = math.exp(-t * 3.8)
-            val = (
-                0.76 * math.sin(2.0 * math.pi * f0 * t)
-                + 0.18 * math.sin(2.0 * math.pi * (f0 * 2.0) * t) * math.exp(-t * 6.0)
-                + 0.06 * math.sin(2.0 * math.pi * (f0 * 3.0) * t) * math.exp(-t * 9.0)
-            )
-            buf[idx] += val * attack * decay * 0.17
-
-    # 3. Soft bass pulse on beats 1 and 5 of each bar (warm wooden marimba bass)
-    for bar_idx, chord in enumerate(chords):
-        bass_hz = midi_to_hz(chord[0])
-        for sub in (0, 4):
-            start = int((bar_idx * 8 + sub) * beat_sec * sr)
-            n = int(beat_sec * 2.4 * sr)
-            for i in range(n):
-                idx = (start + i) % total_samples
-                t = i / sr
-                attack = min(1.0, i / (sr * 0.018))
-                decay = math.exp(-t * 3.2)
-                buf[idx] += math.sin(2.0 * math.pi * bass_hz * t) * attack * decay * 0.09
-
-    # Normalize gently to soothing peak (-8 dBFS ~ 0.38)
-    peak = max(abs(x) for x in buf) or 1.0
-    scale = 0.38 / peak
-    buf = [x * scale for x in buf]
-
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_wav = Path(tmp) / "bgm.wav"
-        write_wav_samples(tmp_wav, buf, sample_rate=sr)
-        subprocess.run(
-            [
-                ffmpeg_exe, "-y", "-i", str(tmp_wav),
-                "-c:a", "libvorbis", "-q:a", "3",
-                "-ar", "22050", "-ac", "1",
-                str(out_ogg),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-    kb = out_ogg.stat().st_size / 1024.0
-    print(f"Generated seamless looping background music: {out_ogg.name} ({kb:.1f} KB)")
-
-
 def collect_speech_targets() -> dict[str, str]:
     """
     Collects every unique bundled speech audio asset path -> exact American English script
@@ -241,7 +109,7 @@ def collect_speech_targets() -> dict[str, str]:
         if not clean:
             return
         fname = Path(asset_path).name
-        if fname.endswith(".ogg") and fname != "bgm_joyful_loop.ogg":
+        if fname.endswith(".ogg"):
             targets.setdefault(fname, clean)
 
     for json_path in sorted(CONTENT_DIR.glob("*.json")):
@@ -389,7 +257,7 @@ def synthesize_remaining_with_espeak(targets: dict[str, str], ffmpeg_exe: str):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--sfx-and-bgm-only", action="store_true", help="Only generate SFX WAVs and looping BGM OGG")
+    parser.add_argument("--sfx-only", action="store_true", help="Only generate the four sound effects")
     parser.add_argument("--dry-run", action="store_true", help="Only print speech target counts")
     args = parser.parse_args()
 
@@ -399,14 +267,12 @@ def main():
         return
 
     generate_sfx()
-    generate_gentle_bgm()
-
-    if args.sfx_and_bgm_only:
+    if args.sfx_only:
         return
 
     ffmpeg_exe = resolve_ffmpeg()
     if not ffmpeg_exe:
-        print("ffmpeg not installed; keeping SFX + BGM only (Android TTS fallback active at runtime).")
+        print("ffmpeg not installed; keeping SFX only (Android TTS fallback active at runtime).")
         return
 
     try:

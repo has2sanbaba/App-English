@@ -181,7 +181,12 @@ fun HomeDashboardScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
-        contentPadding = PaddingValues(adaptive.horizontalPadding),
+        contentPadding = PaddingValues(
+            start = adaptive.horizontalPadding,
+            top = adaptive.horizontalPadding,
+            end = adaptive.horizontalPadding,
+            bottom = adaptive.horizontalPadding + 28.dp,
+        ),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -415,14 +420,20 @@ fun HomeDashboardScreen(
                 Spacer(Modifier.height(10.dp))
                 Text(
                     text = tr(tile.titleFa, tile.titleEn),
+                    modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = tr(tile.subtitleFa, tile.subtitleEn),
+                    modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

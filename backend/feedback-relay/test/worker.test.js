@@ -64,6 +64,31 @@ test("rejects a mismatched intake key without contacting GitHub", async (t) => {
   assert.equal(fetchMock.mock.callCount(), 0);
 });
 
+test("logs safe upstream status details when GitHub rejects issue creation", async (t) => {
+  const logs = [];
+  t.mock.method(console, "error", (line) => logs.push(line));
+  t.mock.method(globalThis, "fetch", async () => Response.json(
+    { message: "Resource not accessible by integration" },
+    { status: 403, headers: { "x-github-request-id": "safe-request-id" } },
+  ));
+
+  const response = await worker.fetch(makeRequest({
+    title: "A safe test title",
+    description: "A safe test report body",
+  }), env);
+
+  assert.equal(response.status, 502);
+  assert.deepEqual(await response.json(), { ok: false, error: "Upstream error" });
+  assert.equal(logs.length, 1);
+  assert.deepEqual(JSON.parse(logs[0]), {
+    event: "github_issue_create_rejected",
+    upstreamStatus: 403,
+    githubRequestId: "safe-request-id",
+  });
+  assert.equal(logs[0].includes("test-token"), false);
+  assert.equal(logs[0].includes("A safe test report body"), false);
+});
+
 test("rejects incomplete reports before opening a GitHub issue", async (t) => {
   const fetchMock = t.mock.method(globalThis, "fetch", async () => Response.json({ number: 1 }, { status: 201 }));
   const response = await worker.fetch(makeRequest({ title: "x", description: "tiny" }), env);

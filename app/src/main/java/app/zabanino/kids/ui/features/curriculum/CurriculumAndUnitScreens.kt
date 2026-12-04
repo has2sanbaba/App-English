@@ -39,6 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.zabanino.kids.core.adaptive.currentAdaptiveInfo
 import app.zabanino.kids.core.localization.EnglishText
@@ -315,8 +316,8 @@ fun UnitOverviewScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .background(MaterialTheme.colorScheme.background),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item(key = "unit_intro") {
                 PipSpeechCard(
@@ -456,13 +457,15 @@ fun UnitOverviewScreen(
                 PetalCard(containerColor = PetalColors.TealLight.copy(alpha = 0.45f), borderColor = PetalColors.Teal.copy(alpha = 0.3f)) {
                     Text(
                         text = tr("ارتباط علمی، فرهنگی و ارزشی این یونیت", "Content, Culture & Values"),
+                        modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.titleMedium,
                         color = PetalColors.Teal,
+                        textAlign = TextAlign.Center,
                     )
                     Spacer(Modifier.height(6.dp))
-                    Text("• ${tr(unit.clil.titleFa, unit.clil.titleEn)}", style = MaterialTheme.typography.bodyMedium)
-                    Text("• ${tr(unit.culture.titleFa, unit.culture.titleEn)}", style = MaterialTheme.typography.bodyMedium)
-                    Text("• ${tr(unit.values.titleFa, unit.values.titleEn)}", style = MaterialTheme.typography.bodyMedium)
+                    Text("• ${tr(unit.clil.titleFa, unit.clil.titleEn)}", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    Text("• ${tr(unit.culture.titleFa, unit.culture.titleEn)}", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                    Text("• ${tr(unit.values.titleFa, unit.values.titleEn)}", modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                 }
             }
         }

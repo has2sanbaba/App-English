@@ -7,10 +7,10 @@
 app/src/main/java/app/zabanino/kids/
 ├── core/
 │   ├── adaptive/        # سیستم ۵ رده عرض صفحه (Compact..ExtraLarge) + ۳ رده ارتفاع
-│   ├── audio/           # موتور صوتی آفلاین (۵۴۵ فایل OGG + موسیقی پس‌زمینه + TTS آفلاین)
+│   ├── audio/           # موتور صوتی آفلاین (۵۴۴ فایل گفتاری OGG + TTS آفلاین)
 │   ├── localization/    # سوئیچ دوزبانه FA/EN بدون نشت فارسی + EnglishText (LTR) / PersianText (RTL)
 │   ├── network/         # AppUpdateManager (بررسی SHA-256 گیت‌هاب) + PrivateFeedbackClient (رله HTTPS)
-│   ├── security/        # ParentGateCrypto (SHA-256 PIN + سال تولد + ساعات آرامش) + IntentValidator + PrintablePdfExporter
+│   ├── security/        # ParentGateCrypto (SHA-256 PIN و پاسخ بازیابی + ساعات آرامش) + IntentValidator + PrintablePdfExporter
 │   └── theme/           # پالت فیروزه‌ای-طلایی-مرجانی WCAG-AA (روشن/تیره) + فونت‌های Vazirmatn و Nunito
 ├── data/
 │   ├── content/         # ContentRepository (بازیابی ایمن از JSON خراب) + ContentValidator
@@ -36,7 +36,7 @@ app/src/main/java/app/zabanino/kids/
 
 ## استراتژی صوتی و محتوای آموزشی
 - کل محتوای آموزشی در ۱۵ فایل JSON نسخه ۳ در `app/src/main/assets/content/` (و آینه `content/`) قرار دارد و در CI برای «صفر کاراکتر فارسی در حالت انگلیسی» و پوشش ۱۷۹/۱۷۹ تصویر اعتبارسنجی می‌شود.
-- ۵۴۵ فایل صوتی `.ogg` (تلفظ واژگان، جملات، داستان‌ها، آواشناسی و موسیقی پس‌زمینه) + ۴ افکت `.wav` به‌صورت کاملاً آفلاین در APK بسته‌بندی می‌شوند.
+- ۵۴۴ فایل گفتاری `.ogg` (تلفظ واژگان، جملات، داستان‌ها و آواشناسی) + ۴ افکت `.wav` به‌صورت کاملاً آفلاین در APK بسته‌بندی می‌شوند.
 
 ## واکنش‌گرایی و Edge-to-Edge
 - تمامی صفحات با `enableEdgeToEdge()` و رعایت `Scaffold` `innerPadding` و `consumeWindowInsets` طراحی شده‌اند.

@@ -23,7 +23,6 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.InstallMobile
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SystemUpdate
@@ -105,8 +104,6 @@ fun PrivateFeedbackScreen(
     val sentOkPrefix = tr("گزارش شما با موفقیت و کاملاً خصوصی ارسال شد! کد پیگیری: ", "Submitted privately to the developer! Reference: ")
     val sendFailedMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
     val retryFailedMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
-    val relayOnlineLabel = tr("ارسال مستقیم خصوصی فعال", "Private Relay Active")
-    val relayOfflineLabel = tr("حالت صف آفلاین امن", "Secure Offline Outbox")
 
     Column(
         modifier = Modifier
@@ -123,40 +120,6 @@ fun PrivateFeedbackScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item {
-                PetalCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    containerColor = PetalColors.TealLight.copy(alpha = 0.4f),
-                    borderColor = PetalColors.Teal.copy(alpha = 0.35f),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Icon(Icons.Rounded.Lock, contentDescription = null, tint = PetalColors.Teal)
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                tr("۱۰۰٪ محرمانه — فقط توسعه‌دهنده می‌بیند", "100% Private — Visible Only to Developer"),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Text(
-                                tr(
-                                    "پیام شما هرگز در صفحه عمومی گیت‌هاب نمایش داده نمی‌شود و هیچ نام یا اطلاعات شخصی کودک ارسال نمی‌گردد.",
-                                    "Your report is NEVER posted publicly, and no child name or personal data is ever attached.",
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        TagPill(
-                            text = if (PrivateFeedbackClient.isRelayConfigured()) relayOnlineLabel else relayOfflineLabel,
-                            color = PetalColors.Teal,
-                        )
-                    }
-                }
-            }
-
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("نوع پیام", "Category"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

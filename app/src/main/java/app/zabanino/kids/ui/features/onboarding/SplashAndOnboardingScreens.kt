@@ -46,7 +46,6 @@ import app.zabanino.kids.core.adaptive.currentAdaptiveInfo
 import app.zabanino.kids.core.localization.EnglishText
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
-import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.components.ChildAvatarPickerGrid
 import app.zabanino.kids.ui.components.PetalCard
@@ -112,8 +111,8 @@ fun SplashScreen(
             )
             Text(
                 text = tr(
-                    "همراه شاد، ایمن و آفلاین یادگیری انگلیسی برای کودکان ۸ تا ۱۰ سال",
-                    "A joyful, safe, offline English learning companion for kids ages 8–10",
+                    "همراهی شاد، ایمن و آفلاین برای یادگیری انگلیسی کودکان",
+                    "A joyful, safe, offline English learning companion for young learners",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -136,15 +135,13 @@ fun SplashScreen(
 fun OnboardingScreen(
     initialLanguage: UiLanguage,
     onSelectLanguage: (UiLanguage) -> Unit,
-    onComplete: (name: String, age: Int, avatarId: Int, language: UiLanguage) -> Unit,
+    onComplete: (name: String, avatarId: Int, language: UiLanguage) -> Unit,
 ) {
     val adaptive = currentAdaptiveInfo()
     var childName by rememberSaveable { mutableStateOf("") }
-    var age by rememberSaveable { mutableIntStateOf(9) }
     var avatarId by rememberSaveable { mutableIntStateOf(0) }
     var selectedLang by rememberSaveable { mutableStateOf(initialLanguage) }
 
-    val ageLabelsFa = mapOf(8 to "۸ سال", 9 to "۹ سال", 10 to "۱۰ سال")
 
     Box(
         modifier = Modifier
@@ -234,7 +231,7 @@ fun OnboardingScreen(
                 }
             }
 
-            // Name & Age (responsive FlowRow — never wraps "11 سال" into multiple lines!)
+            // Learner name (no age collection is needed to personalize progress.)
             PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     text = tr("اسمت چیه؟", "What is your name?"),
@@ -247,37 +244,9 @@ fun OnboardingScreen(
                     onValueChange = { if (it.length <= 24) childName = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    placeholder = {
-                        Text(tr("مثلاً: آریا، سارا، مهراد...", "e.g., Aria, Sara, Sam..."))
-                    },
+                    placeholder = { Text(tr("مثلاً: آریا، سارا، مهراد...", "e.g., Aria, Sara, Sam...")) },
                     shape = RoundedCornerShape(16.dp),
                 )
-                Spacer(Modifier.height(14.dp))
-                Text(
-                    text = tr("چند سالته؟", "How old are you?"),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-                Spacer(Modifier.height(8.dp))
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    LearnerAgePolicy.supportedAges.forEach { candidate ->
-                        FilterChip(
-                            selected = age == candidate,
-                            onClick = { age = candidate },
-                            label = {
-                                Text(
-                                    text = tr(ageLabelsFa[candidate] ?: "$candidate سال", "$candidate yrs"),
-                                    maxLines = 1,
-                                    softWrap = false,
-                                )
-                            },
-                        )
-                    }
-                }
             }
 
             // Real illustrated animal avatars in a clean 3x2 responsive grid!
@@ -326,7 +295,7 @@ fun OnboardingScreen(
                 icon = Icons.Rounded.Check,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
-                    onComplete(childName, age, avatarId, selectedLang)
+                    onComplete(childName, avatarId, selectedLang)
                 },
             )
             Spacer(Modifier.height(12.dp))

@@ -38,6 +38,16 @@ sealed class FeedbackDispatchResult {
     data class SavedLocally(val reasonFa: String, val reasonEn: String) : FeedbackDispatchResult()
 }
 
+internal fun feedbackRelayFailureMessage(code: Int): Pair<String, String> = when {
+    code == 401 -> "ارسال گزارش ممکن نشد؛ گزارش در دستگاه ذخیره شد و بعداً می‌توانید دوباره تلاش کنید." to "The report could not be sent. It is saved on this device so you can retry later."
+    code == 404 -> "ارسال گزارش موقتاً در دسترس نیست؛ گزارش در دستگاه ذخیره شد." to "Feedback delivery is temporarily unavailable. Your report is saved on this device."
+    code == 413 -> "گزارش بیش از اندازه بزرگ است؛ متن را کوتاه‌تر کنید." to "The report is too large. Please shorten it."
+    code == 503 -> "ارسال گزارش موقتاً در دسترس نیست؛ گزارش در دستگاه ذخیره شد." to "Feedback delivery is temporarily unavailable. Your report is saved on this device."
+    code == 502 -> "ارسال گزارش با مشکل روبه‌رو شد؛ گزارش در دستگاه ذخیره شد و بعداً می‌توانید دوباره تلاش کنید." to "The report could not be delivered. It is saved on this device so you can retry later."
+    code !in 200..299 -> "ارسال انجام نشد (کد $code). گزارش در صف دستگاه نگه داشته شد." to "Delivery failed (HTTP $code). The report remains queued on this device."
+    else -> "پاسخ سرویس قابل تأیید نبود؛ گزارش در صف دستگاه نگه داشته شد." to "The relay returned an unconfirmed response; the report remains queued on this device."
+}
+
 /**
  * Privacy-first feedback submitter for Zabanino:
  * - Posts ONLY to an HTTPS serverless private relay (zero GitHub tokens in the APK!)
@@ -108,15 +118,7 @@ object PrivateFeedbackClient {
             if (code in 200..299 && parsed?.ok == true && parsed.reference.isNotBlank()) {
                 FeedbackDispatchResult.SentPrivately(parsed.reference)
             } else {
-                val (reasonFa, reasonEn) = when {
-                    code == 401 -> "کلید امنیتی سرویس با برنامه هماهنگ نیست." to "The app's intake key does not match the feedback relay."
-                    code == 404 -> "نشانی سرویس گزارش‌دهی اشتباه است." to "The feedback relay URL or route was not found."
-                    code == 413 -> "گزارش بیش از اندازه بزرگ است؛ متن را کوتاه‌تر کنید." to "The report is too large. Please shorten it."
-                    code == 503 -> "سرویس دریافت گزارش هنوز پیکربندی نشده است." to "The feedback relay is not configured yet."
-                    code == 502 -> "مخزن خصوصی گزارش، درخواست را نپذیرفت؛ دسترسی توکن و تنظیمات Worker باید بررسی شود." to "The private inbox rejected delivery; check the relay's GitHub token and repository configuration."
-                    code !in 200..299 -> "ارسال انجام نشد (کد $code). گزارش در صف دستگاه نگه داشته شد." to "Delivery failed (HTTP $code). The report remains queued on this device."
-                    else -> "پاسخ سرویس قابل تأیید نبود؛ گزارش در صف دستگاه نگه داشته شد." to "The relay returned an unconfirmed response; the report remains queued on this device."
-                }
+                val (reasonFa, reasonEn) = feedbackRelayFailureMessage(code)
                 FeedbackDispatchResult.SavedLocally(reasonFa, reasonEn)
             }
         } catch (_: Exception) {

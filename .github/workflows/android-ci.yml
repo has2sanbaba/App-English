@@ -45,18 +45,42 @@ jobs:
 
       - name: Synthesize offline American English pronunciation audio (.ogg)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
-          python3 -m pip install --break-system-packages --quiet edge-tts || true
-          python3 scripts/generate_offline_audio.py
-          ls -la app/src/main/assets/audio | head -n 25
-          echo "Total bundled audio files: $(ls -1 app/src/main/assets/audio | wc -l)"
+          set -o pipefail
+          log_file="${RUNNER_TEMP}/audio-generation.log"
+          if ! {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
+            python3 -m pip install --break-system-packages --quiet edge-tts || true
+            python3 scripts/generate_offline_audio.py
+            ls -la app/src/main/assets/audio | head -n 25
+            echo "Total bundled audio files: $(ls -1 app/src/main/assets/audio | wc -l)"
+          } >"$log_file" 2>&1; then
+            diagnostic_file="${RUNNER_TEMP}/audio-diagnostics.log"
+            grep -Ei '(^e: |error:|FAILURE:|What went wrong:|Execution failed|BUILD FAILED|Exception|Traceback)' "$log_file" | tail -n 40 >"$diagnostic_file" || true
+            if [ ! -s "$diagnostic_file" ]; then tail -n 30 "$log_file" >"$diagnostic_file"; fi
+            while IFS= read -r line; do
+              echo "::error title=Audio generation diagnostic::${line//%/%25}"
+            done < "$diagnostic_file"
+            exit 1
+          fi
+          cat "$log_file"
 
       - name: Grant Gradle Wrapper execute permission
         run: chmod +x gradlew
 
       - name: Run Unit, Room, Compose UI, Navigation & 9-Size Responsive Tests + Coverage
-        run: ./gradlew testDebugUnitTest jacocoTestReport --stacktrace
+        run: |
+          log_file="${RUNNER_TEMP}/android-tests.log"
+          if ! ./gradlew testDebugUnitTest jacocoTestReport --stacktrace >"$log_file" 2>&1; then
+            diagnostic_file="${RUNNER_TEMP}/android-test-diagnostics.log"
+            grep -Ei '(FAILED|failure|AssertionError|expected:|but was:|Exception|error:|^e: |unresolved reference|No value passed|too many arguments|type mismatch|cannot infer|ambiguity|What went wrong:|Execution failed|BUILD FAILED)' "$log_file" | tail -n 60 >"$diagnostic_file" || true
+            if [ ! -s "$diagnostic_file" ]; then tail -n 40 "$log_file" >"$diagnostic_file"; fi
+            while IFS= read -r line; do
+              echo "::error title=Android test diagnostic::${line//%/%25}"
+            done < "$diagnostic_file"
+            exit 1
+          fi
+          cat "$log_file"
 
       - name: Record Roborazzi Native-Graphics Screenshots (34 real screens/configs incl. Multi-Profile & 360dp narrow phones)
         run: ./gradlew recordRoborazziDebug --stacktrace
