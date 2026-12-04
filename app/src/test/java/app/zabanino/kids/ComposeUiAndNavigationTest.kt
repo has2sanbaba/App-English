@@ -1,5 +1,6 @@
 package app.zabanino.kids
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertCountEquals
@@ -33,6 +34,7 @@ import app.zabanino.kids.ui.navigation.Routes
 import app.zabanino.kids.ui.state.AppContainer
 import app.zabanino.kids.ui.state.AppUiState
 import app.zabanino.kids.ui.state.AppViewModel
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -146,6 +148,9 @@ class ComposeUiAndNavigationTest {
     fun multiProfileFlow_childCreatesProfileAndParentAddsAndDeletesChildProfile() {
         val vm = createTestViewModel()
         composeRule.setContent {
+            // The test reads StateFlow.value directly; keep its WhileSubscribed upstream active
+            // even if Robolectric's LifecycleOwner has not reached STARTED yet.
+            LaunchedEffect(vm) { vm.uiState.collect { } }
             ZabaninoAppRoot(
                 viewModel = vm,
                 initialRoute = Routes.HOME,
