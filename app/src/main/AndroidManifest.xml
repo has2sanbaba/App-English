@@ -4,12 +4,11 @@
 
     <!--
         Core learning (all 10 units, 545 audio clips, 10 games, Starters, PDFs) works 100% offline.
-        INTERNET & REQUEST_INSTALL_PACKAGES are strictly invoked ONLY when a parent/user explicitly
-        taps "Check for Updates" (GitHub Releases) or "Send Private Feedback" inside Settings/Parent Panel.
+        INTERNET is used only after a parent explicitly requests release metadata or private feedback.
+        Updates are opened on the official GitHub Releases page; this app never installs APKs.
         Zero ads, zero analytics, zero trackers, zero background telemetry.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <application
         android:name=".ZabaninoApplication"
@@ -35,7 +34,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Scoped FileProvider strictly restricted to cached printable A4 PDFs and verified update APKs -->
+        <!-- Scoped FileProvider retained for printable PDF sharing. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.printables.provider"

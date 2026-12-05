@@ -11,35 +11,27 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.InstallMobile
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SystemUpdate
-import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -57,7 +49,6 @@ import app.zabanino.kids.core.network.FeedbackDispatchResult
 import app.zabanino.kids.core.network.PrivateFeedbackClient
 import app.zabanino.kids.core.network.ReleaseUpdateInfo
 import app.zabanino.kids.core.network.UpdateCheckResult
-import app.zabanino.kids.core.network.UpdateDownloadResult
 import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.data.database.FeedbackCategory
 import app.zabanino.kids.data.database.FeedbackReportEntity
@@ -70,7 +61,6 @@ import app.zabanino.kids.ui.components.PrimaryPillButton
 import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.state.AppUiState
 import kotlinx.coroutines.launch
-import java.io.File
 
 /**
  * In-App Private Bug Report & Feature Suggestions Screen.
@@ -357,10 +347,8 @@ fun PrivateFeedbackScreen(
 }
 
 /**
- * In-App Self-Updater Screen backed by GitHub Releases (has2sanbaba/App-English).
- * - Strictly user/parent-triggered (never polls in the background).
- * - Checks SemVer, displays changelog, streams APK with live SHA-256 verification,
- *   verifies packageName & versionCode, guides Android 8+ unknown-sources permission, and launches installer.
+ * Parent-triggered version check. APK retrieval and installation are delegated to GitHub's
+ * release page, the browser, and Android; this app never requests package-install permission.
  */
 @Composable
 fun AppUpdateScreen(
@@ -368,18 +356,9 @@ fun AppUpdateScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-
     var isChecking by remember { mutableStateOf(false) }
     var checkResult by remember { mutableStateOf<UpdateCheckResult?>(null) }
-
-    var isDownloading by remember { mutableStateOf(false) }
-    var downloadedBytes by remember { mutableLongStateOf(0L) }
-    var totalBytes by remember { mutableLongStateOf(0L) }
-    var downloadErrorFa by remember { mutableStateOf<String?>(null) }
-    var downloadErrorEn by remember { mutableStateOf<String?>(null) }
-    var readyApk by remember { mutableStateOf<File?>(null) }
-    var verifiedChecksum by remember { mutableStateOf(false) }
-    var needsInstallPermission by remember { mutableStateOf(false) }
+    var releasePageError by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -387,10 +366,9 @@ fun AppUpdateScreen(
             .background(MaterialTheme.colorScheme.background),
     ) {
         PetalTopBar(
-            title = tr("به‌روزرسانی زبانینو", "Zabanino Software Updates"),
+            title = tr("به‌روزرسانی زبانینو", "Zabanino Updates"),
             onBack = onBack,
         )
-
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
@@ -420,8 +398,8 @@ fun AppUpdateScreen(
                             )
                             Text(
                                 text = tr(
-                                    "بیلد ${BuildConfig.VERSION_CODE} • دریافت مستقیم و امن از GitHub Releases",
-                                    "Build ${BuildConfig.VERSION_CODE} • Verified directly from GitHub Releases",
+                                    "بیلد ${BuildConfig.VERSION_CODE} • بررسی دستی از صفحه رسمی GitHub",
+                                    "Build ${BuildConfig.VERSION_CODE} • Manual check via the official GitHub page",
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -432,13 +410,11 @@ fun AppUpdateScreen(
                     PrimaryPillButton(
                         text = if (isChecking) tr("در حال بررسی...", "Checking...") else tr("بررسی وجود نسخه جدید", "Check for Updates"),
                         icon = Icons.Rounded.SystemUpdate,
-                        enabled = !isChecking && !isDownloading,
+                        enabled = !isChecking,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             isChecking = true
-                            downloadErrorFa = null
-                            downloadErrorEn = null
-                            readyApk = null
+                            releasePageError = false
                             scope.launch {
                                 checkResult = AppUpdateManager.checkForUpdate()
                                 isChecking = false
@@ -457,131 +433,76 @@ fun AppUpdateScreen(
                 }
             }
 
-            when (val res = checkResult) {
-                is UpdateCheckResult.UpToDate -> {
-                    item {
-                        PetalCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            containerColor = PetalColors.MeadowGreenLight.copy(alpha = 0.6f),
-                            borderColor = PetalColors.MeadowGreen.copy(alpha = 0.4f),
+            when (val result = checkResult) {
+                is UpdateCheckResult.UpToDate -> item {
+                    PetalCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        containerColor = PetalColors.MeadowGreenLight.copy(alpha = 0.6f),
+                        borderColor = PetalColors.MeadowGreen.copy(alpha = 0.4f),
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            ) {
-                                Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = PetalColors.MeadowGreen, modifier = Modifier.size(30.dp))
-                                Column {
-                                    Text(
-                                        tr("برنامه شما کاملاً به‌روز است!", "You're Up to Date!"),
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                    Text(
-                                        tr(
-                                            "آخرین نسخه منتشرشده (${res.latestTag}) روی دستگاه شما نصب است.",
-                                            "You already have the latest release (${res.latestTag}).",
-                                        ),
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                }
+                            Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = PetalColors.MeadowGreen, modifier = Modifier.size(30.dp))
+                            Column {
+                                Text(
+                                    tr("برنامه شما به‌روز است", "You're Up to Date"),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Text(
+                                    tr(
+                                        "نسخه نصب‌شده (${result.currentVersion}) هم‌نسخه یا جدیدتر از انتشار پایدار ${result.latestTag} است.",
+                                        "Installed v${result.currentVersion} is at least as recent as stable release ${result.latestTag}.",
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
                             }
                         }
                     }
                 }
 
-                is UpdateCheckResult.Error -> {
-                    item {
-                        PetalCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            containerColor = PetalColors.CoralLight.copy(alpha = 0.45f),
-                        ) {
-                            Text(
-                                text = tr(res.messageFa, res.messageEn),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = PetalColors.Coral,
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
-                    }
-                }
-
-                is UpdateCheckResult.Available -> {
-                    item {
-                        UpdateAvailableCard(
-                            info = res.info,
-                            isDownloading = isDownloading,
-                            downloadedBytes = downloadedBytes,
-                            totalBytes = totalBytes,
-                            readyApk = readyApk,
-                            verifiedChecksum = verifiedChecksum,
-                            needsInstallPermission = needsInstallPermission,
-                            errorText = downloadErrorFa?.let { fa -> tr(fa, downloadErrorEn ?: fa) },
-                            onStartDownload = {
-                                isDownloading = true
-                                downloadedBytes = 0L
-                                totalBytes = res.info.apkSizeBytes
-                                downloadErrorFa = null
-                                downloadErrorEn = null
-                                readyApk = null
-                                scope.launch {
-                                    when (
-                                        val dl = AppUpdateManager.downloadAndVerifyApk(
-                                            context = context,
-                                            info = res.info,
-                                            onProgress = { cur, tot ->
-                                                downloadedBytes = cur
-                                                totalBytes = tot
-                                            },
-                                        )
-                                    ) {
-                                        is UpdateDownloadResult.ReadyToInstall -> {
-                                            readyApk = dl.apkFile
-                                            verifiedChecksum = dl.verifiedChecksum
-                                            needsInstallPermission = !AppUpdateManager.canRequestPackageInstalls(context)
-                                        }
-                                        is UpdateDownloadResult.Error -> {
-                                            downloadErrorFa = dl.messageFa
-                                            downloadErrorEn = dl.messageEn
-                                        }
-                                    }
-                                    isDownloading = false
-                                }
-                            },
-                            onOpenPermissionSettings = {
-                                AppUpdateManager.openUnknownSourcesSettings(context)
-                                needsInstallPermission = !AppUpdateManager.canRequestPackageInstalls(context)
-                            },
-                            onInstallNow = { apk ->
-                                if (!AppUpdateManager.canRequestPackageInstalls(context)) {
-                                    needsInstallPermission = true
-                                    AppUpdateManager.openUnknownSourcesSettings(context)
-                                } else {
-                                    needsInstallPermission = false
-                                    AppUpdateManager.launchApkInstaller(context, apk)
-                                }
-                            },
+                is UpdateCheckResult.Error -> item {
+                    PetalCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        containerColor = PetalColors.CoralLight.copy(alpha = 0.45f),
+                    ) {
+                        Text(
+                            text = tr(result.messageFa, result.messageEn),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = PetalColors.Coral,
+                            fontWeight = FontWeight.Bold,
                         )
                     }
                 }
 
-                null -> {
-                    item {
-                        PetalCard(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                tr("امنیت به‌روزرسانی درون‌برنامه‌ای", "Verified Update Security"),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                            )
-                            Spacer(Modifier.height(6.dp))
-                            Text(
-                                tr(
-                                    "• هیچ اتصال اینترنتی در پس‌زمینه انجام نمی‌شود.\n• پیش از نصب، امضای SHA-256، شناسه بسته و شماره نسخه APK به‌صورت خودکار بررسی می‌شود.\n• تمام پیشرفت و ستاره‌های کودک هنگام به‌روزرسانی حفظ می‌شوند.",
-                                    "• Zero background network checks.\n• SHA-256 checksum, package signature ID, and versionCode are automatically verified before install.\n• All child profiles, stars, and progress are preserved seamlessly.",
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                is UpdateCheckResult.Available -> item {
+                    UpdateAvailableCard(
+                        info = result.info,
+                        openError = releasePageError,
+                        onOpenReleasePage = {
+                            releasePageError = !AppUpdateManager.openReleasePage(context, result.info.htmlUrl)
+                        },
+                    )
+                }
+
+                null -> item {
+                    PetalCard(modifier = Modifier.fillMaxWidth()) {
+                        Text(
+                            tr("به‌روزرسانی امن از صفحه رسمی", "Updates from the Official Release Page"),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            tr(
+                                "• هیچ بررسی اینترنتی در پس‌زمینه انجام نمی‌شود.\n• برنامه فقط با درخواست والد، اطلاعات نسخه را از GitHub می‌خواند و خودش APK را دانلود یا نصب نمی‌کند.\n• برای دریافت، صفحه رسمی GitHub در مرورگر باز می‌شود. فایل را از همان Release بگیرید و checksum را بررسی کنید.\n• اگر Play Protect هشدار داد، نصب را متوقف کنید و هشدار را بررسی کنید.",
+                                "• No background network checks.\n• Only when a parent asks, the app reads release metadata; it never downloads or installs APKs.\n• Downloads are handled on the official GitHub page and by Android. Verify the checksum.\n• If Play Protect warns, stop and investigate the warning.",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
                     }
                 }
             }
@@ -592,16 +513,8 @@ fun AppUpdateScreen(
 @Composable
 private fun UpdateAvailableCard(
     info: ReleaseUpdateInfo,
-    isDownloading: Boolean,
-    downloadedBytes: Long,
-    totalBytes: Long,
-    readyApk: File?,
-    verifiedChecksum: Boolean,
-    needsInstallPermission: Boolean,
-    errorText: String?,
-    onStartDownload: () -> Unit,
-    onOpenPermissionSettings: () -> Unit,
-    onInstallNow: (File) -> Unit,
+    openError: Boolean,
+    onOpenReleasePage: () -> Unit,
 ) {
     PetalCard(
         modifier = Modifier.fillMaxWidth(),
@@ -614,17 +527,15 @@ private fun UpdateAvailableCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = tr("نسخه جدید آماده است!", "New Version Available!"),
+                text = tr("نسخه جدید در GitHub منتشر شده", "A New GitHub Release Is Available"),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.ExtraBold,
                 color = PetalColors.Purple,
             )
             TagPill(text = info.tagName, color = PetalColors.Purple)
         }
-        Spacer(Modifier.height(4.dp))
-        val sizeMb = if (info.apkSizeBytes > 0) String.format(java.util.Locale.US, "%.1f MB", info.apkSizeBytes / (1024.0 * 1024.0)) else ""
         Text(
-            text = "${info.releaseTitle}${if (sizeMb.isNotBlank()) " • $sizeMb" else ""}",
+            text = "${info.releaseTitle}${info.publishedAt.takeIf { it.isNotBlank() }?.let { " • $it" }.orEmpty()}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -633,79 +544,25 @@ private fun UpdateAvailableCard(
             PetalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(tr("تغییرات این نسخه:", "What's New:"), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(4.dp))
-                Text(
-                    text = info.releaseNotes.take(900),
-                    style = MaterialTheme.typography.bodySmall,
-                )
+                Text(text = info.releaseNotes.take(900), style = MaterialTheme.typography.bodySmall)
             }
         }
-
-        if (isDownloading) {
-            Spacer(Modifier.height(12.dp))
-            val fraction = if (totalBytes > 0L) (downloadedBytes.toFloat() / totalBytes.toFloat()).coerceIn(0f, 1f) else 0f
-            LinearProgressIndicator(
-                progress = { fraction },
-                modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(6.dp)),
-                color = PetalColors.Teal,
-            )
-            Spacer(Modifier.height(4.dp))
-            val curMb = String.format(java.util.Locale.US, "%.1f", downloadedBytes / (1024.0 * 1024.0))
-            val totMb = String.format(java.util.Locale.US, "%.1f", totalBytes / (1024.0 * 1024.0))
+        if (openError) {
+            Spacer(Modifier.height(8.dp))
             Text(
-                text = tr("در حال دانلود و بررسی امنیتی... $curMb / $totMb مگابایت", "Downloading & verifying... $curMb / $totMb MB"),
-                style = MaterialTheme.typography.labelSmall,
+                tr("مرورگر برای بازکردن صفحه در دسترس نیست.", "No browser is available to open the release page."),
+                color = PetalColors.Coral,
+                style = MaterialTheme.typography.bodySmall,
+                fontWeight = FontWeight.Bold,
             )
         }
-
-        errorText?.let { err ->
-            Spacer(Modifier.height(10.dp))
-            Text(err, color = PetalColors.Coral, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold)
-        }
-
         Spacer(Modifier.height(14.dp))
-        if (readyApk != null) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Icon(Icons.Rounded.Verified, contentDescription = null, tint = PetalColors.MeadowGreen, modifier = Modifier.size(18.dp))
-                Text(
-                    text = if (verifiedChecksum) {
-                        tr("فایل نصب با امضای SHA-256 تأیید شد!", "APK verified with SHA-256 checksum!")
-                    } else {
-                        tr("شناسه بسته و نسخه فایل نصب تأیید شد!", "APK package ID & version verified!")
-                    },
-                    style = MaterialTheme.typography.labelMedium,
-                    color = PetalColors.MeadowGreen,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-            Spacer(Modifier.height(10.dp))
-            if (needsInstallPermission) {
-                OutlinedButton(
-                    onClick = onOpenPermissionSettings,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
-                ) {
-                    Text(tr("۱. فعال‌سازی مجوز «نصب از این منبع» در اندروید", "1. Allow 'Install unknown apps' in Android"))
-                }
-                Spacer(Modifier.height(8.dp))
-            }
-            PrimaryPillButton(
-                text = tr("نصب نسخه ${info.tagName}", "Install ${info.tagName}"),
-                icon = Icons.Rounded.InstallMobile,
-                containerColor = PetalColors.MeadowGreen,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = { onInstallNow(readyApk) },
-            )
-        } else {
-            PrimaryPillButton(
-                text = tr("دانلود و بررسی امنیتی فایل نصب", "Download & Verify Update"),
-                icon = Icons.Rounded.Download,
-                enabled = !isDownloading,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = onStartDownload,
-            )
-        }
+        PrimaryPillButton(
+            text = tr("مشاهده و دریافت از صفحه رسمی GitHub", "View and Download from Official GitHub"),
+            icon = Icons.Rounded.SystemUpdate,
+            containerColor = PetalColors.MeadowGreen,
+            modifier = Modifier.fillMaxWidth(),
+            onClick = onOpenReleasePage,
+        )
     }
 }

@@ -4,7 +4,4 @@
     <cache-path
         name="printables"
         path="printables/" />
-    <cache-path
-        name="updates"
-        path="updates/" />
 </paths>
