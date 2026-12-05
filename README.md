@@ -38,7 +38,7 @@
 - **Pedagogical Overhaul & Smart Hints**: Working 2-level Hint & Smart Assist system across all exercises & games, clear `✓` / `✗` visual option feedback, educational wrong-vs-right Vocabulary Spotlight card explaining *why* an answer is right, combo streak & XP celebrations, and a Mistakes Retry Queue.
 - **Specialized Parental Control Center (Zero Multiplication Gate!)**: Replaced multiplication questions with a **salted SHA-256 4-digit Parent PIN** with a salted security-answer recovery check and future PIN-only access, unlocking a 4-tab Parent Dashboard (Weak-Word Analytics & Unit Breakdown, Screen-Time Limit + Quiet Hours + Study-First Game Lock + Unit Access Cap, Full Multi-Profile Management, PIN Security).
 - **Private In-App Bug Report & Feature Suggestions**: Offline-first Room outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
-- **Security-Hardened In-App Self-Updater**: User/parent-triggered check against GitHub Releases (`has2sanbaba/App-English`) with SemVer comparison, ABI APK selection, live streaming **SHA-256 checksum verification** against `SHA256SUMS.txt`, package ID & versionCode verification, and `FileProvider` install handoff.
+- **Parent-triggered release check**: Reads GitHub release metadata on demand, compares semantic versions, and opens only the official GitHub release page in the browser. The app does not download or install APKs and does not request package-install permission.
 
 ## One-Click Private Feedback Relay
 

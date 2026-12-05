@@ -1,6 +1,7 @@
 package app.zabanino.kids
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import app.zabanino.kids.core.adaptive.HeightSizeClass
@@ -192,54 +193,41 @@ class ContentAndSecurityTest {
     }
 
     @Test
-    fun appUpdateManager_validatesSemVer_hostAllowlist_abiSelection_andSha256Parser() {
+    fun mergedManifest_doesNotRequestPackageInstallationPermission() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        @Suppress("DEPRECATION")
+        val packageInfo = context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
+        val requestedPermissions = packageInfo.requestedPermissions.orEmpty().toSet()
+
+        assertTrue("Manual release checks still require internet access", requestedPermissions.contains(android.Manifest.permission.INTERNET))
+        assertFalse(
+            "App must not request permission to install downloaded packages",
+            requestedPermissions.contains("android.permission.REQUEST_INSTALL_PACKAGES"),
+        )
+    }
+
+    @Test
+    fun appUpdateManager_validatesSemVer_and_trustsOnlyExpectedGitHubPages() {
         assertTrue(SemVer.parse("v3.1.0")!! > SemVer.parse("3.0.0")!!)
         assertEquals(SemVer.parse("3.0.0"), SemVer.parse("v3.0.0"))
         assertTrue(SemVer.parse("v3.0.1")!! > SemVer.parse("3.0.0")!!)
         assertNull(SemVer.parse("invalid-tag"))
+        assertNull(SemVer.parse("v3.0.0-rc1"))
 
-        // Strict HTTPS GitHub host allowlist
         assertTrue(AppUpdateManager.isAllowedHttpsUrl("https://api.github.com/repos/has2sanbaba/App-English/releases/latest"))
-        assertTrue(AppUpdateManager.isAllowedHttpsUrl("https://objects.githubusercontent.com/github-production-release-asset/test.apk"))
         assertFalse(AppUpdateManager.isAllowedHttpsUrl("http://api.github.com/repos/has2sanbaba/App-English/releases/latest"))
-        assertFalse(AppUpdateManager.isAllowedHttpsUrl("https://evil.example.com/fake.apk"))
+        assertFalse(AppUpdateManager.isAllowedHttpsUrl("https://evil.example.com/repos/has2sanbaba/App-English/releases/latest"))
+        assertFalse(AppUpdateManager.isAllowedHttpsUrl("https://api.github.com.evil.example/repos/has2sanbaba/App-English/releases/latest"))
+        assertFalse(AppUpdateManager.isAllowedHttpsUrl("https://user@api.github.com/repos/has2sanbaba/App-English/releases/latest"))
 
-        // ABI APK selection (must prefer signed release APKs over debug/unsigned for the same ABI)
-        val assets = listOf(
-            "zabanino-v3.1.0-arm64-v8a-debug.apk" to "https://github.com/debug",
-            "zabanino-v3.1.0-arm64-v8a-unsigned.apk" to "https://github.com/unsigned",
-            "zabanino-v3.1.0-armeabi-v7a-release.apk" to "https://github.com/a",
-            "zabanino-v3.1.0-arm64-v8a-release.apk" to "https://github.com/b",
-            "zabanino-v3.1.0-universal-release.apk" to "https://github.com/c",
-        )
-        assertEquals("zabanino-v3.1.0-arm64-v8a-release.apk", AppUpdateManager.selectBestApkAsset(assets, listOf("arm64-v8a"))?.first)
-        assertEquals("zabanino-v3.1.0-universal-release.apk", AppUpdateManager.selectBestApkAsset(assets, listOf("riscv64"))?.first)
-        assertNull("Never fall back to debug/unsigned APKs", AppUpdateManager.selectBestApkAsset(assets.take(2), listOf("arm64-v8a")))
-
-        // Relative and absolute redirect URL resolution
-        assertEquals(
-            "https://github.com/has2sanbaba/App-English/releases/download/v3.1.0/app.apk",
-            AppUpdateManager.resolveRedirectUrl(
-                "https://github.com/has2sanbaba/App-English/releases/latest",
-                "/has2sanbaba/App-English/releases/download/v3.1.0/app.apk",
-            ),
-        )
-        assertEquals(
-            "https://objects.githubusercontent.com/file.apk",
-            AppUpdateManager.resolveRedirectUrl(
-                "https://github.com/releases",
-                "https://objects.githubusercontent.com/file.apk",
-            ),
-        )
-
-        // SHA256SUMS.txt parsing
-        val sampleHash = "a".repeat(64)
-        val checksums = """
-            # SHA-256 checksums
-            $sampleHash  zabanino-v3.1.0-universal-release.apk
-        """.trimIndent()
-        assertEquals(sampleHash, AppUpdateManager.parseSha256ForFile(checksums, "zabanino-v3.1.0-universal-release.apk"))
-        assertNull(AppUpdateManager.parseSha256ForFile(checksums, "other.apk"))
+        assertTrue(AppUpdateManager.isAllowedReleasePageUrl("https://github.com/has2sanbaba/App-English/releases/tag/v3.1.0"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("http://github.com/has2sanbaba/App-English/releases/tag/v3.1.0"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("https://github.com/another/repo/releases/tag/v3.1.0"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("https://github.com/has2sanbaba/App-English/releases/tag/v3.1.0/extra"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("https://github.com/has2sanbaba/App-English/releases/tag/not-a-version"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("https://github.com.evil.example/has2sanbaba/App-English/releases/tag/v3.1.0"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("https://github.com@evil.example/has2sanbaba/App-English/releases/tag/v3.1.0"))
+        assertFalse(AppUpdateManager.isAllowedReleasePageUrl("https://github.com/has2sanbaba/App-English/releases/tag/v3.1.0?next=https://evil.example"))
     }
 
     @Test

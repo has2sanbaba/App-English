@@ -115,7 +115,9 @@ jobs:
           python3 scripts/build_and_validate_content.py
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
-          python3 -m pip install --break-system-packages --quiet edge-tts || true
+          if ! python3 -m pip install --break-system-packages --quiet edge-tts; then
+            echo "::warning::Optional edge-tts install failed; audio generation will try its documented espeak-ng fallback."
+          fi
           python3 scripts/generate_offline_audio.py
 
       - name: Decode Release Keystore into Ephemeral Runner Temp
@@ -134,13 +136,46 @@ jobs:
           ZABANINO_FEEDBACK_ENDPOINT_URL: ${{ secrets.ZABANINO_FEEDBACK_ENDPOINT_URL }}
           ZABANINO_FEEDBACK_APP_KEY: ${{ secrets.ZABANINO_FEEDBACK_APP_KEY }}
         run: |
+          set -euo pipefail
           chmod +x gradlew
+          run_gradle_with_diagnostics() {
+            local task="$1"
+            local log_file="${RUNNER_TEMP}/${task//[^a-zA-Z0-9_-]/_}.log"
+            local exit_code=0
+            if ./gradlew "$task" --stacktrace --console=plain >"$log_file" 2>&1; then
+              cat "$log_file"
+              return 0
+            else
+              exit_code=$?
+            fi
+            local diagnostic_file="${log_file}.diagnostics"
+            python3 - "$log_file" "$diagnostic_file" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
+          patterns = re.compile(r"(^FAILURE:|^\* What went wrong:|^\* Exception is:|^Caused by:|^e: |error:|FAILED|Execution failed|BUILD FAILED|> Task .* FAILED|AssertionError|Expected:|but was:)", re.IGNORECASE)
+          selected = [line for line in lines if patterns.search(line)]
+          if not selected:
+              selected = lines[-80:]
+          Path(sys.argv[2]).write_text("\n".join(selected[-100:]) + "\n", encoding="utf-8")
+          PY
+            echo "::group::Gradle failure diagnostics for ${task}"
+            while IFS= read -r line; do
+              escaped=${line//%/%25}
+              echo "::error title=Gradle ${task} diagnostic::${escaped}"
+              printf '%s\n' "$line"
+            done < "$diagnostic_file"
+            echo "::endgroup::"
+            return "$exit_code"
+          }
           # Run variant builds separately. Room KSP exports both debug and release
           # schemas to the same directory; processing them in one parallel task graph
           # can expose a partially-written schema JSON to the other variant.
-          ./gradlew testDebugUnitTest --stacktrace
-          ./gradlew lintRelease --stacktrace
-          ./gradlew assembleRelease --stacktrace
+          run_gradle_with_diagnostics testDebugUnitTest
+          run_gradle_with_diagnostics lintRelease
+          run_gradle_with_diagnostics assembleRelease
 
       - name: Verify APK Signatures with apksigner & Generate SHA-256 Checksums
         run: |

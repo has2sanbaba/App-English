@@ -1,7 +1,7 @@
 # معماری فنی — زبانینو (Zabanino v3.0.0)
 
 ## نمای کلی معماری
-اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و رویکرد **Offline-First** (یادگیری ۱۰۰٪ آفلاین + ارتباط HTTPS صرفاً دستی برای آپدیت و گزارش خصوصی) ساخته شده است:
+اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و رویکرد **Offline-First** (یادگیری ۱۰۰٪ آفلاین + ارتباط HTTPS صرفاً دستی برای بررسی نسخه و گزارش خصوصی) ساخته شده است:
 
 ```
 app/src/main/java/app/zabanino/kids/
@@ -9,7 +9,7 @@ app/src/main/java/app/zabanino/kids/
 │   ├── adaptive/        # سیستم ۵ رده عرض صفحه (Compact..ExtraLarge) + ۳ رده ارتفاع
 │   ├── audio/           # موتور صوتی آفلاین (۵۴۴ فایل گفتاری OGG + TTS آفلاین)
 │   ├── localization/    # سوئیچ دوزبانه FA/EN بدون نشت فارسی + EnglishText (LTR) / PersianText (RTL)
-│   ├── network/         # AppUpdateManager (بررسی SHA-256 گیت‌هاب) + PrivateFeedbackClient (رله HTTPS)
+│   ├── network/         # AppUpdateManager (بررسی متادیتای انتشار GitHub؛ بدون دانلود/نصب APK) + PrivateFeedbackClient (رله HTTPS)
 │   ├── security/        # ParentGateCrypto (SHA-256 PIN و پاسخ بازیابی + ساعات آرامش) + IntentValidator + PrintablePdfExporter
 │   └── theme/           # پالت فیروزه‌ای-طلایی-مرجانی WCAG-AA (روشن/تیره) + فونت‌های Vazirmatn و Nunito
 ├── data/

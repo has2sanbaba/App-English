@@ -313,7 +313,7 @@ fun SettingsScreen(
                 }
             }
 
-            // In-App Self-Updater
+            // Parent-triggered release version check
             item {
                 PetalCard(
                     modifier = Modifier.fillMaxWidth(),
@@ -334,14 +334,14 @@ fun SettingsScreen(
                         )
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                tr("به‌روزرسانی درون‌برنامه‌ای زبانینو", "In-App Software Updates"),
+                                tr("بررسی نسخه زبانینو", "Check for Updates"),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
                                 tr(
-                                    "نسخه فعلی ${BuildConfig.VERSION_NAME} • بررسی و نصب امن نسخه جدید از گیت‌هاب",
-                                    "Installed v${BuildConfig.VERSION_NAME} • Check & install verified updates",
+                                    "نسخه فعلی ${BuildConfig.VERSION_NAME} • بررسی نسخه و مشاهده در صفحه رسمی GitHub",
+                                    "Installed v${BuildConfig.VERSION_NAME} • Check the official GitHub release page",
                                 ),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
