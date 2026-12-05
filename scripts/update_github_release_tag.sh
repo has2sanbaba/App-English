@@ -18,8 +18,9 @@ if [[ ! "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]; then
   exit 1
 fi
 
-ref="repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}"
-old_sha=$(gh api "$ref" --jq '.object.sha')
+get_ref="repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}"
+update_ref="repos/${GITHUB_REPOSITORY}/git/refs/tags/${RELEASE_TAG}"
+old_sha=$(gh api "$get_ref" --jq '.object.sha')
 if [[ ! "$old_sha" =~ ^[0-9a-f]{40}$ ]]; then
   echo "GitHub returned an invalid current tag SHA." >&2
   exit 1
@@ -30,5 +31,5 @@ if [[ "$old_sha" == "$GITHUB_SHA" ]]; then
   exit 0
 fi
 
-gh api --method PATCH "$ref" -f "sha=${GITHUB_SHA}" -F force=true >/dev/null
+gh api --method PATCH "$update_ref" -f "sha=${GITHUB_SHA}" -F force=true >/dev/null
 echo "Moved $RELEASE_TAG from $old_sha to $GITHUB_SHA; GitHub's Source code (zip/tar.gz) now follows this build."
