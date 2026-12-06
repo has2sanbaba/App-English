@@ -70,7 +70,7 @@
 
 | نام Secret در GitHub Actions | مقدار |
 | --- | --- |
-| `ZABANINO_FEEDBACK_ENDPOINT_URL` | آدرس کامل HTTPS سرور کلودفلر (مثلاً `https://zabanino-private-feedback-relay.<subdomain>.workers.dev`) |
+| `ZABANINO_FEEDBACK_ENDPOINT_URL` | آدرس HTTPS سرور کلودفلر (مثلاً `https://zabanino-private-feedback-relay.<subdomain>.workers.dev`؛ workflow هم آدرس پایه و هم آدرسی که به `/health` ختم شود را می‌پذیرد) |
 | `ZABANINO_FEEDBACK_APP_KEY` | دقیقاً همان کلید محرمانه `APP_INTAKE_KEY` که در Cloudflare ثبت کردید |
 
 از این پس، هر Release ساخته‌شده توسط `.github/workflows/android-release.yml` به‌صورت خودکار و امن این مقادیر را داخل `BuildConfig` قرار می‌دهد. پیش از ساخت APK، workflow درخواست آزمایشیِ بی‌اثر و احراز‌شده به `/health` می‌فرستد تا دسترسی، پیکربندی رله و تطبیق کلید برنامه با Worker را بررسی کند؛ این بررسی هیچ Issue یا گزارشی نمی‌سازد. فقط اگر همه‌چیز آماده باشد انتشار ادامه می‌یابد؛ بنابراین بیلدِ بدون امکان ارسال گزارش منتشر نمی‌شود. پس از هر تغییر کلید یا آدرس، APK جدید بسازید و روی دستگاه نصب کنید.

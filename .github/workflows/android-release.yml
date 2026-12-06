@@ -52,13 +52,27 @@ jobs:
             echo "::error::ZABANINO_FEEDBACK_ENDPOINT_URL must be an HTTPS Cloudflare Worker URL."
             exit 1
           fi
-          health_json=$(curl --silent --show-error --fail --max-time 20 \
+          health_base="${FEEDBACK_ENDPOINT_URL%/}"
+          if [[ "$health_base" == */health ]]; then
+            health_url="$health_base"
+          else
+            health_url="${health_base}/health"
+          fi
+          response_file=$(mktemp)
+          trap 'rm -f "$response_file"' EXIT
+          if ! http_status=$(curl --silent --show-error --max-time 20 \
+            --output "$response_file" --write-out '%{http_code}' \
             --request POST \
             --header "X-Zabanino-App-Key: $FEEDBACK_APP_KEY" \
-            "${FEEDBACK_ENDPOINT_URL%/}/health") || {
-            echo "::error::The private feedback relay health check failed; no release APK was built."
+            "$health_url"); then
+            echo "::error::The private feedback relay could not be reached; no release APK was built."
             exit 1
-          }
+          fi
+          if [[ ! "$http_status" =~ ^2[0-9][0-9]$ ]]; then
+            echo "::error::The private feedback relay preflight returned HTTP ${http_status}. Verify both Actions secrets and redeploy the latest backend/feedback-relay/worker.js, which supports authenticated POST /health."
+            exit 1
+          fi
+          health_json=$(cat "$response_file")
           if ! python3 - "$health_json" <<'PY'
           import json
           import sys
