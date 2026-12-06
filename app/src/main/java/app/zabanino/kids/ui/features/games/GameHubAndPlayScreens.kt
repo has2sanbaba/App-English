@@ -128,6 +128,7 @@ fun GameHubScreen(
     onLaunchGame: (gameType: EducationalGameType, unitId: String) -> Unit,
     gamesLockedUntilLesson: Boolean = false,
 ) {
+    val isEnglish = LocalAppLanguage.current == AppLanguage.EN
     val adaptive = currentAdaptiveInfo()
     val units = state.unlockedUnits
     var selectedUnitId by rememberSaveable { mutableStateOf(units.firstOrNull()?.id ?: "welcome") }
@@ -212,6 +213,15 @@ fun GameHubScreen(
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (!isEnglish) {
+                    EnglishText(
+                        entry.titleEn,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = entry.color,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
                 Spacer(Modifier.height(3.dp))
                 Text(
                     text = tr(entry.descFa, entry.descEn),
