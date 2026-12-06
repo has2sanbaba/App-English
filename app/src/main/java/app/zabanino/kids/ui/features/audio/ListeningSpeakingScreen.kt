@@ -47,7 +47,6 @@ import app.zabanino.kids.ui.components.PetalTopBar
 import app.zabanino.kids.ui.components.PipEmotion
 import app.zabanino.kids.ui.components.PipSpeechCard
 import app.zabanino.kids.ui.components.PrimaryPillButton
-import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.components.WordIllustration
 import app.zabanino.kids.ui.state.AppUiState
 
@@ -66,7 +65,7 @@ fun ListeningSpeakingScreen(
     var selectedUnitId by rememberSaveable {
         mutableStateOf(initialUnitId?.takeIf { id -> units.any { it.id == id } } ?: units.firstOrNull()?.id ?: "welcome")
     }
-    var practicedCount by rememberSaveable { mutableIntStateOf(0) }
+    var practicedCount by rememberSaveable(selectedUnitId) { mutableIntStateOf(0) }
     val activeUnit = units.firstOrNull { it.id == selectedUnitId } ?: units.firstOrNull()
 
     Scaffold(
@@ -159,7 +158,9 @@ fun ListeningSpeakingScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                         Spacer(Modifier.height(8.dp))
-                        val wordsAudio = activeUnit.phonics.blendWords.joinToString(", ") { it.word }
+                        val wordsAudio = activeUnit.phonics.audioTextEn.ifBlank {
+                            activeUnit.phonics.blendWords.joinToString(", ") { it.word }
+                        }
                         AudioActionRow(
                             onPlayNormal = { onPlayAudio(activeUnit.phonics.audioAsset, wordsAudio, false) },
                             onPlaySlow = { onPlayAudio(activeUnit.phonics.audioAsset, wordsAudio, true) },
@@ -201,7 +202,6 @@ fun ListeningSpeakingScreen(
                                     PersianText(text = item.meaningFa, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
-                            TagPill(text = tr("تکرار", "Repeat"), color = accent)
                         }
                         Spacer(Modifier.height(8.dp))
                         EnglishText(text = item.exampleEn, style = MaterialTheme.typography.bodyMedium)
@@ -224,7 +224,11 @@ fun ListeningSpeakingScreen(
                                 normalLabelEn = "Sentence",
                             )
                             PrimaryPillButton(
-                                text = tr("تکرار کردم!", "I Said It!"),
+                                text = if (practicedCount == 0) {
+                                    tr("تکرار کردم!", "I Said It!")
+                                } else {
+                                    tr("تکرار کردم! ($practicedCount)", "I Said It! ($practicedCount)")
+                                },
                                 icon = Icons.Rounded.CheckCircle,
                                 containerColor = PetalColors.MeadowGreen,
                                 onClick = {

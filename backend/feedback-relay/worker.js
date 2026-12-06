@@ -26,6 +26,15 @@ function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
+function relayIsConfigured(env) {
+  return Boolean(
+    env.PRIVATE_GITHUB_REPO &&
+      REPO_PATTERN.test(env.PRIVATE_GITHUB_REPO.trim()) &&
+      env.GITHUB_TOKEN &&
+      env.APP_INTAKE_KEY
+  );
+}
+
 function timingSafeEquals(a, b) {
   const enc = new TextEncoder();
   const ab = enc.encode(a);
@@ -47,18 +56,25 @@ export default {
 
     // Lightweight health check (never exposes any secret or repo internals)
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
-      const configured = Boolean(
-        env.PRIVATE_GITHUB_REPO &&
-          REPO_PATTERN.test(env.PRIVATE_GITHUB_REPO.trim()) &&
-          env.GITHUB_TOKEN &&
-          env.APP_INTAKE_KEY
-      );
+      const configured = relayIsConfigured(env);
       return jsonResponse({
         ok: true,
         service: "zabanino-private-feedback-relay",
         version: "3.0.0",
         configured,
       });
+    }
+
+    // Authenticated release preflight: checks the app key without creating a feedback issue.
+    if (request.method === "POST" && url.pathname === "/health") {
+      if (!relayIsConfigured(env)) {
+        return jsonResponse({ ok: false, error: "Relay not configured" }, 503);
+      }
+      const key = (request.headers.get("X-Zabanino-App-Key") || "").trim();
+      if (!key || !timingSafeEquals(key, env.APP_INTAKE_KEY)) {
+        return jsonResponse({ ok: false, error: "Unauthorized" }, 401);
+      }
+      return jsonResponse({ ok: true, service: "zabanino-private-feedback-relay", configured: true });
     }
 
     if (request.method === "OPTIONS") {

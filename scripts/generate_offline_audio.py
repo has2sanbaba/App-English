@@ -147,8 +147,9 @@ def collect_speech_targets() -> dict[str, str]:
         if isinstance(phonics, dict):
             blend_words = phonics.get("blendWords", [])
             words = [bw["word"] for bw in blend_words if bw.get("word")]
-            if phonics.get("audioAsset") and words:
-                add(phonics.get("audioAsset"), ". ".join(words) + ".")
+            overview_text = phonics.get("audioTextEn", "").strip() or (". ".join(words) + "." if words else "")
+            if phonics.get("audioAsset") and overview_text:
+                add(phonics.get("audioAsset"), overview_text)
             for bw in blend_words:
                 add(bw.get("audioAsset"), bw.get("word"))
 

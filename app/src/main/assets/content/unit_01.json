@@ -308,6 +308,7 @@
   ],
   "phonics": {
     "sounds": "a, t, p, n",
+    "audioTextEn": "Letter names A, T, P, and N. Example words: pat, tap, pan, ant, and nap.",
     "titleFa": "صداهای a, t, p, n",
     "explanationFa": "با ترکیب چهار صدای a (/æ/)، t (/t/)، p (/p/) و n (/n/) می‌توانی کلمه‌های کوتاه واقعی بخوانی!",
     "blendWords": [

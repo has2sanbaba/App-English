@@ -365,7 +365,9 @@ fun LessonScreen(
                                     }
                                 }
                                 Spacer(Modifier.height(10.dp))
-                                val sampleText = unit.phonics.blendWords.joinToString(", ") { it.word }
+                                val sampleText = unit.phonics.audioTextEn.ifBlank {
+                                    unit.phonics.blendWords.joinToString(", ") { it.word }
+                                }
                                 AudioActionRow(
                                     onPlayNormal = { onPlayAudio(unit.phonics.audioAsset, sampleText, false) },
                                     onPlaySlow = { onPlayAudio(unit.phonics.audioAsset, sampleText, true) },

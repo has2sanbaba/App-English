@@ -316,6 +316,7 @@
   ],
   "phonics": {
     "sounds": "l, ll, v, w",
+    "audioTextEn": "Letter L, double L, letter V, and letter W. Example words: bell, vet, win, van, and tall.",
     "titleFa": "صداهای l, ll, v, w",
     "explanationFa": "صداهای l و ll (/l/) مثل bell، صدای v (/v/) مثل vet و w (/w/) مثل win را تمرین کن!",
     "blendWords": [

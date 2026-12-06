@@ -30,6 +30,34 @@ test("health check reports configured status without exposing secrets", async ()
   });
 });
 
+test("authenticated release preflight confirms the app key without creating an issue", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => {
+    throw new Error("Health preflight must not contact GitHub");
+  });
+  const response = await worker.fetch(new Request("https://relay.example/health", {
+    method: "POST",
+    headers: { "X-Zabanino-App-Key": env.APP_INTAKE_KEY },
+  }), env);
+
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), {
+    ok: true,
+    service: "zabanino-private-feedback-relay",
+    configured: true,
+  });
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("release preflight rejects an app key that does not match the relay", async () => {
+  const response = await worker.fetch(new Request("https://relay.example/health", {
+    method: "POST",
+    headers: { "X-Zabanino-App-Key": "wrong-key" },
+  }), env);
+
+  assert.equal(response.status, 401);
+  assert.deepEqual(await response.json(), { ok: false, error: "Unauthorized" });
+});
+
 test("creates private inbox issue without depending on pre-created labels", async (t) => {
   let sentIssue;
   t.mock.method(globalThis, "fetch", async (url, options) => {

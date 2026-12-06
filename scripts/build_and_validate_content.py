@@ -778,7 +778,9 @@ def build_units():
     w_phonics = {
         "sounds": "A–Z Basics",
         "titleFa": "آشنایی با صداهای پایه الفبا",
-        "explanationFa": "هر حرف انگلیسی یک نام و یک صدا دارد. با تمرین این صداها می‌توانی کلمه‌ها را راحت بخوانی.",
+        "explanationFa": "اول نام حروف A تا Z را به ترتیب گوش کن؛ بعد صدای آغازین واژه‌های نمونه را جداگانه تمرین کن.",
+        "audioTextEn": "The English alphabet: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.",
+
         "blendWords": [
             {"parts": "h-i", "word": "hi", "fa": "سلام"},
             {"parts": "m-e", "word": "me", "fa": "من"},
@@ -895,6 +897,7 @@ def build_units():
     ]
     u1_phonics = {
         "sounds": "a, t, p, n",
+        "audioTextEn": "Letter names A, T, P, and N. Example words: pat, tap, pan, ant, and nap.",
         "titleFa": "صداهای a, t, p, n",
         "explanationFa": "با ترکیب چهار صدای a (/æ/)، t (/t/)، p (/p/) و n (/n/) می‌توانی کلمه‌های کوتاه واقعی بخوانی!",
         "blendWords": [
@@ -1017,6 +1020,7 @@ def build_units():
     ]
     u2_phonics = {
         "sounds": "i, s, b, d",
+        "audioTextEn": "Letter names I, S, B, and D. Example words: sit, pin, dad, sad, and bat.",
         "titleFa": "صداهای i, s, b, d",
         "explanationFa": "با ترکیب صداهای کوتاه i (/ɪ/)، s (/s/)، b (/b/) و d (/d/) کلمه‌های جدید بخوان!",
         "blendWords": [
@@ -1141,6 +1145,7 @@ def build_units():
     ]
     u3_phonics = {
         "sounds": "e, c, g, m",
+        "audioTextEn": "Letter names E, C, G, and M. Example words: pet, cat, mat, cap, and map.",
         "titleFa": "صداهای e, c, g, m",
         "explanationFa": "صداهای e (/ɛ/)، c (/k/)، g (/ɡ/) و m (/m/) را کنار هم بگذار و بخوان!",
         "blendWords": [
@@ -1261,6 +1266,7 @@ def build_units():
     ]
     u4_phonics = {
         "sounds": "o, k, ck",
+        "audioTextEn": "Letter O, letter K, and the C-K spelling. Example words: pot, kid, sock, kick, and neck.",
         "titleFa": "صداهای o, k, ck",
         "explanationFa": "حرف‌های k و ck صدای /k/ می‌دهند و حرف o در وسط کلمه صدای کوتاه /ɑː/ دارد.",
         "blendWords": [
@@ -1384,6 +1390,7 @@ def build_units():
     ]
     u5_phonics = {
         "sounds": "u, f, ff",
+        "audioTextEn": "Letter U, letter F, and the F-F spelling. Example words: run, sun, fun, off, and fog.",
         "titleFa": "صداهای u, f, ff",
         "explanationFa": "صدای کوتاه u (/ʌ/) مثل sun و صدای f و ff (/f/) مثل fun و off را تمرین کن!",
         "blendWords": [
@@ -1506,6 +1513,7 @@ def build_units():
     ]
     u6_phonics = {
         "sounds": "r, h, j",
+        "audioTextEn": "Letter names R, H, and J. Example words: red, hen, jet, hut, and jam.",
         "titleFa": "صداهای r, h, j",
         "explanationFa": "با صداهای r (/r/)، h (/h/) و j (/dʒ/) کلمه‌های کوتاه و شاد بساز!",
         "blendWords": [
@@ -1627,6 +1635,7 @@ def build_units():
     ]
     u7_phonics = {
         "sounds": "l, ll, v, w",
+        "audioTextEn": "Letter L, double L, letter V, and letter W. Example words: bell, vet, win, van, and tall.",
         "titleFa": "صداهای l, ll, v, w",
         "explanationFa": "صداهای l و ll (/l/) مثل bell، صدای v (/v/) مثل vet و w (/w/) مثل win را تمرین کن!",
         "blendWords": [
@@ -1750,6 +1759,7 @@ def build_units():
     ]
     u8_phonics = {
         "sounds": "qu, x, y",
+        "audioTextEn": "The Q-U spelling, letter X, and letter Y. Example words: box, fox, six, yes, and quick.",
         "titleFa": "صداهای qu, x, y",
         "explanationFa": "ترکیب qu صدای /kw/ (مثل quick)، حرف x صدای /ks/ (مثل box) و y صدای /j/ (مثل yes) دارد.",
         "blendWords": [
@@ -1870,6 +1880,7 @@ def build_units():
     ]
     u9_phonics = {
         "sounds": "ss, z, zz",
+        "audioTextEn": "The S-S spelling, letter Z, and the Z-Z spelling. Example words: zip, buzz, fizz, miss, and zap.",
         "titleFa": "صداهای ss, z, zz",
         "explanationFa": "دو حرف ss صدای /s/ (مثل miss) و حرف‌های z و zz صدای /z/ (مثل zip و buzz) می‌دهند.",
         "blendWords": [

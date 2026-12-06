@@ -260,8 +260,15 @@ fun ZabaninoAppShell(
                     }
                 }
 
-                BackHandler(enabled = currentRoute in topNavItems.map { it.route } && currentRoute != Routes.HOME) {
-                    navigateTopTab(Routes.HOME)
+                BackHandler(enabled = currentRoute !in setOf(Routes.HOME, Routes.SPLASH, Routes.ONBOARDING)) {
+                    viewModel.stopAudio()
+                    val returnedToHome = navController.popBackStack(Routes.HOME, inclusive = false)
+                    if (!returnedToHome) {
+                        navController.navigate(Routes.HOME) {
+                            popUpTo(navController.graph.id) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
                 }
 
                 Scaffold(

@@ -3,6 +3,7 @@ package app.zabanino.kids
 import app.zabanino.kids.data.model.ExerciseType
 import app.zabanino.kids.data.model.VocabularyItem
 import app.zabanino.kids.ui.features.exercise.resolveExerciseAnswerAudioCue
+import app.zabanino.kids.ui.features.exercise.resolveVocabularyAnswerAudioCues
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -17,6 +18,25 @@ class ExerciseAudioCueTest {
         exampleAudioAsset = "audio/welcome_ex_turn_around.ogg",
         exampleEn = "Stand up and turn around.",
     )
+
+    @Test
+    fun vocabularyFeedbackOffersWordAndFullExampleSentenceAsSeparateCues() {
+        val cues = resolveVocabularyAnswerAudioCues(turnAround)
+
+        assertEquals(turnAround.audioAsset, cues.word.assetPath)
+        assertEquals(turnAround.wordEn, cues.word.text)
+        assertEquals(turnAround.exampleAudioAsset, cues.sentence?.assetPath)
+        assertEquals(turnAround.exampleEn, cues.sentence?.text)
+        assertTrue(cues.sentence?.isSentence == true)
+    }
+
+    @Test
+    fun vocabularyWithoutExampleStillHasWorkingWordCue() {
+        val cues = resolveVocabularyAnswerAudioCues(turnAround.copy(exampleEn = "", exampleAudioAsset = null))
+
+        assertEquals(turnAround.wordEn, cues.word.text)
+        assertEquals(null, cues.sentence)
+    }
 
     @Test
     fun sentenceBuilderUsesFullExampleInsteadOfWordOnlyAnswerClip() {

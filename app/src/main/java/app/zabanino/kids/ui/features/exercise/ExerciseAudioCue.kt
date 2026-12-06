@@ -9,6 +9,20 @@ internal data class ExerciseAnswerAudioCue(
     val isSentence: Boolean,
 )
 
+internal data class VocabularyAnswerAudioCues(
+    val word: ExerciseAnswerAudioCue,
+    val sentence: ExerciseAnswerAudioCue?,
+)
+
+/** Word pronunciation remains available even when the answer also has an example sentence. */
+internal fun resolveVocabularyAnswerAudioCues(vocabulary: VocabularyItem): VocabularyAnswerAudioCues =
+    VocabularyAnswerAudioCues(
+        word = ExerciseAnswerAudioCue(vocabulary.audioAsset, vocabulary.wordEn, isSentence = false),
+        sentence = vocabulary.exampleEn.trim().takeIf { it.isNotBlank() }?.let { example ->
+            ExerciseAnswerAudioCue(vocabulary.exampleAudioAsset, example, isSentence = true)
+        },
+    )
+
 /** Selects sentence-level audio for sentence-building answers instead of replaying only the target word. */
 internal fun resolveExerciseAnswerAudioCue(
     type: ExerciseType,

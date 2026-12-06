@@ -39,10 +39,10 @@ sealed class FeedbackDispatchResult {
 }
 
 internal fun feedbackRelayFailureMessage(code: Int): Pair<String, String> = when {
-    code == 401 -> "ارسال گزارش ممکن نشد؛ گزارش در دستگاه ذخیره شد و بعداً می‌توانید دوباره تلاش کنید." to "The report could not be sent. It is saved on this device so you can retry later."
-    code == 404 -> "ارسال گزارش موقتاً در دسترس نیست؛ گزارش در دستگاه ذخیره شد." to "Feedback delivery is temporarily unavailable. Your report is saved on this device."
+    code == 401 -> "کلید امن برنامه با سرویس ارسال هماهنگ نیست؛ گزارش در دستگاه ذخیره شد. تنظیم کلیدها باید بررسی شود." to "The app could not authenticate with the feedback service. The report is saved locally; the relay configuration needs checking."
+    code == 404 -> "آدرس سرویس ارسال پیدا نشد؛ گزارش در دستگاه ذخیره شد. آدرس Worker باید بررسی شود." to "The feedback endpoint was not found. The report is saved locally; check the Worker URL."
     code == 413 -> "گزارش بیش از اندازه بزرگ است؛ متن را کوتاه‌تر کنید." to "The report is too large. Please shorten it."
-    code == 503 -> "ارسال گزارش موقتاً در دسترس نیست؛ گزارش در دستگاه ذخیره شد." to "Feedback delivery is temporarily unavailable. Your report is saved on this device."
+    code == 503 -> "سرویس ارسال هنوز کامل پیکربندی نشده؛ گزارش در دستگاه ذخیره شد." to "The feedback relay is not fully configured. The report is saved locally; check the relay setup."
     code == 502 -> "ارسال گزارش با مشکل روبه‌رو شد؛ گزارش در دستگاه ذخیره شد و بعداً می‌توانید دوباره تلاش کنید." to "The report could not be delivered. It is saved on this device so you can retry later."
     code !in 200..299 -> "ارسال انجام نشد (کد $code). گزارش در صف دستگاه نگه داشته شد." to "Delivery failed (HTTP $code). The report remains queued on this device."
     else -> "پاسخ سرویس قابل تأیید نبود؛ گزارش در صف دستگاه نگه داشته شد." to "The relay returned an unconfirmed response; the report remains queued on this device."

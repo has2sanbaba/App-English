@@ -282,7 +282,8 @@
   "phonics": {
     "sounds": "A–Z Basics",
     "titleFa": "آشنایی با صداهای پایه الفبا",
-    "explanationFa": "هر حرف انگلیسی یک نام و یک صدا دارد. با تمرین این صداها می‌توانی کلمه‌ها را راحت بخوانی.",
+    "explanationFa": "اول نام حروف A تا Z را به ترتیب گوش کن؛ بعد صدای آغازین واژه‌های نمونه را جداگانه تمرین کن.",
+    "audioTextEn": "The English alphabet: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.",
     "blendWords": [
       {
         "parts": "h-i",
@@ -304,8 +305,8 @@
       }
     ],
     "audioAsset": "audio/welcome_ph.ogg",
-    "titleEn": "Letter Sounds: A, B, C, D",
-    "explanationEn": "Listen to the starting sounds /a/ (apple), /b/ (book), /c/ (cat), and /d/ (dog), then tap each blend card to repeat aloud."
+    "titleEn": "English Alphabet: A to Z",
+    "explanationEn": "First listen to the letter names from A to Z in order. Then tap a blend card to hear and practise its example word."
   },
   "clil": {
     "area": "Classroom Readiness",

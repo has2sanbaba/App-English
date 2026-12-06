@@ -96,6 +96,7 @@ fun PrivateFeedbackScreen(
     val sentOkPrefix = tr("گزارش شما با موفقیت و کاملاً خصوصی ارسال شد! کد پیگیری: ", "Submitted privately to the developer! Reference: ")
     val sendFailedMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
     val retryFailedMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
+    val relayConfigured = remember { PrivateFeedbackClient.isRelayConfigured() }
 
     Column(
         modifier = Modifier
@@ -112,6 +113,29 @@ fun PrivateFeedbackScreen(
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item(key = "feedback_delivery_status") {
+                PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = if (relayConfigured) PetalColors.MeadowGreenLight.copy(alpha = 0.55f)
+                    else PetalColors.SunnyGoldLight,
+                ) {
+                    Text(
+                        text = if (relayConfigured) {
+                            tr(
+                                "ارسال خصوصی در این نسخه پیکربندی شده است. برای ارسال، اینترنت لازم است؛ اگر سرویس پاسخ ندهد گزارش در همین دستگاه می‌ماند و می‌توانید دوباره تلاش کنید.",
+                                "Private delivery is configured in this build. Internet is required; if the relay cannot confirm delivery, the report stays on this device for retry.",
+                            )
+                        } else {
+                            tr(
+                                "ارسال خصوصی در این نسخه فعال نشده است؛ گزارش فقط روی دستگاه ذخیره می‌شود. برای ارسال واقعی، سرور خصوصی و دو کلید Release را طبق راهنمای راه‌اندازی تنظیم و نسخه جدید بسازید.",
+                                "Private delivery is not configured in this build, so reports are saved only on this device. Configure the private relay and both Release secrets, then install a newly built release to send them.",
+                            )
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+            }
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
                     Text(tr("نوع پیام", "Category"), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)

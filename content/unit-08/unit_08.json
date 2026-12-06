@@ -336,6 +336,7 @@
   ],
   "phonics": {
     "sounds": "qu, x, y",
+    "audioTextEn": "The Q-U spelling, letter X, and letter Y. Example words: box, fox, six, yes, and quick.",
     "titleFa": "صداهای qu, x, y",
     "explanationFa": "ترکیب qu صدای /kw/ (مثل quick)، حرف x صدای /ks/ (مثل box) و y صدای /j/ (مثل yes) دارد.",
     "blendWords": [

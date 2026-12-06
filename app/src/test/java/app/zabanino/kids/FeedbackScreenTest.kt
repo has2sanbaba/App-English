@@ -21,7 +21,7 @@ class FeedbackScreenTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun feedbackScreenOmitsUnwantedPrivacyBannerAndInternalRelayDiagnostics() {
+    fun feedbackScreenClearlyExplainsWhenFeedbackCanOnlyBeSavedLocally() {
         composeRule.setContent {
             PrivateFeedbackScreen(
                 state = AppUiState(isLoading = false),
@@ -40,6 +40,9 @@ class FeedbackScreenTest {
         }
 
         composeRule.onNodeWithText("نوع پیام").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "ارسال خصوصی در این نسخه فعال نشده است؛ گزارش فقط روی دستگاه ذخیره می‌شود. برای ارسال واقعی، سرور خصوصی و دو کلید Release را طبق راهنمای راه‌اندازی تنظیم و نسخه جدید بسازید.",
+        ).assertIsDisplayed()
         composeRule.onAllNodesWithText("۱۰۰٪ محرمانه — فقط توسعه‌دهنده می‌بیند").assertCountEquals(0)
         composeRule.onAllNodesWithText("در این نسخه نشانی رله تنظیم نشده است").assertCountEquals(0)
         composeRule.onAllNodesWithText("مخزن خصوصی گزارش، درخواست را نپذیرفت").assertCountEquals(0)

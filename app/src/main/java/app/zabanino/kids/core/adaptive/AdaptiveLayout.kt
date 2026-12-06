@@ -48,7 +48,8 @@ data class AdaptiveLayoutInfo(
 
     val cardGridColumns: Int
         get() = when (widthClass) {
-            WidthSizeClass.COMPACT -> if (widthDp < 340.dp) 1 else 2
+            // Persian descriptions need breathing room on compact phones; prefer a single column until cards can remain roughly 180dp wide.
+            WidthSizeClass.COMPACT -> if (widthDp < 420.dp) 1 else 2
             WidthSizeClass.MEDIUM -> 3
             WidthSizeClass.EXPANDED -> 4
             WidthSizeClass.LARGE, WidthSizeClass.EXTRA_LARGE -> 5

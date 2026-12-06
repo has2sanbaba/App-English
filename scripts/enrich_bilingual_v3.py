@@ -17,8 +17,8 @@ PERSIAN_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]
 UNIT_EN_META = {
     "welcome": {
         "subtitleEn": "Greetings, colors, numbers 1–10, and classroom actions",
-        "phonicsTitleEn": "Letter Sounds: A, B, C, D",
-        "phonicsExpEn": "Listen to the starting sounds /a/ (apple), /b/ (book), /c/ (cat), and /d/ (dog), then tap each blend card to repeat aloud.",
+        "phonicsTitleEn": "English Alphabet: A to Z",
+        "phonicsExpEn": "First listen to the letter names from A to Z in order. Then tap a blend card to hear and practise its example word.",
         "clilSumEn": "Count from 1 to 10 and identify primary colors around your classroom.",
         "cultureSumEn": "Children around the world greet new friends with a friendly smile, wave, and 'Hello!'",
         "valuesDescEn": "Greet your teacher and classmates warmly every day and listen politely when others speak.",
