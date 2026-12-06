@@ -53,6 +53,7 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -64,12 +65,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.zabanino.kids.BuildConfig
 import app.zabanino.kids.core.localization.AppLanguage
@@ -786,40 +789,42 @@ private fun ParentNonMathGateContent(
                     }
                     Spacer(Modifier.height(16.dp))
                     val rows = listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("C", "0", "⌫"))
-                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        rows.forEach { row ->
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                row.forEach { key ->
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .height(54.dp)
-                                            .clip(RoundedCornerShape(16.dp))
-                                            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f))
-                                            .clickable {
-                                                pinError = false
-                                                when (key) {
-                                                    "C" -> enteredPin = ""
-                                                    "⌫" -> enteredPin = enteredPin.dropLast(1)
-                                                    else -> if (enteredPin.length < 4) {
-                                                        enteredPin += key
-                                                        if (enteredPin.length == 4) {
-                                                            if (ParentGateCrypto.verifyPin(enteredPin, pinSalt, pinHash)) {
-                                                                onUnlocked()
-                                                            } else {
-                                                                pinError = true
-                                                                enteredPin = ""
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            rows.forEach { row ->
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    row.forEach { key ->
+                                        Box(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .height(54.dp)
+                                                .clip(RoundedCornerShape(16.dp))
+                                                .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f))
+                                                .clickable {
+                                                    pinError = false
+                                                    when (key) {
+                                                        "C" -> enteredPin = ""
+                                                        "⌫" -> enteredPin = enteredPin.dropLast(1)
+                                                        else -> if (enteredPin.length < 4) {
+                                                            enteredPin += key
+                                                            if (enteredPin.length == 4) {
+                                                                if (ParentGateCrypto.verifyPin(enteredPin, pinSalt, pinHash)) {
+                                                                    onUnlocked()
+                                                                } else {
+                                                                    pinError = true
+                                                                    enteredPin = ""
+                                                                }
                                                             }
                                                         }
                                                     }
-                                                }
-                                            },
-                                        contentAlignment = Alignment.Center,
-                                    ) {
-                                        if (key == "⌫") {
-                                            Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = tr("حذف رقم", "Delete digit"))
-                                        } else {
-                                            Text(key, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                                },
+                                            contentAlignment = Alignment.Center,
+                                        ) {
+                                            if (key == "⌫") {
+                                                Icon(Icons.AutoMirrored.Rounded.Backspace, contentDescription = tr("حذف رقم", "Delete digit"))
+                                            } else {
+                                                Text(key, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                            }
                                         }
                                     }
                                 }

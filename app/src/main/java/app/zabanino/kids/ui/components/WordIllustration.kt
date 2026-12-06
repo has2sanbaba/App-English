@@ -39,10 +39,10 @@ object WordIllustrationRegistry {
 
     val catalogBKeys: Set<String> = setOf(
         // Body parts & size adjectives
-        "head", "eye", "ear", "nose", "mouth", "hair", "arm", "hand", "fingers", "leg", "foot", "toes",
+        "head", "eye", "ear", "nose", "mouth", "hair", "arm", "hand", "fingers", "leg", "shin", "foot", "toes",
         "big", "small", "long", "short",
         // Clothes & adjectives
-        "blouse", "boots", "dress", "gloves", "hat", "jacket", "pants", "shirt", "shoes", "shorts", "skirt", "t_shirt",
+        "blouse", "boots", "dress", "gloves", "hat", "jacket", "pants", "shirt", "shoes", "shorts", "skirt", "sock", "t_shirt",
         "new", "old",
         // Rooms & furniture
         "bathroom", "bedroom", "dining_room", "kitchen", "living_room",
@@ -116,7 +116,7 @@ object WordIllustrationRegistry {
             "feet" -> "foot"
             "legs" -> "leg"
             "arms" -> "arm"
-            "socks", "sock" -> "boots"
+            "socks" -> "sock"
             "coat", "sweater" -> "jacket"
             "cap" -> "hat"
             "bicycle" -> "bike"

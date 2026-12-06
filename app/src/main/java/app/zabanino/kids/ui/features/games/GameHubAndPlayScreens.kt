@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -44,6 +45,7 @@ import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Spellcheck
+import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.TheaterComedy
 import androidx.compose.material.icons.rounded.ViewModule
 import androidx.compose.material3.FilterChip
@@ -80,6 +82,7 @@ import app.zabanino.kids.core.localization.LocalAppLanguage
 import app.zabanino.kids.core.localization.PersianText
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
+import app.zabanino.kids.domain.exercisegenerator.QuizEvaluator
 import app.zabanino.kids.data.model.BilingualItem
 import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.model.UnitContent
@@ -110,7 +113,7 @@ private val gameCatalog = listOf(
     GameCatalogEntry(EducationalGameType.WORD_QUEST, "ماجراجویی واژگان", "Word Quest", "در مسیر نقشه پیش برو و واژه‌ها را کشف کن", "Explore map stages by solving word quests", Icons.Rounded.Map, PetalColors.SkyBlue),
     GameCatalogEntry(EducationalGameType.MEMORY_MATCH, "بازی حافظه کارت‌ها", "Memory Match", "کارت انگلیسی و معنی یا تصویر آن را جفت کن", "Flip cards and match English words to illustrations", Icons.Rounded.ViewModule, PetalColors.Purple),
     GameCatalogEntry(EducationalGameType.PICTURE_DETECTIVE, "کارآگاه تصویرها", "Picture Detective", "با دقت به تصویر نگاه کن و واژه درست را پیدا کن", "Inspect the illustration and spot the matching word", Icons.Rounded.ImageSearch, PetalColors.Teal),
-    GameCatalogEntry(EducationalGameType.LISTEN_AND_CATCH, "گوش بده و شکار کن", "Listen & Catch", "صدا را بشنو و حباب درست را بگیر", "Hear the word and tap the matching bubble", Icons.Rounded.Hearing, PetalColors.WarmOrange),
+    GameCatalogEntry(EducationalGameType.LISTEN_AND_CATCH, "گوش بده و شکار کن", "Listen & Catch", "واژهٔ درست را از روی صدا انتخاب کن", "Listen and choose the word you hear", Icons.Rounded.Hearing, PetalColors.WarmOrange),
     GameCatalogEntry(EducationalGameType.SENTENCE_BUILDER, "قطار جمله‌سازی", "Sentence Builder", "کارت‌های کلمه را به ترتیب بچین تا جمله درست شود", "Tap word tiles in order to build an English sentence", Icons.Rounded.Extension, PetalColors.MeadowGreen),
     GameCatalogEntry(EducationalGameType.SPELLING_RACE, "مسابقه املا", "Spelling Race", "حروف به‌هم‌ریخته را مرتب کن و املا را کامل کن", "Arrange letter tiles to spell each English word", Icons.Rounded.Spellcheck, PetalColors.BerryPink),
     GameCatalogEntry(EducationalGameType.VOCAB_BINGO, "بینگو واژگان ۳×۳", "Vocabulary Bingo", "واژه‌های خواسته‌شده را روی صفحه پیدا کن و بینگو بگیر", "Find prompted words on a 3x3 board to call BINGO", Icons.Rounded.GridOn, Color(0xFF2563EB)),
@@ -125,7 +128,6 @@ fun GameHubScreen(
     onLaunchGame: (gameType: EducationalGameType, unitId: String) -> Unit,
     gamesLockedUntilLesson: Boolean = false,
 ) {
-    val isEnglish = LocalAppLanguage.current == AppLanguage.EN
     val adaptive = currentAdaptiveInfo()
     val units = state.unlockedUnits
     var selectedUnitId by rememberSaveable { mutableStateOf(units.firstOrNull()?.id ?: "welcome") }
@@ -181,7 +183,7 @@ fun GameHubScreen(
             PetalCard(
                 onClick = if (gamesLockedUntilLesson) null else ({ onLaunchGame(entry.type, activeUnitId) }),
                 borderColor = entry.color.copy(alpha = if (gamesLockedUntilLesson) 0.16f else 0.38f),
-                modifier = Modifier.alpha(if (gamesLockedUntilLesson) 0.62f else 1f),
+                modifier = Modifier.fillMaxWidth().aspectRatio(1f).alpha(if (gamesLockedUntilLesson) 0.62f else 1f),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -190,7 +192,7 @@ fun GameHubScreen(
                 ) {
                     Box(
                         modifier = Modifier
-                            .size(46.dp)
+                            .size(38.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(entry.color.copy(alpha = 0.16f)),
                         contentAlignment = Alignment.Center,
@@ -201,31 +203,22 @@ fun GameHubScreen(
                         Icon(Icons.Rounded.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
                     }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(5.dp))
                 Text(
                     text = tr(entry.titleFa, entry.titleEn),
                     modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (!isEnglish) {
-                    EnglishText(
-                        entry.titleEn,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = entry.color,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(3.dp))
                 Text(
                     text = tr(entry.descFa, entry.descEn),
                     modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 3,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -321,7 +314,8 @@ private fun MemoryMatchGame(
         if (allMatched && !reported) {
             reported = true
             onPlaySfx(SfxKind.CELEBRATE)
-            onComplete(matchedKeys.size, matchedKeys.size)
+            // Every completed pair is a point; wrong pair attempts reduce accuracy instead of granting a perfect score.
+            onComplete(matchedKeys.size, moves.coerceAtLeast(matchedKeys.size))
         }
     }
 
@@ -538,68 +532,72 @@ private fun VocabBingoGame(
             )
         }
 
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(3),
-            modifier = Modifier.weight(1f).testTag("vocab_bingo_board"),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+        BoxWithConstraints(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
-            items(count = board.size, key = { it }) { idx ->
-                val item = board[idx]
-                val isMarked = idx in markedIndices
-                val isHinted = false
-                val isWrong = wrongTapIdx == idx && !isMarked
-                Box(
-                    modifier = Modifier
-                        .aspectRatio(1f)
-                        .clip(RoundedCornerShape(18.dp))
-                        .background(
-                            when {
-                                isMarked -> PetalColors.MeadowGreenLight
-                                isWrong -> PetalColors.BerryPinkLight
-                                isHinted -> PetalColors.SunnyGoldLight
-                                else -> MaterialTheme.colorScheme.surface
-                            },
-                        )
-                        .border(
-                            2.dp,
-                            when {
-                                isMarked -> PetalColors.MeadowGreen
-                                isWrong -> PetalColors.BerryPink
-                                isHinted -> PetalColors.SunnyGold
-                                else -> MaterialTheme.colorScheme.outlineVariant
-                            },
-                            RoundedCornerShape(18.dp),
-                        )
-                        .clickable(enabled = !won && !isMarked && targetVocab != null) {
-                            if (item.wordEn.equals(targetVocab?.wordEn, ignoreCase = true)) {
-                                wrongTapIdx = -1
-                                markedIndices.add(idx)
-                                onPlaySfx(SfxKind.CORRECT)
-                                if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
-                                    won = true
-                                    onPlaySfx(SfxKind.CELEBRATE)
-                                    onComplete(markedIndices.size, markedIndices.size)
+            // Derive each cell's width/height ratio from the available board area so all 3 rows fit.
+            val cellAspectRatio = ((maxWidth - 16.dp).value / (maxHeight - 16.dp).value.coerceAtLeast(1f))
+                .coerceIn(1f, 2.4f)
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(3),
+                modifier = Modifier.fillMaxSize().testTag("vocab_bingo_board"),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(count = board.size, key = { it }) { idx ->
+                    val item = board[idx]
+                    val isMarked = idx in markedIndices
+                    val isWrong = wrongTapIdx == idx && !isMarked
+                    Box(
+                        modifier = Modifier
+                            .aspectRatio(cellAspectRatio)
+                            .clip(RoundedCornerShape(18.dp))
+                            .background(
+                                when {
+                                    isMarked -> PetalColors.MeadowGreenLight
+                                    isWrong -> PetalColors.BerryPinkLight
+                                    else -> MaterialTheme.colorScheme.surface
+                                },
+                            )
+                            .border(
+                                2.dp,
+                                when {
+                                    isMarked -> PetalColors.MeadowGreen
+                                    isWrong -> PetalColors.BerryPink
+                                    else -> MaterialTheme.colorScheme.outlineVariant
+                                },
+                                RoundedCornerShape(18.dp),
+                            )
+                            .clickable(enabled = !won && !isMarked && targetVocab != null) {
+                                if (item.wordEn.equals(targetVocab?.wordEn, ignoreCase = true)) {
+                                    wrongTapIdx = -1
+                                    markedIndices.add(idx)
+                                    onPlaySfx(SfxKind.CORRECT)
+                                    if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
+                                        won = true
+                                        onPlaySfx(SfxKind.CELEBRATE)
+                                        onComplete(markedIndices.size, markedIndices.size)
+                                    } else {
+                                        callCursor += 1
+                                    }
                                 } else {
-                                    callCursor += 1
+                                    wrongTapIdx = idx
+                                    onPlaySfx(SfxKind.TRY_AGAIN)
                                 }
-                            } else {
-                                wrongTapIdx = idx
-                                onPlaySfx(SfxKind.TRY_AGAIN)
                             }
+                            .padding(6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 34.dp)
+                            EnglishText(
+                                text = item.wordEn,
+                                style = MaterialTheme.typography.labelMedium,
+                                textAlign = TextAlign.Center,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
-                        .padding(6.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 34.dp)
-                        EnglishText(
-                            text = item.wordEn,
-                            style = MaterialTheme.typography.labelMedium,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
                     }
                 }
             }
@@ -1193,8 +1191,6 @@ private fun MultiRoundVocabGame(
                     }
                 }
                 EducationalGameType.LISTEN_AND_CATCH -> {
-                    Text(tr("با دقت گوش بده و حباب واژه درست را شکار کن!", "Listen carefully and catch the matching word bubble!"), style = MaterialTheme.typography.titleMedium)
-                    Spacer(Modifier.height(8.dp))
                     AudioActionRow(
                         onPlayNormal = { onPlayAudio(target.audioAsset, target.wordEn, false) },
                         onPlaySlow = { onPlayAudio(target.audioAsset, target.wordEn, true) },
@@ -1348,16 +1344,35 @@ private fun GameFinishCard(
     total: Int,
     onBack: () -> Unit,
 ) {
+    val stars = QuizEvaluator.calculateStars(score, total)
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         PipSpeechCard(
-            emotion = PipEmotion.CONGRATULATIONS,
-            messageFa = "دمت گرم قهرمان! امتیاز بازی تو $score از $total شد و ستاره گرفتی!",
-            messageEn = "Awesome job! Your game score is $score / $total and you earned stars!",
+            emotion = if (stars > 0) PipEmotion.CONGRATULATIONS else PipEmotion.ENCOURAGING,
+            messageFa = if (stars > 0) {
+                "آفرین! $score پاسخ درست از $total داشتی و $stars ستاره گرفتی."
+            } else {
+                "این دور ستاره‌ای نگرفتی، اما اشکالی ندارد؛ پاسخ‌ها را مرور کن و دوباره تلاش کن!"
+            },
+            messageEn = if (stars > 0) {
+                "Well done! You got $score of $total answers right and earned $stars star${if (stars == 1) "" else "s"}."
+            } else {
+                "No stars this round, and that's okay! Review the answers and try again."
+            },
         )
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            repeat(3) { index ->
+                Icon(
+                    imageVector = Icons.Rounded.Star,
+                    contentDescription = null,
+                    tint = if (index < stars) PetalColors.SunnyGold else MaterialTheme.colorScheme.outlineVariant,
+                    modifier = Modifier.size(36.dp),
+                )
+            }
+        }
         Spacer(Modifier.height(16.dp))
         PrimaryPillButton(
             text = tr("بازگشت به شهر بازی", "Back to Game City"),

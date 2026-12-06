@@ -40,6 +40,14 @@ class ContentAndSecurityTest {
         text?.any { it in '\u0600'..'\u06FF' } == true
 
     @Test
+    fun bodyPartAndSockIllustrationsUseSpecificVisuals() {
+        assertTrue(WordIllustrationRegistry.hasDedicatedIllustration("nose"))
+        assertTrue(WordIllustrationRegistry.hasDedicatedIllustration("shin"))
+        assertEquals("sock", WordIllustrationRegistry.normalizeKey("socks"))
+        assertNotEquals("boots", WordIllustrationRegistry.normalizeKey("socks"))
+    }
+
+    @Test
     fun realAssetsBundle_loadsAll10Units_3Checkpoints_Starters_And7PrintablePdfs_withZeroIssues() = runTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val repo = ContentRepository(AssetContentDataSource(context))

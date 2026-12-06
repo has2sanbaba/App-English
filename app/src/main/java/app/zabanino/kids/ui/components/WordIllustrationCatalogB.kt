@@ -48,17 +48,23 @@ internal fun DrawScope.drawCatalogBIllustration(key: String, accent: Color) {
         }
 
         "nose" -> {
-            val nose = Path().apply {
-                moveTo(cx, h * 0.16f)
-                lineTo(cx, h * 0.58f)
-                quadraticTo(w * 0.72f, h * 0.72f, w * 0.56f, h * 0.80f)
-                quadraticTo(cx, h * 0.84f, w * 0.38f, h * 0.78f)
-                quadraticTo(w * 0.28f, h * 0.70f, w * 0.42f, h * 0.58f)
-            }
-            drawPath(nose, skin)
-            drawPath(nose, Color(0xFFC2410C), style = Stroke(w * 0.055f, cap = StrokeCap.Round))
-            drawCircle(Color(0xFF9A3412), w * 0.04f, Offset(w * 0.42f, h * 0.73f))
-            drawCircle(Color(0xFF9A3412), w * 0.04f, Offset(w * 0.58f, h * 0.73f))
+            // Show the nose in context on a friendly face, with a clear highlighted bridge and nostrils.
+            val faceRadius = w * 0.34f
+            drawKidFace(cx, cy, faceRadius, skin = skin)
+            val noseCenter = Offset(cx, cy + faceRadius * 0.055f)
+            drawRoundRect(
+                color = skinShade,
+                topLeft = Offset(cx - faceRadius * 0.12f, cy - faceRadius * 0.015f),
+                size = Size(faceRadius * 0.24f, faceRadius * 0.24f),
+                cornerRadius = CornerRadius(faceRadius * 0.10f),
+            )
+            drawOval(
+                color = Color(0xFFFFE4C7),
+                topLeft = Offset(cx - faceRadius * 0.09f, cy + faceRadius * 0.08f),
+                size = Size(faceRadius * 0.18f, faceRadius * 0.11f),
+            )
+            drawCircle(Color(0xFF9A3412), faceRadius * 0.025f, Offset(noseCenter.x - faceRadius * 0.055f, noseCenter.y + faceRadius * 0.06f))
+            drawCircle(Color(0xFF9A3412), faceRadius * 0.025f, Offset(noseCenter.x + faceRadius * 0.055f, noseCenter.y + faceRadius * 0.06f))
         }
 
         "mouth" -> {
@@ -120,10 +126,21 @@ internal fun DrawScope.drawCatalogBIllustration(key: String, accent: Color) {
             }
         }
 
-        "leg" -> {
-            drawRoundRect(Color(0xFF2563EB), Offset(w * 0.36f, h * 0.12f), Size(w * 0.28f, h * 0.22f), CornerRadius(w * 0.06f))
-            drawLine(skin, Offset(w * 0.50f, h * 0.32f), Offset(w * 0.46f, h * 0.78f), w * 0.16f, StrokeCap.Round)
-            drawOval(Color(0xFFEF4444), Offset(w * 0.38f, h * 0.74f), Size(w * 0.34f, h * 0.16f))
+        "leg", "shin" -> {
+            // A full, anatomically readable leg: shorts, knee, tapered shin, ankle, and foot.
+            drawRoundRect(Color(0xFF2563EB), Offset(w * 0.30f, h * 0.08f), Size(w * 0.40f, h * 0.26f), CornerRadius(w * 0.07f))
+            drawLine(skinShade, Offset(w * 0.50f, h * 0.34f), Offset(w * 0.50f, h * 0.42f), w * 0.20f, StrokeCap.Round)
+            drawLine(skin, Offset(w * 0.50f, h * 0.40f), Offset(w * 0.48f, h * 0.76f), w * 0.17f, StrokeCap.Round)
+            drawCircle(skinShade, w * 0.075f, Offset(w * 0.50f, h * 0.43f))
+            if (key == "shin") {
+                drawLine(Color(0xFFF97316), Offset(w * 0.48f, h * 0.49f), Offset(w * 0.47f, h * 0.70f), w * 0.075f, StrokeCap.Round)
+                drawCircle(Color(0xFFEA580C), w * 0.035f, Offset(w * 0.47f, h * 0.58f))
+            } else {
+                drawLine(Color(0xFFB45309), Offset(w * 0.48f, h * 0.48f), Offset(w * 0.47f, h * 0.71f), w * 0.025f, StrokeCap.Round)
+            }
+            drawLine(skinShade, Offset(w * 0.48f, h * 0.73f), Offset(w * 0.44f, h * 0.79f), w * 0.15f, StrokeCap.Round)
+            drawRoundRect(Color(0xFFEF4444), Offset(w * 0.35f, h * 0.76f), Size(w * 0.39f, h * 0.15f), CornerRadius(w * 0.06f))
+            drawRoundRect(Color.White, Offset(w * 0.34f, h * 0.85f), Size(w * 0.41f, h * 0.045f), CornerRadius(w * 0.02f))
         }
 
         "foot" -> {
@@ -269,6 +286,16 @@ internal fun DrawScope.drawCatalogBIllustration(key: String, accent: Color) {
             }
             drawPath(sh, Color(0xFF0D9488))
             drawRect(Color(0xFFCCFBF1), Offset(w * 0.22f, h * 0.24f), Size(w * 0.56f, h * 0.08f))
+        }
+
+        "sock" -> {
+            // A pair of soft ankle socks with distinct cuffs, heels, and toes (not boots).
+            for (dx in listOf(0f, w * 0.34f)) {
+                drawRoundRect(Color(0xFF60A5FA), Offset(w * 0.16f + dx, h * 0.18f), Size(w * 0.25f, h * 0.47f), CornerRadius(w * 0.08f))
+                drawRoundRect(Color(0xFF2563EB), Offset(w * 0.13f + dx, h * 0.18f), Size(w * 0.31f, h * 0.10f), CornerRadius(w * 0.035f))
+                drawRoundRect(Color(0xFF60A5FA), Offset(w * 0.16f + dx, h * 0.54f), Size(w * 0.39f, h * 0.19f), CornerRadius(w * 0.075f))
+                drawRoundRect(Color(0xFF1D4ED8), Offset(w * 0.16f + dx, h * 0.68f), Size(w * 0.39f, h * 0.06f), CornerRadius(w * 0.03f))
+            }
         }
 
         "boots" -> {

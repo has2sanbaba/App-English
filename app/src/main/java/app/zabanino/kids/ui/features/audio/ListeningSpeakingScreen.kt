@@ -16,17 +16,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Hearing
-import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -35,8 +33,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import app.zabanino.kids.core.adaptive.currentAdaptiveInfo
-import app.zabanino.kids.core.audio.SfxKind
+import app.zabanino.kids.core.localization.AppLanguage
 import app.zabanino.kids.core.localization.EnglishText
+import app.zabanino.kids.core.localization.LocalAppLanguage
 import app.zabanino.kids.core.localization.PersianText
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
@@ -44,9 +43,6 @@ import app.zabanino.kids.core.theme.parseHexColor
 import app.zabanino.kids.ui.components.AudioActionRow
 import app.zabanino.kids.ui.components.PetalCard
 import app.zabanino.kids.ui.components.PetalTopBar
-import app.zabanino.kids.ui.components.PipEmotion
-import app.zabanino.kids.ui.components.PipSpeechCard
-import app.zabanino.kids.ui.components.PrimaryPillButton
 import app.zabanino.kids.ui.components.WordIllustration
 import app.zabanino.kids.ui.state.AppUiState
 
@@ -57,15 +53,12 @@ fun ListeningSpeakingScreen(
     initialUnitId: String? = null,
     onBack: () -> Unit,
     onPlayAudio: (assetPath: String?, textEn: String, slow: Boolean) -> Unit,
-    onPlaySfx: (SfxKind) -> Unit,
-    onRecordPractice: (unitId: String, practicedCount: Int) -> Unit,
 ) {
     val adaptive = currentAdaptiveInfo()
     val units = state.unlockedUnits
     var selectedUnitId by rememberSaveable {
         mutableStateOf(initialUnitId?.takeIf { id -> units.any { it.id == id } } ?: units.firstOrNull()?.id ?: "welcome")
     }
-    var practicedCount by rememberSaveable(selectedUnitId) { mutableIntStateOf(0) }
     val activeUnit = units.firstOrNull { it.id == selectedUnitId } ?: units.firstOrNull()
 
     Scaffold(
@@ -85,37 +78,6 @@ fun ListeningSpeakingScreen(
             contentPadding = PaddingValues(adaptive.horizontalPadding),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "studio_intro") {
-                PipSpeechCard(
-                    emotion = PipEmotion.LISTENING,
-                    messageFa = "گوش بده، آهسته بشنو و با صدای بلند تکرار کن! هر بار که تکرار کردی دکمه «تکرار کردم!» را بزن.",
-                    messageEn = "Listen carefully, try Slow mode, then repeat aloud! Tap 'I Said It!' after each practice.",
-                    englishSubtitle = "Listen → Repeat → Shine!",
-                )
-            }
-
-            // Privacy-safe notice (no mic spying / no cloud upload)
-            item(key = "privacy_note") {
-                PetalCard(
-                    containerColor = PetalColors.MeadowGreenLight.copy(alpha = 0.55f),
-                    borderColor = PetalColors.MeadowGreen.copy(alpha = 0.35f),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    ) {
-                        Icon(Icons.Rounded.Shield, contentDescription = null, tint = PetalColors.MeadowGreen)
-                        Text(
-                            text = tr(
-                                "حریم خصوصی امن برای کودکان: همه فایل‌های صوتی داخل برنامه آفلاین هستند و هیچ صدایی ضبط یا به اینترنت ارسال نمی‌شود.",
-                                "Kid-safe privacy: all speech audio is bundled offline. Zero voice recordings are stored or uploaded.",
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                        )
-                    }
-                }
-            }
-
             // Unit selector strip
             item(key = "unit_filter") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -158,15 +120,45 @@ fun ListeningSpeakingScreen(
                             style = MaterialTheme.typography.bodySmall,
                         )
                         Spacer(Modifier.height(8.dp))
-                        val wordsAudio = activeUnit.phonics.audioTextEn.ifBlank {
-                            activeUnit.phonics.blendWords.joinToString(", ") { it.word }
-                        }
-                        AudioActionRow(
-                            onPlayNormal = { onPlayAudio(activeUnit.phonics.audioAsset, wordsAudio, false) },
-                            onPlaySlow = { onPlayAudio(activeUnit.phonics.audioAsset, wordsAudio, true) },
-                            normalLabelFa = "بشنو آواها",
-                            normalLabelEn = "Listen",
+                        Text(
+                            tr("نمونه واژه‌ها را لمس کن تا صدای همان واژه را بشنوی:", "Tap a sample to hear that word:"),
+                            style = MaterialTheme.typography.titleSmall,
                         )
+                        val isEnglish = LocalAppLanguage.current == AppLanguage.EN
+                        if (activeUnit.phonics.blendWords.isNotEmpty()) {
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                activeUnit.phonics.blendWords.forEach { sample ->
+                                    Surface(
+                                        onClick = { onPlayAudio(sample.audioAsset, sample.word, false) },
+                                        shape = MaterialTheme.shapes.medium,
+                                        color = MaterialTheme.colorScheme.primaryContainer,
+                                    ) {
+                                        Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
+                                            Text(
+                                                "${sample.parts}  →  ${sample.word}",
+                                                style = MaterialTheme.typography.labelLarge,
+                                                fontWeight = FontWeight.Bold,
+                                            )
+                                            if (!isEnglish && sample.fa.isNotBlank()) {
+                                                PersianText(sample.fa, style = MaterialTheme.typography.labelSmall)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            val samplesAudio = activeUnit.phonics.audioTextEn.ifBlank { activeUnit.phonics.sounds }
+                            AudioActionRow(
+                                onPlayNormal = { onPlayAudio(activeUnit.phonics.audioAsset, samplesAudio, false) },
+                                onPlaySlow = { onPlayAudio(activeUnit.phonics.audioAsset, samplesAudio, true) },
+                                normalLabelFa = "بشنو نمونه‌ها",
+                                normalLabelEn = "Listen to samples",
+                            )
+                        }
                     }
                 }
 
@@ -222,20 +214,6 @@ fun ListeningSpeakingScreen(
                                 onPlaySlow = { onPlayAudio(item.exampleAudioAsset, item.exampleEn, true) },
                                 normalLabelFa = "جمله",
                                 normalLabelEn = "Sentence",
-                            )
-                            PrimaryPillButton(
-                                text = if (practicedCount == 0) {
-                                    tr("تکرار کردم!", "I Said It!")
-                                } else {
-                                    tr("تکرار کردم! ($practicedCount)", "I Said It! ($practicedCount)")
-                                },
-                                icon = Icons.Rounded.CheckCircle,
-                                containerColor = PetalColors.MeadowGreen,
-                                onClick = {
-                                    practicedCount += 1
-                                    onPlaySfx(SfxKind.CORRECT)
-                                    onRecordPractice(activeUnit.id, practicedCount)
-                                },
                             )
                         }
                     }

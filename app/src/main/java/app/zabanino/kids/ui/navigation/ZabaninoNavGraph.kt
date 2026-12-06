@@ -54,7 +54,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -252,11 +251,9 @@ fun ZabaninoAppShell(
                     if (currentRoute == route) return
                     viewModel.stopAudio()
                     navController.navigate(route) {
-                        popUpTo(navController.graph.findStartDestination().id) {
-                            saveState = true
-                        }
+                        popUpTo(Routes.HOME) { saveState = false }
                         launchSingleTop = true
-                        restoreState = true
+                        restoreState = false
                     }
                 }
 
@@ -464,11 +461,9 @@ private fun ZabaninoNavHost(
         composable(Routes.HOME) {
             fun openTopTab(route: String) {
                 navController.navigate(route) {
-                    popUpTo(navController.graph.findStartDestination().id) {
-                        saveState = true
-                    }
+                    popUpTo(Routes.HOME) { saveState = false }
                     launchSingleTop = true
-                    restoreState = true
+                    restoreState = false
                 }
             }
             HomeDashboardScreen(
@@ -660,12 +655,6 @@ private fun ZabaninoNavHost(
                 initialUnitId = unitId,
                 onBack = { navController.popBackStack() },
                 onPlayAudio = viewModel::playAudio,
-                onPlaySfx = viewModel::playSfx,
-                onRecordPractice = { uId, count ->
-                    if (count % 5 == 0) {
-                        viewModel.recordAssessment("speaking_$uId", "EXERCISE", "تمرین شنیداری و تلفظ", 5, 5)
-                    }
-                },
             )
         }
 

@@ -96,7 +96,7 @@ object QuizEvaluator {
     }
 
     fun calculateStars(correct: Int, total: Int): Int {
-        if (total <= 0 || correct <= 0) return 1 // Always celebrate effort with at least 1 encouraging star!
+        if (total <= 0 || correct <= 0) return 0
         val ratio = correct.toFloat() / total.toFloat()
         return when {
             ratio >= 0.85f -> 3
