@@ -121,6 +121,8 @@ data class PhonicsSection(
     val explanationFa: String,
     val blendWords: List<PhonicsBlendWord> = emptyList(),
     val audioAsset: String? = null,
+    /** Exact narration for the phonics overview clip; defaults to the generated blend-word list. */
+    val audioTextEn: String = "",
 )
 
 @Serializable

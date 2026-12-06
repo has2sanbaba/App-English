@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.fetchSemanticsNode
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -21,6 +22,7 @@ import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.features.games.GamePlayScreen
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -63,7 +65,12 @@ class GameLayoutTest {
 
         composeRule.onNodeWithTag("memory_match_board").assertIsDisplayed()
         composeRule.onNodeWithTag("memory_match_hint").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی: یک کارت را بررسی کن").assertIsDisplayed()
+        composeRule.onNodeWithText("راهنما: واژه را ببین و صدایش را بشنو").assertIsDisplayed()
+        val memoryBoardBottom = composeRule.onNodeWithTag("memory_match_board")
+            .fetchSemanticsNode().boundsInRoot.bottom
+        val memoryHintTop = composeRule.onNodeWithTag("memory_match_hint")
+            .fetchSemanticsNode().boundsInRoot.top
+        assertTrue("Memory hint must not overlap the card grid.", memoryHintTop >= memoryBoardBottom)
     }
 
     @Test
@@ -92,5 +99,10 @@ class GameLayoutTest {
         composeRule.onNodeWithTag("vocab_bingo_board").assertIsDisplayed()
         composeRule.onNodeWithTag("vocab_bingo_hint").assertIsDisplayed()
         composeRule.onNodeWithText("راهنمایی").assertIsDisplayed()
+        val bingoBoardBottom = composeRule.onNodeWithTag("vocab_bingo_board")
+            .fetchSemanticsNode().boundsInRoot.bottom
+        val bingoHintTop = composeRule.onNodeWithTag("vocab_bingo_hint")
+            .fetchSemanticsNode().boundsInRoot.top
+        assertTrue("Bingo hint must not overlap the board.", bingoHintTop >= bingoBoardBottom)
     }
 }

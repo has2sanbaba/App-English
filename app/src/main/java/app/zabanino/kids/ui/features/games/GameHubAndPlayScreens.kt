@@ -343,11 +343,11 @@ private fun MemoryMatchGame(
         ) {
             items(items = deck, key = { it.id }) { card ->
                 val isMatched = card.pairKey in matchedKeys
-                val isFaceUp = isMatched || card.id in flippedIds
                 val isHinted = hintCardId == card.id && !isMatched
+                val isFaceUp = isMatched || card.id in flippedIds || isHinted
                 Box(
                     modifier = Modifier
-                        .aspectRatio(1.08f)
+                        .aspectRatio(1.28f)
                         .clip(RoundedCornerShape(18.dp))
                         .background(
                             when {
@@ -423,13 +423,14 @@ private fun MemoryMatchGame(
 
         if (!allMatched) {
             SecondaryPillButton(
-                text = tr("راهنمایی: یک کارت را بررسی کن", "Hint: Focus on one card"),
+                text = tr("راهنما: واژه را ببین و صدایش را بشنو", "Hint: reveal a word and listen"),
                 icon = Icons.Rounded.Lightbulb,
                 modifier = Modifier.fillMaxWidth().testTag("memory_match_hint"),
                 onClick = {
-                    val unmatched = deck.firstOrNull { it.pairKey !in matchedKeys }
+                    val unmatched = deck.firstOrNull { it.pairKey !in matchedKeys && it.isWordCard }
                     if (unmatched != null) {
                         hintCardId = unmatched.id
+                        onPlayAudio(unmatched.audio, unmatched.wordEn, false)
                         onPlaySfx(SfxKind.TAP)
                     }
                 },
@@ -514,6 +515,17 @@ private fun VocabBingoGame(
                     onPlayNormal = { onPlayAudio(targetVocab.audioAsset, targetVocab.wordEn, false) },
                     onPlaySlow = { onPlayAudio(targetVocab.audioAsset, targetVocab.wordEn, true) },
                 )
+                if (showHint) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = tr(
+                            "راهنمای یادگیری: صدای آغازین واژه را آرام در ذهنت تکرار کن، بعد تصویر و حروف هر خانه را یکی‌یکی مقایسه کن.",
+                            "Learning tip: say the first sound quietly, then compare each picture and word on the board.",
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
 
@@ -591,14 +603,6 @@ private fun VocabBingoGame(
                     }
                 }
             }
-        }
-
-        if (showHint && !won) {
-            PipSpeechCard(
-                emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "به واژه‌ای که شنیدی دقت کن و تصویرهای صفحه را با آن مقایسه کن.",
-                messageEn = "Remember the word you heard and compare it with the pictures on the board.",
-            )
         }
 
         if (!won) {
@@ -859,8 +863,8 @@ private fun SentenceBuilderGame(
         if (hintShown && !checked) {
             PipSpeechCard(
                 emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "اول به معنی جمله و ترتیب معمول واژه‌ها فکر کن.",
-                messageEn = "Think about the sentence meaning and usual word order.",
+                messageFa = "اول پیدا کن جمله دربارهٔ چه کسی یا چه چیزی است؛ بعد ببین چه کاری انجام می‌دهد. واژه‌های کوتاه مثل a و the را هم جا نگذار.",
+                messageEn = "Find who or what the sentence is about, then the action. Keep small words such as a and the in the right places.",
             )
         }
 
@@ -1308,9 +1312,17 @@ private fun MultiRoundVocabGame(
             AudioActionRow(
                 onPlayNormal = { onPlayAudio(target.audioAsset, target.wordEn, false) },
                 onPlaySlow = { onPlayAudio(target.audioAsset, target.wordEn, true) },
-                normalLabelFa = "شنیدن تلفظ درست",
+                normalLabelFa = "شنیدن واژه",
                 normalLabelEn = "Hear Word",
             )
+            if (target.exampleEn.isNotBlank()) {
+                AudioActionRow(
+                    onPlayNormal = { onPlayAudio(target.exampleAudioAsset, target.exampleEn, false) },
+                    onPlaySlow = { onPlayAudio(target.exampleAudioAsset, target.exampleEn, true) },
+                    normalLabelFa = "شنیدن جملهٔ نمونه",
+                    normalLabelEn = "Hear Example Sentence",
+                )
+            }
             PrimaryPillButton(
                 text = if (round < rounds.lastIndex) tr("مرحله بعدی", "Next Stage") else tr("دیدن نتیجه", "See Result"),
                 icon = Icons.Rounded.Check,

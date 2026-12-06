@@ -315,6 +315,29 @@ class ContentAndSecurityTest {
     }
 
     @Test
+    fun welcomePhonicsNarrationMatchesAlphabetAndPhoneCardsStayReadable() = runTest {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val bundle = ContentRepository(AssetContentDataSource(context)).loadCurriculum()
+        val welcome = bundle.units.first { it.id == "welcome" }
+
+        assertEquals(
+            "The English alphabet: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z.",
+            welcome.phonics.audioTextEn,
+        )
+        assertTrue(welcome.phonics.titleEn.contains("A to Z"))
+        bundle.units.filter { it.unitNumber > 0 }.forEach { unit ->
+            val narration = unit.phonics.audioTextEn
+            assertTrue("${unit.id} needs explicit phonics narration", narration.isNotBlank())
+            unit.phonics.blendWords.forEach { word ->
+                assertTrue("${unit.id} narration omits ${word.word}", narration.contains(word.word, ignoreCase = true))
+            }
+        }
+        assertEquals(1, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardGridColumns)
+        assertEquals(1, calculateAdaptiveLayoutInfo(400.dp, 800.dp).cardGridColumns)
+        assertEquals(2, calculateAdaptiveLayoutInfo(420.dp, 800.dp).cardGridColumns)
+    }
+
+    @Test
     fun parentalControls_enforceUnitPacing_quietHours_andDailyScreenTimeLimit() = runTest {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
         val bundle = ContentRepository(AssetContentDataSource(ctx)).loadCurriculum()

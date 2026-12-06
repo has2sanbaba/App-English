@@ -748,13 +748,7 @@ fun ExerciseRunnerScreen(
 
                     // Educational Spotlight Mini-Card (shows pronunciation + example + illustration when available!)
                     if (correctVocab != null) {
-                        val answerAudio = resolveExerciseAnswerAudioCue(
-                            type = current.type,
-                            answerAsset = current.answerAudioAsset,
-                            answerText = current.answerAudioTextEn,
-                            correctVocabulary = correctVocab,
-                            expectedAnswer = activeCorrectAnswer,
-                        )
+                        val vocabularyAudio = resolveVocabularyAnswerAudioCues(correctVocab)
                         PetalCard(
                             containerColor = if (lastCorrect) PetalColors.MeadowGreenLight.copy(alpha = 0.45f)
                             else PetalColors.SkyBlueLight.copy(alpha = 0.55f),
@@ -795,11 +789,24 @@ fun ExerciseRunnerScreen(
                             }
                             Spacer(Modifier.height(8.dp))
                             AudioActionRow(
-                                onPlayNormal = { onPlayAudio(answerAudio.assetPath, answerAudio.text, false) },
-                                onPlaySlow = { onPlayAudio(answerAudio.assetPath, answerAudio.text, true) },
-                                normalLabelFa = if (answerAudio.isSentence) "شنیدن جمله کامل" else "تلفظ پاسخ درست",
-                                normalLabelEn = if (answerAudio.isSentence) "Hear Full Sentence" else "Hear Correct Word",
+                                onPlayNormal = {
+                                    onPlayAudio(vocabularyAudio.word.assetPath, vocabularyAudio.word.text, false)
+                                },
+                                onPlaySlow = {
+                                    onPlayAudio(vocabularyAudio.word.assetPath, vocabularyAudio.word.text, true)
+                                },
+                                normalLabelFa = "شنیدن واژه",
+                                normalLabelEn = "Hear Word",
                             )
+                            vocabularyAudio.sentence?.let { sentenceCue ->
+                                Spacer(Modifier.height(6.dp))
+                                AudioActionRow(
+                                    onPlayNormal = { onPlayAudio(sentenceCue.assetPath, sentenceCue.text, false) },
+                                    onPlaySlow = { onPlayAudio(sentenceCue.assetPath, sentenceCue.text, true) },
+                                    normalLabelFa = "شنیدن جملهٔ نمونه",
+                                    normalLabelEn = "Hear Example Sentence",
+                                )
+                            }
                         }
                     } else {
                         val answerAudio = resolveExerciseAnswerAudioCue(
