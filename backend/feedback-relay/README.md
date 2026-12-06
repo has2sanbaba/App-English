@@ -16,5 +16,6 @@ Click the **Deploy to Cloudflare** button above. Cloudflare automatically clones
 
 After deployment finishes, copy your Worker URL (`https://zabanino-private-feedback-relay.<subdomain>.workers.dev`) into GitHub Actions Secret `ZABANINO_FEEDBACK_ENDPOINT_URL`!
 
-- Health check endpoint: `GET /health` -> returns `{"ok": true, "service": "zabanino-private-feedback-relay", "version": "3.0.0", "configured": true}`.
+- Public health check endpoint: `GET /health` -> returns `{"ok": true, "service": "zabanino-private-feedback-relay", "version": "3.0.0", "configured": true}`.
+- Authenticated release preflight: `POST /health` with `X-Zabanino-App-Key` -> validates the configured app key without creating a feedback issue. Deploy the current `worker.js` before running the signed release workflow; an older deployed Worker may treat the empty POST body as an invalid feedback submission (HTTP 400). The GitHub Actions endpoint secret may contain the Worker base URL or that URL followed by `/health`.
 - Full Persian step-by-step setup guide: [`docs/private-feedback-setup-fa.md`](../../docs/private-feedback-setup-fa.md).
