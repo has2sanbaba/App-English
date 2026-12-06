@@ -119,7 +119,8 @@ class DomainEnginesTest {
             QuizEvaluator.evaluate(matchEx, "book=book", isEnglishOnlyMode = true).isCorrect,
         )
 
-        assertEquals(1, QuizEvaluator.calculateStars(0, 10))
+        assertEquals(0, QuizEvaluator.calculateStars(0, 10))
+        assertEquals(0, QuizEvaluator.calculateStars(0, 0))
         assertEquals(2, QuizEvaluator.calculateStars(6, 10))
         assertEquals(3, QuizEvaluator.calculateStars(9, 10))
 

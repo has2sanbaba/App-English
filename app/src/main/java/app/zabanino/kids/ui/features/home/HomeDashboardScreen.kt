@@ -3,6 +3,7 @@ package app.zabanino.kids.ui.features.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -399,13 +400,14 @@ fun HomeDashboardScreen(
             contentType = { "quick_tile" },
         ) { tile ->
             PetalCard(
+                modifier = Modifier.fillMaxWidth().aspectRatio(1f),
                 onClick = tile.onClick,
                 containerColor = MaterialTheme.colorScheme.surface,
                 borderColor = tile.color.copy(alpha = 0.25f),
             ) {
                 Box(
                     modifier = Modifier
-                        .size(44.dp)
+                        .size(40.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(tile.color.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center,
@@ -417,11 +419,11 @@ fun HomeDashboardScreen(
                         modifier = Modifier.size(24.dp),
                     )
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(6.dp))
                 Text(
                     text = tr(tile.titleFa, tile.titleEn),
                     modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -430,9 +432,9 @@ fun HomeDashboardScreen(
                 Text(
                     text = tr(tile.subtitleFa, tile.subtitleEn),
                     modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 3,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

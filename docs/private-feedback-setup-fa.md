@@ -1,102 +1,233 @@
-# راهنمای راه‌اندازی ارسال خصوصی گزارش خطا و پیشنهاد (Cloudflare Worker)
+# Zabanino Private Feedback Relay — Setup Guide (English / فارسی)
 
-در **زبانینو (Zabanino v3.0.0)** (`app.zabanino.kids`)، بخش **«گزارش خطا و پیشنهاد خصوصی»** به‌گونه‌ای طراحی شده است که پیام‌های کاربران **هرگز در مخزن عمومی گیت‌هاب نمایش داده نشوند**.
-کاربر گزارش را داخل برنامه ثبت می‌کند؛ برنامه آن را با رمزنگاری HTTPS و یک کلید اختصاصی به سرور واسط شما (Cloudflare Worker رایگان) می‌فرستد و سرور واسط به‌صورت خودکار یک Issue داخل **مخزن کاملاً خصوصی (Private Repo)** شما می‌سازد.
+This guide configures the optional private feedback path used by Zabanino Android releases. Reports are sent over HTTPS to a Cloudflare Worker, which creates an issue in a **private GitHub repository**. They must never be routed to the public application repository.
 
----
+> **Never commit or share credentials.** `GITHUB_TOKEN`, `APP_INTAKE_KEY`, and the matching GitHub Actions app key are secrets. Do not put real values in source files, screenshots, chat, issue comments, or command output. The checked-in `.dev.vars.example` contains placeholders only; copy it to the ignored local `.dev.vars` file for local development.
 
-## روش اول (پیشنهادی): استقرار خودکار تک‌کلیک روی Cloudflare
+## What you need
 
-با کلیک روی دکمه زیر، کلودفلر به‌صورت کاملاً خودکار پوشه [`backend/feedback-relay/`](../backend/feedback-relay/) را به حساب Cloudflare شما منتقل می‌کند، کد Worker را آپلود می‌نماید و **در همان صفحه استقرار، فیلدهای متغیر محیطی و کلیدهای محرمانه (Secrets) را از شما می‌پرسد**:
+- A Cloudflare account with Workers enabled and a `workers.dev` subdomain.
+- A dedicated **private** GitHub repository for the inbox, for example `OWNER/zabanino-private-feedback`.
+- A GitHub fine-grained personal access token with access only to that repository and **Issues: Read and write** permission.
+- A cryptographically random shared key of at least 32 characters. Generate one locally, for example with `openssl rand -hex 32`. Keep it private.
+- The repository's GitHub Actions secrets configured before publishing a release.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/has2sanbaba/App-English/tree/main/backend/feedback-relay)
+## 1. Create the private GitHub inbox and token
 
-> لینک مستقیم استقرار خودکار (برای کپی یا باز کردن در تب جدید):
-> `https://deploy.workers.cloudflare.com/?url=https://github.com/has2sanbaba/App-English/tree/main/backend/feedback-relay`
+1. Create a new GitHub repository and set its visibility to **Private**. Do not use `has2sanbaba/App-English` or any public repository as the inbox.
+2. In GitHub, open **Settings → Developer settings → Personal access tokens → Fine-grained tokens** and create a token.
+3. Restrict repository access to only the private inbox repository. Under **Repository permissions**, grant **Issues: Read and write**. Do not grant unrelated permissions.
+4. Copy the token once into a secure password manager. It will be entered as the Worker secret `GITHUB_TOKEN`; do not put it in `wrangler.toml` or commit it.
+5. Generate a separate random key (32+ characters) for `APP_INTAKE_KEY`. The exact same value must later be configured as GitHub Actions secret `ZABANINO_FEEDBACK_APP_KEY`.
 
-### پیش‌نیاز ۵ دقیقه‌ای قبل از کلیک روی دکمه استقرار
+## 2. Deploy the Cloudflare Worker
 
-#### ۱. ساخت یک مخزن خصوصی (Private) در گیت‌هاب
-1. در GitHub یک مخزن **Private** جدید بسازید؛ مثلاً: `has2sanbaba/zabanino-private-feedback`.
-2. مطمئن شوید گزینه **Visibility = Private** فعال باشد تا هیچ‌کس جز شما گزارش‌ها را نبیند.
+The Worker source and Wrangler configuration live in [`backend/feedback-relay/`](../backend/feedback-relay/). The checked-in `wrangler.toml` has a sample private inbox name; edit `PRIVATE_GITHUB_REPO` to your own `OWNER/REPO` before deploying. This is a non-secret variable. Never point it at a public repository.
 
-#### ۲. ساخت توکن محدود (Fine-Grained Personal Access Token)
-1. در GitHub به مسیر **Settings → Developer settings → Personal access tokens → Fine-grained tokens** بروید.
-2. گزینه **Only select repositories** را روی همان مخزن خصوصی (`zabanino-private-feedback`) قرار دهید.
-3. در بخش **Repository permissions**، فقط مجوز **Issues → Read and write** را فعال کنید (هیچ مجوز دیگری لازم نیست!).
-4. توکن تولیدشده را کپی کرده و در جای امن نگه دارید (این مقدار برای `GITHUB_TOKEN` است).
+### Option A — Wrangler CLI (recommended, explicit setup)
 
-#### ۳. انتخاب یک کلید محرمانه تصادفی (`APP_INTAKE_KEY`)
-یک رشته تصادفی حداقل ۳۲ کاراکتری بسازید (مثلاً با دستور `openssl rand -hex 24` یا یک رمزساز امن). این کلید تضمین می‌کند فقط اپلیکیشن زبانینو بتواند به Worker شما پیام بفرستد.
+Install Node.js/npm, then run:
 
----
-
-### وارد کردن متغیرها و کلیدهای محرمانه هنگام کلیک روی دکمه Deploy to Cloudflare
-
-وقتی روی دکمه **Deploy to Cloudflare** کلیک می‌کنید:
-1. وارد حساب رایگان Cloudflare خود شوید و اتصال GitHub را تأیید کنید.
-2. Cloudflare به‌طور خودکار فایل‌های `wrangler.toml`، `.dev.vars.example` و `package.json` را می‌خواند و فرم تنظیمات زیر را نمایش می‌دهد:
-
-| نام فیلد در فرم Cloudflare | نوع | چه مقداری وارد کنید؟ |
-| --- | --- | --- |
-| **`PRIVATE_GITHUB_REPO`** | Environment Variable | نام مخزن **خصوصی** شما با قالب `owner/repo` (مثلاً `has2sanbaba/zabanino-private-feedback`). **هرگز مخزن عمومی برنامه را وارد نکنید!** |
-| **`GITHUB_TOKEN`** | Encrypted Secret (محرمانه) | توکن Fine-Grained گیت‌هاب که در گام ۲ ساختید (فقط با دسترسی `Issues: Read and write` روی مخزن خصوصی). |
-| **`APP_INTAKE_KEY`** | Encrypted Secret (محرمانه) | همان کلید تصادفی ۳۲ کاراکتری که در گام ۳ ساختید. |
-
-3. روی **Create and deploy** کلیک کنید!
-4. پس از پایان استقرار (کمتر از ۱ دقیقه)، آدرس Worker شما ساخته می‌شود؛ مثلاً:
-   ```text
-   https://zabanino-private-feedback-relay.<subdomain>.workers.dev
-   ```
-5. برای اطمینان از سلامت و پیکربندی صحیح Worker، آدرس `/health` را در مرورگر باز کنید:
-   ```text
-   https://zabanino-private-feedback-relay.<subdomain>.workers.dev/health
-   ```
-   اگر همه کلیدها درست وارد شده باشند، خروجی زیر را می‌بینید (بدون افشای هیچ کلیدی):
-   ```json
-   {"ok":true,"service":"zabanino-private-feedback-relay","version":"3.0.0","configured":true}
-   ```
-
-> **نکتهٔ ارسال گزارش:** نسخهٔ Worker گزارش را بدون وابستگی به برچسب‌های ازپیش‌ساخته‌شده در مخزن ثبت می‌کند؛ دسته‌بندی در عنوان و متن Issue باقی می‌ماند. هر بار که کد `backend/feedback-relay/worker.js` را تغییر می‌دهید، Worker را دوباره با `cd backend/feedback-relay && npx wrangler deploy` مستقر کنید. اگر برنامه پاسخ تأییدشده دریافت نکند، گزارش در صف دستگاه باقی می‌ماند و رابط برنامه خطای پیکربندی/اتصال را نشان می‌دهد.
-
----
-
-## اتصال نهایی Worker به بیلدهای APK در GitHub Actions
-
-در مخزن اصلی `has2sanbaba/App-English` به مسیر زیر بروید:
-**Settings → Secrets and variables → Actions → New repository secret**
-
-و دو Secret زیر را ثبت کنید:
-
-| نام Secret در GitHub Actions | مقدار |
-| --- | --- |
-| `ZABANINO_FEEDBACK_ENDPOINT_URL` | آدرس HTTPS سرور کلودفلر (مثلاً `https://zabanino-private-feedback-relay.<subdomain>.workers.dev`؛ workflow هم آدرس پایه و هم آدرسی که به `/health` ختم شود را می‌پذیرد) |
-| `ZABANINO_FEEDBACK_APP_KEY` | دقیقاً همان کلید محرمانه `APP_INTAKE_KEY` که در Cloudflare ثبت کردید |
-
-از این پس، هر Release ساخته‌شده توسط `.github/workflows/android-release.yml` به‌صورت خودکار و امن این مقادیر را داخل `BuildConfig` قرار می‌دهد. پیش از ساخت APK، workflow درخواست آزمایشیِ بی‌اثر و احراز‌شده به `/health` می‌فرستد تا دسترسی، پیکربندی رله و تطبیق کلید برنامه با Worker را بررسی کند؛ این بررسی هیچ Issue یا گزارشی نمی‌سازد. فقط اگر همه‌چیز آماده باشد انتشار ادامه می‌یابد؛ بنابراین بیلدِ بدون امکان ارسال گزارش منتشر نمی‌شود. پس از هر تغییر کلید یا آدرس، APK جدید بسازید و روی دستگاه نصب کنید.
-
----
-
-## روش دوم (دستی با Wrangler CLI)
-
-اگر ترجیح می‌دهید از ترمینال محلی مستقر کنید:
-
-```bash
+```sh
 cd backend/feedback-relay
 npm install
+npm test
 npx wrangler login
+```
+
+Edit `wrangler.toml` and set the private inbox:
+
+```toml
+[vars]
+PRIVATE_GITHUB_REPO = "OWNER/zabanino-private-feedback"
+```
+
+Add the two encrypted Worker secrets. Wrangler prompts for each value; enter the GitHub token and random shared key without putting either value in the command itself:
+
+```sh
 npx wrangler secret put GITHUB_TOKEN
 npx wrangler secret put APP_INTAKE_KEY
 npx wrangler deploy
 ```
 
-*(در صورت نیاز به تغییر نام مخزن خصوصی، مقدار `PRIVATE_GITHUB_REPO` در `backend/feedback-relay/wrangler.toml` را ویرایش کنید.)*
+Keep the deploy output's `workers.dev` URL. It will look like `https://<worker-name>.<your-subdomain>.workers.dev`.
+
+### Option B — Cloudflare dashboard / deploy button
+
+You may use the Cloudflare deploy button below to import the Worker source, or create/deploy the Worker through the Cloudflare dashboard. Confirm the source is from this repository's `backend/feedback-relay` directory and set the runtime configuration explicitly; do not assume the button imports `.dev.vars.example` as encrypted production secrets.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/has2sanbaba/App-English/tree/main/backend/feedback-relay)
+
+In the Worker settings, configure:
+
+- **Variable** `PRIVATE_GITHUB_REPO` = your private inbox in `OWNER/REPO` form.
+- **Encrypted secrets** `GITHUB_TOKEN` and `APP_INTAKE_KEY` = the values created above.
+
+Save the settings and deploy the Worker. For later source changes, deploy the updated Worker again.
+
+## 3. Verify the deployed relay
+
+Open `https://<worker-name>.<your-subdomain>.workers.dev/health` in a browser. A healthy, configured Worker returns JSON similar to:
+
+```json
+{"ok":true,"service":"zabanino-private-feedback-relay","version":"3.0.0","configured":true}
+```
+
+The GET health endpoint confirms that required configuration exists, but **does not verify the shared key or GitHub token's permissions**. The release workflow performs the authenticated `POST /health` preflight with the configured app key; that check creates no issue. The Worker rejects missing/wrong keys and misconfigured requests. Never paste the key into a URL or publish it in logs.
+
+## 4. Configure GitHub Actions for Android releases
+
+In the **application repository** (`has2sanbaba/App-English`), open **Settings → Secrets and variables → Actions → New repository secret** and add:
+
+| Secret name | Value |
+| --- | --- |
+| `ZABANINO_FEEDBACK_ENDPOINT_URL` | The HTTPS Worker base URL, e.g. `https://<worker-name>.<your-subdomain>.workers.dev`. A URL ending in `/health` is also accepted by the release preflight. |
+| `ZABANINO_FEEDBACK_APP_KEY` | The exact same random key configured in Cloudflare as `APP_INTAKE_KEY`. |
+
+These values are consumed by `.github/workflows/android-release.yml` and injected into the release build configuration. Before building/publishing, the workflow checks that both secrets exist, the URL is HTTPS, and an authenticated `POST /health` succeeds. This preflight does **not** submit a report or create a GitHub issue. A release stops if the relay is not ready. After changing the endpoint or shared key, configure both sides consistently and build/install a new APK.
+
+Do not add these credentials to repository variables, checked-in Gradle files, `local.properties`, or a public build artifact. Keep the GitHub token only in the Cloudflare Worker secret store; the Android app receives the shared intake key, never the GitHub token.
+
+## 5. Local Worker development and tests
+
+For local development, create `backend/feedback-relay/.dev.vars` from the example file and enter local test credentials there. `.dev.vars` must remain untracked/ignored; never overwrite the example with real values.
+
+```sh
+cd backend/feedback-relay
+cp .dev.vars.example .dev.vars
+# Edit .dev.vars with local-only values; edit wrangler.toml's PRIVATE_GITHUB_REPO too.
+npm install
+npm test
+npm run dev
+```
+
+Use the local URL printed by Wrangler to test. The local Worker needs valid credentials to create an actual issue; use a private test inbox and a narrowly scoped token. Do not submit real children's personal information during testing. Stop the dev server when finished.
+
+## Privacy, behavior, and troubleshooting
+
+- Reports are sent to the configured Worker and routed to the configured private GitHub inbox. The relay code does not create issues in the public app repository unless an operator incorrectly configures `PRIVATE_GITHUB_REPO`.
+- The Android client uses HTTPS and an app intake key. The GitHub token stays on the Worker and is never bundled into the APK.
+- The Worker accepts authenticated JSON `POST` requests, limits payload size, and does not log report contents or secrets. Its health responses do not disclose credentials or repository details.
+- If the relay is unavailable, the app's feedback flow can report a submission failure; use its retry option when available. A release workflow failure is a configuration gate, not a submitted user report.
+- **`configured: false` on GET `/health`:** check the Worker variable and both encrypted secrets, then redeploy/restart as appropriate.
+- **Authenticated release preflight fails:** confirm `ZABANINO_FEEDBACK_ENDPOINT_URL` is the correct HTTPS Worker URL, both app/Worker keys match exactly, the latest Worker is deployed, and `POST /health` is supported.
+- **Issue creation fails:** ensure the repository exists, is private, is spelled exactly as `OWNER/REPO`, and the fine-grained token is unexpired and has **Issues: Read and write** access to that repository. Check Cloudflare Worker logs for the sanitized upstream status/request ID; do not log or share report bodies or secrets.
+- **No production secrets are set:** configure them in Cloudflare and GitHub Actions as above. Do not put secret values in this document or commit them to the repository.
 
 ---
 
-## اگر سرور واسط تنظیم نشده باشد یا کاربر آفلاین باشد چه می‌شود؟
+# راهنمای فارسی راه‌اندازی رلهٔ خصوصی گزارش‌ها
 
-زبانینو کاملاً **آفلاین‌محور (Offline-First)** است:
-- اگر هنوز Secretها تنظیم نشده باشند یا گوشی به اینترنت متصل نباشد، گزارش کودک/والدین به‌صورت امن در پایگاه‌داده محلی Room (**صف آفلاین امن**) ذخیره می‌شود.
-- کاربر هر زمان که خواست می‌تواند با یک لمس روی **«تلاش مجدد»** آن را دوباره ارسال کند، یا با دکمه **«اشتراک خصوصی»** متن گزارش را بدون اطلاعات شخصی کودک از طریق ایمیل/پیام‌رسان دلخواه مستقیماً برای توسعه‌دهنده بفرستد.
-- پیام‌ها **هرگز** در مخزن عمومی گیت‌هاب منتشر نمی‌شوند.
+این راهنما مسیر اختیاری ارسال گزارش در نسخه‌های اندروید زبانینو را توضیح می‌دهد. گزارش از طریق HTTPS به Cloudflare Worker فرستاده می‌شود و Worker آن را به شکل Issue در یک مخزن گیت‌هاب **خصوصی** ثبت می‌کند. مقصد گزارش‌ها هرگز نباید مخزن عمومی برنامه باشد.
+
+> **اطلاعات محرمانه را منتشر یا commit نکنید.** مقدارهای `GITHUB_TOKEN`، `APP_INTAKE_KEY` و کلید متناظر GitHub Actions محرمانه‌اند. آن‌ها را در فایل‌های کد، تصویر، گفتگو، گزارش خطا یا خروجی فرمان قرار ندهید. فایل `.dev.vars.example` فقط نمونه و دارای مقدارهای جایگزین است؛ برای توسعهٔ محلی آن را به `.dev.vars` کپی کنید. فایل واقعی `.dev.vars` نباید وارد Git شود.
+
+## پیش‌نیازها
+
+- حساب Cloudflare با دسترسی Workers و یک زیردامنهٔ `workers.dev`.
+- یک مخزن GitHub جداگانه و **خصوصی** برای دریافت گزارش‌ها؛ مثلاً `OWNER/zabanino-private-feedback`.
+- توکن Fine-grained گیت‌هاب که فقط به همان مخزن دسترسی داشته و مجوز **Issues: Read and write** داشته باشد.
+- یک کلید تصادفی امن با حداقل ۳۲ نویسه؛ می‌توانید آن را به‌صورت محلی با `openssl rand -hex 32` بسازید. کلید را محرمانه نگه دارید.
+- تنظیم Secretهای GitHub Actions در مخزن برنامه، پیش از انتشار نسخه.
+
+## ۱. ساخت صندوق خصوصی گزارش‌ها و توکن
+
+1. در GitHub مخزنی تازه بسازید و سطح دسترسی آن را **Private** قرار دهید. از مخزن عمومی `has2sanbaba/App-English` برای صندوق گزارش استفاده نکنید.
+2. به **Settings → Developer settings → Personal access tokens → Fine-grained tokens** بروید و توکن جدید بسازید.
+3. دسترسی توکن را فقط به مخزن خصوصی صندوق گزارش محدود کنید. در **Repository permissions** فقط مجوز **Issues: Read and write** را بدهید؛ مجوز نامرتبط دیگری لازم نیست.
+4. توکن را فقط یک‌بار در password manager امن ذخیره کنید. این مقدار برای Secret به نام `GITHUB_TOKEN` در Worker است؛ آن را در `wrangler.toml` یا Git commit نکنید.
+5. کلید تصادفی جداگانه‌ای با حداقل ۳۲ نویسه برای `APP_INTAKE_KEY` بسازید. همین مقدار باید بعداً عیناً در GitHub Actions با نام `ZABANINO_FEEDBACK_APP_KEY` ثبت شود.
+
+## ۲. استقرار Cloudflare Worker
+
+کد Worker و تنظیم Wrangler در [`backend/feedback-relay/`](../backend/feedback-relay/) قرار دارند. در `wrangler.toml` مقدار نمونهٔ صندوق خصوصی را با مخزن خود به صورت `OWNER/REPO` جایگزین کنید. این متغیر محرمانه نیست، اما حتماً باید به مخزن خصوصی اشاره کند، نه مخزن عمومی.
+
+### روش الف — Wrangler CLI (پیشنهادی)
+
+Node.js و npm را نصب کنید، سپس:
+
+```sh
+cd backend/feedback-relay
+npm install
+npm test
+npx wrangler login
+```
+
+در `wrangler.toml` تنظیم کنید:
+
+```toml
+[vars]
+PRIVATE_GITHUB_REPO = "OWNER/zabanino-private-feedback"
+```
+
+دو Secret رمزگذاری‌شده را ثبت کنید. Wrangler هنگام اجرای هر فرمان مقدار را از شما می‌پرسد؛ خود مقدار محرمانه را در متن فرمان ننویسید:
+
+```sh
+npx wrangler secret put GITHUB_TOKEN
+npx wrangler secret put APP_INTAKE_KEY
+npx wrangler deploy
+```
+
+آدرس `workers.dev` نمایش‌داده‌شده پس از استقرار را نگه دارید؛ قالب آن شبیه `https://<worker-name>.<your-subdomain>.workers.dev` است.
+
+### روش ب — داشبورد Cloudflare یا دکمهٔ استقرار
+
+می‌توانید از دکمهٔ زیر برای واردکردن کد Worker استفاده کنید یا Worker را از داشبورد Cloudflare بسازید. اطمینان حاصل کنید که کد از پوشهٔ `backend/feedback-relay` همین مخزن آمده و تنظیمات runtime را خودتان کامل می‌کنید؛ فرض نکنید دکمهٔ استقرار فایل `.dev.vars.example` را به‌عنوان Secret رمزگذاری‌شدهٔ production وارد می‌کند.
+
+[![استقرار در Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/has2sanbaba/App-English/tree/main/backend/feedback-relay)
+
+در تنظیمات Worker این موارد را ثبت کنید:
+
+- متغیر **`PRIVATE_GITHUB_REPO`** = نام مخزن خصوصی با قالب `OWNER/REPO`.
+- Secretهای رمزگذاری‌شدهٔ **`GITHUB_TOKEN`** و **`APP_INTAKE_KEY`** = مقدارهایی که در مرحلهٔ قبل ساختید.
+
+تنظیمات را ذخیره و Worker را Deploy کنید. پس از تغییر کد Worker نیز نسخهٔ به‌روز را دوباره Deploy کنید.
+
+## ۳. بررسی سلامت رله
+
+در مرورگر آدرس `https://<worker-name>.<your-subdomain>.workers.dev/health` را باز کنید. پاسخ Worker تنظیم‌شده شبیه این است:
+
+```json
+{"ok":true,"service":"zabanino-private-feedback-relay","version":"3.0.0","configured":true}
+```
+
+درخواست GET سلامت فقط وجود تنظیمات لازم را بررسی می‌کند؛ **کلید مشترک یا مجوز توکن گیت‌هاب را آزمایش نمی‌کند**. پیش‌آزمایی انتشار، درخواست احراز هویت‌شدهٔ `POST /health` را با کلید برنامه انجام می‌دهد و هیچ گزارشی ثبت نمی‌کند. Worker درخواست‌های فاقد کلید صحیح یا پیکربندی ناقص را رد می‌کند. کلید را در URL قرار ندهید و در log منتشر نکنید.
+
+## ۴. تنظیم GitHub Actions برای انتشار اندروید
+
+در مخزن **برنامه** (`has2sanbaba/App-English`) به **Settings → Secrets and variables → Actions → New repository secret** بروید و این دو Secret را بسازید:
+
+| نام Secret | مقدار |
+| --- | --- |
+| `ZABANINO_FEEDBACK_ENDPOINT_URL` | آدرس پایهٔ HTTPS مربوط به Worker؛ مثلاً `https://<worker-name>.<your-subdomain>.workers.dev`. آدرسی که به `/health` ختم شود نیز در پیش‌آزمایی پذیرفته می‌شود. |
+| `ZABANINO_FEEDBACK_APP_KEY` | دقیقاً همان کلیدی که در Cloudflare برای `APP_INTAKE_KEY` ثبت کردید. |
+
+این مقدارها در `.github/workflows/android-release.yml` مصرف و در تنظیمات build انتشار قرار می‌گیرند. Workflow پیش از ساخت/انتشار بررسی می‌کند هر دو Secret موجود باشند، آدرس HTTPS باشد و درخواست احراز هویت‌شدهٔ `POST /health` موفق شود. این پیش‌آزمایی گزارش ارسال نمی‌کند و Issue نمی‌سازد. اگر رله آماده نباشد انتشار متوقف می‌شود. پس از عوض‌کردن URL یا کلید، هر دو سمت را هماهنگ کنید و APK جدید بسازید و نصب کنید.
+
+توکن GitHub را فقط در Secretهای Cloudflare نگه دارید؛ هرگز آن را وارد APK نکنید. کلید رله را در فایل‌های Gradle، `local.properties`، متغیر عمومی یا artifact قابل انتشار قرار ندهید.
+
+## ۵. توسعه و آزمون محلی Worker
+
+برای اجرای محلی، از فایل نمونه یک فایل `backend/feedback-relay/.dev.vars` بسازید و مقدارهای آزمایشی را فقط در فایل محلی وارد کنید. فایل `.dev.vars` باید از Git خارج بماند؛ فایل نمونه را با اطلاعات واقعی بازنویسی نکنید.
+
+```sh
+cd backend/feedback-relay
+cp .dev.vars.example .dev.vars
+# .dev.vars را فقط برای محیط محلی و PRIVATE_GITHUB_REPO در wrangler.toml را تنظیم کنید.
+npm install
+npm test
+npm run dev
+```
+
+برای آزمون، از آدرس محلی‌ای که Wrangler چاپ می‌کند استفاده کنید. ساخت Issue واقعی به credential معتبر نیاز دارد؛ صندوق آزمایشی خصوصی و توکن محدود استفاده کنید. هنگام آزمون اطلاعات شخصی واقعی کودکان را نفرستید. پس از پایان، سرور توسعه را متوقف کنید.
+
+## حریم خصوصی، رفتار و رفع اشکال
+
+- گزارش‌ها به Worker تنظیم‌شده ارسال و به صندوق خصوصی تنظیم‌شده هدایت می‌شوند. کد رله به مخزن عمومی برنامه Issue نمی‌سازد، مگر آنکه مدیر به‌اشتباه `PRIVATE_GITHUB_REPO` را روی مخزن عمومی تنظیم کند.
+- برنامهٔ اندروید از HTTPS و کلید ورودی برنامه استفاده می‌کند. توکن GitHub روی Worker می‌ماند و داخل APK قرار نمی‌گیرد.
+- Worker درخواست JSON احراز هویت‌شده را می‌پذیرد، اندازهٔ payload را محدود می‌کند و متن گزارش یا Secretها را log نمی‌کند. پاسخ سلامت نیز کلیدها یا جزئیات مخزن را افشا نمی‌کند.
+- اگر رله در دسترس نباشد، فرایند گزارش برنامه می‌تواند خطای ارسال نشان دهد؛ در صورت وجود، از گزینهٔ تلاش مجدد استفاده کنید. خطای workflow انتشار یک مانع پیکربندی است و به معنی ارسال گزارش کاربر نیست.
+- **`configured: false` در GET `/health`:** متغیر Worker و هر دو Secret رمزگذاری‌شده را بررسی و سپس Worker را دوباره مستقر/راه‌اندازی کنید.
+- **شکست پیش‌آزمایی انتشار:** آدرس صحیح HTTPS، یکسان‌بودن دقیق کلیدهای دو سمت، استقرار آخرین نسخهٔ Worker و پشتیبانی از `POST /health` را بررسی کنید.
+- **ثبت Issue ناموفق است:** وجود و خصوصی‌بودن مخزن، املای دقیق `OWNER/REPO`، انقضانداشتن توکن و مجوز **Issues: Read and write** را بررسی کنید. در Cloudflare logs فقط وضعیت پالایش‌شده و request ID را ببینید؛ متن گزارش یا Secret را log یا ارسال نکنید.
+- **Secretهای محیط production تنظیم نشده‌اند:** مراحل Cloudflare و GitHub Actions بالا را انجام دهید. مقدار Secretها را در این سند یا مخزن Git ننویسید.

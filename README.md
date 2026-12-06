@@ -14,7 +14,7 @@
   <a href="docs/installation-fa.md">Installation (FA)</a> •
   <a href="docs/architecture-fa.md">Architecture (FA)</a> •
   <a href="docs/testing-fa.md">Testing (FA)</a> •
-  <a href="docs/private-feedback-setup-fa.md">Private Feedback Setup (FA)</a> •
+  <a href="docs/private-feedback-setup-fa.md">Private Feedback Setup (EN/FA)</a> •
   <a href="docs/release-fa.md">Signed Release Guide (FA)</a>
 </p>
 
