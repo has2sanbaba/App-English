@@ -48,3 +48,26 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew :app:testDebugUnitTest --tests 'app.zabanino.kids.FeedbackRelayLiveIntegrationTest' --stacktrace
+
+      - name: Report safe relay failure diagnostic
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob
+          import re
+          import xml.etree.ElementTree as ET
+
+          pattern = re.compile(r"Android report sender did not confirm delivery: (HTTP [1-5][0-9]{2}|no HTTP response \(configuration or network failure\))")
+          for report in glob.glob("app/build/test-results/testDebugUnitTest/TEST-*.xml"):
+              try:
+                  root = ET.parse(report).getroot()
+              except (ET.ParseError, OSError):
+                  continue
+              for failure in root.iter("failure"):
+                  match = pattern.search(failure.get("message", ""))
+                  if match:
+                      print(f"Safe feedback relay diagnostic: {match.group(1)}")
+                      raise SystemExit(0)
+          print("Live smoke test failed without a safe HTTP-status diagnostic.")
+          PY
