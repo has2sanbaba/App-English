@@ -38,6 +38,26 @@ sealed class FeedbackDispatchResult {
     data class SavedLocally(val reasonFa: String, val reasonEn: String) : FeedbackDispatchResult()
 }
 
+internal fun feedbackSubmissionEndpoint(endpointUrl: String): String? {
+    val url = runCatching { URL(endpointUrl.trim()) }.getOrNull() ?: return null
+    if (!url.protocol.equals("https", ignoreCase = true) || url.host.isBlank()) return null
+    if (url.userInfo != null || url.query != null || url.ref != null) return null
+
+    // Release configuration accepts either the Worker base URL or its /health URL.
+    // Reports must go to the Worker root, since POST /health is only a preflight.
+    val configuredPath = url.path.trimEnd('/')
+    val submissionPath = if (configuredPath.endsWith("/health", ignoreCase = true)) {
+        configuredPath.dropLast("/health".length)
+    } else {
+        configuredPath
+    }
+    return runCatching {
+        URL(url.protocol, url.host, url.port, submissionPath.ifBlank { "/" })
+            .toExternalForm()
+            .trimEnd('/')
+    }.getOrNull()
+}
+
 internal fun feedbackRelayFailureMessage(code: Int): Pair<String, String> = when {
     code == 401 -> "کلید امن برنامه با سرویس ارسال هماهنگ نیست؛ گزارش در دستگاه ذخیره شد. تنظیم کلیدها باید بررسی شود." to "The app could not authenticate with the feedback service. The report is saved locally; the relay configuration needs checking."
     code == 404 -> "آدرس سرویس ارسال پیدا نشد؛ گزارش در دستگاه ذخیره شد. آدرس Worker باید بررسی شود." to "The feedback endpoint was not found. The report is saved locally; check the Worker URL."
@@ -67,8 +87,7 @@ object PrivateFeedbackClient {
         endpointUrl: String = BuildConfig.FEEDBACK_ENDPOINT_URL,
         appKey: String = BuildConfig.FEEDBACK_APP_KEY,
     ): Boolean {
-        val url = runCatching { URL(endpointUrl.trim()) }.getOrNull() ?: return false
-        return url.protocol.equals("https", ignoreCase = true) && url.host.isNotBlank() && appKey.isNotBlank()
+        return feedbackSubmissionEndpoint(endpointUrl) != null && appKey.isNotBlank()
     }
 
     suspend fun sendPrivately(
@@ -93,7 +112,12 @@ object PrivateFeedbackClient {
                 deviceSummary = report.deviceSummary.ifBlank { buildAnonymousDeviceSummary() },
             )
             val bodyBytes = json.encodeToString(payload).toByteArray(Charsets.UTF_8)
-            val conn = (URL(endpointUrl.trim()).openConnection() as HttpURLConnection).apply {
+            val submissionEndpoint = feedbackSubmissionEndpoint(endpointUrl)
+                ?: return@withContext FeedbackDispatchResult.SavedLocally(
+                    reasonFa = "آدرس سرویس ارسال معتبر نیست؛ گزارش در دستگاه ذخیره شد.",
+                    reasonEn = "The feedback service URL is invalid. The report is saved locally.",
+                )
+            val conn = (URL(submissionEndpoint).openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 doOutput = true
                 connectTimeout = 10_000

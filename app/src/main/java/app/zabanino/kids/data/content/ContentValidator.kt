@@ -77,9 +77,10 @@ object ContentValidator {
             if (v.pronunciationHintFa.isBlank()) {
                 issues.add("Missing Persian pronunciation hint in '${v.id}'")
             } else {
+                // «آی» is the conventional long-vowel spelling of eye in Persian, so it needs no short-vowel mark.
                 v.pronunciationHintFa.replace('\u200C', ' ').split(Regex("\\s+"))
                     .filter { token -> token.any { it in '\u0600'..'\u06FF' } }
-                    .filter { token -> token.none { it in '\u064B'..'\u065F' } }
+                    .filter { token -> token.none { it in '\u064B'..'\u065F' } && token != "آی" }
                     .forEach { token -> issues.add("Pronunciation hint needs vowel marks in '${v.id}': $token") }
             }
             if (v.unitId != unit.id) {

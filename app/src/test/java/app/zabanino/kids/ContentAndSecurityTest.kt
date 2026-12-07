@@ -87,7 +87,7 @@ class ContentAndSecurityTest {
                     if (syllable.any { it in '\u0600'..'\u06ff' }) {
                         assertTrue(
                             "Missing vowel marks in ${v.id} pronunciation '$syllable'",
-                            syllable.any { it in '\u064b'..'\u065f' },
+                            syllable.any { it in '\u064b'..'\u065f' } || syllable == "آی",
                         )
                     }
                 }
@@ -340,9 +340,14 @@ class ContentAndSecurityTest {
                 assertTrue("${unit.id} narration omits ${word.word}", narration.contains(word.word, ignoreCase = true))
             }
         }
+        val eye = bundle.units.single { it.id == "unit_03" }.vocabulary.single { it.wordEn == "eye" }
+        assertEquals("چشم", eye.meaningFa)
+        assertEquals("آی", eye.pronunciationHintFa)
         assertEquals(1, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardGridColumns)
         assertEquals(1, calculateAdaptiveLayoutInfo(400.dp, 800.dp).cardGridColumns)
         assertEquals(2, calculateAdaptiveLayoutInfo(420.dp, 800.dp).cardGridColumns)
+        assertEquals(1.3f, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardAspectRatio, 0f)
+        assertEquals(1f, calculateAdaptiveLayoutInfo(610.dp, 800.dp).cardAspectRatio, 0f)
     }
 
     @Test

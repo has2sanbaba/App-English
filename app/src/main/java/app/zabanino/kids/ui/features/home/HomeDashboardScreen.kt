@@ -400,7 +400,7 @@ fun HomeDashboardScreen(
             contentType = { "quick_tile" },
         ) { tile ->
             PetalCard(
-                modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+                modifier = Modifier.fillMaxWidth().aspectRatio(adaptive.cardAspectRatio),
                 onClick = tile.onClick,
                 containerColor = MaterialTheme.colorScheme.surface,
                 borderColor = tile.color.copy(alpha = 0.25f),
