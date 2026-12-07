@@ -81,16 +81,22 @@ In the **application repository** (`has2sanbaba/App-English`), open **Settings �
 
 | Secret name | Value |
 | --- | --- |
-| `ZABANINO_FEEDBACK_ENDPOINT_URL` | The HTTPS Worker base URL, e.g. `https://<worker-name>.<your-subdomain>.workers.dev`. A URL ending in `/health` is also accepted by the release preflight. |
+| `ZABANINO_FEEDBACK_ENDPOINT_URL` | The HTTPS Worker base URL, e.g. `https://<worker-name>.<your-subdomain>.workers.dev`. A URL ending in `/health` is also accepted; before sending an actual report, the Android client removes that suffix because `POST /health` is only a preflight route. |
 | `ZABANINO_FEEDBACK_APP_KEY` | The exact same random key configured in Cloudflare as `APP_INTAKE_KEY`. |
 
 These values are consumed by `.github/workflows/android-release.yml` and injected into the release build configuration. Before building/publishing, the workflow checks that both secrets exist, the URL is HTTPS, and an authenticated `POST /health` succeeds. This preflight does **not** submit a report or create a GitHub issue. A release stops if the relay is not ready. After changing the endpoint or shared key, configure both sides consistently and build/install a new APK.
 
 Do not add these credentials to repository variables, checked-in Gradle files, `local.properties`, or a public build artifact. Keep the GitHub token only in the Cloudflare Worker secret store; the Android app receives the shared intake key, never the GitHub token.
 
+### Run the live end-to-end smoke test
+
+For a real submission check (including the Worker-to-GitHub permissions that the health preflight cannot verify), open **Actions → Private Feedback Relay — Live Smoke Test → Run workflow** in the application repository and run it from `main`. It reads the same `ZABANINO_FEEDBACK_ENDPOINT_URL` and `ZABANINO_FEEDBACK_APP_KEY` secrets used by releases and invokes the Android app's `PrivateFeedbackClient` itself. It sends one clearly labeled synthetic report through the deployed Worker; each successful run creates an issue in the private inbox. No user data is included, and neither the app key nor the report payload is printed. Avoid repeated runs unless needed; close the synthetic issue after checking it if you want to keep the inbox tidy.
+
+This live test is distinct from the release `POST /health` preflight: health confirms configuration and app-key authentication without creating an issue, while the smoke test exercises the actual report path and verifies the returned `ZBN-…` reference. If it fails, check the Action result and the Worker logs for the sanitized upstream status/request ID; do not copy secrets or report text into logs or comments.
+
 ## 5. Local Worker development and tests
 
-For local development, create `backend/feedback-relay/.dev.vars` from the example file and enter local test credentials there. `.dev.vars` must remain untracked/ignored; never overwrite the example with real values.
+For local development, create `backend/feedback-relay/.dev.vars` from the example file and enter local test credentials there. `.dev.vars` must remain untracked/ignored; never overwrite the example with real values. `npm test` runs mocked Worker tests only; it does not send a live report or create an issue. `npm run dev` starts a local Worker that can create a real issue if you submit a report using valid local credentials.
 
 ```sh
 cd backend/feedback-relay
@@ -199,16 +205,22 @@ npx wrangler deploy
 
 | نام Secret | مقدار |
 | --- | --- |
-| `ZABANINO_FEEDBACK_ENDPOINT_URL` | آدرس پایهٔ HTTPS مربوط به Worker؛ مثلاً `https://<worker-name>.<your-subdomain>.workers.dev`. آدرسی که به `/health` ختم شود نیز در پیش‌آزمایی پذیرفته می‌شود. |
+| `ZABANINO_FEEDBACK_ENDPOINT_URL` | آدرس پایهٔ HTTPS مربوط به Worker؛ مثلاً `https://<worker-name>.<your-subdomain>.workers.dev`. آدرسی که به `/health` ختم شود هم پذیرفته می‌شود؛ برنامه پیش از ارسال گزارش واقعی این پسوند را حذف می‌کند، چون `POST /health` فقط برای پیش‌آزمایی است. |
 | `ZABANINO_FEEDBACK_APP_KEY` | دقیقاً همان کلیدی که در Cloudflare برای `APP_INTAKE_KEY` ثبت کردید. |
 
 این مقدارها در `.github/workflows/android-release.yml` مصرف و در تنظیمات build انتشار قرار می‌گیرند. Workflow پیش از ساخت/انتشار بررسی می‌کند هر دو Secret موجود باشند، آدرس HTTPS باشد و درخواست احراز هویت‌شدهٔ `POST /health` موفق شود. این پیش‌آزمایی گزارش ارسال نمی‌کند و Issue نمی‌سازد. اگر رله آماده نباشد انتشار متوقف می‌شود. پس از عوض‌کردن URL یا کلید، هر دو سمت را هماهنگ کنید و APK جدید بسازید و نصب کنید.
 
 توکن GitHub را فقط در Secretهای Cloudflare نگه دارید؛ هرگز آن را وارد APK نکنید. کلید رله را در فایل‌های Gradle، `local.properties`، متغیر عمومی یا artifact قابل انتشار قرار ندهید.
 
+### اجرای آزمون زندهٔ انتها به انتها
+
+برای بررسی ارسال واقعی گزارش (از جمله مجوز Worker برای ساخت Issue که پیش‌آزمایی سلامت آن را نمی‌سنجد)، در مخزن برنامه به **Actions → Private Feedback Relay — Live Smoke Test → Run workflow** بروید و آن را از شاخهٔ `main` اجرا کنید. این آزمون همان Secretهای `ZABANINO_FEEDBACK_ENDPOINT_URL` و `ZABANINO_FEEDBACK_APP_KEY` را می‌خواند و خود `PrivateFeedbackClient` برنامهٔ اندروید را اجرا می‌کند. یک گزارش ساختگی و مشخص به Worker مستقرشده می‌فرستد؛ هر اجرای موفق یک Issue در صندوق خصوصی می‌سازد. هیچ اطلاعات کاربری در گزارش نیست و کلید برنامه یا متن گزارش در log چاپ نمی‌شود. از اجرای پیاپی و غیرضروری خودداری کنید؛ در صورت تمایل پس از بررسی، Issue ساختگی را ببندید تا صندوق مرتب بماند.
+
+این آزمون زنده با پیش‌آزمایی `POST /health` انتشار متفاوت است: درخواست سلامت، وجود تنظیمات و احراز هویت کلید برنامه را بدون ساخت Issue بررسی می‌کند؛ آزمون زنده مسیر واقعی گزارش را می‌پیماید و دریافت شناسهٔ `ZBN-…` را تأیید می‌کند. اگر آزمون شکست خورد، نتیجهٔ Action و logهای Worker را برای وضعیت پالایش‌شده و request ID بررسی کنید؛ Secret یا متن گزارش را در log و دیدگاه‌ها کپی نکنید.
+
 ## ۵. توسعه و آزمون محلی Worker
 
-برای اجرای محلی، از فایل نمونه یک فایل `backend/feedback-relay/.dev.vars` بسازید و مقدارهای آزمایشی را فقط در فایل محلی وارد کنید. فایل `.dev.vars` باید از Git خارج بماند؛ فایل نمونه را با اطلاعات واقعی بازنویسی نکنید.
+برای اجرای محلی، از فایل نمونه یک فایل `backend/feedback-relay/.dev.vars` بسازید و مقدارهای آزمایشی را فقط در فایل محلی وارد کنید. فایل `.dev.vars` باید از Git خارج بماند؛ فایل نمونه را با اطلاعات واقعی بازنویسی نکنید. دستور `npm test` فقط تست‌های Worker با پاسخ‌های شبیه‌سازی‌شده را اجرا می‌کند؛ نه گزارش زنده می‌فرستد و نه Issue می‌سازد. دستور `npm run dev` Worker محلی را اجرا می‌کند؛ اگر با credential معتبر محلی گزارشی به آن بفرستید، ممکن است Issue واقعی بسازد.
 
 ```sh
 cd backend/feedback-relay
