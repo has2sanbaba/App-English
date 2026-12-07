@@ -40,8 +40,12 @@ class FeedbackRelayLiveIntegrationTest {
         val result = kotlinx.coroutines.runBlocking {
             PrivateFeedbackClient.sendPrivately(report)
         }
-        assertTrue("Android report sender did not confirm delivery", result is FeedbackDispatchResult.SentPrivately)
-        val reference = (result as FeedbackDispatchResult.SentPrivately).reference
+        if (result !is FeedbackDispatchResult.SentPrivately) {
+            val failure = result as FeedbackDispatchResult.SavedLocally
+            val status = failure.httpStatus?.let { "HTTP $it" } ?: "no HTTP response (configuration or network failure)"
+            throw AssertionError("Android report sender did not confirm delivery: $status")
+        }
+        val reference = result.reference
         assertTrue("Relay returned an invalid report reference", reference.matches(Regex("ZBN-[0-9]+")))
     }
 }

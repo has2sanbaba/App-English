@@ -35,7 +35,11 @@ private data class FeedbackRelayResponse(
 
 sealed class FeedbackDispatchResult {
     data class SentPrivately(val reference: String) : FeedbackDispatchResult()
-    data class SavedLocally(val reasonFa: String, val reasonEn: String) : FeedbackDispatchResult()
+    data class SavedLocally(
+        val reasonFa: String,
+        val reasonEn: String,
+        val httpStatus: Int? = null,
+    ) : FeedbackDispatchResult()
 }
 
 internal fun feedbackSubmissionEndpoint(endpointUrl: String): String? {
@@ -143,7 +147,7 @@ object PrivateFeedbackClient {
                 FeedbackDispatchResult.SentPrivately(parsed.reference)
             } else {
                 val (reasonFa, reasonEn) = feedbackRelayFailureMessage(code)
-                FeedbackDispatchResult.SavedLocally(reasonFa, reasonEn)
+                FeedbackDispatchResult.SavedLocally(reasonFa, reasonEn, httpStatus = code)
             }
         } catch (_: Exception) {
             FeedbackDispatchResult.SavedLocally(
