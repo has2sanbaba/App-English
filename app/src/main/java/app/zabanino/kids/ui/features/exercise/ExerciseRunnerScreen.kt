@@ -1,6 +1,5 @@
 package app.zabanino.kids.ui.features.exercise
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -23,10 +22,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Replay
@@ -106,7 +103,6 @@ fun ExerciseRunnerScreen(
     var sessionXp by rememberSaveable { mutableIntStateOf(0) }
     var submitted by rememberSaveable { mutableStateOf(false) }
     var lastCorrect by rememberSaveable { mutableStateOf(false) }
-    var hintLevel by rememberSaveable(index, isMistakeRetryMode) { mutableIntStateOf(0) }
     var finished by rememberSaveable { mutableStateOf(false) }
 
     var selectedOption by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf("") }
@@ -251,7 +247,6 @@ fun ExerciseRunnerScreen(
                             correctCount = 0
                             streak = 0
                             submitted = false
-                            hintLevel = 0
                             finished = false
                         },
                     )
@@ -275,7 +270,6 @@ fun ExerciseRunnerScreen(
                             bestStreak = 0
                             sessionXp = 0
                             submitted = false
-                            hintLevel = 0
                             finished = false
                         },
                     )
@@ -301,7 +295,7 @@ fun ExerciseRunnerScreen(
         }
         val activePromptEn = current.promptEnOnly?.takeIf { it.isNotBlank() } ?: current.promptEn
 
-        // Build tiles once for tile-based questions so Level-2 Hint can auto-place the next tile!
+        // Build a stable shuffled tile pool once for tile-based questions.
         val isTileType = current.type in setOf(
             ExerciseType.SENTENCE_BUILDER,
             ExerciseType.WORD_ORDERING,
@@ -326,10 +320,6 @@ fun ExerciseRunnerScreen(
                 if (sh == orig && orig.size > 1) orig.reversed() else sh
             }
         }
-
-        // Hints give a brief strategy cue without exposing answer text or pre-filling choices.
-        val hintTextFa = "به تصویر، صدای واژه و نشانه‌های پرسش دقت کن."
-        val hintTextEn = "Look at the picture, listen, and use the clues in the prompt."
 
         val adaptive = currentAdaptiveInfo()
         Column(
@@ -449,25 +439,6 @@ fun ExerciseRunnerScreen(
                                 size = 92.dp,
                             )
                         }
-                    }
-                }
-
-                // WORKING 2-LEVEL HINT CARD — ALWAYS VISIBLE DIRECTLY ABOVE OPTIONS!
-                AnimatedVisibility(visible = hintLevel > 0 && !submitted) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        PipSpeechCard(
-                            emotion = PipEmotion.FRIENDLY_HINT,
-                            messageFa = if (hintLevel >= 2) {
-                                "یک بار دیگر نشانه‌های پرسش را با دقت مرور کن. ✨"
-                            } else {
-                                "راهنمایی زینو: $hintTextFa"
-                            },
-                            messageEn = if (hintLevel >= 2) {
-                                "Take another careful look at the clues in the prompt. ✨"
-                            } else {
-                                "Zino's Hint: $hintTextEn"
-                            },
-                        )
                     }
                 }
 
@@ -831,36 +802,12 @@ fun ExerciseRunnerScreen(
                 }
             }
 
-            // Bottom Action Bar (Hint ALWAYS works + Smart Assist on 2nd tap!)
+            // Answer and navigation controls.
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 if (!submitted) {
-                    val hintLabel = when (hintLevel) {
-                        0 -> tr("راهنمایی", "Hint")
-                        1 -> tr("کمک بیشتر", "More Help")
-                        else -> tr("راهنما فعاله", "Hint On")
-                    }
-                    SecondaryPillButton(
-                        text = hintLabel,
-                        icon = if (hintLevel >= 1) Icons.Rounded.AutoAwesome else Icons.Rounded.Lightbulb,
-                        onClick = {
-                            if (hintLevel == 0) {
-                                hintLevel = 1
-                                onPlaySfx(SfxKind.TAP)
-                                scope.launch { scrollState.animateScrollTo(0) }
-                            } else if (hintLevel == 1) {
-                                hintLevel = 2
-                                onPlaySfx(SfxKind.TAP)
-                                // A second brief strategy cue is available; never fill or eliminate answers.
-                                scope.launch { scrollState.animateScrollTo(0) }
-                            } else {
-                                scope.launch { scrollState.animateScrollTo(0) }
-                            }
-                        },
-                    )
-
                     PrimaryPillButton(
                         text = tr("بررسی پاسخ", "Check Answer"),
                         icon = Icons.Rounded.Check,
@@ -880,7 +827,7 @@ fun ExerciseRunnerScreen(
                                 correctCount += 1
                                 streak += 1
                                 if (streak > bestStreak) bestStreak = streak
-                                sessionXp += if (hintLevel == 0) 15 else 10
+                                sessionXp += 15
                                 onPlaySfx(SfxKind.CORRECT)
                             } else {
                                 streak = 0
@@ -901,7 +848,6 @@ fun ExerciseRunnerScreen(
                             if (index < activeQueue.lastIndex) {
                                 index += 1
                                 submitted = false
-                                hintLevel = 0
                                 scope.launch { scrollState.scrollTo(0) }
                             } else {
                                 finished = true

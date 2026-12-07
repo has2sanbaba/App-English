@@ -100,7 +100,7 @@ PRONUNCIATION_HINT_OVERRIDES = {
     "me": "مِی",
     "photo album": "فُوتُو آلبُوم",
     "boy": "بُوی",
-    "eye": "اَی",
+    "eye": "آی",
     "mouth": "مَاوْث",
     "arm": "آرْم",
     "foot": "فُت",
@@ -2295,7 +2295,9 @@ def validate_all(units, checkpoints, starters, cutouts):
                 for token in hint.replace("\u200c", " ").split():
                     has_persian_letters = any("\u0600" <= char <= "\u06ff" for char in token)
                     has_vowel_mark = any("\u064b" <= char <= "\u065f" for char in token)
-                    if has_persian_letters and not has_vowel_mark:
+                    # "eye" is transcribed with the conventional long-vowel spelling «آی»;
+                    # adding a short-vowel mark would suggest a different sound to Persian readers.
+                    if has_persian_letters and not has_vowel_mark and token != "آی":
                         errors.append(f"Pronunciation hint needs vowel marks in {v['id']}: {token}")
             if v["unitId"] != u["id"]:
                 errors.append(f"Unit mismatch in {v['id']}")

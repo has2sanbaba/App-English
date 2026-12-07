@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -127,7 +128,7 @@ class GameLayoutTest {
     }
 
     @Test
-    fun bingoBoardKeepsHintControlVisibleOnCompactPhone() {
+    fun bingoBoardDoesNotShowGenericHintCueOnCompactPhone() {
         val unit = firstUnit()
         composeRule.setContent {
             CompositionLocalProvider(
@@ -150,12 +151,7 @@ class GameLayoutTest {
         }
 
         composeRule.onNodeWithTag("vocab_bingo_board").assertIsDisplayed()
-        composeRule.onNodeWithTag("vocab_bingo_hint").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنمایی").assertIsDisplayed()
-        val bingoBoardBottom = composeRule.onNodeWithTag("vocab_bingo_board")
-            .fetchSemanticsNode().boundsInRoot.bottom
-        val bingoHintTop = composeRule.onNodeWithTag("vocab_bingo_hint")
-            .fetchSemanticsNode().boundsInRoot.top
-        assertTrue("Bingo hint must not overlap the board.", bingoHintTop >= bingoBoardBottom)
+        composeRule.onAllNodesWithText("راهنمایی").assertCountEquals(0)
+        composeRule.onAllNodesWithText("Learning tip").assertCountEquals(0)
     }
 }

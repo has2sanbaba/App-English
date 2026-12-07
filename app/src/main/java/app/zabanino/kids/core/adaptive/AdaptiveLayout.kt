@@ -46,6 +46,10 @@ data class AdaptiveLayoutInfo(
             WidthSizeClass.LARGE, WidthSizeClass.EXTRA_LARGE -> 4
         }
 
+    /** Wide cards on phones reduce dead vertical space while preserving readable full-width content. */
+    val cardAspectRatio: Float
+        get() = if (widthClass == WidthSizeClass.COMPACT) 1.3f else 1f
+
     val cardGridColumns: Int
         get() = when (widthClass) {
             // Persian descriptions need breathing room on compact phones; prefer a single column until cards can remain roughly 180dp wide.

@@ -1,6 +1,5 @@
 package app.zabanino.kids.ui.features.games
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -112,7 +111,7 @@ private data class GameCatalogEntry(
 private val gameCatalog = listOf(
     GameCatalogEntry(EducationalGameType.WORD_QUEST, "ماجراجویی واژگان", "Word Quest", "در مسیر نقشه پیش برو و واژه‌ها را کشف کن", "Explore map stages by solving word quests", Icons.Rounded.Map, PetalColors.SkyBlue),
     GameCatalogEntry(EducationalGameType.MEMORY_MATCH, "بازی حافظه کارت‌ها", "Memory Match", "کارت انگلیسی و معنی یا تصویر آن را جفت کن", "Flip cards and match English words to illustrations", Icons.Rounded.ViewModule, PetalColors.Purple),
-    GameCatalogEntry(EducationalGameType.PICTURE_DETECTIVE, "کارآگاه تصویرها", "Picture Detective", "با دقت به تصویر نگاه کن و واژه درست را پیدا کن", "Inspect the illustration and spot the matching word", Icons.Rounded.ImageSearch, PetalColors.Teal),
+    GameCatalogEntry(EducationalGameType.PICTURE_DETECTIVE, "کارآگاه تصویرها", "Picture Detective", "با کمک تصویر، واژه درست را پیدا کن", "Use the picture to find the matching word", Icons.Rounded.ImageSearch, PetalColors.Teal),
     GameCatalogEntry(EducationalGameType.LISTEN_AND_CATCH, "گوش بده و شکار کن", "Listen & Catch", "واژهٔ درست را از روی صدا انتخاب کن", "Listen and choose the word you hear", Icons.Rounded.Hearing, PetalColors.WarmOrange),
     GameCatalogEntry(EducationalGameType.SENTENCE_BUILDER, "قطار جمله‌سازی", "Sentence Builder", "کارت‌های کلمه را به ترتیب بچین تا جمله درست شود", "Tap word tiles in order to build an English sentence", Icons.Rounded.Extension, PetalColors.MeadowGreen),
     GameCatalogEntry(EducationalGameType.SPELLING_RACE, "مسابقه املا", "Spelling Race", "حروف به‌هم‌ریخته را مرتب کن و املا را کامل کن", "Arrange letter tiles to spell each English word", Icons.Rounded.Spellcheck, PetalColors.BerryPink),
@@ -184,7 +183,7 @@ fun GameHubScreen(
             PetalCard(
                 onClick = if (gamesLockedUntilLesson) null else ({ onLaunchGame(entry.type, activeUnitId) }),
                 borderColor = entry.color.copy(alpha = if (gamesLockedUntilLesson) 0.16f else 0.38f),
-                modifier = Modifier.fillMaxWidth().aspectRatio(1f).alpha(if (gamesLockedUntilLesson) 0.62f else 1f),
+                modifier = Modifier.fillMaxWidth().aspectRatio(adaptive.cardAspectRatio).alpha(if (gamesLockedUntilLesson) 0.62f else 1f),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -451,7 +450,7 @@ private fun MemoryMatchGame(
 }
 
 /**
- * 3x3 Vocabulary Bingo Game — Zero Persian in English mode, visual error feedback & working Hint!
+ * 3x3 Vocabulary Bingo Game — Zero Persian in English mode and clear visual error feedback.
  */
 @Composable
 private fun VocabBingoGame(
@@ -475,7 +474,6 @@ private fun VocabBingoGame(
     val markedIndices = remember(unit.id) { mutableStateListOf<Int>() }
     var wrongTapIdx by rememberSaveable { mutableIntStateOf(-1) }
     var wrongAttempts by rememberSaveable { mutableIntStateOf(0) }
-    var showHint by rememberSaveable(callCursor) { mutableStateOf(false) }
     var won by rememberSaveable { mutableStateOf(false) }
 
     val targetIndex = callOrder.getOrNull(callCursor)
@@ -520,17 +518,6 @@ private fun VocabBingoGame(
                     onPlayNormal = { onPlayAudio(targetVocab.audioAsset, targetVocab.wordEn, false) },
                     onPlaySlow = { onPlayAudio(targetVocab.audioAsset, targetVocab.wordEn, true) },
                 )
-                if (showHint) {
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = tr(
-                            "راهنمای یادگیری: صدای آغازین واژه را آرام در ذهنت تکرار کن، بعد تصویر و حروف هر خانه را یکی‌یکی مقایسه کن.",
-                            "Learning tip: say the first sound quietly, then compare each picture and word on the board.",
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
             }
         }
 
@@ -615,17 +602,7 @@ private fun VocabBingoGame(
             }
         }
 
-        if (!won) {
-            SecondaryPillButton(
-                text = tr("راهنمایی", "Hint"),
-                icon = Icons.Rounded.Lightbulb,
-                modifier = Modifier.fillMaxWidth().testTag("vocab_bingo_hint"),
-                onClick = {
-                    showHint = true
-                    onPlaySfx(SfxKind.TAP)
-                },
-            )
-        } else {
+        if (won) {
             PrimaryPillButton(
                 text = tr("پایان بازی", "Finish Game"),
                 icon = Icons.Rounded.Check,
@@ -637,7 +614,7 @@ private fun VocabBingoGame(
 }
 
 /**
- * Spelling Race Game with Working Next-Letter Hint + Clear ✓/✗ Pedagogical Feedback!
+ * Spelling Race Game with Clear ✓/✗ Pedagogical Feedback!
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -660,7 +637,6 @@ private fun SpellingRaceGame(
     var score by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable(round) { mutableStateOf(false) }
     var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
-    var hintShown by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val active = words.getOrNull(round)
@@ -701,14 +677,6 @@ private fun SpellingRaceGame(
             AudioActionRow(
                 onPlayNormal = { onPlayAudio(active.audioAsset, active.wordEn, false) },
                 onPlaySlow = { onPlayAudio(active.audioAsset, active.wordEn, true) },
-            )
-        }
-
-        if (hintShown && !checked) {
-            PipSpeechCard(
-                emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "به تصویر و صدای واژه توجه کن و حروف را یکی‌یکی کنار هم بگذار.",
-                messageEn = "Use the picture and word sound, then arrange the letters one at a time.",
             )
         }
 
@@ -759,14 +727,6 @@ private fun SpellingRaceGame(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             if (!checked) {
                 SecondaryPillButton(
-                    text = tr("راهنما", "Hint"),
-                    icon = Icons.Rounded.Lightbulb,
-                    onClick = {
-                        hintShown = true
-                        onPlaySfx(SfxKind.TAP)
-                    },
-                )
-                SecondaryPillButton(
                     text = tr("پاک", "Clear"),
                     icon = Icons.Rounded.Refresh,
                     onClick = { chosen.clear() },
@@ -808,7 +768,7 @@ private fun SpellingRaceGame(
 }
 
 /**
- * Sentence Builder Game with Working Next-Word Hint + Clear ✓/✗ Feedback + Zero Persian in EN!
+ * Sentence Builder Game with Clear ✓/✗ Feedback + Zero Persian in EN!
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -829,7 +789,6 @@ private fun SentenceBuilderGame(
     var score by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable(round) { mutableStateOf(false) }
     var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
-    var hintShown by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val active = sentences.getOrNull(round)
@@ -853,7 +812,7 @@ private fun SentenceBuilderGame(
         ProgressPillBar(progress = (round + 1).toFloat() / sentences.size.toFloat())
         PetalCard {
             Text(
-                tr("این جمله را به انگلیسی بساز:", "Listen carefully and arrange the words to build the sentence:"),
+                tr("این جمله را به انگلیسی بساز:", "Listen and arrange the words to build the sentence:"),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
             )
@@ -867,14 +826,6 @@ private fun SentenceBuilderGame(
                 onPlaySlow = { onPlayAudio(active.audioAsset, active.en, true) },
                 normalLabelFa = "بشنو جمله",
                 normalLabelEn = "Listen Sentence",
-            )
-        }
-
-        if (hintShown && !checked) {
-            PipSpeechCard(
-                emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "اول پیدا کن جمله دربارهٔ چه کسی یا چه چیزی است؛ بعد ببین چه کاری انجام می‌دهد. واژه‌های کوتاه مثل a و the را هم جا نگذار.",
-                messageEn = "Find who or what the sentence is about, then the action. Keep small words such as a and the in the right places.",
             )
         }
 
@@ -919,14 +870,6 @@ private fun SentenceBuilderGame(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
             if (!checked) {
                 SecondaryPillButton(
-                    text = tr("راهنما", "Hint"),
-                    icon = Icons.Rounded.Lightbulb,
-                    onClick = {
-                        hintShown = true
-                        onPlaySfx(SfxKind.TAP)
-                    },
-                )
-                SecondaryPillButton(
                     text = tr("پاک", "Clear"),
                     icon = Icons.Rounded.Refresh,
                     onClick = { picked.clear() },
@@ -969,7 +912,7 @@ private fun SentenceBuilderGame(
 }
 
 /**
- * Dialogue Theater Game with ✓/✗ Visual Feedback, Reply Audio & Working Hint!
+ * Dialogue Theater Game with ✓/✗ Visual Feedback and Reply Audio!
  */
 @Composable
 private fun DialogueTheaterGame(
@@ -987,7 +930,6 @@ private fun DialogueTheaterGame(
     var round by rememberSaveable { mutableIntStateOf(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenReply by rememberSaveable(round) { mutableStateOf<String?>(null) }
-    var showHint by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val pair = rounds.getOrNull(round)
@@ -1024,13 +966,6 @@ private fun DialogueTheaterGame(
             onPlaySlow = { onPlayAudio(promptLine.audioAsset, promptLine.textEn, true) },
         )
 
-        AnimatedVisibility(visible = showHint && !submitted) {
-            PipSpeechCard(
-                emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "راهنمایی زینو: به جمله و موقعیت مکالمه دقت کن؛ کدام پاسخ طبیعی‌تر است؟",
-                messageEn = "Zino's Hint: Use the conversation context to choose a natural reply.",
-            )
-        }
 
         options.forEach { reply ->
             val isSelected = chosenReply == reply
@@ -1072,16 +1007,7 @@ private fun DialogueTheaterGame(
             }
         }
 
-        if (!submitted) {
-            SecondaryPillButton(
-                text = tr("راهنمایی", "Hint"),
-                icon = Icons.Rounded.Lightbulb,
-                onClick = {
-                    showHint = true
-                    onPlaySfx(SfxKind.TAP)
-                },
-            )
-        } else {
+        if (submitted) {
             PipSpeechCard(
                 emotion = if (isRight) PipEmotion.CELEBRATING else PipEmotion.ENCOURAGING,
                 messageFa = if (isRight) "عالی بازی کردی! پاسخ «${correctReply.textEn}» (${correctReply.textFa}) کاملاً درست بود!"
@@ -1118,7 +1044,7 @@ private fun DialogueTheaterGame(
  * WORD_QUEST, PICTURE_DETECTIVE, LISTEN_AND_CATCH, MYSTERY_BOX, and UNIT_CHALLENGE.
  * Now features:
  * - Zero Persian leaks in English mode
- * - Working 50/50 + Clue Hint button
+ * - Working 50/50 answer-elimination assist
  * - Clear ✓/✗ visual selection feedback + wrong-vs-right educational breakdown + audio pronunciation!
  */
 @Composable
@@ -1233,14 +1159,6 @@ private fun MultiRoundVocabGame(
                     }
                 }
             }
-        }
-
-        AnimatedVisibility(visible = hintUsed && !submitted) {
-            PipSpeechCard(
-                emotion = PipEmotion.FRIENDLY_HINT,
-                messageFa = "راهنمایی زینو: تصویر و صدای واژه را با گزینه‌ها مقایسه کن.",
-                messageEn = "Zino's Hint: Compare the picture and word sound with the choices.",
-            )
         }
 
         options.forEach { opt ->
