@@ -259,8 +259,10 @@ fun ZabaninoAppShell(
 
                 BackHandler(enabled = currentRoute !in setOf(Routes.HOME, Routes.SPLASH, Routes.ONBOARDING)) {
                     viewModel.stopAudio()
-                    val returnedToHome = navController.popBackStack(Routes.HOME, inclusive = false)
-                    if (!returnedToHome) {
+                    // Preserve natural page-by-page back behavior. Top-level tab navigation already
+                    // clears stale tab history, so reaching Home cannot walk back through old tabs.
+                    val popped = navController.popBackStack()
+                    if (!popped) {
                         navController.navigate(Routes.HOME) {
                             popUpTo(navController.graph.id) { inclusive = true }
                             launchSingleTop = true

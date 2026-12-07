@@ -474,6 +474,7 @@ private fun VocabBingoGame(
     var callCursor by rememberSaveable { mutableIntStateOf(0) }
     val markedIndices = remember(unit.id) { mutableStateListOf<Int>() }
     var wrongTapIdx by rememberSaveable { mutableIntStateOf(-1) }
+    var wrongAttempts by rememberSaveable { mutableIntStateOf(0) }
     var showHint by rememberSaveable(callCursor) { mutableStateOf(false) }
     var won by rememberSaveable { mutableStateOf(false) }
 
@@ -586,12 +587,13 @@ private fun VocabBingoGame(
                                     if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
                                         won = true
                                         onPlaySfx(SfxKind.CELEBRATE)
-                                        onComplete(markedIndices.size, markedIndices.size)
+                                        onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
                                     } else {
                                         callCursor += 1
                                     }
                                 } else {
                                     wrongTapIdx = idx
+                                    wrongAttempts += 1
                                     onPlaySfx(SfxKind.TRY_AGAIN)
                                 }
                             }

@@ -8,6 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.LayoutDirection
@@ -70,6 +72,57 @@ class GameLayoutTest {
         val memoryHintTop = composeRule.onNodeWithTag("memory_match_hint")
             .fetchSemanticsNode().boundsInRoot.top
         assertTrue("Memory hint must not overlap the card grid.", memoryHintTop >= memoryBoardBottom)
+    }
+
+    @Test
+    fun bingoMistakesDoNotAwardSuccessAndReduceFinalAccuracy() {
+        val unit = firstUnit()
+        var currentTargetWord = ""
+        var finalResult: Pair<Int, Int>? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(Modifier.fillMaxSize()) {
+                        GamePlayScreen(
+                            gameType = EducationalGameType.VOCAB_BINGO,
+                            unit = unit,
+                            onBack = {},
+                            onPlayAudio = { _, text, _ -> currentTargetWord = text },
+                            onPlaySfx = {},
+                            onGameComplete = { correct, total -> finalResult = correct to total },
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithContentDescription("پخش تلفظ انگلیسی").performClick()
+        val firstTarget = currentTargetWord
+        assertTrue("Bingo should expose the called word through its audio control.", firstTarget.isNotBlank())
+        val wrongWord = unit.vocabulary.firstOrNull { item ->
+            item.wordEn != firstTarget &&
+                composeRule.onAllNodesWithText(item.wordEn).fetchSemanticsNodes().isNotEmpty()
+        }?.wordEn
+        assertTrue("The board should offer a non-target word for the wrong-answer check.", !wrongWord.isNullOrBlank())
+
+        composeRule.onNodeWithText(wrongWord!!).performClick()
+        assertTrue("A wrong tap must not finish or score the Bingo game.", finalResult == null)
+        composeRule.onNodeWithText(firstTarget).performClick()
+
+        var correctCalls = 1
+        while (finalResult == null && correctCalls < 9) {
+            currentTargetWord = ""
+            composeRule.onNodeWithContentDescription("پخش تلفظ انگلیسی").performClick()
+            assertTrue("Each Bingo call should provide a target word.", currentTargetWord.isNotBlank())
+            composeRule.onNodeWithText(currentTargetWord).performClick()
+            correctCalls += 1
+        }
+
+        val result = requireNotNull(finalResult) { "Bingo should finish after a winning line or a full board." }
+        assertTrue("The wrong tap must be counted in the final denominator.", result.first < result.second)
     }
 
     @Test
