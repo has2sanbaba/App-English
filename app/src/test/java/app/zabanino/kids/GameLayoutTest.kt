@@ -15,6 +15,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import app.zabanino.kids.core.localization.LocalAppLanguage
 import app.zabanino.kids.core.theme.ZabaninoTheme
@@ -109,9 +110,14 @@ class GameLayoutTest {
                 composeRule.onAllNodesWithText(item.wordEn).fetchSemanticsNodes().isNotEmpty()
         }?.wordEn
         assertTrue("The board should offer a non-target word for the wrong-answer check.", !wrongWord.isNullOrBlank())
+        val wrongItem = unit.vocabulary.first { it.wordEn == wrongWord }
 
         composeRule.onNodeWithText(wrongWord!!).performClick()
         assertTrue("A wrong tap must not finish or score the Bingo game.", finalResult == null)
+        val wrongCellHeightPx = composeRule.onNodeWithTag("vocab_bingo_cell_${wrongItem.id}")
+            .fetchSemanticsNode().boundsInRoot.height
+        val minimumCellHeightPx = with(composeRule.density) { 80.dp.toPx() }
+        assertTrue("Bingo tiles must remain tall enough to show their icon and wrapped label after feedback appears.", wrongCellHeightPx >= minimumCellHeightPx)
         composeRule.onNodeWithText(firstTarget).performClick()
 
         var correctCalls = 1

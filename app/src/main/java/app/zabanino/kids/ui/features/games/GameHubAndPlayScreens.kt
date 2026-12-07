@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -67,6 +68,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -533,9 +535,12 @@ private fun VocabBingoGame(
         BoxWithConstraints(
             modifier = Modifier.weight(1f).fillMaxWidth(),
         ) {
-            // Derive each cell's width/height ratio from the available board area so all 3 rows fit.
+            // Adapt tile width/height to the available board area without shrinking labels below readable size.
             val cellAspectRatio = ((maxWidth - 16.dp).value / (maxHeight - 16.dp).value.coerceAtLeast(1f))
-                .coerceIn(1f, 2.4f)
+                .coerceIn(1f, 1.55f)
+            // Keep the icon and up to two wrapped lines fully visible even when the feedback card is shown.
+            // If a very short screen cannot fit the board, the grid scrolls instead of squeezing its labels.
+            val minCellHeight = 56.dp + 32.dp * LocalDensity.current.fontScale
             LazyVerticalGrid(
                 columns = GridCells.Fixed(3),
                 modifier = Modifier.fillMaxSize().testTag("vocab_bingo_board"),
@@ -548,6 +553,7 @@ private fun VocabBingoGame(
                     val isWrong = wrongTapIdx == idx && !isMarked
                     Box(
                         modifier = Modifier
+                            .heightIn(min = minCellHeight)
                             .aspectRatio(cellAspectRatio)
                             .clip(RoundedCornerShape(18.dp))
                             .background(
@@ -566,6 +572,7 @@ private fun VocabBingoGame(
                                 },
                                 RoundedCornerShape(18.dp),
                             )
+                            .testTag("vocab_bingo_cell_${item.id}")
                             .clickable(enabled = !won && !isMarked && targetVocab != null) {
                                 if (item.wordEn.equals(targetVocab?.wordEn, ignoreCase = true)) {
                                     wrongTapIdx = -1
@@ -584,11 +591,11 @@ private fun VocabBingoGame(
                                     onPlaySfx(SfxKind.TRY_AGAIN)
                                 }
                             }
-                            .padding(6.dp),
+                            .padding(4.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 34.dp)
+                            WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 32.dp)
                             EnglishText(
                                 text = item.wordEn,
                                 style = MaterialTheme.typography.labelMedium,
