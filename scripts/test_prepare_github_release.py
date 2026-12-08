@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import prepare_github_release as release
+from read_app_version import read_app_version
 
 
 class PrepareReleaseTests(unittest.TestCase):
@@ -40,6 +41,22 @@ class PrepareReleaseTests(unittest.TestCase):
         self.assertRegex(gradle, r'val appVersionName = "[0-9]+\.[0-9]+\.[0-9]+"')
         self.assertIn('archivesName.set("zabanino-v$appVersionName")', gradle)
         self.assertIn('versionName = appVersionName', gradle)
+        self.assertEqual("3.1.0", read_app_version())
+        workflow = (release.ROOT / ".github" / "workflows" / "android-release.yml").read_text(encoding="utf-8")
+        self.assertIn("APP_VERSION=$(python3 scripts/read_app_version.py)", workflow)
+
+    def test_app_version_reader_requires_exactly_one_semver_declaration(self):
+        gradle_file = self.assets / "app.gradle.kts"
+        gradle_file.write_text('val appVersionName = "2.4.1"\n', encoding="utf-8")
+        self.assertEqual("2.4.1", read_app_version(gradle_file))
+
+        gradle_file.write_text('val appVersionName = "2.4.1"\nval appVersionName = "2.4.2"\n', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "found 2"):
+            read_app_version(gradle_file)
+
+        gradle_file.write_text('val appVersionName = "2.4"\n', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "found 0"):
+            read_app_version(gradle_file)
 
     def test_notes_match_version_and_describe_only_github_release_assets(self):
         notes = release.prepare_release(self.version, self.assets)
