@@ -194,12 +194,12 @@ fun SettingsScreen(
                         FilterChip(
                             selected = s.language == UiLanguage.PERSIAN,
                             onClick = { onSetLanguage(UiLanguage.PERSIAN) },
-                            label = { Text("فارسی (راست‌به‌چپ)") },
+                            label = { Text("فارسی") },
                         )
                         FilterChip(
                             selected = s.language == UiLanguage.ENGLISH,
                             onClick = { onSetLanguage(UiLanguage.ENGLISH) },
-                            label = { EnglishText("English (Full Immersion)", maxLines = 1) },
+                            label = { EnglishText("English", maxLines = 1) },
                         )
                     }
                     Spacer(Modifier.height(14.dp))
@@ -761,20 +761,22 @@ private fun ParentNonMathGateContent(
         } else if (!recoveryMode) {
             item {
                 PetalCard(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        repeat(4) { index ->
-                            Box(
-                                modifier = Modifier
-                                    .padding(horizontal = 8.dp)
-                                    .size(18.dp)
-                                    .clip(CircleShape)
-                                    .background(if (index < enteredPin.length) PetalColors.Teal else Color.Transparent)
-                                    .border(2.dp, if (pinError) PetalColors.Coral else PetalColors.Teal, CircleShape),
-                            )
+                    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            repeat(4) { index ->
+                                Box(
+                                    modifier = Modifier
+                                        .padding(horizontal = 8.dp)
+                                        .size(18.dp)
+                                        .clip(CircleShape)
+                                        .background(if (index < enteredPin.length) PetalColors.Teal else Color.Transparent)
+                                        .border(2.dp, if (pinError) PetalColors.Coral else PetalColors.Teal, CircleShape),
+                                )
+                            }
                         }
                     }
                     if (pinError) {

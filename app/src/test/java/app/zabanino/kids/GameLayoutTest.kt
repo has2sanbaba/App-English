@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -17,15 +18,20 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import app.zabanino.kids.core.adaptive.calculateAdaptiveLayoutInfo
+import app.zabanino.kids.core.audio.SpeechPlaybackRate
 import app.zabanino.kids.core.localization.LocalAppLanguage
 import app.zabanino.kids.core.theme.ZabaninoTheme
 import app.zabanino.kids.data.content.AssetContentDataSource
 import app.zabanino.kids.data.content.ContentRepository
 import app.zabanino.kids.data.model.EducationalGameType
+import app.zabanino.kids.data.settings.AppSettings
 import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.features.games.GamePlayScreen
 import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -42,6 +48,50 @@ class GameLayoutTest {
     private fun firstUnit() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         ContentRepository(AssetContentDataSource(context)).loadCurriculum().units.first()
+    }
+
+    @Test
+    fun standardPhoneLearningTilesUseTwoEqualSquareColumns() {
+        val layout = calculateAdaptiveLayoutInfo(360.dp, 640.dp)
+        assertEquals(2, layout.cardGridColumns)
+        assertEquals(1f, layout.cardAspectRatio, 0f)
+    }
+
+    @Test
+    fun slowPronunciationIsOptionalByDefaultAndBelowNormalSpeed() {
+        assertFalse(AppSettings().slowSpeechDefault)
+        assertTrue(SpeechPlaybackRate.SLOW < SpeechPlaybackRate.NORMAL)
+    }
+
+    @Test
+    fun listenAndCatchShowsWrittenWordAndExampleAfterAnswering() {
+        val unit = firstUnit()
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(Modifier.fillMaxSize()) {
+                        GamePlayScreen(
+                            gameType = EducationalGameType.LISTEN_AND_CATCH,
+                            unit = unit,
+                            onBack = {},
+                            onPlayAudio = { _, _, _ -> },
+                            onPlaySfx = {},
+                            onGameComplete = { _, _ -> },
+                        )
+                    }
+                }
+            }
+        }
+
+        val visibleOption = unit.vocabulary.firstNotNullOfOrNull { word ->
+            word.wordEn.takeIf { composeRule.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty() }
+        }
+        requireNotNull(visibleOption) { "Listen & Catch should show written answer choices." }
+        composeRule.onNodeWithText(visibleOption).performClick()
+        composeRule.onNodeWithTag("listen_catch_answer_recap").assertExists()
     }
 
     @Test

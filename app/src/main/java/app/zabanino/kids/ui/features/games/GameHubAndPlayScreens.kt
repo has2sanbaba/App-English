@@ -185,7 +185,11 @@ fun GameHubScreen(
             PetalCard(
                 onClick = if (gamesLockedUntilLesson) null else ({ onLaunchGame(entry.type, activeUnitId) }),
                 borderColor = entry.color.copy(alpha = if (gamesLockedUntilLesson) 0.16f else 0.38f),
-                modifier = Modifier.fillMaxWidth().aspectRatio(adaptive.cardAspectRatio).alpha(if (gamesLockedUntilLesson) 0.62f else 1f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(adaptive.cardAspectRatio)
+                    .alpha(if (gamesLockedUntilLesson) 0.62f else 1f)
+                    .testTag("game_catalog_tile_${entry.type.name}"),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -641,6 +645,8 @@ private fun SpellingRaceGame(
             .ifEmpty { unit.vocabulary.take(5) }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
+    val roundScrollState = rememberScrollState()
+    LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable(round) { mutableStateOf(false) }
     var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
@@ -662,7 +668,7 @@ private fun SpellingRaceGame(
     }
 
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()),
+        modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ProgressPillBar(progress = (round + 1).toFloat() / words.size.toFloat())
@@ -793,6 +799,8 @@ private fun SentenceBuilderGame(
         }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
+    val roundScrollState = rememberScrollState()
+    LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var checked by rememberSaveable(round) { mutableStateOf(false) }
     var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
@@ -813,7 +821,7 @@ private fun SentenceBuilderGame(
     }
 
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()),
+        modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ProgressPillBar(progress = (round + 1).toFloat() / sentences.size.toFloat())
@@ -935,6 +943,8 @@ private fun DialogueTheaterGame(
         (0 until lines.size - 1 step 2).map { i -> lines[i] to lines[i + 1] }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
+    val roundScrollState = rememberScrollState()
+    LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenReply by rememberSaveable(round) { mutableStateOf<String?>(null) }
     var done by rememberSaveable { mutableStateOf(false) }
@@ -958,7 +968,7 @@ private fun DialogueTheaterGame(
     val isRight = chosenReply.equals(correctReply.textEn, ignoreCase = true)
 
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()),
+        modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ProgressPillBar(progress = (round + 1).toFloat() / rounds.size.toFloat())
@@ -1068,6 +1078,8 @@ private fun MultiRoundVocabGame(
         unit.vocabulary.shuffled().take(6)
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
+    val roundScrollState = rememberScrollState()
+    LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenId by rememberSaveable(round) { mutableStateOf<String?>(null) }
     var hintUsed by rememberSaveable(round) { mutableStateOf(false) }
@@ -1093,7 +1105,7 @@ private fun MultiRoundVocabGame(
     val isCorrect = chosenId == target.id
 
     Column(
-        modifier = Modifier.verticalScroll(rememberScrollState()),
+        modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         ProgressPillBar(progress = (round + 1).toFloat() / rounds.size.toFloat())
@@ -1242,6 +1254,27 @@ private fun MultiRoundVocabGame(
                     "You picked \"${pickedItem?.wordEn.orEmpty()}\", while the right word is \"${target.wordEn}\"! Example: ${target.exampleEn}"
                 },
             )
+            PetalCard(
+                modifier = Modifier.fillMaxWidth().testTag("listen_catch_answer_recap"),
+                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.38f),
+            ) {
+                Text(
+                    text = target.wordEn,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.ExtraBold,
+                )
+                if (!isEnglish) {
+                    PersianText(target.meaningFa, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                }
+                if (target.exampleEn.isNotBlank()) {
+                    Spacer(Modifier.height(6.dp))
+                    EnglishText(target.exampleEn, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.SemiBold)
+                    if (!isEnglish && target.exampleFa.isNotBlank()) {
+                        PersianText(target.exampleFa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
             AudioActionRow(
                 onPlayNormal = { onPlayAudio(target.audioAsset, target.wordEn, false) },
                 onPlaySlow = { onPlayAudio(target.audioAsset, target.wordEn, true) },

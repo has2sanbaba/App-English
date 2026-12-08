@@ -41,7 +41,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -74,7 +73,6 @@ import app.zabanino.kids.ui.components.ProgressPillBar
 import app.zabanino.kids.ui.components.SecondaryPillButton
 import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.components.WordIllustration
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -115,7 +113,10 @@ fun ExerciseRunnerScreen(
     val matchedPairs = remember(index, isMistakeRetryMode) { mutableStateListOf<Pair<String, String>>() }
 
     val scrollState = rememberScrollState()
-    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(index) {
+        scrollState.scrollTo(0)
+    }
 
     val current = activeQueue.getOrNull(index)
 
@@ -848,7 +849,6 @@ fun ExerciseRunnerScreen(
                             if (index < activeQueue.lastIndex) {
                                 index += 1
                                 submitted = false
-                                scope.launch { scrollState.scrollTo(0) }
                             } else {
                                 finished = true
                                 onPlaySfx(SfxKind.CELEBRATE)

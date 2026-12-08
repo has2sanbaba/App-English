@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -33,6 +34,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -81,6 +83,11 @@ fun LessonScreen(
     var step by rememberSaveable { mutableIntStateOf(0) }
     val totalSteps = 5
     var completed by rememberSaveable { mutableStateOf(false) }
+    val lessonListState = rememberLazyListState()
+
+    LaunchedEffect(step) {
+        lessonListState.scrollToItem(0)
+    }
 
     Scaffold(
         topBar = {
@@ -102,6 +109,7 @@ fun LessonScreen(
             ProgressPillBar(progress = (step + 1).toFloat() / totalSteps.toFloat(), color = accent)
 
             LazyColumn(
+                state = lessonListState,
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 contentPadding = PaddingValues(bottom = 12.dp),
