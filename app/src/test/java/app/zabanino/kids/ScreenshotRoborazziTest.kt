@@ -264,7 +264,7 @@ class ScreenshotRoborazziTest {
             }
         }
         composeRule.onNodeWithText(wrong).performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage("src/test/snapshots/35_exercise_retry_feedback_fa.png")
     }

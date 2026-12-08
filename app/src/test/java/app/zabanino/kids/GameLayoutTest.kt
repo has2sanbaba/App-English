@@ -203,7 +203,7 @@ class GameLayoutTest {
         }
 
         composeRule.onNodeWithText(wrong).performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
         composeRule.onNodeWithTag("exercise_retry").assertIsDisplayed()
         composeRule.onAllNodesWithTag("exercise_correct_answer_feedback").assertCountEquals(0)
         composeRule.onAllNodesWithText("دیدن نتیجه").assertCountEquals(0)
@@ -211,15 +211,15 @@ class GameLayoutTest {
 
         composeRule.onNodeWithTag("exercise_retry").performClick()
         composeRule.onNodeWithText(exercise.correctAnswer).performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
-        composeRule.onNodeWithText("دیدن نتیجه").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
+        composeRule.onNodeWithText("دیدن نتیجه").assertIsDisplayed()
         assertEquals(null, result)
 
-        composeRule.onNodeWithText("دیدن نتیجه").performScrollTo().performClick()
+        composeRule.onNodeWithText("دیدن نتیجه").performClick()
         composeRule.onNodeWithText("اصلاح اشتباهات").assertIsDisplayed()
         composeRule.onNodeWithText(exercise.correctAnswer).performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
-        composeRule.onNodeWithText("دیدن نتیجه").performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
+        composeRule.onNodeWithText("دیدن نتیجه").performClick()
         assertEquals(0 to 1, result)
     }
 
