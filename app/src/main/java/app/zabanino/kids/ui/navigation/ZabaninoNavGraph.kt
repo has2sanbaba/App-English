@@ -44,6 +44,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -257,6 +258,7 @@ fun ZabaninoAppShell(
                 val showTopChrome = !showParentalRestGuard && currentRoute in topNavItems.map { it.route }
 
                 LaunchedEffect(currentRoute) { viewModel.stopAudio() }
+                val exitBackPrompt = tr("برای خروج، دوباره دکمه برگشت را بزنید", "Press back again to exit")
 
                 fun navigateTopTab(route: String) {
                     if (currentRoute == route) return
@@ -277,9 +279,7 @@ fun ZabaninoAppShell(
                         lastRootBackAtMs = now
                         rootBackArmed = true
                         coroutineScope.launch {
-                            snackbarHostState.showSnackbar(
-                                message = tr("برای خروج، دوباره دکمه برگشت را بزنید", "Press back again to exit"),
-                            )
+                            snackbarHostState.showSnackbar(message = exitBackPrompt)
                         }
                     }
                 }
