@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Tag to publish/update (e.g. v3.0.0). Re-running an existing tag replaces its release assets and notes."
+        description: "Tag to publish/update (e.g. v3.1.0). Re-running an existing tag replaces its release assets and notes."
         required: true
-        default: "v3.0.0"
+        default: "v3.1.0"
 
 permissions:
   contents: write

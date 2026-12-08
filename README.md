@@ -2,7 +2,7 @@
   <img src="design/brand/zabanino_logo.png" alt="Zabanino — زبانینو Logo" width="420" />
 </p>
 
-<h1 align="center">زبانینو — Zabanino (v3.0.0)</h1>
+<h1 align="center">زبانینو — Zabanino (v3.1.0)</h1>
 
 <p align="center">
   <strong>زبان یاد بگیر، دنیای تازه کشف کن! • Learn a Language, Discover a New World!</strong><br/>
@@ -24,18 +24,18 @@
 
 **زبانینو (Zabanino)** is a complete, offline-first, child-safe native Android English learning app crafted for young learners mastering beginner American English (CEFR Pre-A1, independently aligned with Level 1 themes of *Big English 1 – Second Edition* plus original *Pre A1 Starters* practice and 7 printable A4 Cutouts PDFs).
 
-- **Bilingual Zero-Leak Modes**: Default UI is Persian (RTL, `Vazirmatn` font), switchable anytime to **100% Full-Immersion English (LTR, `Nunito` font)** with **zero Persian text leakage** across all 252 exercises, 10 games, flashcards, stories, phonics, and Starters exams.
+- **Bilingual Zero-Leak Modes**: Default UI is Persian (RTL, `Vazirmatn` font), switchable anytime to **100% Full-Immersion English (LTR, `Nunito` font)** with automated checks for Persian text leakage across learning content and activities.
 - **Independence Disclaimer**: Zabanino is an independent educational Learning Companion and is **not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment**.
 
-## What's New in v3.0.0
+## What's New in v3.1.0
 
 - **All-New Brand Identity (`زبانینو / Zabanino`) & Persian-Turquoise Theme**: Redesigned app icon (`design/icons/zabanino_icon_512.png`), bilingual brand banner (`design/brand/zabanino_logo.png`), explorer mascot **Zino (زینو)** with Persian-turquoise scarf (`#0891B2`), and 7 refreshed A4 printable PDFs.
 - **Complete Multi-Profile Isolation (`Room v3`, `MIGRATION_2_3`)**:
   - Dedicated **Multi-Profile Hub** (`ProfilesScreen`) reachable in 1 tap from the Home header or Settings — create, edit (name and animal avatar), switch, and delete completely isolated learner profiles.
   - Every profile maintains 100% independent stars, streaks, mastered words, SRS review queues, completed lessons, game scores, badges, and daily-lesson game lock state.
   - **Full Parental Profile Control**: Inside the Parental Control Center (`Profiles` tab), parents can create new child profiles, see clear `Child-created` vs `Parent-created` badges, edit or reset any child's progress, and delete ANY profile — including profiles created by children — with safe confirmation dialogs and complete cascade cleanup.
-- **179/179 Dedicated Hand-Crafted Canvas Illustrations**: Replaced generic star placeholders with 179 unique, colorful 2D Compose Canvas illustrations covering every single vocabulary word, CLIL pair, exercise, and game card — verified 100% by automated tests.
-- **Pedagogical Overhaul & Smart Hints**: Working 2-level Hint & Smart Assist system across all exercises & games, clear `✓` / `✗` visual option feedback, educational wrong-vs-right Vocabulary Spotlight card explaining *why* an answer is right, combo streak & XP celebrations, and a Mistakes Retry Queue.
+- **OpenMoji vector illustrations**: 156 VectorDrawable assets cover 187 curriculum illustration keys, with bundled attribution, key mapping, and CC BY-SA 4.0 license text.
+- **Fair retries and randomized end review**: Wrong answers no longer reveal the solution. Answer choices and tile order reshuffle on retries, missed questions return in randomized review rounds, and the score reflects first-try answers. Two back presses from root screens are required to exit.
 - **Specialized Parental Control Center (Zero Multiplication Gate!)**: Replaced multiplication questions with a **salted SHA-256 4-digit Parent PIN** with a salted security-answer recovery check and future PIN-only access, unlocking a 4-tab Parent Dashboard (Weak-Word Analytics & Unit Breakdown, Screen-Time Limit + Quiet Hours + Study-First Game Lock + Unit Access Cap, Full Multi-Profile Management, PIN Security).
 - **Private In-App Bug Report & Feature Suggestions**: Offline-first Room outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
 - **Parent-triggered release check**: Reads GitHub release metadata on demand, compares semantic versions, and opens only the official GitHub release page in the browser. The app does not download or install APKs and does not request package-install permission.

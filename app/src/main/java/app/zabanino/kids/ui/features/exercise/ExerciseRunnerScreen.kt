@@ -102,7 +102,10 @@ fun ExerciseRunnerScreen(
     var sessionXp by rememberSaveable { mutableIntStateOf(0) }
     var submitted by rememberSaveable { mutableStateOf(false) }
     var lastCorrect by rememberSaveable { mutableStateOf(false) }
+    var answerAttemptRevision by rememberSaveable(index, isMistakeRetryMode) { mutableIntStateOf(0) }
+    var answerFailedOnce by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf(false) }
     var finished by rememberSaveable { mutableStateOf(false) }
+    var completionRecorded by rememberSaveable { mutableStateOf(false) }
 
     var selectedOption by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf("") }
     var typedAnswer by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf("") }
@@ -159,7 +162,7 @@ fun ExerciseRunnerScreen(
         }
 
         if (finished || current == null) {
-            val total = activeQueue.size
+            val total = if (isMistakeRetryMode) exercises.size else activeQueue.size
             val percent = if (total > 0) (correctCount * 100) / total else 100
             val stars = QuizEvaluator.calculateStars(correctCount, total)
             val mistakesCount = missedExercises.size
@@ -241,7 +244,7 @@ fun ExerciseRunnerScreen(
                         containerColor = PetalColors.WarmOrange,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
-                            val retryList = missedExercises.distinctBy { it.id }
+                            val retryList = missedExercises.distinctBy { it.id }.shuffled()
                             missedExercises.clear()
                             activeQueue = retryList
                             isMistakeRetryMode = true
@@ -287,9 +290,10 @@ fun ExerciseRunnerScreen(
         }
 
         // Resolve active options & expected answer cleanly for FA vs EN mode (ZERO Persian leaks in EN!)
-        val activeOptions = remember(current.id, isEnglish) {
-            if (isEnglish && current.optionsEn.isNotEmpty()) current.optionsEn
-            else current.options
+        val activeOptions = remember(current.id, isEnglish, answerAttemptRevision) {
+            val options = if (isEnglish && current.optionsEn.isNotEmpty()) current.optionsEn else current.options
+            val shuffled = options.shuffled()
+            if (shuffled == options && shuffled.size > 1) shuffled.reversed() else shuffled
         }
         val activeCorrectAnswer = remember(current.id, isEnglish) {
             if (isEnglish && !current.correctAnswerEn.isNullOrBlank()) current.correctAnswerEn
@@ -309,7 +313,7 @@ fun ExerciseRunnerScreen(
             ExerciseType.SPELLING_PRACTICE,
             ExerciseType.WORD_PUZZLE,
         )
-        val tiles = remember(current.id, isEnglish) {
+        val tiles = remember(current.id, isEnglish, answerAttemptRevision) {
             if (activeOptions.isNotEmpty()) {
                 activeOptions
             } else if (isLetterMode) {
@@ -450,7 +454,7 @@ fun ExerciseRunnerScreen(
                         if (current.pairs.isNotEmpty()) {
                             // In EN mode pair each English word with its dedicated picture illustration!
                             // In FA mode pair each English word with its Persian meaning (plus mini picture if available).
-                            val rightPool = remember(current.id, isEnglish) {
+                            val rightPool = remember(current.id, isEnglish, answerAttemptRevision) {
                                 current.pairs.map { p ->
                                     val key = if (isEnglish) p.imageKey.ifBlank { p.left } else p.right
                                     Triple(key, p.right, p.imageKey.ifBlank { p.left })
@@ -468,6 +472,7 @@ fun ExerciseRunnerScreen(
                                             onClick = { if (!submitted && !isPaired) selectedLeft = p.left },
                                             shape = RoundedCornerShape(14.dp),
                                             color = when {
+                                                isPaired && submitted && !lastCorrect -> PetalColors.BerryPinkLight
                                                 isPaired -> PetalColors.MeadowGreenLight
                                                 isActive -> MaterialTheme.colorScheme.primaryContainer
                                                 else -> MaterialTheme.colorScheme.surface
@@ -477,7 +482,11 @@ fun ExerciseRunnerScreen(
                                                 .defaultMinSize(minHeight = 56.dp)
                                                 .border(
                                                     width = if (isActive) 2.5.dp else 1.5.dp,
-                                                    color = if (isPaired) PetalColors.MeadowGreen else MaterialTheme.colorScheme.primary.copy(alpha = 0.45f),
+                                                    color = when {
+                                                        isPaired && submitted && !lastCorrect -> PetalColors.BerryPink
+                                                        isPaired -> PetalColors.MeadowGreen
+                                                        else -> MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
+                                                    },
                                                     shape = RoundedCornerShape(14.dp),
                                                 ),
                                         ) {
@@ -500,13 +509,21 @@ fun ExerciseRunnerScreen(
                                                 }
                                             },
                                             shape = RoundedCornerShape(14.dp),
-                                            color = if (isPaired) PetalColors.MeadowGreenLight else MaterialTheme.colorScheme.surface,
+                                            color = when {
+                                                isPaired && submitted && !lastCorrect -> PetalColors.BerryPinkLight
+                                                isPaired -> PetalColors.MeadowGreenLight
+                                                else -> MaterialTheme.colorScheme.surface
+                                            },
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .defaultMinSize(minHeight = 56.dp)
                                                 .border(
                                                     width = 1.5.dp,
-                                                    color = if (isPaired) PetalColors.MeadowGreen else MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f),
+                                                    color = when {
+                                                        isPaired && submitted && !lastCorrect -> PetalColors.BerryPink
+                                                        isPaired -> PetalColors.MeadowGreen
+                                                        else -> MaterialTheme.colorScheme.secondary.copy(alpha = 0.45f)
+                                                    },
                                                     shape = RoundedCornerShape(14.dp),
                                                 ),
                                         ) {
@@ -541,6 +558,7 @@ fun ExerciseRunnerScreen(
                                 options = activeOptions.ifEmpty { listOf(activeCorrectAnswer) },
                                 selected = selectedOption,
                                 submitted = submitted,
+                                answerWasCorrect = lastCorrect,
                                 correctAnswer = activeCorrectAnswer,
                                 eliminated = eliminatedOptions,
                                 onSelect = { selectedOption = it },
@@ -634,6 +652,7 @@ fun ExerciseRunnerScreen(
                                 options = activeOptions,
                                 selected = selectedOption,
                                 submitted = submitted,
+                                answerWasCorrect = lastCorrect,
                                 correctAnswer = activeCorrectAnswer,
                                 eliminated = eliminatedOptions,
                                 onSelect = { selectedOption = it },
@@ -661,6 +680,7 @@ fun ExerciseRunnerScreen(
                             options = options,
                             selected = selectedOption,
                             submitted = submitted,
+                            answerWasCorrect = lastCorrect,
                             correctAnswer = activeCorrectAnswer,
                             eliminated = eliminatedOptions,
                             onSelect = { selectedOption = it },
@@ -811,13 +831,16 @@ fun ExerciseRunnerScreen(
                             submitted = true
                             onAnswerEvaluated(current, result.isCorrect)
                             if (result.isCorrect) {
-                                correctCount += 1
-                                missedExercises.removeAll { it.id == current.id }
-                                streak += 1
-                                if (streak > bestStreak) bestStreak = streak
-                                sessionXp += 15
+                                if (!isMistakeRetryMode && !answerFailedOnce) {
+                                    correctCount += 1
+                                    streak += 1
+                                    if (streak > bestStreak) bestStreak = streak
+                                    sessionXp += 15
+                                }
+                                if (isMistakeRetryMode) missedExercises.removeAll { it.id == current.id }
                                 onPlaySfx(SfxKind.CORRECT)
                             } else {
+                                answerFailedOnce = true
                                 streak = 0
                                 if (missedExercises.none { it.id == current.id }) {
                                     missedExercises.add(current)
@@ -839,7 +862,10 @@ fun ExerciseRunnerScreen(
                             selectedTiles.clear()
                             matchedPairs.clear()
                             selectedLeft = null
+                            eliminatedOptions.clear()
+                            answerFailedOnce = true
                             lastCorrect = false
+                            answerAttemptRevision += 1
                         },
                     )
                 } else {
@@ -852,11 +878,19 @@ fun ExerciseRunnerScreen(
                             if (index < activeQueue.lastIndex) {
                                 index += 1
                                 submitted = false
+                            } else if (missedExercises.isNotEmpty()) {
+                                activeQueue = missedExercises.distinctBy { it.id }.shuffled()
+                                missedExercises.clear()
+                                isMistakeRetryMode = true
+                                index = 0
+                                streak = 0
+                                submitted = false
                             } else {
                                 finished = true
                                 onPlaySfx(SfxKind.CELEBRATE)
-                                if (!isMistakeRetryMode) {
-                                    onFinished(correctCount, activeQueue.size)
+                                if (!completionRecorded) {
+                                    onFinished(correctCount, exercises.size)
+                                    completionRecorded = true
                                 }
                             }
                         },
@@ -872,6 +906,7 @@ private fun OptionButtonList(
     options: List<String>,
     selected: String,
     submitted: Boolean,
+    answerWasCorrect: Boolean,
     correctAnswer: String,
     eliminated: List<String>,
     onSelect: (String) -> Unit,
@@ -882,14 +917,14 @@ private fun OptionButtonList(
             val isSelected = selected.equals(option, ignoreCase = true)
             val isRight = option.equals(correctAnswer, ignoreCase = true)
             val bg = when {
-                submitted && isRight -> PetalColors.MeadowGreenLight
+                submitted && answerWasCorrect && isRight -> PetalColors.MeadowGreenLight
                 submitted && isSelected && !isRight -> PetalColors.BerryPinkLight
                 isEliminated -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
                 isSelected -> MaterialTheme.colorScheme.primaryContainer
                 else -> MaterialTheme.colorScheme.surface
             }
             val border = when {
-                submitted && isRight -> PetalColors.MeadowGreen
+                submitted && answerWasCorrect && isRight -> PetalColors.MeadowGreen
                 submitted && isSelected && !isRight -> PetalColors.BerryPink
                 isSelected -> MaterialTheme.colorScheme.primary
                 else -> MaterialTheme.colorScheme.outlineVariant
@@ -910,14 +945,15 @@ private fun OptionButtonList(
                 Text(
                     text = option,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = if (isSelected || (submitted && isRight)) FontWeight.Bold else FontWeight.Medium,
+                    fontWeight = if (isSelected || (submitted && answerWasCorrect && isRight)) FontWeight.Bold else FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
                 )
                 // Crystal-clear ✓ / ✗ visual badge after submission!
-                if (submitted && isRight) {
+                if (submitted && answerWasCorrect && isRight) {
                     Box(
-                        modifier = Modifier.size(30.dp).clip(CircleShape).background(PetalColors.MeadowGreen),
+                        modifier = Modifier.size(30.dp).clip(CircleShape).background(PetalColors.MeadowGreen)
+                            .testTag("exercise_correct_answer_feedback"),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))

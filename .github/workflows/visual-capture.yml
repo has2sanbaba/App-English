@@ -57,8 +57,14 @@ jobs:
           cp app/src/test/snapshots/*.png docs/screenshots/
 
           python3 - <<'PY'
-          import glob, hashlib, os, xml.etree.ElementTree as ET
+          import glob, hashlib, os, re, xml.etree.ElementTree as ET
           from pathlib import Path
+
+          gradle_config = Path("app/build.gradle.kts").read_text(encoding="utf-8")
+          version_match = re.search(r'versionName\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"', gradle_config)
+          if not version_match:
+              raise SystemExit("Could not determine app versionName for the CI report.")
+          app_version = version_match.group(1)
 
           audio_files = sorted(glob.glob("app/src/main/assets/audio/*"))
           ogg_count = sum(1 for f in audio_files if f.endswith(".ogg"))
@@ -108,9 +114,9 @@ jobs:
           shots = sorted(glob.glob("docs/screenshots/*.png"))
 
           report = [
-              "# گزارش راستی‌آزمایی خودکار CI — زبانینو (Zabanino v3.0.0)",
+              f"# گزارش راستی‌آزمایی خودکار CI — زبانینو (Zabanino v{app_version})",
               "",
-              f"- **تست‌های خودکار JUnit / Room / Compose / Navigation / 12-Size Matrix**: `{tests}` تست اجرا شد (`{failures}` شکست، `{errors}` خطا، `{skipped}` ردشده)",
+              f"- **تست‌های خودکار JUnit / Room / Compose / Navigation / responsive tests**: `{tests}` تست اجرا شد (`{failures}` شکست، `{errors}` خطا، `{skipped}` ردشده)",
               f"- **پوشش کد (JaCoCo Line Coverage)**: `{line_cov}`",
               f"- **تحلیل استاتیک Android Lint**: `{lint_errors}` خطا (Error/Fatal)، `{lint_warnings}` هشدار (Warning)",
               f"- **اسکرین‌شات‌های واقعی ثبت‌شده با Roborazzi Native Graphics**: `{len(shots)}` تصویر در `docs/screenshots/`",

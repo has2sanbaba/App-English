@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -85,12 +86,18 @@ class GameLayoutTest {
             }
         }
 
-        val visibleOption = unit.vocabulary.firstNotNullOfOrNull { word ->
-            word.wordEn.takeIf { composeRule.onAllNodesWithText(it).fetchSemanticsNodes().isNotEmpty() }
+        val target = unit.vocabulary.firstOrNull { word ->
+            composeRule.onAllNodesWithTag("vocab_round_target_${word.id}").fetchSemanticsNodes().isNotEmpty()
         }
-        requireNotNull(visibleOption) { "Listen & Catch should show written answer choices." }
-        composeRule.onNodeWithText(visibleOption).performClick()
-        composeRule.onNodeWithTag("listen_catch_answer_recap").fetchSemanticsNode()
+        requireNotNull(target) { "Listen & Catch should expose its prompt target to UI tests." }
+        val wrong = unit.vocabulary.firstOrNull { word ->
+            word.id != target.id && composeRule.onAllNodesWithTag("vocab_round_option_${word.id}").fetchSemanticsNodes().isNotEmpty()
+        }
+        requireNotNull(wrong) { "Listen & Catch should show a distractor option." }
+        composeRule.onNodeWithTag("vocab_round_option_${wrong.id}").performScrollTo().performClick()
+        composeRule.onAllNodesWithTag("listen_catch_answer_recap").assertCountEquals(0)
+        composeRule.onNodeWithTag("vocab_round_option_${target.id}").performScrollTo().performClick()
+        composeRule.onNodeWithTag("listen_catch_answer_recap").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -145,11 +152,11 @@ class GameLayoutTest {
         }
 
         val target = unit.vocabulary.firstOrNull { item ->
-            item.meaningFa.isNotBlank() && composeRule.onAllNodesWithText(item.meaningFa).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("vocab_round_target_${item.id}").fetchSemanticsNodes().isNotEmpty()
         }
-        requireNotNull(target) { "The current vocab clue should expose its Persian meaning." }
+        requireNotNull(target) { "The current vocab clue should expose its target marker." }
         val wrong = unit.vocabulary.firstOrNull { item ->
-            item.id != target.id && composeRule.onAllNodesWithText(item.wordEn).fetchSemanticsNodes().isNotEmpty()
+            item.id != target.id && composeRule.onAllNodesWithTag("vocab_round_option_${item.id}").fetchSemanticsNodes().isNotEmpty()
         }
         requireNotNull(wrong) { "The current vocab round should expose a distractor." }
 
@@ -158,7 +165,7 @@ class GameLayoutTest {
         assertEquals(null, finalResult)
 
         composeRule.onNodeWithTag("vocab_round_option_${target.id}").performScrollTo().performClick()
-        composeRule.onNodeWithText("مرحله بعدی").assertIsDisplayed()
+        composeRule.onNodeWithText("مرحله بعدی").performScrollTo().assertIsDisplayed()
         assertEquals(null, finalResult)
     }
 
@@ -196,19 +203,24 @@ class GameLayoutTest {
         }
 
         composeRule.onNodeWithText(wrong).performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
         composeRule.onNodeWithTag("exercise_retry").assertIsDisplayed()
+        composeRule.onAllNodesWithTag("exercise_correct_answer_feedback").assertCountEquals(0)
         composeRule.onAllNodesWithText("دیدن نتیجه").assertCountEquals(0)
         assertEquals(null, result)
 
         composeRule.onNodeWithTag("exercise_retry").performClick()
         composeRule.onNodeWithText(exercise.correctAnswer).performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performClick()
-        composeRule.onNodeWithText("دیدن نتیجه").assertIsDisplayed()
+        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.onNodeWithText("دیدن نتیجه").performScrollTo().assertIsDisplayed()
         assertEquals(null, result)
 
-        composeRule.onNodeWithText("دیدن نتیجه").performClick()
-        assertEquals(1 to 1, result)
+        composeRule.onNodeWithText("دیدن نتیجه").performScrollTo().performClick()
+        composeRule.onNodeWithText("اصلاح اشتباهات").assertIsDisplayed()
+        composeRule.onNodeWithText(exercise.correctAnswer).performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.onNodeWithText("دیدن نتیجه").performScrollTo().performClick()
+        assertEquals(0 to 1, result)
     }
 
     @Test

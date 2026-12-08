@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Enriches all Zabanino v3.0.0 curriculum JSON files with 100% clean, child-friendly English fields
+Enriches the Zabanino v3 curriculum JSON files with 100% clean, child-friendly English fields
 for English UI mode (ZERO Persian script leaks anywhere across all 252 exercises and 15 JSON files!)
 while preserving rich bilingual Persian + English instruction for Persian UI mode.
 """
@@ -386,7 +386,7 @@ def main():
 
     if leaks:
         raise SystemExit("PERSIAN LEAKS IN ENGLISH FIELDS:\n" + "\n".join(leaks))
-    print("SUCCESS: All 15 JSON files + mirrors enriched for Zabanino v3.0.0 — ZERO Persian leaks across ALL English fields!")
+    print("SUCCESS: All 15 JSON files + mirrors validated for Zabanino v3 — ZERO Persian leaks across ALL English fields!")
 
 
 if __name__ == "__main__":

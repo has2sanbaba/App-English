@@ -1,5 +1,6 @@
 package app.zabanino.kids
 
+import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.CompositionLocalProvider
@@ -7,8 +8,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -25,6 +30,7 @@ import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.settings.AppSettings
 import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
+import app.zabanino.kids.ui.features.exercise.ExerciseRunnerScreen
 import app.zabanino.kids.ui.features.settings.ParentAreaScreen
 import app.zabanino.kids.ui.navigation.ZabaninoAppShell
 import app.zabanino.kids.ui.navigation.Routes
@@ -57,7 +63,7 @@ import org.robolectric.annotation.GraphicsMode
 class ScreenshotRoborazziTest {
 
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private lateinit var bundle: CurriculumBundle
     private lateinit var viewModel: AppViewModel
@@ -224,6 +230,64 @@ class ScreenshotRoborazziTest {
 
     @Test
     fun capture_31_app_update() = captureScreen("31_app_update_fa.png", Routes.APP_UPDATE)
+
+
+    @Test
+    fun capture_35_exercise_retry_feedback() {
+        val unit = bundle.units.first()
+        val exercise = requireNotNull(unit.exercises.firstOrNull { item ->
+            item.options.size > 1 &&
+                item.options.any { it.equals(item.correctAnswer, ignoreCase = true) } &&
+                item.options.any { !it.equals(item.correctAnswer, ignoreCase = true) }
+        })
+        val wrong = exercise.options.first { !it.equals(exercise.correctAnswer, ignoreCase = true) }
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(modifier = Modifier.size(412.dp, 892.dp)) {
+                        ExerciseRunnerScreen(
+                            titleFa = unit.titleFa,
+                            titleEn = unit.titleEn,
+                            exercises = listOf(exercise),
+                            onBack = {},
+                            onPlayAudio = { _, _, _ -> },
+                            onPlaySfx = {},
+                            onFinished = { _, _ -> },
+                            allVocab = unit.vocabulary,
+                        )
+                    }
+                }
+            }
+        }
+        composeRule.onNodeWithText(wrong).performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage("src/test/snapshots/35_exercise_retry_feedback_fa.png")
+    }
+
+    @Test
+    fun capture_36_double_back_exit_prompt() {
+        composeRule.setContent {
+            Box(modifier = Modifier.size(412.dp, 892.dp)) {
+                ZabaninoAppShell(
+                    state = sampleState(),
+                    viewModel = viewModel,
+                    navController = rememberNavController(),
+                    initialRoute = Routes.HOME,
+                    autoNavigateSplash = false,
+                )
+            }
+        }
+        composeRule.waitForIdle()
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(timeoutMillis = 1_500) {
+            composeRule.onAllNodesWithText("برای خروج، دوباره دکمه برگشت را بزنید").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onRoot().captureRoboImage("src/test/snapshots/36_double_back_exit_prompt_fa.png")
+    }
 
     private fun multiProfileState(): AppUiState {
         val p1 = LearnerProfileEntity(
