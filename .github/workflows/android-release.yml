@@ -167,11 +167,9 @@ jobs:
       - name: Validate curriculum & bundle offline American English audio
         run: |
           python3 scripts/build_and_validate_content.py
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
-          if ! python3 -m pip install --break-system-packages --quiet edge-tts; then
-            echo "::warning::Optional edge-tts install failed; audio generation will try its documented espeak-ng fallback."
-          fi
+          # Avoid apt-get update here: it can stall on runner package mirrors for tens of minutes.
+          # imageio-ffmpeg supplies a portable ffmpeg binary if the runner has none preinstalled.
+          python3 -m pip install --break-system-packages --quiet --timeout 30 --retries 2 edge-tts imageio-ffmpeg
           python3 scripts/generate_offline_audio.py
 
       - name: Decode Release Keystore into Ephemeral Runner Temp
