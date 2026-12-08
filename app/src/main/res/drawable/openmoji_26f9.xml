@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FFFCEA2B"
+        android:strokeWidth="1"
+        android:pathData="M29.66 23.59c0 0 0.3 3.71 3.31 9.04C33.21 33.06 34 34.34 34 34.34L31 46l-0.25 15h3.42L36 49l3-6 6-5v-4l-6-11"/>
+    <path
+        android:fillColor="#FFFCEA2B"
+        android:strokeWidth="1"
+        android:pathData="M39 23c-2-4-4.36-4.23-6.03-3.58C30.71 20.29 30.09 23 31 25"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M33.27 31.45c0 0 0.39 0.8 0.86 1.77 0.48 0.98 0.56 2.62 0.19 3.66l-2.64 7.24c-0.38 1.03-0.7 2.78-0.71 3.88l-0.19 11c-0.02 1.1 0.74 2 1.68 2 0.94 0 1.85-0.89 2.01-1.98l1.23-8.04c0.17-1.09 0.7-2.78 1.19-3.77l1.22-2.42c0.49-0.98 1.59-2.37 2.43-3.07l2.92-2.44C44.31 38.58 45 37.1 45 36l0 0c0-1.1-0.43-2.79-0.96-3.76L39 23"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M45 37l4.11 8.21c0.49 0.98 1.67 2.25 2.61 2.81l6.72 3.96c0.95 0.56 1.5 1.69 1.23 2.52-0.28 0.83-1.33 1.16-2.35 0.74l-8.47-3.48c-1.02-0.42-2.44-1.44-3.17-2.26L40 43"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M39 23c-2-4-4.36-4.23-6.03-3.58-1.19 0.46-1.93 1.44-2.22 2.54"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M34 23l-3.01 5.26c-0.55 0.96-1.87 1.93-2.94 2.18L21.13 32"/>
+</vector>

@@ -283,7 +283,6 @@ fun GamePlayScreen(
  * Memory Match Game: 6 pairs (12 cards).
  * - Persian mode: English Word ↔ Persian Meaning
  * - English mode: English Word ↔ Custom Illustration (ZERO Persian!)
- * Includes working Peek Hint!
  */
 @Composable
 private fun MemoryMatchGame(
@@ -321,7 +320,6 @@ private fun MemoryMatchGame(
     val matchedKeys = remember(unit.id) { mutableStateListOf<String>() }
     val flippedIds = remember(unit.id) { mutableStateListOf<Int>() }
     var moves by rememberSaveable { mutableIntStateOf(0) }
-    var hintCardId by rememberSaveable { mutableStateOf<Int?>(null) }
     var reported by rememberSaveable { mutableStateOf(false) }
 
     val allMatched = deck.isNotEmpty() && matchedKeys.size == deck.size / 2
@@ -338,11 +336,25 @@ private fun MemoryMatchGame(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        PipSpeechCard(
-            emotion = if (allMatched) PipEmotion.CONGRATULATIONS else PipEmotion.THINKING,
-            messageFa = if (allMatched) "هورا! همه جفت‌ها را در $moves حرکت پیدا کردی!" else "دو کارت را برگردان و کلمه انگلیسی را با معنی فارسی‌اش جفت کن! (${matchedKeys.size}/${deck.size / 2})",
-            messageEn = if (allMatched) "Hooray! You matched every pair in $moves moves!" else "Flip two cards to match each English word with its picture! (${matchedKeys.size}/${deck.size / 2})",
-        )
+        if (allMatched) {
+            PipSpeechCard(
+                emotion = PipEmotion.CONGRATULATIONS,
+                messageFa = "هورا! همه جفت‌ها را در $moves حرکت پیدا کردی!",
+                messageEn = "Hooray! You matched every pair in $moves moves!",
+            )
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                ProgressPillBar(
+                    progress = matchedKeys.size.toFloat() / (deck.size / 2).toFloat(),
+                    modifier = Modifier.weight(1f),
+                )
+                Text("${matchedKeys.size}/${deck.size / 2}", style = MaterialTheme.typography.labelLarge)
+            }
+        }
 
         LazyVerticalGrid(
             columns = GridCells.Fixed(3),
@@ -352,8 +364,7 @@ private fun MemoryMatchGame(
         ) {
             items(items = deck, key = { it.id }) { card ->
                 val isMatched = card.pairKey in matchedKeys
-                val isHinted = hintCardId == card.id && !isMatched
-                val isFaceUp = isMatched || card.id in flippedIds || isHinted
+                val isFaceUp = isMatched || card.id in flippedIds
                 Box(
                     modifier = Modifier
                         .aspectRatio(1.28f)
@@ -362,7 +373,6 @@ private fun MemoryMatchGame(
                             when {
                                 isMatched -> PetalColors.MeadowGreenLight
                                 isFaceUp -> MaterialTheme.colorScheme.primaryContainer
-                                isHinted -> PetalColors.SunnyGold
                                 else -> PetalColors.Purple
                             },
                         )
@@ -370,7 +380,6 @@ private fun MemoryMatchGame(
                             2.dp,
                             when {
                                 isMatched -> PetalColors.MeadowGreen
-                                isHinted -> PetalColors.WarmOrange
                                 else -> Color.Transparent
                             },
                             RoundedCornerShape(18.dp),
@@ -387,7 +396,6 @@ private fun MemoryMatchGame(
                                 if (first.pairKey == second.pairKey) {
                                     matchedKeys.add(first.pairKey)
                                     flippedIds.clear()
-                                    if (hintCardId == first.id || hintCardId == second.id) hintCardId = null
                                     onPlaySfx(SfxKind.CORRECT)
                                 } else {
                                     onPlaySfx(SfxKind.TRY_AGAIN)
@@ -430,21 +438,7 @@ private fun MemoryMatchGame(
             }
         }
 
-        if (!allMatched) {
-            SecondaryPillButton(
-                text = tr("راهنما: واژه را ببین و صدایش را بشنو", "Hint: reveal a word and listen"),
-                icon = Icons.Rounded.Lightbulb,
-                modifier = Modifier.fillMaxWidth().testTag("memory_match_hint"),
-                onClick = {
-                    val unmatched = deck.firstOrNull { it.pairKey !in matchedKeys && it.isWordCard }
-                    if (unmatched != null) {
-                        hintCardId = unmatched.id
-                        onPlayAudio(unmatched.audio, unmatched.wordEn, false)
-                        onPlaySfx(SfxKind.TAP)
-                    }
-                },
-            )
-        } else {
+        if (allMatched) {
             PrimaryPillButton(
                 text = tr("بازگشت به شهر بازی", "Back to Game City"),
                 icon = Icons.Rounded.Check,
@@ -731,9 +725,9 @@ private fun SpellingRaceGame(
             PipSpeechCard(
                 emotion = if (wasCorrect) PipEmotion.CELEBRATING else PipEmotion.ENCOURAGING,
                 messageFa = if (wasCorrect) "آفرین! املای «${active.wordEn}» (${active.meaningFa}) کاملاً درست بود!"
-                else "املای درست این واژه «${active.wordEn}» (${active.meaningFa}) است! یک بار بلند بخوانش!",
+                else "هنوز درست نیست؛ یک بار دیگر تلاش کن.",
                 messageEn = if (wasCorrect) "Brilliant! You spelled \"${active.wordEn}\" perfectly!"
-                else "Nice try! The right spelling is \"${active.wordEn}\". Say it aloud!",
+                else "Not quite yet. Give it another try!",
             )
         }
 
@@ -758,6 +752,18 @@ private fun SpellingRaceGame(
                         } else {
                             onPlaySfx(SfxKind.TRY_AGAIN)
                         }
+                    },
+                )
+            } else if (!wasCorrect) {
+                PrimaryPillButton(
+                    text = tr("دوباره تلاش کن", "Try Again"),
+                    icon = Icons.Rounded.Refresh,
+                    containerColor = PetalColors.WarmOrange,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        checked = false
+                        wasCorrect = false
+                        chosen.clear()
                     },
                 )
             } else {
@@ -876,9 +882,9 @@ private fun SentenceBuilderGame(
             PipSpeechCard(
                 emotion = if (wasCorrect) PipEmotion.CELEBRATING else PipEmotion.ENCOURAGING,
                 messageFa = if (wasCorrect) "عالیه! جمله «${active.en}» را کاملاً درست ساختی!"
-                else "جمله درست این است: «${active.en}» (${active.fa})",
+                else "هنوز درست نیست؛ جمله را دوباره بساز.",
                 messageEn = if (wasCorrect) "Awesome! \"${active.en}\" is spot on!"
-                else "Good try! The correct sentence is: \"${active.en}\"",
+                else "Not quite. Build the sentence again!",
             )
         }
 
@@ -904,6 +910,18 @@ private fun SentenceBuilderGame(
                         } else {
                             onPlaySfx(SfxKind.TRY_AGAIN)
                         }
+                    },
+                )
+            } else if (!wasCorrect) {
+                PrimaryPillButton(
+                    text = tr("دوباره تلاش کن", "Try Again"),
+                    icon = Icons.Rounded.Refresh,
+                    containerColor = PetalColors.WarmOrange,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        checked = false
+                        wasCorrect = false
+                        picked.clear()
                     },
                 )
             } else {
@@ -947,6 +965,7 @@ private fun DialogueTheaterGame(
     LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenReply by rememberSaveable(round) { mutableStateOf<String?>(null) }
+    var wrongReply by rememberSaveable(round) { mutableStateOf<String?>(null) }
     var done by rememberSaveable { mutableStateOf(false) }
 
     val pair = rounds.getOrNull(round)
@@ -964,7 +983,7 @@ private fun DialogueTheaterGame(
             .take(2)
     }
     val options = remember(round) { (distractors + correctReply.textEn).shuffled() }
-    val submitted = chosenReply != null
+    val submitted = chosenReply != null || wrongReply != null
     val isRight = chosenReply.equals(correctReply.textEn, ignoreCase = true)
 
     Column(
@@ -986,25 +1005,28 @@ private fun DialogueTheaterGame(
 
         options.forEach { reply ->
             val isSelected = chosenReply == reply
+            val isWrongAttempt = wrongReply == reply
             val isCorrectOpt = reply.equals(correctReply.textEn, ignoreCase = true)
             PetalCard(
                 modifier = Modifier.fillMaxWidth(),
                 containerColor = when {
-                    submitted && isCorrectOpt -> PetalColors.MeadowGreenLight
-                    submitted && isSelected && !isCorrectOpt -> PetalColors.BerryPinkLight
+                    isSelected && isCorrectOpt -> PetalColors.MeadowGreenLight
+                    isWrongAttempt -> PetalColors.BerryPinkLight
                     else -> MaterialTheme.colorScheme.surface
                 },
                 borderColor = when {
-                    submitted && isCorrectOpt -> PetalColors.MeadowGreen
-                    submitted && isSelected && !isCorrectOpt -> PetalColors.BerryPink
+                    isSelected && isCorrectOpt -> PetalColors.MeadowGreen
+                    isWrongAttempt -> PetalColors.BerryPink
                     else -> MaterialTheme.colorScheme.outlineVariant
                 },
-                onClick = if (submitted) null else ({
-                    chosenReply = reply
+                onClick = if (chosenReply != null) null else ({
                     if (isCorrectOpt) {
+                        chosenReply = reply
+                        wrongReply = null
                         score += 1
                         onPlaySfx(SfxKind.CORRECT)
                     } else {
+                        wrongReply = reply
                         onPlaySfx(SfxKind.TRY_AGAIN)
                     }
                 }),
@@ -1015,9 +1037,9 @@ private fun DialogueTheaterGame(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     EnglishText(reply, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                    if (submitted && isCorrectOpt) {
+                    if (isSelected && isCorrectOpt) {
                         Icon(Icons.Rounded.Check, contentDescription = null, tint = PetalColors.MeadowGreen)
-                    } else if (submitted && isSelected) {
+                    } else if (isWrongAttempt) {
                         Icon(Icons.Rounded.Close, contentDescription = null, tint = PetalColors.BerryPink)
                     }
                 }
@@ -1028,30 +1050,40 @@ private fun DialogueTheaterGame(
             PipSpeechCard(
                 emotion = if (isRight) PipEmotion.CELEBRATING else PipEmotion.ENCOURAGING,
                 messageFa = if (isRight) "عالی بازی کردی! پاسخ «${correctReply.textEn}» (${correctReply.textFa}) کاملاً درست بود!"
-                else "پاسخ مناسب روی صحنه «${correctReply.textEn}» (${correctReply.textFa}) است!",
+                else "این پاسخ درست نیست؛ یک گزینهٔ دیگر را امتحان کن.",
                 messageEn = if (isRight) "Bravo! \"${correctReply.textEn}\" is the perfect reply!"
-                else "Best stage reply: \"${correctReply.textEn}\"",
+                else "Not quite. Try another answer!",
             )
-            AudioActionRow(
-                onPlayNormal = { onPlayAudio(correctReply.audioAsset, correctReply.textEn, false) },
-                onPlaySlow = { onPlayAudio(correctReply.audioAsset, correctReply.textEn, true) },
-                normalLabelFa = "بشنو پاسخ درست",
-                normalLabelEn = "Hear Best Reply",
-            )
-            PrimaryPillButton(
-                text = if (round < rounds.lastIndex) tr("صحنه بعدی", "Next Scene") else tr("پایان نمایش", "Finish Show"),
-                icon = Icons.Rounded.Check,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    if (round < rounds.lastIndex) {
-                        round += 1
-                    } else {
-                        done = true
-                        onPlaySfx(SfxKind.CELEBRATE)
-                        onComplete(score, rounds.size)
-                    }
-                },
-            )
+            if (isRight) {
+                AudioActionRow(
+                    onPlayNormal = { onPlayAudio(correctReply.audioAsset, correctReply.textEn, false) },
+                    onPlaySlow = { onPlayAudio(correctReply.audioAsset, correctReply.textEn, true) },
+                    normalLabelFa = "بشنو پاسخ درست",
+                    normalLabelEn = "Hear Best Reply",
+                )
+                PrimaryPillButton(
+                    text = if (round < rounds.lastIndex) tr("صحنه بعدی", "Next Scene") else tr("پایان نمایش", "Finish Show"),
+                    icon = Icons.Rounded.Check,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        if (round < rounds.lastIndex) {
+                            round += 1
+                        } else {
+                            done = true
+                            onPlaySfx(SfxKind.CELEBRATE)
+                            onComplete(score, rounds.size)
+                        }
+                    },
+                )
+            } else {
+                PrimaryPillButton(
+                    text = tr("دوباره تلاش کن", "Try Again"),
+                    icon = Icons.Rounded.Refresh,
+                    containerColor = PetalColors.WarmOrange,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = { wrongReply = null },
+                )
+            }
         }
     }
 }
@@ -1082,6 +1114,7 @@ private fun MultiRoundVocabGame(
     LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenId by rememberSaveable(round) { mutableStateOf<String?>(null) }
+    var wrongChoiceId by rememberSaveable(round) { mutableStateOf<String?>(null) }
     var hintUsed by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
     var boxOpened by rememberSaveable(round) { mutableStateOf(gameType != EducationalGameType.MYSTERY_BOX) }
@@ -1183,25 +1216,31 @@ private fun MultiRoundVocabGame(
         options.forEach { opt ->
             val isEliminated = !submitted && opt.id in eliminatedIds
             val isSelected = chosenId == opt.id
+            val isWrongAttempt = wrongChoiceId == opt.id
             val isRightOpt = opt.id == target.id
             PetalCard(
-                modifier = Modifier.fillMaxWidth().alpha(if (isEliminated) 0.40f else 1f),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(if (isEliminated) 0.40f else 1f)
+                    .testTag("vocab_round_option_${opt.id}"),
                 containerColor = when {
                     submitted && isRightOpt -> PetalColors.MeadowGreenLight
-                    submitted && isSelected && !isRightOpt -> PetalColors.BerryPinkLight
+                    isWrongAttempt -> PetalColors.BerryPinkLight
                     else -> MaterialTheme.colorScheme.surface
                 },
                 borderColor = when {
                     submitted && isRightOpt -> PetalColors.MeadowGreen
-                    submitted && isSelected && !isRightOpt -> PetalColors.BerryPink
+                    isWrongAttempt -> PetalColors.BerryPink
                     else -> MaterialTheme.colorScheme.outlineVariant
                 },
                 onClick = if (submitted || isEliminated) null else ({
-                    chosenId = opt.id
+                    wrongChoiceId = null
                     if (isRightOpt) {
+                        chosenId = opt.id
                         score += 1
                         onPlaySfx(SfxKind.CORRECT)
                     } else {
+                        wrongChoiceId = opt.id
                         onPlaySfx(SfxKind.TRY_AGAIN)
                     }
                 }),
@@ -1221,7 +1260,7 @@ private fun MultiRoundVocabGame(
                         Box(modifier = Modifier.size(30.dp).clip(CircleShape).background(PetalColors.MeadowGreen), contentAlignment = Alignment.Center) {
                             Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                         }
-                    } else if (submitted && isSelected) {
+                    } else if (isWrongAttempt) {
                         Box(modifier = Modifier.size(30.dp).clip(CircleShape).background(PetalColors.BerryPink), contentAlignment = Alignment.Center) {
                             Icon(Icons.Rounded.Close, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
                         }
@@ -1231,6 +1270,13 @@ private fun MultiRoundVocabGame(
         }
 
         if (!submitted) {
+            if (wrongChoiceId != null) {
+                PipSpeechCard(
+                    emotion = PipEmotion.ENCOURAGING,
+                    messageFa = "این گزینه درست نیست؛ دوباره تلاش کن.",
+                    messageEn = "Not quite. Try another choice!",
+                )
+            }
             SecondaryPillButton(
                 text = if (hintUsed) tr("راهنما فعال شد", "Hint Active") else tr("راهنمایی (حذف ۲ گزینه)", "Hint (50/50)"),
                 icon = Icons.Rounded.Lightbulb,

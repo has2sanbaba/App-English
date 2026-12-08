@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FFFCEA2B"
+        android:pathData="M30 32c0 0 0 10-1 13l-0.54 0.13c0 0-0.67 1.33-6.21 3.95C20.45 49.94 17 53.75 17 55.08S28.5 57 28.5 57L29 57.41 39.44 56l8.06 1 4.5 0.41L53.92 57 55 54.25l-1.66-2.16-7.84-4.18-3.17-3.83-0.41-12.5c0 0 1.11 1.33 1.71 7.88 0.31 3.4 2.92 6.11 3.79 6.95 1.64 1.58 6.32 4.75 6.76 4.97C55.79 52.17 57.25 50.42 56.83 50s-5.5-3.34-5.5-3.34l-2.25-2.16-3.09-3.32-0.39-5.22-0.77-5.38L40.5 27h-4.53L31 27.11l-2 1.39-1.67 2.83-2.25 10.17-2.38 3.75-7.54 5.33c0 0 1.02 1.96 2.96 0.67 2.27-1.5 6.86-4.97 7.55-5.71 1-1.08 2.64-4.14 2.96-6.54C29.33 33.71 30 32 30 32z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M16 50l5.8-4.11c2.24-1.59 4.25-5.14 4.45-7.88l0.38-5.02C26.83 30.24 29.03 27.55 31.5 27s6.53-0.55 9 0 4.67 3.24 4.87 5.99l0.38 5.02c0.21 2.74 2.21 6.29 4.45 7.88L56 50"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M29 46c0 0 0.22-0.44 0.5-0.97 0.28-0.53 0.57-1.87 0.67-2.96L31 32"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M29 56.45c0 0-0.67 0.12-1.5 0.28C26.67 56.88 25.1 57 24 57h-5c-1.1 0-2-0.9-2-2l0 0c0-1.1 0.79-2.43 1.76-2.96L22.5 50"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M41 32l0.85 11.01C41.93 44.1 42.45 45.45 43 46s1.79 1.43 2.76 1.96l7.48 4.08C54.21 52.57 55 53.9 55 55l0 0c0 1.1-0.9 2-2 2h-5c-1.1 0-2.88-0.2-3.95-0.43l-5.1-1.14c-1.07-0.24-2.82-0.67-3.88-0.96l-7.14-1.94c-1.06-0.29-1.78-1.2-1.6-2.03 0.18-0.83 1.23-1.46 2.33-1.41L48.67 50"/>
+</vector>

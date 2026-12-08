@@ -48,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -669,12 +670,6 @@ fun ExerciseRunnerScreen(
 
                 // RICH PEDAGOGICAL FEEDBACK CARD (Right & Wrong breakdown + Audio + Pronunciation!)
                 if (submitted) {
-                    val chosenVocab = remember(selectedOption, allVocab) {
-                        allVocab.firstOrNull {
-                            it.wordEn.equals(selectedOption.trim(), ignoreCase = true) ||
-                                it.meaningFa.equals(selectedOption.trim(), ignoreCase = true)
-                        }
-                    }
                     val correctVocab = remember(activeCorrectAnswer, current.targetVocabId, allVocab) {
                         allVocab.firstOrNull { it.id == current.targetVocabId }
                             ?: allVocab.firstOrNull {
@@ -688,12 +683,7 @@ fun ExerciseRunnerScreen(
                             append("آفرین! ")
                             append(current.explanationFa)
                         } else {
-                            append("اشکالی نداره، یادگیری با تمرین اتفاق می‌افته! ")
-                            if (chosenVocab != null && correctVocab != null && chosenVocab.id != correctVocab.id) {
-                                append("تو «${chosenVocab.wordEn}» (${chosenVocab.meaningFa}) را انتخاب کردی، ولی پاسخ درست «${correctVocab.wordEn}» (${correctVocab.meaningFa}) است. ")
-                            } else {
-                                append(current.explanationFa)
-                            }
+                            append("اشکالی نداره؛ قبل از رفتن به سؤال بعدی دوباره تلاش کن.")
                         }
                     }
                     val feedbackEn = buildString {
@@ -701,11 +691,7 @@ fun ExerciseRunnerScreen(
                             append("Awesome! ")
                             append(current.explanationEn.ifBlank { "That's completely correct!" })
                         } else {
-                            append("Nice try! ")
-                            if (chosenVocab != null && correctVocab != null && chosenVocab.id != correctVocab.id) {
-                                append("You picked \"${chosenVocab.wordEn}\", while the correct answer is \"${correctVocab.wordEn}\". ")
-                            }
-                            append(current.explanationEn.ifBlank { "The right answer is \"$activeCorrectAnswer\"." })
+                            append("Nice try! Try again before moving to the next question.")
                         }
                     }
 
@@ -713,13 +699,13 @@ fun ExerciseRunnerScreen(
                         emotion = if (lastCorrect) PipEmotion.CELEBRATING else PipEmotion.ENCOURAGING,
                         messageFa = feedbackFa,
                         messageEn = feedbackEn,
-                        englishSubtitle = if (!isEnglish && !activeCorrectAnswer.contains("=")) {
+                        englishSubtitle = if (lastCorrect && !isEnglish && !activeCorrectAnswer.contains("=")) {
                             activeCorrectAnswer.take(54)
                         } else null,
                     )
 
                     // Educational Spotlight Mini-Card (shows pronunciation + example + illustration when available!)
-                    if (correctVocab != null) {
+                    if (lastCorrect && correctVocab != null) {
                         val vocabularyAudio = resolveVocabularyAnswerAudioCues(correctVocab)
                         PetalCard(
                             containerColor = if (lastCorrect) PetalColors.MeadowGreenLight.copy(alpha = 0.45f)
@@ -791,7 +777,7 @@ fun ExerciseRunnerScreen(
                         val shouldOfferAnswerAudio = answerAudio.isSentence ||
                             !current.answerAudioAsset.isNullOrBlank() ||
                             !current.answerAudioTextEn.isNullOrBlank()
-                        if (shouldOfferAnswerAudio && answerAudio.text.isNotBlank()) {
+                        if (lastCorrect && shouldOfferAnswerAudio && answerAudio.text.isNotBlank()) {
                             AudioActionRow(
                                 onPlayNormal = { onPlayAudio(answerAudio.assetPath, answerAudio.text, false) },
                                 onPlaySlow = { onPlayAudio(answerAudio.assetPath, answerAudio.text, true) },
@@ -813,7 +799,7 @@ fun ExerciseRunnerScreen(
                         text = tr("بررسی پاسخ", "Check Answer"),
                         icon = Icons.Rounded.Check,
                         enabled = selectedOption.isNotBlank(),
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).testTag("exercise_check_answer"),
                         onClick = {
                             val result = QuizEvaluator.evaluate(
                                 exercise = current,
@@ -826,6 +812,7 @@ fun ExerciseRunnerScreen(
                             onAnswerEvaluated(current, result.isCorrect)
                             if (result.isCorrect) {
                                 correctCount += 1
+                                missedExercises.removeAll { it.id == current.id }
                                 streak += 1
                                 if (streak > bestStreak) bestStreak = streak
                                 sessionXp += 15
@@ -839,11 +826,27 @@ fun ExerciseRunnerScreen(
                             }
                         },
                     )
+                } else if (!lastCorrect) {
+                    PrimaryPillButton(
+                        text = tr("دوباره تلاش کن", "Try Again"),
+                        icon = Icons.Rounded.Refresh,
+                        containerColor = PetalColors.WarmOrange,
+                        modifier = Modifier.fillMaxWidth().testTag("exercise_retry"),
+                        onClick = {
+                            submitted = false
+                            selectedOption = ""
+                            typedAnswer = ""
+                            selectedTiles.clear()
+                            matchedPairs.clear()
+                            selectedLeft = null
+                            lastCorrect = false
+                        },
+                    )
                 } else {
                     PrimaryPillButton(
                         text = if (index < activeQueue.lastIndex) tr("سوال بعدی", "Next Question") else tr("دیدن نتیجه", "See Result"),
                         icon = Icons.Rounded.Check,
-                        containerColor = if (lastCorrect) PetalColors.MeadowGreen else MaterialTheme.colorScheme.primary,
+                        containerColor = PetalColors.MeadowGreen,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             if (index < activeQueue.lastIndex) {

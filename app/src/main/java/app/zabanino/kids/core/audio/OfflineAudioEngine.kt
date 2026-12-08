@@ -11,7 +11,7 @@ import java.util.UUID
 
 object SpeechPlaybackRate {
     const val NORMAL = 1.0f
-    const val SLOW = 0.78f
+    const val SLOW = 0.55f
 }
 
 enum class SfxKind(val assetPath: String) {

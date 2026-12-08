@@ -310,12 +310,11 @@ class AppViewModel(
         }
     }
 
-    /** Uses the saved preference only when a caller does not offer an explicit speed choice. */
+    /** Playback is normal by default; callers must explicitly request the slower pronunciation. */
     fun playAudio(assetPath: String?, fallbackEn: String) {
-        playAudio(assetPath, fallbackEn, uiState.value.settings.slowSpeechDefault)
+        playAudio(assetPath, fallbackEn, slow = false)
     }
 
-    /** Explicit normal/slow controls always take precedence over the default-speed preference. */
     fun playAudio(assetPath: String?, fallbackEn: String, slow: Boolean) {
         container.audioEngine.playWordOrText(assetPath, fallbackEn, slow)
     }
@@ -450,10 +449,6 @@ class AppViewModel(
     fun setSoundEnabled(enabled: Boolean) {
         container.audioEngine.setSoundEnabled(enabled)
         viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setSoundEffects(enabled) }
-    }
-
-    fun setSlowSpeechDefault(enabled: Boolean) {
-        viewModelScope.launch(Dispatchers.IO) { container.settingsRepository.setSlowSpeechDefault(enabled) }
     }
 
     fun setReduceMotion(enabled: Boolean) {
