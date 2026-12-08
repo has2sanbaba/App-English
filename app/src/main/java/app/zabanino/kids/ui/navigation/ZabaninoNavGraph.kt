@@ -1,5 +1,9 @@
 package app.zabanino.kids.ui.navigation
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,11 +44,14 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +60,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -202,6 +210,10 @@ fun ZabaninoAppShell(
     val isPersian = state.settings.language == UiLanguage.PERSIAN
     val layoutDir = if (isPersian) LayoutDirection.Rtl else LayoutDirection.Ltr
     val snackbarHostState = remember { SnackbarHostState() }
+    val coroutineScope = rememberCoroutineScope()
+    val activityContext = LocalContext.current
+    var lastRootBackAtMs by remember { mutableLongStateOf(0L) }
+    var rootBackArmed by remember { mutableStateOf(false) }
     var clockNowMs by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
     LaunchedEffect(currentHourOverride, nowMsOverride) {
@@ -246,6 +258,7 @@ fun ZabaninoAppShell(
                 val showTopChrome = !showParentalRestGuard && currentRoute in topNavItems.map { it.route }
 
                 LaunchedEffect(currentRoute) { viewModel.stopAudio() }
+                val exitBackPrompt = tr("برای خروج، دوباره دکمه برگشت را بزنید", "Press back again to exit")
 
                 fun navigateTopTab(route: String) {
                     if (currentRoute == route) return
@@ -254,6 +267,20 @@ fun ZabaninoAppShell(
                         popUpTo(Routes.HOME) { saveState = false }
                         launchSingleTop = true
                         restoreState = false
+                    }
+                }
+
+                BackHandler(enabled = currentRoute in setOf(Routes.HOME, Routes.SPLASH, Routes.ONBOARDING)) {
+                    val now = SystemClock.elapsedRealtime()
+                    if (rootBackArmed && now - lastRootBackAtMs <= 2_000L) {
+                        viewModel.stopAudio()
+                        activityContext.findHostActivity()?.finish()
+                    } else {
+                        lastRootBackAtMs = now
+                        rootBackArmed = true
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar(message = exitBackPrompt)
+                        }
                     }
                 }
 
@@ -772,4 +799,10 @@ private fun ZabaninoNavHost(
             )
         }
     }
+}
+
+private tailrec fun Context.findHostActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findHostActivity()
+    else -> null
 }

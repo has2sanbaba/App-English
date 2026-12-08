@@ -1,5 +1,6 @@
 package app.zabanino.kids
 
+import androidx.activity.ComponentActivity
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -8,7 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -48,7 +49,7 @@ import org.robolectric.annotation.Config
 class ComposeUiAndNavigationTest {
 
     @get:Rule
-    val composeRule = createComposeRule()
+    val composeRule = createAndroidComposeRule<ComponentActivity>()
 
     private fun createTestContainer(): AppContainer {
         val ctx = ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -56,6 +57,30 @@ class ComposeUiAndNavigationTest {
     }
 
     private fun createTestViewModel(): AppViewModel = AppViewModel(createTestContainer())
+
+    @Test
+    fun homeRequiresTwoBackPressesToExit() {
+        val vm = createTestViewModel()
+        composeRule.setContent {
+            ZabaninoAppRoot(
+                viewModel = vm,
+                initialRoute = Routes.HOME,
+                autoNavigateSplash = false,
+            )
+        }
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            composeRule.onAllNodesWithText("نقشه کل کتاب").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(timeoutMillis = 1_500) {
+            composeRule.onAllNodesWithText("برای خروج، دوباره دکمه برگشت را بزنید").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("First back press should keep the app open.", !composeRule.activity.isFinishing)
+
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(timeoutMillis = 1_500) { composeRule.activity.isFinishing }
+    }
 
     @Test
     fun homeNavigation_visitsCurriculumGamesSettingsNonMathParentGateAndAboutZabanino() {

@@ -99,6 +99,7 @@ import app.zabanino.kids.ui.components.SecondaryPillButton
 import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.components.WordIllustration
 import app.zabanino.kids.ui.state.AppUiState
+import kotlinx.coroutines.delay
 
 private data class GameCatalogEntry(
     val type: EducationalGameType,
@@ -304,7 +305,7 @@ private fun MemoryMatchGame(
         val audio: String?,
     )
 
-    val deck = remember(unit.id, isEnglish) {
+    val initialDeck = remember(unit.id, isEnglish) {
         val sample = unit.vocabulary.shuffled().take(6)
         val cards = mutableListOf<MemCard>()
         sample.forEachIndexed { i, v ->
@@ -313,22 +314,50 @@ private fun MemoryMatchGame(
         }
         cards.shuffled()
     }
+    val deck = remember(unit.id, isEnglish) {
+        androidx.compose.runtime.mutableStateListOf<MemCard>().apply { addAll(initialDeck) }
+    }
     if (deck.isEmpty()) {
         GameFinishCard(score = 0, total = 1, onBack = onBack)
         return
     }
     val matchedKeys = remember(unit.id) { mutableStateListOf<String>() }
     val flippedIds = remember(unit.id) { mutableStateListOf<Int>() }
+    val missedPairKeys = remember(unit.id) { mutableStateListOf<String>() }
     var moves by rememberSaveable { mutableIntStateOf(0) }
+    var firstPassMoves by rememberSaveable { mutableIntStateOf(0) }
+    var reviewStarted by rememberSaveable { mutableStateOf(false) }
+    var mismatchPending by rememberSaveable { mutableStateOf(false) }
     var reported by rememberSaveable { mutableStateOf(false) }
 
+    LaunchedEffect(mismatchPending) {
+        if (mismatchPending) {
+            delay(650)
+            flippedIds.clear()
+            deck.shuffle()
+            mismatchPending = false
+        }
+    }
+
     val allMatched = deck.isNotEmpty() && matchedKeys.size == deck.size / 2
-    LaunchedEffect(allMatched) {
+    LaunchedEffect(allMatched, reviewStarted) {
         if (allMatched && !reported) {
-            reported = true
-            onPlaySfx(SfxKind.CELEBRATE)
-            // Every completed pair is a point; wrong pair attempts reduce accuracy instead of granting a perfect score.
-            onComplete(matchedKeys.size, moves.coerceAtLeast(matchedKeys.size))
+            if (!reviewStarted && missedPairKeys.isNotEmpty()) {
+                firstPassMoves = moves
+                reviewStarted = true
+                matchedKeys.clear()
+                flippedIds.clear()
+                moves = 0
+                val reviewCards = initialDeck.filter { it.pairKey in missedPairKeys }.shuffled()
+                deck.clear()
+                deck.addAll(reviewCards)
+            } else {
+                reported = true
+                onPlaySfx(SfxKind.CELEBRATE)
+                // The first-pass accuracy is reported; end review confirms remembered pairs without inflating the score.
+                val firstPassPairCount = initialDeck.size / 2
+                onComplete(firstPassPairCount, firstPassMoves.coerceAtLeast(firstPassPairCount))
+            }
         }
     }
 
@@ -339,8 +368,10 @@ private fun MemoryMatchGame(
         if (allMatched) {
             PipSpeechCard(
                 emotion = PipEmotion.CONGRATULATIONS,
-                messageFa = "هورا! همه جفت‌ها را در $moves حرکت پیدا کردی!",
-                messageEn = "Hooray! You matched every pair in $moves moves!",
+                messageFa = if (reviewStarted) "آفرین! جفت‌هایی را که سخت‌تر بودند دوباره پیدا کردی!"
+                else "هورا! همه جفت‌ها را در $moves حرکت پیدا کردی!",
+                messageEn = if (reviewStarted) "Great memory! You matched the tricky pairs again!"
+                else "Hooray! You matched every pair in $moves moves!",
             )
         } else {
             Row(
@@ -352,7 +383,10 @@ private fun MemoryMatchGame(
                     progress = matchedKeys.size.toFloat() / (deck.size / 2).toFloat(),
                     modifier = Modifier.weight(1f),
                 )
-                Text("${matchedKeys.size}/${deck.size / 2}", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    text = if (reviewStarted) tr("مرور جفت‌ها", "Review pairs") else "${matchedKeys.size}/${deck.size / 2}",
+                    style = MaterialTheme.typography.labelLarge,
+                )
             }
         }
 
@@ -384,7 +418,7 @@ private fun MemoryMatchGame(
                             },
                             RoundedCornerShape(18.dp),
                         )
-                        .clickable(enabled = !isMatched) {
+                        .clickable(enabled = !isMatched && !mismatchPending) {
                             if (card.id in flippedIds) return@clickable
                             if (flippedIds.size == 2) flippedIds.clear()
                             flippedIds.add(card.id)
@@ -398,6 +432,11 @@ private fun MemoryMatchGame(
                                     flippedIds.clear()
                                     onPlaySfx(SfxKind.CORRECT)
                                 } else {
+                                    if (!reviewStarted) {
+                                        if (first.pairKey !in missedPairKeys) missedPairKeys.add(first.pairKey)
+                                        if (second.pairKey !in missedPairKeys) missedPairKeys.add(second.pairKey)
+                                    }
+                                    mismatchPending = true
                                     onPlaySfx(SfxKind.TRY_AGAIN)
                                 }
                             }
@@ -472,12 +511,19 @@ private fun VocabBingoGame(
     val callOrder = remember(unit.id) { board.indices.shuffled() }
     var callCursor by rememberSaveable { mutableIntStateOf(0) }
     val markedIndices = remember(unit.id) { mutableStateListOf<Int>() }
+    val reviewTargets = remember(unit.id) { mutableStateListOf<VocabularyItem>() }
     var wrongTapIdx by rememberSaveable { mutableIntStateOf(-1) }
     var wrongAttempts by rememberSaveable { mutableIntStateOf(0) }
+    var reviewMode by rememberSaveable { mutableStateOf(false) }
+    var reviewIndex by rememberSaveable { mutableIntStateOf(0) }
+    var reviewAttempt by rememberSaveable { mutableIntStateOf(0) }
+    var reviewWrong by rememberSaveable { mutableStateOf(false) }
     var won by rememberSaveable { mutableStateOf(false) }
 
     val targetIndex = callOrder.getOrNull(callCursor)
-    val targetVocab = targetIndex?.let { board[it] }
+    val calledTarget = targetIndex?.let { board[it] }
+    val targetVocab = if (reviewMode) reviewTargets.getOrNull(reviewIndex) else calledTarget
+    val displayBoard = if (reviewMode) remember(reviewIndex, reviewAttempt) { board.shuffled() } else board
 
     fun hasBingoLine(marked: List<Int>): Boolean {
         val lines = listOf(
@@ -495,8 +541,8 @@ private fun VocabBingoGame(
         if (won) {
             PipSpeechCard(
                 emotion = PipEmotion.CELEBRATING,
-                messageFa = "بینگو! یک ردیف کامل را درست علامت زدی و برنده شدی!",
-                messageEn = "BINGO! You completed a full winning line!",
+                messageFa = "بینگو! یک ردیف کامل را درست علامت زدی و همه اشتباه‌ها را هم دوباره مرور کردی!",
+                messageEn = "BINGO! You completed the line and reviewed the missed words too!",
             )
         } else if (targetVocab != null) {
             PetalCard {
@@ -505,7 +551,11 @@ private fun VocabBingoGame(
                         WordIllustration(targetVocab.imageKey.ifBlank { targetVocab.wordEn }, targetVocab.wordEn, size = 54.dp)
                     }
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(tr("روی این واژه در جدول ضربه بزن:", "Find and tap this word on your Bingo board:"), style = MaterialTheme.typography.titleSmall)
+                        Text(
+                            text = if (reviewMode) tr("حالا واژه‌های دشوار را دوباره پیدا کن:", "Now find the tricky words again:")
+                            else tr("روی این واژه در جدول ضربه بزن:", "Find and tap this word on your Bingo board:"),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
                         if (!isEnglish) {
                             PersianText(targetVocab.meaningFa, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
                         } else {
@@ -521,12 +571,13 @@ private fun VocabBingoGame(
             }
         }
 
-        if (wrongTapIdx in board.indices && !won) {
-            val picked = board[wrongTapIdx]
+        if (!won && ((wrongTapIdx in board.indices && !reviewMode) || reviewWrong)) {
             PipSpeechCard(
                 emotion = PipEmotion.ENCOURAGING,
-                messageFa = "تو «${picked.wordEn}» (${picked.meaningFa}) را زدی! دوباره گوش بده و کلمه خواسته‌شده را پیدا کن.",
-                messageEn = "You tapped \"${picked.wordEn}\"! Listen again and spot the matching square!",
+                messageFa = if (reviewMode) "این گزینه درست نیست؛ یک‌بار دیگر با دقت پیدا کن."
+                else "این گزینه درست نیست؛ دوباره گوش بده و گزینهٔ خواسته‌شده را پیدا کن.",
+                messageEn = if (reviewMode) "Not quite. Try the word again!"
+                else "Not quite. Listen again and find the requested word!",
             )
         }
 
@@ -545,9 +596,9 @@ private fun VocabBingoGame(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                items(count = board.size, key = { it }) { idx ->
-                    val item = board[idx]
-                    val isMarked = idx in markedIndices
+                items(count = displayBoard.size, key = { idx -> "${idx}_${displayBoard[idx].id}" }) { idx ->
+                    val item = displayBoard[idx]
+                    val isMarked = !reviewMode && idx in markedIndices
                     val isWrong = wrongTapIdx == idx && !isMarked
                     Box(
                         modifier = Modifier
@@ -574,18 +625,45 @@ private fun VocabBingoGame(
                             .clickable(enabled = !won && !isMarked && targetVocab != null) {
                                 if (item.wordEn.equals(targetVocab?.wordEn, ignoreCase = true)) {
                                     wrongTapIdx = -1
-                                    markedIndices.add(idx)
+                                    reviewWrong = false
                                     onPlaySfx(SfxKind.CORRECT)
-                                    if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
-                                        won = true
-                                        onPlaySfx(SfxKind.CELEBRATE)
-                                        onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
+                                    if (reviewMode) {
+                                        if (reviewIndex < reviewTargets.lastIndex) {
+                                            reviewIndex += 1
+                                            reviewAttempt = 0
+                                        } else {
+                                            won = true
+                                            onPlaySfx(SfxKind.CELEBRATE)
+                                            onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
+                                        }
                                     } else {
-                                        callCursor += 1
+                                        markedIndices.add(idx)
+                                        if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
+                                            if (reviewTargets.isNotEmpty()) {
+                                                reviewTargets.shuffle()
+                                                reviewMode = true
+                                                reviewIndex = 0
+                                                reviewAttempt = 0
+                                            } else {
+                                                won = true
+                                                onPlaySfx(SfxKind.CELEBRATE)
+                                                onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
+                                            }
+                                        } else {
+                                            callCursor += 1
+                                        }
                                     }
                                 } else {
-                                    wrongTapIdx = idx
-                                    wrongAttempts += 1
+                                    if (reviewMode) {
+                                        reviewWrong = true
+                                        reviewAttempt += 1
+                                    } else {
+                                        wrongTapIdx = idx
+                                        wrongAttempts += 1
+                                        if (calledTarget != null && reviewTargets.none { it.id == calledTarget.id }) {
+                                            reviewTargets.add(calledTarget)
+                                        }
+                                    }
                                     onPlaySfx(SfxKind.TRY_AGAIN)
                                 }
                             }
@@ -642,18 +720,22 @@ private fun SpellingRaceGame(
     val roundScrollState = rememberScrollState()
     LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
-    var checked by rememberSaveable(round) { mutableStateOf(false) }
-    var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
+    var isReviewRound by rememberSaveable { mutableStateOf(false) }
+    val reviewQueue = remember(unit.id) { mutableStateListOf<app.zabanino.kids.data.model.VocabularyItem>() }
+    var checked by rememberSaveable(round, isReviewRound) { mutableStateOf(false) }
+    var wasCorrect by rememberSaveable(round, isReviewRound) { mutableStateOf(false) }
+    var hadWrongAttempt by rememberSaveable(round, isReviewRound) { mutableStateOf(false) }
+    var attemptShuffle by rememberSaveable(round, isReviewRound) { mutableIntStateOf(0) }
     var done by rememberSaveable { mutableStateOf(false) }
 
-    val active = words.getOrNull(round)
-    val targetLetters = remember(unit.id, round) { active?.wordEn?.filter { it.isLetter() }?.lowercase().orEmpty() }
-    val pool = remember(unit.id, round) {
+    val active = if (isReviewRound) reviewQueue.getOrNull(round) else words.getOrNull(round)
+    val targetLetters = remember(active?.id) { active?.wordEn?.filter { it.isLetter() }?.lowercase().orEmpty() }
+    val pool = remember(active?.id, round, isReviewRound, attemptShuffle) {
         val orig = targetLetters.map { it.toString() }
         val sh = orig.shuffled()
         if (sh == orig && orig.size > 1) orig.reversed() else sh
     }
-    val chosen = remember(unit.id, round) { mutableStateListOf<Int>() }
+    val chosen = remember(unit.id, round, isReviewRound) { mutableStateListOf<Int>() }
     val built = chosen.mapNotNull { pool.getOrNull(it) }.joinToString("")
 
     if (done || active == null) {
@@ -665,7 +747,10 @@ private fun SpellingRaceGame(
         modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ProgressPillBar(progress = (round + 1).toFloat() / words.size.toFloat())
+        ProgressPillBar(
+            progress = if (isReviewRound) 1f else (round + 1).toFloat() / words.size.coerceAtLeast(1).toFloat(),
+        )
+        if (isReviewRound) TagPill(text = tr("مرور واژه‌های سخت", "Reviewing tricky words"), color = PetalColors.WarmOrange)
         PetalCard {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 WordIllustration(active.imageKey.ifBlank { active.category }, active.wordEn, size = 68.dp)
@@ -747,9 +832,10 @@ private fun SpellingRaceGame(
                         wasCorrect = built.equals(targetLetters, ignoreCase = true)
                         checked = true
                         if (wasCorrect) {
-                            score += 1
+                            if (!isReviewRound && !hadWrongAttempt) score += 1
                             onPlaySfx(SfxKind.CORRECT)
                         } else {
+                            hadWrongAttempt = true
                             onPlaySfx(SfxKind.TRY_AGAIN)
                         }
                     },
@@ -764,20 +850,31 @@ private fun SpellingRaceGame(
                         checked = false
                         wasCorrect = false
                         chosen.clear()
+                        attemptShuffle += 1
                     },
                 )
             } else {
                 PrimaryPillButton(
-                    text = if (round < words.lastIndex) tr("واژه بعدی", "Next Word") else tr("دیدن نتیجه", "See Result"),
+                    text = if (round < words.lastIndex || (!isReviewRound && reviewQueue.isNotEmpty() && round == words.lastIndex) || (isReviewRound && round < reviewQueue.lastIndex)) tr("واژه بعدی", "Next Word") else tr("دیدن نتیجه", "See Result"),
                     icon = Icons.Rounded.Check,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        if (round < words.lastIndex) {
-                            round += 1
-                        } else {
-                            done = true
-                            onPlaySfx(SfxKind.CELEBRATE)
-                            onComplete(score, words.size)
+                        if (!isReviewRound && hadWrongAttempt && reviewQueue.none { it.id == active.id }) {
+                            reviewQueue.add(active)
+                        }
+                        when {
+                            !isReviewRound && round < words.lastIndex -> round += 1
+                            !isReviewRound && reviewQueue.isNotEmpty() -> {
+                                reviewQueue.shuffle()
+                                isReviewRound = true
+                                round = 0
+                            }
+                            isReviewRound && round < reviewQueue.lastIndex -> round += 1
+                            else -> {
+                                done = true
+                                onPlaySfx(SfxKind.CELEBRATE)
+                                onComplete(score, words.size)
+                            }
                         }
                     },
                 )
@@ -808,17 +905,21 @@ private fun SentenceBuilderGame(
     val roundScrollState = rememberScrollState()
     LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
-    var checked by rememberSaveable(round) { mutableStateOf(false) }
-    var wasCorrect by rememberSaveable(round) { mutableStateOf(false) }
+    var isReviewRound by rememberSaveable { mutableStateOf(false) }
+    val reviewQueue = remember(unit.id) { mutableStateListOf<BilingualItem>() }
+    var checked by rememberSaveable(round, isReviewRound) { mutableStateOf(false) }
+    var wasCorrect by rememberSaveable(round, isReviewRound) { mutableStateOf(false) }
+    var hadWrongAttempt by rememberSaveable(round, isReviewRound) { mutableStateOf(false) }
+    var attemptShuffle by rememberSaveable(round, isReviewRound) { mutableIntStateOf(0) }
     var done by rememberSaveable { mutableStateOf(false) }
 
-    val active = sentences.getOrNull(round)
-    val tokens = remember(unit.id, round) { active?.en?.replace(".", "")?.replace("?", "")?.replace("!", "")?.split(" ")?.filter { it.isNotBlank() }.orEmpty() }
-    val pool = remember(unit.id, round) {
+    val active = if (isReviewRound) reviewQueue.getOrNull(round) else sentences.getOrNull(round)
+    val tokens = remember(active?.en, isReviewRound, round) { active?.en?.replace(".", "")?.replace("?", "")?.replace("!", "")?.split(" ")?.filter { it.isNotBlank() }.orEmpty() }
+    val pool = remember(active?.en, round, isReviewRound, attemptShuffle) {
         val sh = tokens.shuffled()
         if (sh == tokens && tokens.size > 1) tokens.reversed() else sh
     }
-    val picked = remember(unit.id, round) { mutableStateListOf<Int>() }
+    val picked = remember(unit.id, round, isReviewRound) { mutableStateListOf<Int>() }
     val built = picked.mapNotNull { pool.getOrNull(it) }.joinToString(" ")
 
     if (done || active == null) {
@@ -830,7 +931,10 @@ private fun SentenceBuilderGame(
         modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ProgressPillBar(progress = (round + 1).toFloat() / sentences.size.toFloat())
+        ProgressPillBar(
+            progress = if (isReviewRound) 1f else (round + 1).toFloat() / sentences.size.coerceAtLeast(1).toFloat(),
+        )
+        if (isReviewRound) TagPill(text = tr("مرور جمله‌های سخت", "Reviewing tricky sentences"), color = PetalColors.WarmOrange)
         PetalCard {
             Text(
                 tr("این جمله را به انگلیسی بساز:", "Listen and arrange the words to build the sentence:"),
@@ -905,9 +1009,10 @@ private fun SentenceBuilderGame(
                         wasCorrect = built.equals(expected, ignoreCase = true)
                         checked = true
                         if (wasCorrect) {
-                            score += 1
+                            if (!isReviewRound && !hadWrongAttempt) score += 1
                             onPlaySfx(SfxKind.CORRECT)
                         } else {
+                            hadWrongAttempt = true
                             onPlaySfx(SfxKind.TRY_AGAIN)
                         }
                     },
@@ -922,20 +1027,31 @@ private fun SentenceBuilderGame(
                         checked = false
                         wasCorrect = false
                         picked.clear()
+                        attemptShuffle += 1
                     },
                 )
             } else {
                 PrimaryPillButton(
-                    text = if (round < sentences.lastIndex) tr("جمله بعدی", "Next Sentence") else tr("دیدن نتیجه", "See Result"),
+                    text = if (round < sentences.lastIndex || (!isReviewRound && reviewQueue.isNotEmpty() && round == sentences.lastIndex) || (isReviewRound && round < reviewQueue.lastIndex)) tr("جمله بعدی", "Next Sentence") else tr("دیدن نتیجه", "See Result"),
                     icon = Icons.Rounded.Check,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        if (round < sentences.lastIndex) {
-                            round += 1
-                        } else {
-                            done = true
-                            onPlaySfx(SfxKind.CELEBRATE)
-                            onComplete(score, sentences.size)
+                        if (!isReviewRound && hadWrongAttempt && reviewQueue.none { it.en == active.en }) {
+                            reviewQueue.add(active)
+                        }
+                        when {
+                            !isReviewRound && round < sentences.lastIndex -> round += 1
+                            !isReviewRound && reviewQueue.isNotEmpty() -> {
+                                reviewQueue.shuffle()
+                                isReviewRound = true
+                                round = 0
+                            }
+                            isReviewRound && round < reviewQueue.lastIndex -> round += 1
+                            else -> {
+                                done = true
+                                onPlaySfx(SfxKind.CELEBRATE)
+                                onComplete(score, sentences.size)
+                            }
                         }
                     },
                 )
@@ -957,32 +1073,41 @@ private fun DialogueTheaterGame(
 ) {
     val isEnglish = LocalAppLanguage.current == AppLanguage.EN
     val lines = unit.dialogues.firstOrNull()?.lines ?: emptyList()
-    val rounds = remember(unit.id) {
+    val baseRounds = remember(unit.id) {
         (0 until lines.size - 1 step 2).map { i -> lines[i] to lines[i + 1] }
     }
+    var roundSequence by remember(unit.id) { mutableStateOf(baseRounds.indices.toList()) }
     var round by rememberSaveable { mutableIntStateOf(0) }
     val roundScrollState = rememberScrollState()
     LaunchedEffect(round) { roundScrollState.scrollTo(0) }
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenReply by rememberSaveable(round) { mutableStateOf<String?>(null) }
     var wrongReply by rememberSaveable(round) { mutableStateOf<String?>(null) }
+    var hadWrongAttempt by rememberSaveable(round) { mutableStateOf(false) }
+    var attemptShuffle by rememberSaveable(round) { mutableIntStateOf(0) }
     var done by rememberSaveable { mutableStateOf(false) }
 
-    val pair = rounds.getOrNull(round)
+    val isReviewRound = round >= baseRounds.size
+    val questionIndex = roundSequence.getOrNull(round)
+    val pair = questionIndex?.let(baseRounds::getOrNull)
     if (done || pair == null) {
-        GameFinishCard(score = score, total = rounds.size.coerceAtLeast(1), onBack = onBack)
+        GameFinishCard(score = score, total = baseRounds.size.coerceAtLeast(1), onBack = onBack)
         return
     }
 
     val (promptLine, correctReply) = pair
-    val distractors = remember(round) {
+    val distractors = remember(questionIndex, attemptShuffle) {
         (lines.map { it.textEn } + unit.vocabulary.map { it.exampleEn })
             .distinct()
             .filter { !it.equals(correctReply.textEn, ignoreCase = true) }
             .shuffled()
             .take(2)
     }
-    val options = remember(round) { (distractors + correctReply.textEn).shuffled() }
+    val options = remember(questionIndex, attemptShuffle) {
+        val unordered = distractors + correctReply.textEn
+        val shuffled = unordered.shuffled()
+        if (shuffled == unordered && shuffled.size > 1) shuffled.reversed() else shuffled
+    }
     val submitted = chosenReply != null || wrongReply != null
     val isRight = chosenReply.equals(correctReply.textEn, ignoreCase = true)
 
@@ -990,7 +1115,14 @@ private fun DialogueTheaterGame(
         modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ProgressPillBar(progress = (round + 1).toFloat() / rounds.size.toFloat())
+        ProgressPillBar(
+            progress = if (isReviewRound) 1f else (round + 1).toFloat() / baseRounds.size.coerceAtLeast(1).toFloat(),
+        )
+        TagPill(
+            text = if (isReviewRound) tr("مرور مکالمه‌های دشوار", "Reviewing tricky dialogues")
+            else tr("صحنه ${round + 1} از ${baseRounds.size}", "Scene ${round + 1}/${baseRounds.size}"),
+            color = MaterialTheme.colorScheme.primary,
+        )
         PipSpeechCard(
             emotion = PipEmotion.TEACHING,
             messageFa = "${promptLine.speaker} می‌گوید: «${promptLine.textFa}». بهترین پاسخ انگلیسی کدام است؟",
@@ -1019,13 +1151,14 @@ private fun DialogueTheaterGame(
                     isWrongAttempt -> PetalColors.BerryPink
                     else -> MaterialTheme.colorScheme.outlineVariant
                 },
-                onClick = if (chosenReply != null) null else ({
+                onClick = if (chosenReply != null || wrongReply != null) null else ({
                     if (isCorrectOpt) {
                         chosenReply = reply
                         wrongReply = null
-                        score += 1
+                        if (!isReviewRound && !hadWrongAttempt) score += 1
                         onPlaySfx(SfxKind.CORRECT)
                     } else {
+                        hadWrongAttempt = true
                         wrongReply = reply
                         onPlaySfx(SfxKind.TRY_AGAIN)
                     }
@@ -1062,16 +1195,22 @@ private fun DialogueTheaterGame(
                     normalLabelEn = "Hear Best Reply",
                 )
                 PrimaryPillButton(
-                    text = if (round < rounds.lastIndex) tr("صحنه بعدی", "Next Scene") else tr("پایان نمایش", "Finish Show"),
+                    text = if (round < roundSequence.lastIndex) tr("صحنه بعدی", "Next Scene") else tr("پایان نمایش", "Finish Show"),
                     icon = Icons.Rounded.Check,
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
-                        if (round < rounds.lastIndex) {
+                        if (!isReviewRound && hadWrongAttempt && questionIndex !in roundSequence.drop(baseRounds.size)) {
+                            roundSequence = roundSequence + questionIndex
+                        }
+                        if (!isReviewRound && round == baseRounds.lastIndex && roundSequence.size > baseRounds.size) {
+                            roundSequence = roundSequence.take(baseRounds.size) + roundSequence.drop(baseRounds.size).shuffled()
+                        }
+                        if (round < roundSequence.lastIndex) {
                             round += 1
                         } else {
                             done = true
                             onPlaySfx(SfxKind.CELEBRATE)
-                            onComplete(score, rounds.size)
+                            onComplete(score, baseRounds.size)
                         }
                     },
                 )
@@ -1081,7 +1220,10 @@ private fun DialogueTheaterGame(
                     icon = Icons.Rounded.Refresh,
                     containerColor = PetalColors.WarmOrange,
                     modifier = Modifier.fillMaxWidth(),
-                    onClick = { wrongReply = null },
+                    onClick = {
+                        wrongReply = null
+                        attemptShuffle += 1
+                    },
                 )
             }
         }
@@ -1106,8 +1248,11 @@ private fun MultiRoundVocabGame(
     onBack: () -> Unit,
 ) {
     val isEnglish = LocalAppLanguage.current == AppLanguage.EN
-    val rounds: List<VocabularyItem> = remember(unit.id, gameType) {
+    val baseRounds: List<VocabularyItem> = remember(unit.id, gameType) {
         unit.vocabulary.shuffled().take(6)
+    }
+    val rounds = remember(unit.id, gameType) {
+        androidx.compose.runtime.mutableStateListOf<VocabularyItem>().apply { addAll(baseRounds) }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
     val roundScrollState = rememberScrollState()
@@ -1115,35 +1260,47 @@ private fun MultiRoundVocabGame(
     var score by rememberSaveable { mutableIntStateOf(0) }
     var chosenId by rememberSaveable(round) { mutableStateOf<String?>(null) }
     var wrongChoiceId by rememberSaveable(round) { mutableStateOf<String?>(null) }
+    var hadWrongAttempt by rememberSaveable(round) { mutableStateOf(false) }
+    var attemptShuffle by rememberSaveable(round) { mutableIntStateOf(0) }
     var hintUsed by rememberSaveable(round) { mutableStateOf(false) }
     var done by rememberSaveable { mutableStateOf(false) }
     var boxOpened by rememberSaveable(round) { mutableStateOf(gameType != EducationalGameType.MYSTERY_BOX) }
 
+    val isReviewRound = round >= baseRounds.size
     val target = rounds.getOrNull(round)
     if (done || target == null) {
-        GameFinishCard(score = score, total = rounds.size.coerceAtLeast(1), onBack = onBack)
+        GameFinishCard(score = score, total = baseRounds.size.coerceAtLeast(1), onBack = onBack)
         return
     }
 
-    val options = remember(round, gameType) {
+    val options = remember(round, gameType, attemptShuffle) {
         val distractors = unit.vocabulary.filter { it.id != target.id }.shuffled().take(3)
-        (distractors + target).shuffled()
+        val shuffled = (distractors + target).shuffled()
+        if (shuffled == (distractors + target) && shuffled.size > 1) shuffled.reversed() else shuffled
     }
-    val eliminatedIds = remember(round, hintUsed) {
+    val eliminatedIds = remember(round, hintUsed, attemptShuffle) {
         if (!hintUsed) emptySet()
         else options.filter { it.id != target.id }.take(2).map { it.id }.toSet()
     }
     val submitted = chosenId != null
-    val pickedItem = options.firstOrNull { it.id == chosenId }
     val isCorrect = chosenId == target.id
 
     Column(
         modifier = Modifier.verticalScroll(roundScrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ProgressPillBar(progress = (round + 1).toFloat() / rounds.size.toFloat())
+        ProgressPillBar(
+            progress = if (isReviewRound) 1f else (round + 1).toFloat() / baseRounds.size.coerceAtLeast(1).toFloat(),
+        )
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            TagPill(text = tr("مرحله ${round + 1} از ${rounds.size}", "Stage ${round + 1}/${rounds.size}"), color = MaterialTheme.colorScheme.primary)
+            TagPill(
+                text = if (isReviewRound) {
+                    tr("مرور اشتباه‌ها", "Reviewing missed questions")
+                } else {
+                    tr("مرحله ${round + 1} از ${baseRounds.size}", "Stage ${round + 1}/${baseRounds.size}")
+                },
+                color = MaterialTheme.colorScheme.primary,
+            )
             TagPill(text = tr("امتیاز: $score", "Score: $score"), color = PetalColors.MeadowGreen)
         }
 
@@ -1168,7 +1325,9 @@ private fun MultiRoundVocabGame(
             return
         }
 
-        PetalCard(modifier = Modifier.fillMaxWidth()) {
+        PetalCard(
+            modifier = Modifier.fillMaxWidth().testTag("vocab_round_target_${target.id}"),
+        ) {
             when (gameType) {
                 EducationalGameType.PICTURE_DETECTIVE -> {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -1237,10 +1396,15 @@ private fun MultiRoundVocabGame(
                     wrongChoiceId = null
                     if (isRightOpt) {
                         chosenId = opt.id
-                        score += 1
+                        if (!isReviewRound && !hadWrongAttempt) score += 1
+                        if (!isReviewRound && hadWrongAttempt && rounds.drop(baseRounds.size).none { it.id == target.id }) {
+                            rounds.add(target)
+                        }
                         onPlaySfx(SfxKind.CORRECT)
                     } else {
+                        hadWrongAttempt = true
                         wrongChoiceId = opt.id
+                        attemptShuffle += 1
                         onPlaySfx(SfxKind.TRY_AGAIN)
                     }
                 }),
@@ -1292,12 +1456,12 @@ private fun MultiRoundVocabGame(
                 messageFa = if (isCorrect) {
                     "آفرین! «${target.wordEn}» به معنی «${target.meaningFa}» است!"
                 } else {
-                    "تو «${pickedItem?.wordEn.orEmpty()}» (${pickedItem?.meaningFa.orEmpty()}) را انتخاب کردی، اما پاسخ درست «${target.wordEn}» (${target.meaningFa}) است!"
+                    "این گزینه درست نیست؛ دوباره تلاش کن."
                 },
                 messageEn = if (isCorrect) {
                     "Awesome! \"${target.wordEn}\" is completely right! Example: ${target.exampleEn}"
                 } else {
-                    "You picked \"${pickedItem?.wordEn.orEmpty()}\", while the right word is \"${target.wordEn}\"! Example: ${target.exampleEn}"
+                    "Not quite. Try again without giving up!"
                 },
             )
             PetalCard(
@@ -1341,12 +1505,17 @@ private fun MultiRoundVocabGame(
                 containerColor = if (isCorrect) PetalColors.MeadowGreen else MaterialTheme.colorScheme.primary,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
+                    if (!isReviewRound && round == baseRounds.lastIndex && rounds.size > baseRounds.size) {
+                        val randomizedReview = rounds.drop(baseRounds.size).shuffled()
+                        while (rounds.size > baseRounds.size) rounds.removeAt(rounds.lastIndex)
+                        rounds.addAll(randomizedReview)
+                    }
                     if (round < rounds.lastIndex) {
                         round += 1
                     } else {
                         done = true
                         onPlaySfx(SfxKind.CELEBRATE)
-                        onComplete(score, rounds.size)
+                        onComplete(score, baseRounds.size)
                     }
                 },
             )

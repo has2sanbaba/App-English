@@ -1,4 +1,4 @@
-# معماری فنی — زبانینو (Zabanino v3.0.0)
+# معماری فنی — زبانینو (Zabanino v3.1.0)
 
 ## نمای کلی معماری
 اپلیکیشن **زبانینو** با معماری **Clean / Layered MVVM + Unidirectional Data Flow (UDF)** و رویکرد **Offline-First** (یادگیری ۱۰۰٪ آفلاین + ارتباط HTTPS صرفاً دستی برای بررسی نسخه و گزارش خصوصی) ساخته شده است:
@@ -22,7 +22,7 @@ app/src/main/java/app/zabanino/kids/
 │   ├── gamification/      # GamificationEngine (مدال‌های تشویقی، سطح‌سنج، استریک بدون تنبیه)
 │   └── spacedrepetition/  # SpacedRepetitionEngine (الهام‌گرفته از SM-2) + AdaptiveDifficultyState
 └── ui/
-    ├── components/      # شخصیت وکتوری زینو (PipMascot)، ۱۷۹ تصویر اختصاصی (WordIllustrationCatalogA..D)، ۶ آواتار حیوانات
+    ├── components/      # شخصیت وکتوری زینو (PipMascot)، registry کلیدهای تصویری OpenMoji، ۱۵۶ VectorDrawable، ۶ آواتار حیوانات
     ├── features/        # ۲۱ صفحه عملکردی (از جمله ProfilesScreen، ParentAreaScreen ۴تبه، PrivateFeedbackScreen، AppUpdateScreen)
     ├── navigation/      # Compose Navigation + پوسته واکنش‌گرا (NavigationBar / NavigationRail)
     └── state/           # AppContainer (تزریق وابستگی دستی سبک) + AppViewModel (StateFlow واحد + آمار مجزای هر پروفایل)
@@ -35,7 +35,7 @@ app/src/main/java/app/zabanino/kids/
 - هنگام حذف هر پروفایل (از صفحه پروفایل‌ها یا توسط والدین در پنل والدین — شامل پروفایل‌های ساخته‌شده توسط کودکان)، تمام رکوردهای وابسته در هر ۵ جدول به‌صورت کامل پاک می‌شوند و در صورت حذف پروفایل فعال، برنامه به‌صورت خودکار به پروفایل بعدی سوییچ می‌کند (حذف آخرین پروفایل باقی‌مانده مسدود است).
 
 ## استراتژی صوتی و محتوای آموزشی
-- کل محتوای آموزشی در ۱۵ فایل JSON نسخه ۳ در `app/src/main/assets/content/` (و آینه `content/`) قرار دارد و در CI برای «صفر کاراکتر فارسی در حالت انگلیسی» و پوشش ۱۷۹/۱۷۹ تصویر اعتبارسنجی می‌شود.
+- کل محتوای آموزشی در ۱۵ فایل JSON نسخه ۳ در `app/src/main/assets/content/` (و آینه `content/`) قرار دارد و در CI برای «صفر کاراکتر فارسی در حالت انگلیسی» و پوشش ۱۸۷ کلید تصویر برنامه با ۱۵۶ drawable یکتا اعتبارسنجی می‌شود.
 - ۵۴۴ فایل گفتاری `.ogg` (تلفظ واژگان، جملات، داستان‌ها و آواشناسی) + ۴ افکت `.wav` به‌صورت کاملاً آفلاین در APK بسته‌بندی می‌شوند.
 
 ## واکنش‌گرایی و Edge-to-Edge
