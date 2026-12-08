@@ -7,7 +7,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.assertExists
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -91,7 +90,7 @@ class GameLayoutTest {
         }
         requireNotNull(visibleOption) { "Listen & Catch should show written answer choices." }
         composeRule.onNodeWithText(visibleOption).performClick()
-        composeRule.onNodeWithTag("listen_catch_answer_recap").assertExists()
+        composeRule.onNodeWithTag("listen_catch_answer_recap").fetchSemanticsNode()
     }
 
     @Test
