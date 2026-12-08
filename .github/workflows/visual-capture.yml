@@ -37,9 +37,9 @@ jobs:
       - name: Validate curriculum & synthesize offline American English audio
         run: |
           python3 scripts/build_and_validate_content.py
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng python3-pip
-          python3 -m pip install --break-system-packages --quiet edge-tts || true
+          # Avoid apt-get update: runner package mirrors can stall for tens of minutes.
+          # imageio-ffmpeg supplies a portable ffmpeg binary if the runner has none preinstalled.
+          python3 -m pip install --break-system-packages --quiet --timeout 30 --retries 2 edge-tts imageio-ffmpeg
           python3 scripts/generate_offline_audio.py
 
       - name: Run Tests, JaCoCo Coverage, Roborazzi Screenshots, Lint & APK Builds
