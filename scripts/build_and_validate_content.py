@@ -2353,6 +2353,75 @@ def write_json(path: Path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
+def validate_series_catalog_index():
+    """Check the six-level planning index without inventing or promoting page mappings."""
+    asset_path = ASSETS_DIR / "series_catalog.json"
+    mirror_path = CONTENT_MIRROR_DIR / "series_catalog.json"
+    if not asset_path.exists() or not mirror_path.exists():
+        raise SystemExit("Missing series_catalog.json in app assets or content/ mirror.")
+
+    catalog = json.loads(asset_path.read_text(encoding="utf-8"))
+    mirror = json.loads(mirror_path.read_text(encoding="utf-8"))
+    if catalog != mirror:
+        raise SystemExit("series_catalog.json differs between app assets and content/ mirror.")
+    if catalog.get("schemaVersion") != 1:
+        raise SystemExit("Unsupported series catalog schemaVersion.")
+
+    series = catalog.get("series", [])
+    if len(series) != 1 or series[0].get("seriesId") != "bigenglish":
+        raise SystemExit("Expected exactly one Big English series entry in the current catalog.")
+    levels = series[0].get("levels", [])
+    if [level.get("levelNumber") for level in levels] != list(range(1, 7)):
+        raise SystemExit("Big English catalog must list levels 1 through 6 in order.")
+    ids = [level.get("levelId") for level in levels]
+    if len(set(ids)) != 6 or any(not value for value in ids):
+        raise SystemExit("Big English level IDs must be present and unique.")
+
+    current_packs = 0
+    warnings = []
+    for level in levels:
+        is_current = level.get("packStatus") == "CURRENT_APP_PACK"
+        if is_current:
+            current_packs += 1
+            manifest = level.get("currentContentManifest")
+            if not manifest or not (ASSETS_DIR / manifest).is_file():
+                raise SystemExit(f"Current content manifest missing for {level['levelId']}.")
+        elif level.get("currentContentManifest") is not None:
+            raise SystemExit(f"Unimplemented level {level['levelId']} points to another pack.")
+        if level.get("sourceVerificationStatus") != "PENDING_VERIFICATION":
+            raise SystemExit(f"Unverified publisher metadata was promoted for {level['levelId']}.")
+        for field, raw_isbn in [("studentBookIsbn", level.get("studentBookIsbn")),
+                                ("workbookIsbn", level.get("workbookIsbn"))]:
+            if not isbn13_checksum_valid(raw_isbn or ""):
+                warnings.append(f"{level['levelId']}.{field} needs ISBN/source verification: {raw_isbn}")
+        for component in level.get("components", []):
+            if not isbn13_checksum_valid(component.get("isbn", "")):
+                warnings.append(
+                    f"{level['levelId']}.{component.get('componentId')} needs ISBN/source verification: "
+                    f"{component.get('isbn', '')}"
+                )
+
+    if current_packs != 1 or levels[0].get("packStatus") != "CURRENT_APP_PACK":
+        raise SystemExit("Only the existing Level 1 pack may be marked as current at this stage.")
+    if any(level.get("packStatus") != "NOT_IMPLEMENTED" for level in levels[1:]):
+        raise SystemExit("Levels 2–6 must remain explicitly unavailable until content is audited and built.")
+
+    print(
+        f"Series catalog validated: 1 series, 6 ordered levels, {current_packs} existing content pack, "
+        f"{len(levels) - current_packs} pending content packs; page/rights audits remain pending."
+    )
+    for warning in warnings:
+        print(f"WARNING: {warning}")
+
+
+def isbn13_checksum_valid(value: str) -> bool:
+    digits = value.strip()
+    if len(digits) != 13 or not digits.isdigit():
+        return False
+    checksum = sum(int(digit) * (1 if index % 2 == 0 else 3) for index, digit in enumerate(digits[:12]))
+    return (10 - checksum % 10) % 10 == int(digits[-1])
+
+
 def main():
     units = build_units()
     units_by_id = {u["id"]: u for u in units}
@@ -2398,6 +2467,7 @@ def main():
     # Apply v3 bilingual enrichment (full English immersion fields + Zabanino/Zino branding + zero-Persian validation)
     import enrich_bilingual_v3
     enrich_bilingual_v3.main()
+    validate_series_catalog_index()
 
 
 if __name__ == "__main__":

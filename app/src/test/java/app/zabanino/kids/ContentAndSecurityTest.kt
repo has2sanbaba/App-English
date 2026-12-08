@@ -16,6 +16,9 @@ import app.zabanino.kids.core.security.ParentGateCrypto
 import app.zabanino.kids.data.content.AssetContentDataSource
 import app.zabanino.kids.data.content.ContentDataSource
 import app.zabanino.kids.data.content.ContentRepository
+import app.zabanino.kids.data.content.LearningSeriesCatalogRepository
+import app.zabanino.kids.data.model.LearningPackStatus
+import app.zabanino.kids.data.model.LearningVerificationStatus
 import app.zabanino.kids.data.database.FeedbackCategory
 import app.zabanino.kids.data.database.FeedbackReportEntity
 import app.zabanino.kids.data.model.ExerciseType
@@ -38,6 +41,28 @@ class ContentAndSecurityTest {
 
     private fun containsPersian(text: String?): Boolean =
         text?.any { it in '\u0600'..'\u06FF' } == true
+
+    @Test
+    fun learningSeriesCatalogKeepsSixLevelsDistinctAndUnverifiedPacksUnavailable() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val repository = LearningSeriesCatalogRepository(AssetContentDataSource(context))
+        val catalog = repository.load()
+        val report = repository.validate(catalog)
+
+        assertTrue("Catalog errors: ${report.errors}", report.isValid)
+        assertEquals(1, catalog.series.size)
+        val levels = catalog.series.single().levels.sortedBy { it.levelNumber }
+        assertEquals((1..6).toList(), levels.map { it.levelNumber })
+        assertEquals(6, levels.map { it.levelId }.distinct().size)
+        assertEquals(LearningPackStatus.CURRENT_APP_PACK, levels.first().packStatus)
+        assertEquals("manifest.json", levels.first().currentContentManifest)
+        assertTrue(levels.drop(1).all { it.packStatus == LearningPackStatus.NOT_IMPLEMENTED })
+        assertTrue(levels.drop(1).all { it.currentContentManifest == null })
+        assertTrue(levels.all { it.pageMappingStatus == LearningVerificationStatus.PENDING_VERIFICATION })
+        assertTrue(levels.all { it.sourceVerificationStatus == LearningVerificationStatus.PENDING_VERIFICATION })
+        assertTrue(levels.all { it.rightsReviewStatus == LearningVerificationStatus.PENDING_VERIFICATION })
+        assertTrue("Known source-data anomalies must be visible as warnings.", report.warnings.isNotEmpty())
+    }
 
     @Test
     fun everyIllustrationKeyResolvesToACuratedVectorAsset() {
