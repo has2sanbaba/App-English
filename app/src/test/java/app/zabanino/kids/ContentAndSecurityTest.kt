@@ -343,10 +343,11 @@ class ContentAndSecurityTest {
         val eye = bundle.units.single { it.id == "unit_03" }.vocabulary.single { it.wordEn == "eye" }
         assertEquals("چشم", eye.meaningFa)
         assertEquals("آی", eye.pronunciationHintFa)
-        assertEquals(1, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardGridColumns)
-        assertEquals(1, calculateAdaptiveLayoutInfo(400.dp, 800.dp).cardGridColumns)
+        assertEquals(1, calculateAdaptiveLayoutInfo(320.dp, 800.dp).cardGridColumns)
+        assertEquals(2, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardGridColumns)
+        assertEquals(2, calculateAdaptiveLayoutInfo(400.dp, 800.dp).cardGridColumns)
         assertEquals(2, calculateAdaptiveLayoutInfo(420.dp, 800.dp).cardGridColumns)
-        assertEquals(1.3f, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardAspectRatio, 0f)
+        assertEquals(1f, calculateAdaptiveLayoutInfo(360.dp, 800.dp).cardAspectRatio, 0f)
         assertEquals(1f, calculateAdaptiveLayoutInfo(610.dp, 800.dp).cardAspectRatio, 0f)
     }
 
