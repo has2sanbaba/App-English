@@ -31,7 +31,6 @@ data class AppSettings(
     val language: UiLanguage = UiLanguage.PERSIAN,
     val themeMode: ThemeMode = ThemeMode.LIGHT,
     val soundEffectsEnabled: Boolean = true,
-    val slowSpeechDefault: Boolean = false,
     val reduceMotion: Boolean = false,
     val textScaleMultiplier: Float = 1.0f,
     val onboardingCompleted: Boolean = false,
@@ -68,7 +67,6 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
                 runCatching { ThemeMode.valueOf(name) }.getOrNull()
             } ?: ThemeMode.LIGHT,
             soundEffectsEnabled = prefs[KEY_SOUND] ?: true,
-            slowSpeechDefault = prefs[KEY_SLOW_SPEECH] ?: false,
             reduceMotion = prefs[KEY_REDUCE_MOTION] ?: false,
             textScaleMultiplier = (prefs[KEY_TEXT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.4f),
             onboardingCompleted = prefs[KEY_ONBOARDING] ?: false,
@@ -100,10 +98,6 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
 
     suspend fun setSoundEffects(enabled: Boolean) {
         dataStore.edit { it[KEY_SOUND] = enabled }
-    }
-
-    suspend fun setSlowSpeechDefault(enabled: Boolean) {
-        dataStore.edit { it[KEY_SLOW_SPEECH] = enabled }
     }
 
     suspend fun setReduceMotion(enabled: Boolean) {
@@ -191,7 +185,6 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         private val KEY_LANGUAGE = stringPreferencesKey("ui_language")
         private val KEY_THEME = stringPreferencesKey("theme_mode")
         private val KEY_SOUND = booleanPreferencesKey("sound_enabled")
-        private val KEY_SLOW_SPEECH = booleanPreferencesKey("slow_speech")
         private val KEY_REDUCE_MOTION = booleanPreferencesKey("reduce_motion")
         private val KEY_TEXT_SCALE = floatPreferencesKey("text_scale")
         private val KEY_ONBOARDING = booleanPreferencesKey("onboarding_done")

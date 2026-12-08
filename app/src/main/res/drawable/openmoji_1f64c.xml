@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FFFCEA2B"
+        android:strokeWidth="1"
+        android:pathData="M57.57 35.95l-0.17-18.67 0 0.77c0-3.52 6.5-4.47 6.5 0.83l0.06 6.43 0.11 12.24L63.94 23.48c0-3.17 5.65-3.28 5.65 0.81l0.01 24.38c0 8.81-7.06 15.83-15.87 15.83S37.78 57.36 37.78 48.56c0.05-3.07-0.28-8.29-0.28-15.38 2.17-2.17 5.65 0.8 6.85 3.64l0 4.89 0-23.06c0-3.66 6.63-3.94 6.63 0.57l0-2.92c0-3.95 6.42-5.32 6.42 1.75"/>
+    <path
+        android:fillColor="#FFFCEA2B"
+        android:strokeWidth="1"
+        android:pathData="M13.98 35.95L14.15 17.28l0 0.77c0-3.52-6.5-4.47-6.5 0.83l-0.06 6.43L7.48 37.55l0.13-14.07c0-3.17-5.65-3.28-5.65 0.81L1.95 48.67c0 8.81 7.06 15.83 15.87 15.83s15.95-7.14 15.95-15.94c-0.05-3.07 0.28-8.29 0.28-15.38-2.17-2.17-5.65 0.8-6.85 3.64l0 4.89 0-23.06c0-3.66-6.63-3.94-6.63 0.57l0-2.92c0-3.95-6.42-5.32-6.42 1.75"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M57.57 35.95l-0.17-18.67 0 0.77c0-3.52 6.5-4.47 6.5 0.83l0.06 6.43 0.11 12.24L63.94 23.48c0-3.17 5.65-3.28 5.65 0.81l0.01 24.38c0 8.81-7.06 15.83-15.87 15.83S37.78 57.36 37.78 48.56c0.05-3.07-0.28-8.29-0.28-15.38 2.17-2.17 5.65 0.8 6.85 3.64l0 4.89 0-23.06c0-3.66 6.63-3.94 6.63 0.57l0-2.92c0-3.95 6.42-5.32 6.42 1.75z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M13.98 35.95L14.15 17.28l0 0.77c0-3.52-6.5-4.47-6.5 0.83l-0.06 6.43L7.48 37.55l0.13-14.07c0-3.17-5.65-3.28-5.65 0.81L1.95 48.67c0 8.81 7.06 15.83 15.87 15.83s15.95-7.14 15.95-15.94c-0.05-3.07 0.28-8.29 0.28-15.38-2.17-2.17-5.65 0.8-6.85 3.64l0 4.89 0-23.06c0-3.66-6.63-3.94-6.63 0.57l0-2.92c0-3.95-6.42-5.32-6.42 1.75z"/>
+</vector>

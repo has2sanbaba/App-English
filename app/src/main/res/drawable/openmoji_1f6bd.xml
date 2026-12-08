@@ -1,0 +1,39 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FFD0CFCE"
+        android:pathData="M35.26 31.05h11.32v28.28H35.26z"/>
+    <path
+        android:fillColor="#FFD0CFCE"
+        android:strokeColor="#FFD0CFCE"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M42.07 59.3h6.95c-2.69-9.26-1.78-17.39-1.79-17.39 0 0 0.17-4.8 3.48-5.81 0 0 3.74-1.09 5-1.82v-17.39h-13.6v14.14l-0.04 28.27Z"/>
+    <path
+        android:fillColor="#FF9B9B9A"
+        android:pathData="M15.58 36c-0.32-5.64 0.67-5.1 0.68-5.1l26.85-0.04 0 3.06c0 1.15-0.52 2.08-1.16 2.08H15.58Z"/>
+    <path
+        android:fillColor="#FFD0CFCE"
+        android:pathData="M15.66 35.54s-0.2 5.02 4.98 8.97l2.9 1.75s-0.83 7.46-0.96 11.41c0 0 0.07 1.59 3.29 1.71h9.63s1.93 0.05 2.47-1.44v-11.85s2.81-2.31 3.44-3.34c0 0 2.8-3.98 1.61-7.03 0 0-0.93-0.12-4.13-0.13l-18.82-0.04-4.41-0.01Z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15.66 35.54s-0.2 5.02 4.98 8.97l2.9 1.75s-0.99 7.45-0.96 11.41c0.01 0.93 0.07 1.59 3.29 1.71h9.63s2.43 0.15 2.47-1.44c0.09-3 0-11.85 0-11.85 0 0 2.81-2.31 3.44-3.34 0 0 2.8-3.98 1.61-7.03 0 0-0.93-0.12-4.13-0.13l-18.82-0.04-4.41-0.01Z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M38.14 30.06h-21.64s-0.93 0.08-0.83 1.66"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M42.07 59.3h6.95c-2.69-9.26-1.78-17.39-1.79-17.39 0 0 0.17-4.8 3.48-5.81 0 0 3.74-1.09 5-1.82v-17.39h-13.6v14.14"/>
+</vector>

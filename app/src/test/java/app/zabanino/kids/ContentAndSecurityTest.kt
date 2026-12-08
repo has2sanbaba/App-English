@@ -40,9 +40,11 @@ class ContentAndSecurityTest {
         text?.any { it in '\u0600'..'\u06FF' } == true
 
     @Test
-    fun bodyPartAndSockIllustrationsUseSpecificVisuals() {
-        assertTrue(WordIllustrationRegistry.hasDedicatedIllustration("nose"))
-        assertTrue(WordIllustrationRegistry.hasDedicatedIllustration("shin"))
+    fun everyIllustrationKeyResolvesToACuratedVectorAsset() {
+        val missing = WordIllustrationRegistry.allSupportedKeys.filterNot {
+            WordIllustrationRegistry.hasDedicatedIllustration(it)
+        }
+        assertTrue("Missing OpenMoji vector mappings: $missing", missing.isEmpty())
         assertEquals("sock", WordIllustrationRegistry.normalizeKey("socks"))
         assertNotEquals("boots", WordIllustrationRegistry.normalizeKey("socks"))
     }

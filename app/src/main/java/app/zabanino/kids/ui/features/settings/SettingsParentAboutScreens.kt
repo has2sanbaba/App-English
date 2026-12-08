@@ -104,7 +104,6 @@ fun SettingsScreen(
     onSetLanguage: (UiLanguage) -> Unit,
     onSetTheme: (ThemeMode) -> Unit,
     onSetSound: (Boolean) -> Unit,
-    onSetSlowSpeech: (Boolean) -> Unit,
     onSetReduceMotion: (Boolean) -> Unit,
     onSetTextScale: (Float) -> Unit,
     onSetDailyGoal: (Int) -> Unit,
@@ -233,11 +232,6 @@ fun SettingsScreen(
                         title = tr("جلوه‌های صوتی و تشویق", "Sound Effects & Celebrations"),
                         checked = s.soundEffectsEnabled,
                         onCheckedChange = onSetSound,
-                    )
-                    SettingSwitchRow(
-                        title = tr("پخش پیش‌فرض با سرعت آهسته", "Slow Speech Pronunciation by Default"),
-                        checked = s.slowSpeechDefault,
-                        onCheckedChange = onSetSlowSpeech,
                     )
                     SettingSwitchRow(
                         title = tr("کاهش انیمیشن‌ها (مناسب حساسیت حرکت)", "Reduce Motion & Animations"),
@@ -1630,10 +1624,29 @@ fun AboutScreen(
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = tr(
-                            "زبانینو یک همراه آموزشی مستقل، امن و دوزبانه برای کودکان است که مسیر یادگیری انگلیسی را از سطح مبتدی تا آمادگی Cambridge Starters با ۱۷۹ تصویر اختصاصی، ۵۴۴ فایل گفتاری آفلاین، ۱۰ بازی آموزشی و ۷ بسته کاردستی چاپی A4 پوشش می‌دهد.",
-                            "Zabanino is an independent, child-safe bilingual English learning companion for young learners, guiding learners from first words to Cambridge Starters readiness with 179 custom illustrations, 544 offline speech clips, 10 educational games, and 7 printable A4 craft packs.",
+                            "زبانینو یک همراه آموزشی مستقل، امن و دوزبانه برای کودکان است که مسیر یادگیری انگلیسی را از سطح مبتدی تا آمادگی Cambridge Starters با ۱۵۶ تصویر برداری OpenMoji، ۵۴۴ فایل گفتاری آفلاین، ۱۰ بازی آموزشی و ۷ بسته کاردستی چاپی A4 پوشش می‌دهد.",
+                            "Zabanino is an independent, child-safe bilingual English learning companion for young learners, guiding learners from first words to Cambridge Starters readiness with 156 OpenMoji vector illustrations, 544 offline speech clips, 10 educational games, and 7 printable A4 craft packs.",
                         ),
                         style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+            }
+
+            item {
+                PetalCard(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = tr("اعتبار تصاویر برداری", "Vector Illustration Credits"),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = PetalColors.Purple,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = tr(
+                            "تصاویر برداری از OpenMoji، نسخه 17.0.0، با مجوز Creative Commons Attribution-ShareAlike 4.0 استفاده و به قالب برداری اندروید تبدیل شده‌اند. اطلاعات: openmoji.org — مجوز: creativecommons.org/licenses/by-sa/4.0/ . متن کامل مجوز در دارایی‌های برنامه موجود است.",
+                            "Vector artwork adapted from OpenMoji 17.0.0. Attribution: openmoji.org. Licensed under CC BY-SA 4.0: creativecommons.org/licenses/by-sa/4.0/. Full license text is bundled with the app assets.",
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
                     )
                 }
             }

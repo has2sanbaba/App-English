@@ -707,7 +707,6 @@ private fun ZabaninoNavHost(
                 onSetLanguage = viewModel::setLanguage,
                 onSetTheme = viewModel::setThemeMode,
                 onSetSound = viewModel::setSoundEnabled,
-                onSetSlowSpeech = viewModel::setSlowSpeechDefault,
                 onSetReduceMotion = viewModel::setReduceMotion,
                 onSetTextScale = viewModel::setTextScale,
                 onSetDailyGoal = viewModel::setDailyGoalMinutes,

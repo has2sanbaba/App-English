@@ -14,6 +14,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -24,13 +25,12 @@ import app.zabanino.kids.core.theme.ZabaninoTheme
 import app.zabanino.kids.data.content.AssetContentDataSource
 import app.zabanino.kids.data.content.ContentRepository
 import app.zabanino.kids.data.model.EducationalGameType
-import app.zabanino.kids.data.settings.AppSettings
+import app.zabanino.kids.ui.features.exercise.ExerciseRunnerScreen
 import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.features.games.GamePlayScreen
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -57,8 +57,8 @@ class GameLayoutTest {
     }
 
     @Test
-    fun slowPronunciationIsOptionalByDefaultAndBelowNormalSpeed() {
-        assertFalse(AppSettings().slowSpeechDefault)
+    fun slowPronunciationIsSlowerThanNormalPlayback() {
+        assertEquals(0.55f, SpeechPlaybackRate.SLOW, 0f)
         assertTrue(SpeechPlaybackRate.SLOW < SpeechPlaybackRate.NORMAL)
     }
 
@@ -94,7 +94,7 @@ class GameLayoutTest {
     }
 
     @Test
-    fun memoryBoardKeepsHintControlVisibleOnCompactPhone() {
+    fun memoryBoardDoesNotShowRemovedHintGuide() {
         val unit = firstUnit()
         composeRule.setContent {
             CompositionLocalProvider(
@@ -117,13 +117,98 @@ class GameLayoutTest {
         }
 
         composeRule.onNodeWithTag("memory_match_board").assertIsDisplayed()
-        composeRule.onNodeWithTag("memory_match_hint").assertIsDisplayed()
-        composeRule.onNodeWithText("راهنما: واژه را ببین و صدایش را بشنو").assertIsDisplayed()
-        val memoryBoardBottom = composeRule.onNodeWithTag("memory_match_board")
-            .fetchSemanticsNode().boundsInRoot.bottom
-        val memoryHintTop = composeRule.onNodeWithTag("memory_match_hint")
-            .fetchSemanticsNode().boundsInRoot.top
-        assertTrue("Memory hint must not overlap the card grid.", memoryHintTop >= memoryBoardBottom)
+        composeRule.onAllNodesWithText("راهنما: واژه را ببین و صدایش را بشنو").assertCountEquals(0)
+    }
+
+    @Test
+    fun vocabGameCannotAdvanceUntilTheCurrentAnswerIsCorrect() {
+        val unit = firstUnit()
+        var finalResult: Pair<Int, Int>? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(Modifier.fillMaxSize()) {
+                        GamePlayScreen(
+                            gameType = EducationalGameType.WORD_QUEST,
+                            unit = unit,
+                            onBack = {},
+                            onPlayAudio = { _, _, _ -> },
+                            onPlaySfx = {},
+                            onGameComplete = { correct, total -> finalResult = correct to total },
+                        )
+                    }
+                }
+            }
+        }
+
+        val target = unit.vocabulary.firstOrNull { item ->
+            item.meaningFa.isNotBlank() && composeRule.onAllNodesWithText(item.meaningFa).fetchSemanticsNodes().isNotEmpty()
+        }
+        requireNotNull(target) { "The current vocab clue should expose its Persian meaning." }
+        val wrong = unit.vocabulary.firstOrNull { item ->
+            item.id != target.id && composeRule.onAllNodesWithText(item.wordEn).fetchSemanticsNodes().isNotEmpty()
+        }
+        requireNotNull(wrong) { "The current vocab round should expose a distractor." }
+
+        composeRule.onNodeWithTag("vocab_round_option_${wrong.id}").performScrollTo().performClick()
+        composeRule.onAllNodesWithText("مرحله بعدی").assertCountEquals(0)
+        assertEquals(null, finalResult)
+
+        composeRule.onNodeWithTag("vocab_round_option_${target.id}").performScrollTo().performClick()
+        composeRule.onNodeWithText("مرحله بعدی").assertIsDisplayed()
+        assertEquals(null, finalResult)
+    }
+
+    @Test
+    fun exerciseRequiresCorrectAnswerBeforeShowingNextOrFinalStep() {
+        val unit = firstUnit()
+        val exercise = requireNotNull(unit.exercises.firstOrNull { item ->
+            item.options.size > 1 &&
+                item.options.any { it.equals(item.correctAnswer, ignoreCase = true) } &&
+                item.options.any { !it.equals(item.correctAnswer, ignoreCase = true) }
+        }) { "A multiple-choice exercise is required for this retry test." }
+        val wrong = exercise.options.first { !it.equals(exercise.correctAnswer, ignoreCase = true) }
+        var result: Pair<Int, Int>? = null
+
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(Modifier.fillMaxSize()) {
+                        ExerciseRunnerScreen(
+                            titleFa = unit.titleFa,
+                            titleEn = unit.titleEn,
+                            exercises = listOf(exercise),
+                            onBack = {},
+                            onPlayAudio = { _, _, _ -> },
+                            onPlaySfx = {},
+                            onFinished = { correct, total -> result = correct to total },
+                            allVocab = unit.vocabulary,
+                        )
+                    }
+                }
+            }
+        }
+
+        composeRule.onNodeWithText(wrong).performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
+        composeRule.onNodeWithTag("exercise_retry").assertIsDisplayed()
+        composeRule.onAllNodesWithText("دیدن نتیجه").assertCountEquals(0)
+        assertEquals(null, result)
+
+        composeRule.onNodeWithTag("exercise_retry").performClick()
+        composeRule.onNodeWithText(exercise.correctAnswer).performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
+        composeRule.onNodeWithText("دیدن نتیجه").assertIsDisplayed()
+        assertEquals(null, result)
+
+        composeRule.onNodeWithText("دیدن نتیجه").performClick()
+        assertEquals(1 to 1, result)
     }
 
     @Test
