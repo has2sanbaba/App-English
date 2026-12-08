@@ -8,8 +8,10 @@ plugins {
     jacoco
 }
 
+val appVersionName = "3.1.0"
+
 base {
-    archivesName.set("zabanino-v3.0.0")
+    archivesName.set("zabanino-v$appVersionName")
 }
 
 android {
@@ -21,7 +23,7 @@ android {
         minSdk = 21
         targetSdk = 35
         versionCode = 4
-        versionName = "3.1.0"
+        versionName = appVersionName
 
         val feedbackUrl = (System.getenv("ZABANINO_FEEDBACK_ENDPOINT_URL")
             ?: (project.findProperty("ZABANINO_FEEDBACK_ENDPOINT_URL") as? String)

@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "series": [
+    {
+      "seriesId": "bigenglish",
+      "titleEn": "Big English",
+      "titleFa": "مجموعه Big English",
+      "editionId": "american_2nd_edition",
+      "editionTitle": "Second Edition",
+      "languageVariant": "American English",
+      "metadataSource": "User-supplied ISBN/GSE list in the project brief; not independently verified against publisher records.",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "levels": [
+        {
+          "levelId": "bigenglish.ae.2e.level1",
+          "levelNumber": 1,
+          "titleEn": "Big English 1",
+          "studentBookIsbn": "9781292202907",
+          "workbookIsbn": "9781292233222",
+          "components": [
+            {
+              "componentId": "teacher_edition",
+              "isbn": "9781292202983",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "assessment_pack",
+              "isbn": "9781292233208",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "posters",
+              "isbn": "9781292202952",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "flashcards",
+              "isbn": "9781292202969",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "big_tv_workbook",
+              "isbn": "9781292203584",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "class_cd_dvd",
+              "isbn": "9781292202921",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "student_book_online_code",
+              "isbn": "9781292233215",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "gseMinimum": 14,
+          "gseMaximum": 27,
+          "currentContentManifest": "manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "bigenglish.ae.2e.level2",
+          "levelNumber": 2,
+          "titleEn": "Big English 2",
+          "studentBookIsbn": "9781292203324",
+          "workbookIsbn": "9781292233253",
+          "components": [
+            {
+              "componentId": "teacher_edition",
+              "isbn": "9781292203423",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "assessment_pack",
+              "isbn": "9781292233239",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "posters",
+              "isbn": "9781292203270",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "flashcards",
+              "isbn": "9781292203225",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "big_tv_workbook",
+              "isbn": "9781292203591",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "class_cd_dvd",
+              "isbn": "9781292203126",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "student_book_online_code",
+              "isbn": "9781292233246",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "gseMinimum": 17,
+          "gseMaximum": 33,
+          "currentContentManifest": null,
+          "packStatus": "NOT_IMPLEMENTED",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "bigenglish.ae.2e.level3",
+          "levelNumber": 3,
+          "titleEn": "Big English 3",
+          "studentBookIsbn": "9781292203331",
+          "workbookIsbn": "9781292233284",
+          "components": [
+            {
+              "componentId": "teacher_edition",
+              "isbn": "9781292203430",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "assessment_pack",
+              "isbn": "9781292233260",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "posters",
+              "isbn": "9781292203287",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "flashcards",
+              "isbn": "9781292203232",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "big_tv_workbook",
+              "isbn": "9781292203607",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "class_cd_dvd",
+              "isbn": "9781292203133",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "student_book_online_code",
+              "isbn": "9781292233277",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "gseMinimum": 20,
+          "gseMaximum": 37,
+          "currentContentManifest": null,
+          "packStatus": "NOT_IMPLEMENTED",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "bigenglish.ae.2e.level4",
+          "levelNumber": 4,
+          "titleEn": "Big English 4",
+          "studentBookIsbn": "9781292203348",
+          "workbookIsbn": "9781292233314",
+          "components": [
+            {
+              "componentId": "teacher_edition",
+              "isbn": "9781292203447",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "assessment_pack",
+              "isbn": "9781292233291",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "posters",
+              "isbn": "9781292203294",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "flashcards",
+              "isbn": "9781292203249",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "big_tv_workbook",
+              "isbn": "9781292203614",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "class_cd_dvd",
+              "isbn": "9781292203410",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "student_book_online_code",
+              "isbn": "9781292233307",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "gseMinimum": 23,
+          "gseMaximum": 40,
+          "currentContentManifest": null,
+          "packStatus": "NOT_IMPLEMENTED",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "bigenglish.ae.2e.level5",
+          "levelNumber": 5,
+          "titleEn": "Big English 5",
+          "studentBookIsbn": "9781292203355",
+          "workbookIsbn": "9781292233345",
+          "components": [
+            {
+              "componentId": "teacher_edition",
+              "isbn": "9781292203454",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "assessment_pack",
+              "isbn": "9781292233321",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "posters",
+              "isbn": "9781292203300",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "flashcards",
+              "isbn": "9781292203256",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "big_tv_workbook",
+              "isbn": "9781292203621",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "class_cd_dvd",
+              "isbn": "9781292203157",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "student_book_online_code",
+              "isbn": "9781292233338",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "gseMinimum": 26,
+          "gseMaximum": 44,
+          "currentContentManifest": null,
+          "packStatus": "NOT_IMPLEMENTED",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "bigenglish.ae.2e.level6",
+          "levelNumber": 6,
+          "titleEn": "Big English 6",
+          "studentBookIsbn": "9781292203362",
+          "workbookIsbn": "9781292233376",
+          "components": [
+            {
+              "componentId": "teacher_edition",
+              "isbn": "9781292203461",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "assessment_pack",
+              "isbn": "9781292233352",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "posters",
+              "isbn": "9781292203317",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "flashcards",
+              "isbn": "9781292203263",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "big_tv_workbook",
+              "isbn": "9781292203638",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "class_cd_dvd",
+              "isbn": "9781292203164",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "student_book_online_code",
+              "isbn": "9781292233369",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "gseMinimum": 29,
+          "gseMaximum": 47,
+          "currentContentManifest": null,
+          "packStatus": "NOT_IMPLEMENTED",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        }
+      ]
+    }
+  ]
+}

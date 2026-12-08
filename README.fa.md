@@ -15,7 +15,8 @@
   <a href="README.md">English README</a> •
   <a href="docs/installation-fa.md">راهنمای نصب</a> •
   <a href="docs/features-fa.md">امکانات و ۱۰ بازی</a> •
-  <a href="docs/content-map-fa.md">نقشه کامل کتاب</a> •
+  <a href="docs/content-map-fa.md">نقشه محتوای فعلی</a> •
+  <a href="docs/six-level-rollout-fa.md">ممیزی مسیر شش‌سطحی</a> •
   <a href="docs/privacy-fa.md">حریم خصوصی کودکان</a> •
   <a href="docs/private-feedback-setup-fa.md">راه‌اندازی گزارش خصوصی</a> •
   <a href="docs/release-fa.md">راهنمای امضا و انتشار</a>
@@ -24,6 +25,8 @@
 ---
 
 ## معرفی کوتاه
+
+> در نسخهٔ فعلی، بستهٔ آموزشی موجود مربوط به سطح ۱ است؛ سطح‌های ۲ تا ۶ در برنامهٔ توسعه‌اند و تا پایان بررسی منبع، محتوا و مجوز در اپ به‌عنوان سطح آماده عرضه نمی‌شوند. وضعیت دقیق در [ممیزی مسیر شش‌سطحی](docs/six-level-rollout-fa.md) ثبت شده است.
 
 **زبانینو (Zabanino)** یک اپلیکیشن بومی اندروید (ساخته‌شده با **Kotlin**، **Jetpack Compose**، **Material 3** و **Room v3** با پشتیبانی از **اندروید ۵.۰ / API 21 تا اندروید ۱۵ / API 35**) است که یادگیری زبان انگلیسی آمریکایی را برای زبان‌آموزان کودک به یک ماجراجویی شاد، شنیداری، تصویری، بازی‌محور و امن تبدیل می‌کند.
 

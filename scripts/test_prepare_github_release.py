@@ -35,6 +35,12 @@ class PrepareReleaseTests(unittest.TestCase):
         self.addCleanup(self.patch_changelog.stop)
         self.addCleanup(self.temp_dir.cleanup)
 
+    def test_apk_archive_base_and_android_version_share_one_source(self):
+        gradle = (release.ROOT / "app" / "build.gradle.kts").read_text(encoding="utf-8")
+        self.assertRegex(gradle, r'val appVersionName = "[0-9]+\.[0-9]+\.[0-9]+"')
+        self.assertIn('archivesName.set("zabanino-v$appVersionName")', gradle)
+        self.assertIn('versionName = appVersionName', gradle)
+
     def test_notes_match_version_and_describe_only_github_release_assets(self):
         notes = release.prepare_release(self.version, self.assets)
         body = notes.read_text(encoding="utf-8")
