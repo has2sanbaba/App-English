@@ -838,7 +838,11 @@ fun ExerciseRunnerScreen(
                                     if (streak > bestStreak) bestStreak = streak
                                     sessionXp += 15
                                 }
-                                missedExercises.removeAll { it.id == current.id }
+                                // Keep first-try mistakes queued for the dedicated review round;
+                                // a correct retry in the main session must not erase that learning signal.
+                                if (isMistakeRetryMode) {
+                                    missedExercises.removeAll { it.id == current.id }
+                                }
                                 onPlaySfx(SfxKind.CORRECT)
                             } else {
                                 failedOnFirstTryIds.add(current.id)

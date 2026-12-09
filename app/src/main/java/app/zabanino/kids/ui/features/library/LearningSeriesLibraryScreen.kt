@@ -48,6 +48,10 @@ import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.state.AppUiState
 import app.zabanino.kids.ui.state.LearningSeriesCatalogUiState
 
+private fun Int.toPersianDigits(): String = toString().map { digit ->
+    if (digit in '0'..'9') ('۰'.code + (digit - '0')).toChar() else digit
+}.joinToString("")
+
 @Composable
 fun LearningSeriesLibraryScreen(
     catalogState: LearningSeriesCatalogUiState,
@@ -200,7 +204,7 @@ private fun LevelCard(
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
-                    text = tr("سطح ${level.levelNumber}", "Level ${level.levelNumber}"),
+                    text = tr("سطح ${level.levelNumber.toPersianDigits()}", "Level ${level.levelNumber}"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
