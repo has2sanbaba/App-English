@@ -44,10 +44,11 @@ internal object OpenMojiIllustrationResources {
         "cow" to R.drawable.openmoji_1f404,
         "crayon" to R.drawable.openmoji_1f58d,
         "dancing" to R.drawable.openmoji_1f483,
-        "desk" to R.drawable.openmoji_1f5a5,
-        "dining_room" to R.drawable.openmoji_1f37d,
+        // Desk and table are rendered as literal furniture in WordIllustration.
+        // Never substitute the desktop-computer or place-setting emoji.
         "dog" to R.drawable.openmoji_1f436,
         "doll" to R.drawable.openmoji_1fa86,
+        "dining_room" to R.drawable.openmoji_1f37d,
         "door" to R.drawable.openmoji_1f6aa,
         "drawing" to R.drawable.openmoji_1f3a8,
         "dress" to R.drawable.openmoji_1f457,
@@ -64,6 +65,10 @@ internal object OpenMojiIllustrationResources {
         "fifteen" to R.drawable.openmoji_0035_fe0f_20e3,
         "fingers" to R.drawable.openmoji_1f90c,
         "five" to R.drawable.openmoji_0035_fe0f_20e3,
+        "six" to R.drawable.openmoji_0036_fe0f_20e3,
+        "seven" to R.drawable.openmoji_0037_fe0f_20e3,
+        "eight" to R.drawable.openmoji_0038_fe0f_20e3,
+        "nine" to R.drawable.openmoji_0039_fe0f_20e3,
         "flying" to R.drawable.openmoji_1f426,
         "foot" to R.drawable.openmoji_1f9b6,
         "four" to R.drawable.openmoji_0034_fe0f_20e3,
@@ -171,7 +176,6 @@ internal object OpenMojiIllustrationResources {
         "sweet" to R.drawable.openmoji_1f36c,
         "swimming" to R.drawable.openmoji_1f3ca,
         "t_shirt" to R.drawable.openmoji_1f455,
-        "table" to R.drawable.openmoji_1f37d,
         "tag" to R.drawable.openmoji_1f3c3,
         "taking_a_bath" to R.drawable.openmoji_1f6c0,
         "talking_on_the_phone" to R.drawable.openmoji_1f4f1,
@@ -197,7 +201,7 @@ internal object OpenMojiIllustrationResources {
         "yellow" to R.drawable.openmoji_1f7e1,
     )
 
-    fun forKey(key: String): Int = drawableByKey[key] ?: R.drawable.openmoji_1f4d5
+    fun forKey(key: String): Int = requireNotNull(drawableByKey[key]) { "No illustration registered for $key" }
 
     fun contains(key: String): Boolean = key in drawableByKey
 }

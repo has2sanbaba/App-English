@@ -35,7 +35,7 @@ couch,1F6CB,couch and lamp
 cow,1F404,cow
 crayon,1F58D,crayon
 dancing,1F483,woman dancing
-desk,1F5A5,desktop computer
+desk,CUSTOM,App-drawn classroom desk (not a computer)
 dining_room,1F37D,fork and knife with plate
 dog,1F436,dog face
 doll,1FA86,nesting dolls
@@ -162,7 +162,7 @@ stuffed_animals,1F9F8,teddy bear
 sweet,1F36C,candy
 swimming,1F3CA,person swimming
 t_shirt,1F455,t-shirt
-table,1F37D,fork and knife with plate
+table,CUSTOM,App-drawn table furniture (not a place setting)
 tag,1F3C3,person running
 taking_a_bath,1F6C0,person taking bath
 talking_on_the_phone,1F4F1,mobile phone

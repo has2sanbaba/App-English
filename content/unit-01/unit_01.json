@@ -351,7 +351,7 @@
     "area": "Math",
     "titleEn": "Counting 1 to 10",
     "titleFa": "ریاضی: شمارش ۱ تا ۱۰",
-    "summaryFa": "بیا وسایل کلاس را از یک (one) تا ده (ten) به انگلیسی بشماریم!",
+    "summaryFa": "عددها را از ۱ تا ۱۰ ببین و به انگلیسی بشمار؛ روی هر کارت بزن تا تلفظش را بشنوی.",
     "keyWords": [
       {
         "en": "one",
@@ -374,11 +374,27 @@
         "fa": "پنج (۵)"
       },
       {
+        "en": "six",
+        "fa": "شش (۶)"
+      },
+      {
+        "en": "seven",
+        "fa": "هفت (۷)"
+      },
+      {
+        "en": "eight",
+        "fa": "هشت (۸)"
+      },
+      {
+        "en": "nine",
+        "fa": "نه (۹)"
+      },
+      {
         "en": "ten",
         "fa": "ده (۱۰)"
       }
     ],
-    "summaryEn": "Group classroom objects by shape, size, and how we use them for art and writing."
+    "summaryEn": "See the numbers from 1 to 10, count in English, and tap each card to hear its spoken name."
   },
   "culture": {
     "titleEn": "Classrooms Around the World",

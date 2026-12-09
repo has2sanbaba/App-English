@@ -65,13 +65,41 @@ class ContentAndSecurityTest {
     }
 
     @Test
-    fun everyIllustrationKeyResolvesToACuratedVectorAsset() {
+    fun seriesCatalogRejectsUnsafeOrMissingManifestForCurrentPack() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val repository = LearningSeriesCatalogRepository(AssetContentDataSource(context))
+        val catalog = repository.load()
+        val series = catalog.series.single()
+        val currentLevel = series.levels.first { it.packStatus == LearningPackStatus.CURRENT_APP_PACK }
+
+        val unsafe = catalog.copy(
+            series = listOf(series.copy(levels = listOf(currentLevel.copy(currentContentManifest = "../manifest.json")))),
+        )
+        val unsafeReport = repository.validate(unsafe)
+        assertFalse(unsafeReport.isValid)
+        assertTrue(unsafeReport.errors.any { it.contains("Unsafe content manifest path") })
+
+        val missing = catalog.copy(
+            series = listOf(series.copy(levels = listOf(currentLevel.copy(currentContentManifest = "missing.json")))),
+        )
+        val missingReport = repository.validate(missing)
+        assertFalse(missingReport.isValid)
+        assertTrue(missingReport.errors.any { it.contains("is missing") })
+    }
+
+    @Test
+    fun everyIllustrationKeyHasDedicatedNonMisleadingVisualCoverage() {
         val missing = WordIllustrationRegistry.allSupportedKeys.filterNot {
             WordIllustrationRegistry.hasDedicatedIllustration(it)
         }
-        assertTrue("Missing OpenMoji vector mappings: $missing", missing.isEmpty())
+        assertTrue("Missing dedicated illustration mappings: $missing", missing.isEmpty())
         assertEquals("sock", WordIllustrationRegistry.normalizeKey("socks"))
         assertNotEquals("boots", WordIllustrationRegistry.normalizeKey("socks"))
+        assertTrue("Desk must use a purpose-drawn furniture illustration.", WordIllustrationRegistry.hasDedicatedIllustration("desk"))
+        assertTrue("Table must use a purpose-drawn furniture illustration.", WordIllustrationRegistry.hasDedicatedIllustration("table"))
+        listOf("red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white").forEach {
+            assertTrue("Color $it must have a visible color swatch.", WordIllustrationRegistry.hasDedicatedIllustration(it))
+        }
     }
 
     @Test
@@ -82,6 +110,11 @@ class ContentAndSecurityTest {
 
         assertTrue("Validation issues: ${bundle.validationIssues}", bundle.validationIssues.isEmpty())
         assertEquals(10, bundle.units.size)
+        val countingSection = bundle.units.single { it.id == "unit_01" }.clil
+        val countingWords = countingSection.keyWords.map { it.en }
+        assertEquals(listOf("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"), countingWords)
+        assertTrue(countingSection.summaryEn.contains("tap each card to hear"))
+        assertTrue(countingSection.summaryFa.contains("تلفظش"))
         assertEquals("welcome", bundle.units.first().id)
         assertEquals("unit_09", bundle.units.last().id)
         assertEquals(3, bundle.checkpoints.size)

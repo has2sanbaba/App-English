@@ -94,6 +94,7 @@ fun ExerciseRunnerScreen(
     var activeQueue by remember(exercises) { mutableStateOf(exercises) }
     var isMistakeRetryMode by remember(exercises) { mutableStateOf(false) }
     val missedExercises = remember(exercises) { mutableStateListOf<Exercise>() }
+    val failedOnFirstTryIds = remember(exercises) { mutableSetOf<String>() }
 
     var index by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
@@ -102,23 +103,22 @@ fun ExerciseRunnerScreen(
     var sessionXp by rememberSaveable { mutableIntStateOf(0) }
     var submitted by rememberSaveable { mutableStateOf(false) }
     var lastCorrect by rememberSaveable { mutableStateOf(false) }
-    var answerAttemptRevision by rememberSaveable(index, isMistakeRetryMode) { mutableIntStateOf(0) }
-    var answerFailedOnce by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf(false) }
+    var answerAttemptRevision by rememberSaveable(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableIntStateOf(0) }
     var finished by rememberSaveable { mutableStateOf(false) }
     var completionRecorded by rememberSaveable { mutableStateOf(false) }
 
-    var selectedOption by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf("") }
-    var typedAnswer by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf("") }
-    val selectedTiles = remember(index, isMistakeRetryMode) { mutableStateListOf<Int>() }
-    val eliminatedOptions = remember(index, isMistakeRetryMode) { mutableStateListOf<String>() }
+    var selectedOption by rememberSaveable(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateOf("") }
+    var typedAnswer by rememberSaveable(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateOf("") }
+    val selectedTiles = remember(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateListOf<Int>() }
+    val eliminatedOptions = remember(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateListOf<String>() }
 
     // Pair matching state
-    var selectedLeft by rememberSaveable(index, isMistakeRetryMode) { mutableStateOf<String?>(null) }
-    val matchedPairs = remember(index, isMistakeRetryMode) { mutableStateListOf<Pair<String, String>>() }
+    var selectedLeft by rememberSaveable(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateOf<String?>(null) }
+    val matchedPairs = remember(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateListOf<Pair<String, String>>() }
 
     val scrollState = rememberScrollState()
 
-    LaunchedEffect(index) {
+    LaunchedEffect(activeQueue.getOrNull(index)?.id) {
         scrollState.scrollTo(0)
     }
 
@@ -244,7 +244,7 @@ fun ExerciseRunnerScreen(
                         containerColor = PetalColors.WarmOrange,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
-                            val retryList = missedExercises.distinctBy { it.id }.shuffled()
+                            val retryList = missedExercises.distinctBy { it.id }
                             missedExercises.clear()
                             activeQueue = retryList
                             isMistakeRetryMode = true
@@ -267,6 +267,7 @@ fun ExerciseRunnerScreen(
                         modifier = Modifier.weight(1f),
                         onClick = {
                             missedExercises.clear()
+                            failedOnFirstTryIds.clear()
                             activeQueue = exercises
                             isMistakeRetryMode = false
                             index = 0
@@ -831,16 +832,16 @@ fun ExerciseRunnerScreen(
                             submitted = true
                             onAnswerEvaluated(current, result.isCorrect)
                             if (result.isCorrect) {
-                                if (!isMistakeRetryMode && !answerFailedOnce) {
+                                if (!isMistakeRetryMode && current.id !in failedOnFirstTryIds) {
                                     correctCount += 1
                                     streak += 1
                                     if (streak > bestStreak) bestStreak = streak
                                     sessionXp += 15
                                 }
-                                if (isMistakeRetryMode) missedExercises.removeAll { it.id == current.id }
+                                missedExercises.removeAll { it.id == current.id }
                                 onPlaySfx(SfxKind.CORRECT)
                             } else {
-                                answerFailedOnce = true
+                                failedOnFirstTryIds.add(current.id)
                                 streak = 0
                                 if (missedExercises.none { it.id == current.id }) {
                                     missedExercises.add(current)
@@ -851,7 +852,7 @@ fun ExerciseRunnerScreen(
                     )
                 } else if (!lastCorrect) {
                     PrimaryPillButton(
-                        text = tr("دوباره تلاش کن", "Try Again"),
+                        text = tr("سوال بعدی؛ این را دوباره می‌پرسم", "Next; ask this again later"),
                         icon = Icons.Rounded.Refresh,
                         containerColor = PetalColors.WarmOrange,
                         modifier = Modifier.fillMaxWidth().testTag("exercise_retry"),
@@ -863,8 +864,8 @@ fun ExerciseRunnerScreen(
                             matchedPairs.clear()
                             selectedLeft = null
                             eliminatedOptions.clear()
-                            answerFailedOnce = true
                             lastCorrect = false
+                            activeQueue = ExerciseQueuePolicy.moveCurrentToEnd(activeQueue, index)
                             answerAttemptRevision += 1
                         },
                     )
@@ -879,7 +880,7 @@ fun ExerciseRunnerScreen(
                                 index += 1
                                 submitted = false
                             } else if (missedExercises.isNotEmpty()) {
-                                activeQueue = missedExercises.distinctBy { it.id }.shuffled()
+                                activeQueue = missedExercises.distinctBy { it.id }
                                 missedExercises.clear()
                                 isMistakeRetryMode = true
                                 index = 0

@@ -13,7 +13,7 @@ app/src/main/java/app/zabanino/kids/
 │   ├── security/        # ParentGateCrypto (SHA-256 PIN و پاسخ بازیابی + ساعات آرامش) + IntentValidator + PrintablePdfExporter
 │   └── theme/           # پالت فیروزه‌ای-طلایی-مرجانی WCAG-AA (روشن/تیره) + فونت‌های Vazirmatn و Nunito
 ├── data/
-│   ├── content/         # ContentRepository (بازیابی ایمن از JSON خراب) + ContentValidator
+│   ├── content/         # ContentRepository + ContentValidator؛ LearningSeriesCatalogRepository فهرست سری را جدا از manifest قدیمی L1 بار می‌کند
 │   ├── database/        # Room v3 (MIGRATION_1_2, MIGRATION_2_3): پروفایل‌های کاملاً مجزا، واژگان SRS، درس‌ها، ارزیابی‌ها، مدال‌ها، صف گزارش خصوصی
 │   ├── model/           # مدل‌های Kotlinx Serialization نسخه ۳ (دوزبانه کامل)
 │   └── settings/        # DataStore Preferences (زبان، تم، صدا، تنظیمات کنترل والدین و PIN هش‌شده)
@@ -23,9 +23,9 @@ app/src/main/java/app/zabanino/kids/
 │   └── spacedrepetition/  # SpacedRepetitionEngine (الهام‌گرفته از SM-2) + AdaptiveDifficultyState
 └── ui/
     ├── components/      # شخصیت وکتوری زینو (PipMascot)، registry کلیدهای تصویری OpenMoji، ۱۵۶ VectorDrawable، ۶ آواتار حیوانات
-    ├── features/        # ۲۱ صفحه عملکردی (از جمله ProfilesScreen، ParentAreaScreen ۴تبه، PrivateFeedbackScreen، AppUpdateScreen)
+    ├── features/        # صفحه‌های آموزشی/والدین؛ LearningSeriesLibraryScreen فهرست محلی را نشان می‌دهد و بسته‌های آماده‌نشده را قفل نگه می‌دارد
     ├── navigation/      # Compose Navigation + پوسته واکنش‌گرا (NavigationBar / NavigationRail)
-    └── state/           # AppContainer (تزریق وابستگی دستی سبک) + AppViewModel (StateFlow واحد + آمار مجزای هر پروفایل)
+    └── state/           # AppContainer (تزریق وابستگی دستی سبک) + AppViewModel (StateFlow آموزش/سری و آمار مجزای هر پروفایل)
 ```
 
 ## معماری چندپروفایله با جداسازی ۱۰۰٪ داده‌ها (Multi-Profile Isolation)
@@ -36,7 +36,7 @@ app/src/main/java/app/zabanino/kids/
 
 ## استراتژی صوتی و محتوای آموزشی
 - بستهٔ درسی فعلی در ۱۵ فایل JSON نسخهٔ ۳ در `app/src/main/assets/content/` (و آینهٔ `content/`) است. فهرست `series_catalog.json` نسخهٔ ۱ جداگانه سری شش‌سطحی را معرفی می‌کند: فقط بستهٔ فعلی سطح ۱ متصل است و سطح‌های ۲ تا ۶ تا بررسی منبع/حقوق/محتوا در حالت پیاده‌سازی‌نشده می‌مانند. validator هم‌گامی mirror و وضعیت‌ها را کنترل می‌کند؛ آزمون‌های محتوای درسی نیز نشت فارسی و ۱۸۷ کلید تصویر را می‌سنجند.
-- ۵۴۴ فایل گفتاری `.ogg` (تلفظ واژگان، جملات، داستان‌ها و آواشناسی) + ۴ افکت `.wav` به‌صورت کاملاً آفلاین در APK بسته‌بندی می‌شوند.
+- خط تولید CI تعداد ۵۴۴ فایل گفتاری `.ogg` را برای بسته‌بندی تولید می‌کند؛ checkout فعلی فقط ۴ افکت `.wav` را در assets نگه می‌دارد. صداهای OGG تولیدی در Git ذخیره نشده‌اند و باید در build بررسی شوند.
 
 ## واکنش‌گرایی و Edge-to-Edge
 - تمامی صفحات با `enableEdgeToEdge()` و رعایت `Scaffold` `innerPadding` و `consumeWindowInsets` طراحی شده‌اند.

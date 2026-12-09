@@ -87,6 +87,7 @@ fun HomeDashboardScreen(
     onOpenSettings: () -> Unit,
     onOpenCheckpoint: (String) -> Unit,
     onOpenProfiles: () -> Unit = {},
+    onOpenSeriesLibrary: () -> Unit = {},
 ) {
     val adaptive = currentAdaptiveInfo()
     val profile = state.activeProfile
@@ -95,6 +96,16 @@ fun HomeDashboardScreen(
     val dueCount = state.dueVocabItems().size
 
     val quickTiles = listOf(
+        HomeQuickTile(
+            id = "series_library",
+            titleFa = "مجموعه Big English",
+            titleEn = "Big English Library",
+            subtitleFa = "فهرست سطح‌ها و بسته‌های موجود",
+            subtitleEn = "Levels and available packs",
+            icon = Icons.AutoMirrored.Rounded.MenuBook,
+            color = PetalColors.SkyBlue,
+            onClick = onOpenSeriesLibrary,
+        ),
         HomeQuickTile(
             id = "map",
             titleFa = "نقشه کل کتاب",
@@ -181,7 +192,8 @@ fun HomeDashboardScreen(
         columns = GridCells.Fixed(adaptive.cardGridColumns),
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(MaterialTheme.colorScheme.background)
+            .testTag("home_dashboard_list"),
         contentPadding = PaddingValues(
             start = adaptive.horizontalPadding,
             top = adaptive.horizontalPadding,
