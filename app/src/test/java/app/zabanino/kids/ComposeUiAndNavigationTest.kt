@@ -102,7 +102,8 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithText("فقط بسته آموزشی موجود در زبانینو", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۶"))
-        composeRule.onNodeWithText("هنوز در اپ پیاده‌سازی نشده", substring = true).assertIsDisplayed()
+        // All five unimplemented levels share this status; asserting the count avoids an ambiguous selector.
+        composeRule.onAllNodesWithText("هنوز در اپ پیاده‌سازی نشده", substring = true).assertCountEquals(5)
 
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۱"))
         composeRule.onNodeWithText("ادامه یادگیری موجود").performClick()
