@@ -209,7 +209,7 @@ fun WordIllustration(
                 }
             }
             swatchColor != null -> Canvas(Modifier.size(size * 0.62f)) {
-                val corner = CornerRadius(minOf(size.width, size.height) * 0.10f)
+                val corner = CornerRadius(minOf(this.size.width, this.size.height) * 0.10f)
                 drawRoundRect(swatchColor, cornerRadius = corner)
                 drawRoundRect(
                     color = Color(0xFF455A64),
@@ -221,18 +221,18 @@ fun WordIllustration(
                 val wood = Color(0xFF9B6A3C)
                 val edge = Color(0xFF624126)
                 val tabletop = if (key == "desk") Color(0xFFD5A66F) else Color(0xFFC58A50)
-                val left = size.width * 0.12f
-                val top = size.height * 0.24f
-                val width = size.width * 0.76f
-                val depth = size.height * 0.16f
+                val left = this.size.width * 0.12f
+                val top = this.size.height * 0.24f
+                val width = this.size.width * 0.76f
+                val depth = this.size.height * 0.16f
                 // A recognizable piece of furniture: broad tabletop and two sturdy legs.
                 drawRoundRect(tabletop, Offset(left, top), Size(width, depth), CornerRadius(5.dp.toPx()))
                 drawRoundRect(edge, Offset(left, top + depth - 2.dp.toPx()), Size(width, 3.dp.toPx()), CornerRadius(2.dp.toPx()))
-                drawRoundRect(wood, Offset(size.width * 0.22f, top + depth), Size(size.width * 0.09f, size.height * 0.48f), CornerRadius(3.dp.toPx()))
-                drawRoundRect(wood, Offset(size.width * 0.69f, top + depth), Size(size.width * 0.09f, size.height * 0.48f), CornerRadius(3.dp.toPx()))
+                drawRoundRect(wood, Offset(this.size.width * 0.22f, top + depth), Size(this.size.width * 0.09f, this.size.height * 0.48f), CornerRadius(3.dp.toPx()))
+                drawRoundRect(wood, Offset(this.size.width * 0.69f, top + depth), Size(this.size.width * 0.09f, this.size.height * 0.48f), CornerRadius(3.dp.toPx()))
                 if (key == "desk") {
                     // Front modesty panel makes the classroom desk distinct from a place setting.
-                    drawRoundRect(wood, Offset(size.width * 0.32f, top + depth + size.height * 0.06f), Size(size.width * 0.36f, size.height * 0.15f), CornerRadius(2.dp.toPx()))
+                    drawRoundRect(wood, Offset(this.size.width * 0.32f, top + depth + this.size.height * 0.06f), Size(this.size.width * 0.36f, this.size.height * 0.15f), CornerRadius(2.dp.toPx()))
                 }
             }
             OpenMojiIllustrationResources.contains(key) -> Image(
