@@ -76,6 +76,8 @@ import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.core.theme.ZabaninoTheme
 import app.zabanino.kids.data.model.EducationalGameType
+import app.zabanino.kids.data.model.LearningBookLevel
+import app.zabanino.kids.ui.state.LearningSeriesCatalogUiState
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.domain.exercisegenerator.CustomExerciseGenerator
 import app.zabanino.kids.ui.components.PetalCard
@@ -94,6 +96,7 @@ import app.zabanino.kids.ui.features.exercise.ExerciseRunnerScreen
 import app.zabanino.kids.ui.features.games.GameHubScreen
 import app.zabanino.kids.ui.features.games.GamePlayScreen
 import app.zabanino.kids.ui.features.home.HomeDashboardScreen
+import app.zabanino.kids.ui.features.library.LearningSeriesLibraryScreen
 import app.zabanino.kids.ui.features.lesson.LessonScreen
 import app.zabanino.kids.ui.features.lesson.VocabularyExplorerScreen
 import app.zabanino.kids.ui.features.onboarding.OnboardingScreen
@@ -114,6 +117,7 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val HOME = "home"
     const val CURRICULUM = "curriculum"
+    const val SERIES_LIBRARY = "series_library"
     const val GAMES = "games"
     const val REVIEW = "review"
     const val PROGRESS = "progress"
@@ -165,6 +169,7 @@ fun ZabaninoAppRoot(
     autoNavigateSplash: Boolean = true,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val seriesCatalogState by viewModel.seriesCatalogState.collectAsStateWithLifecycle()
     val navController = rememberNavController()
 
     LaunchedEffect(deepLinkUnitId, state.isLoading) {
@@ -183,6 +188,7 @@ fun ZabaninoAppRoot(
         navController = navController,
         initialRoute = initialRoute,
         autoNavigateSplash = autoNavigateSplash,
+        seriesCatalogState = seriesCatalogState,
     )
 }
 
@@ -204,6 +210,7 @@ fun ZabaninoAppShell(
     navController: NavHostController,
     initialRoute: String = Routes.SPLASH,
     autoNavigateSplash: Boolean = true,
+    seriesCatalogState: LearningSeriesCatalogUiState = LearningSeriesCatalogUiState(),
     currentHourOverride: Int? = null,
     nowMsOverride: Long? = null,
 ) {
@@ -342,6 +349,7 @@ fun ZabaninoAppShell(
                                 viewModel = viewModel,
                                 startDestination = initialRoute,
                                 autoNavigateSplash = autoNavigateSplash,
+                                seriesCatalogState = seriesCatalogState,
                             )
 
                             if (showParentalRestGuard) {
@@ -451,6 +459,7 @@ private fun ZabaninoNavHost(
     viewModel: AppViewModel,
     startDestination: String,
     autoNavigateSplash: Boolean,
+    seriesCatalogState: LearningSeriesCatalogUiState,
 ) {
     NavHost(
         navController = navController,
@@ -508,6 +517,20 @@ private fun ZabaninoNavHost(
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenCheckpoint = { navController.navigate(Routes.checkpoint(it)) },
                 onOpenProfiles = { navController.navigate(Routes.PROFILES) },
+                onOpenSeriesLibrary = { navController.navigate(Routes.SERIES_LIBRARY) },
+            )
+        }
+
+        composable(Routes.SERIES_LIBRARY) {
+            LearningSeriesLibraryScreen(
+                catalogState = seriesCatalogState,
+                appState = state,
+                onBack = { navController.popBackStack() },
+                onOpenAvailableLevel = { _: LearningBookLevel ->
+                    navController.navigate(Routes.CURRICULUM) {
+                        launchSingleTop = true
+                    }
+                },
             )
         }
 

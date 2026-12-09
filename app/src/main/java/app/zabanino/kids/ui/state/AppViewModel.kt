@@ -18,6 +18,7 @@ import app.zabanino.kids.data.database.LessonProgressEntity
 import app.zabanino.kids.data.database.WordMasteryState
 import app.zabanino.kids.data.database.WordProgressEntity
 import app.zabanino.kids.data.model.CurriculumBundle
+import app.zabanino.kids.data.model.LearningSeriesCatalog
 import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.model.Exercise
 import app.zabanino.kids.data.model.UnitContent
@@ -58,6 +59,12 @@ private fun localEpochDay(nowMs: Long = System.currentTimeMillis()): Long {
     }
     return Math.floorDiv(utcMidnight.timeInMillis, 24L * 60L * 60L * 1000L)
 }
+
+data class LearningSeriesCatalogUiState(
+    val isLoading: Boolean = true,
+    val catalog: LearningSeriesCatalog? = null,
+    val error: String? = null,
+)
 
 data class ProfileSummaryStats(
     val masteredWords: Int = 0,
@@ -169,6 +176,8 @@ class AppViewModel(
 ) : ViewModel() {
 
     private val curriculumState = MutableStateFlow<CurriculumBundle?>(null)
+    private val mutableSeriesCatalogState = MutableStateFlow(LearningSeriesCatalogUiState())
+    val seriesCatalogState: StateFlow<LearningSeriesCatalogUiState> = mutableSeriesCatalogState
     private val contentErrorState = MutableStateFlow<String?>(null)
     private val isLoadingState = MutableStateFlow(true)
     private val newlyUnlockedBadgeState = MutableStateFlow<BadgeDefinition?>(null)
@@ -279,6 +288,30 @@ class AppViewModel(
             container.audioEngine.setSoundEnabled(settings.soundEffectsEnabled)
         }.launchIn(viewModelScope)
         loadCurriculumAndEnsureProfile()
+        loadLearningSeriesCatalog()
+    }
+
+    private fun loadLearningSeriesCatalog() {
+        viewModelScope.launch(Dispatchers.IO) {
+            mutableSeriesCatalogState.value = LearningSeriesCatalogUiState(isLoading = true)
+            runCatching {
+                val repository = container.learningSeriesCatalogRepository
+                val catalog = repository.load()
+                val report = repository.validate(catalog)
+                check(report.isValid) { report.errors.joinToString("; ") }
+                catalog
+            }.onSuccess { catalog ->
+                mutableSeriesCatalogState.value = LearningSeriesCatalogUiState(
+                    isLoading = false,
+                    catalog = catalog,
+                )
+            }.onFailure { error ->
+                mutableSeriesCatalogState.value = LearningSeriesCatalogUiState(
+                    isLoading = false,
+                    error = error.message ?: "Failed to load learning series catalog.",
+                )
+            }
+        }
     }
 
     private fun loadCurriculumAndEnsureProfile() {

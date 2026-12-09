@@ -1,5 +1,6 @@
 package app.zabanino.kids.ui.features.lesson
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -43,8 +44,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.unit.dp
 import app.zabanino.kids.core.adaptive.currentAdaptiveInfo
 import app.zabanino.kids.core.localization.EnglishText
@@ -394,6 +397,68 @@ fun LessonScreen(
                                     tr(unit.clil.summaryFa, unit.clil.summaryEn.ifBlank { unit.clil.titleEn }),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
+                                if (unit.clil.titleEn.equals("Counting 1 to 10", ignoreCase = true)) {
+                                    Spacer(Modifier.height(10.dp))
+                                    FlowRow(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        unit.clil.keyWords.take(10).forEachIndexed { index, number ->
+                                            val quantity = index + 1
+                                            Surface(
+                                                onClick = { onPlayAudio(number.audioAsset, number.en, false) },
+                                                modifier = Modifier.fillMaxWidth(0.47f),
+                                                shape = RoundedCornerShape(16.dp),
+                                                color = PetalColors.Teal.copy(alpha = 0.09f),
+                                                border = androidx.compose.foundation.BorderStroke(1.dp, PetalColors.Teal.copy(alpha = 0.26f)),
+                                            ) {
+                                                Column(
+                                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 9.dp),
+                                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                                                ) {
+                                                    Row(
+                                                        modifier = Modifier.fillMaxWidth(),
+                                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                                        verticalAlignment = Alignment.CenterVertically,
+                                                    ) {
+                                                        Text(
+                                                            text = quantity.toString(),
+                                                            style = MaterialTheme.typography.headlineMedium,
+                                                            fontWeight = FontWeight.ExtraBold,
+                                                            color = PetalColors.Teal,
+                                                        )
+                                                        Icon(
+                                                            imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                                                            contentDescription = tr("شنیدن ${number.en}", "Hear ${number.en}"),
+                                                            tint = PetalColors.Teal,
+                                                        )
+                                                    }
+                                                    EnglishText(number.en, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                                                    PersianText(number.fa, style = MaterialTheme.typography.bodySmall)
+                                                    Canvas(Modifier.fillMaxWidth().height(30.dp)) {
+                                                        val gap = 13.dp.toPx()
+                                                        val radius = 4.dp.toPx()
+                                                        val firstRowCount = minOf(quantity, 5)
+                                                        val secondRowCount = (quantity - 5).coerceAtLeast(0)
+                                                        for (dot in 0 until quantity) {
+                                                            val row = dot / 5
+                                                            val col = dot % 5
+                                                            val rowCount = if (row == 0) firstRowCount else secondRowCount
+                                                            val startX = (size.width - (rowCount - 1) * gap) / 2f
+                                                            drawCircle(
+                                                                color = PetalColors.Teal,
+                                                                radius = radius,
+                                                                center = Offset(startX + col * gap, 8.dp.toPx() + row * gap),
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                             }
                         }
                         item(key = "s3_culture_value") {

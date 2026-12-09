@@ -26,7 +26,7 @@
 
 - **Bilingual Zero-Leak Modes**: Default UI is Persian (RTL, `Vazirmatn` font), switchable anytime to **100% Full-Immersion English (LTR, `Nunito` font)** with automated checks for Persian text leakage across learning content and activities.
 - **Independence Disclaimer**: Zabanino is an independent educational Learning Companion and is **not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment**.
-- **Six-level roadmap**: the current released curriculum pack is Level 1. Levels 2–6 are not yet implemented; the new catalog marks their page maps, source checks, and rights review as pending. See the [six-level rollout audit](docs/six-level-rollout-fa.md); no coverage claim is made for unverified books.
+- **Six-level library (in progress)**: the in-app catalog lists all six levels, but only the existing Level 1 curriculum pack is open. Levels 2–6 remain unavailable until original content, source checks, page mapping, and rights review are complete. See the [six-level rollout audit](docs/six-level-rollout-fa.md); no coverage claim is made for unverified books.
 
 ## What's New in v3.1.0
 

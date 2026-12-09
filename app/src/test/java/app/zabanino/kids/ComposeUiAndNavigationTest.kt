@@ -83,6 +83,35 @@ class ComposeUiAndNavigationTest {
     }
 
     @Test
+    fun learningSeriesLibraryOpensOnlyTheExistingPackAndClearlyMarksOtherLevelsUnavailable() {
+        val vm = createTestViewModel()
+        composeRule.setContent {
+            ZabaninoAppRoot(
+                viewModel = vm,
+                initialRoute = Routes.HOME,
+                autoNavigateSplash = false,
+            )
+        }
+        composeRule.waitUntil(timeoutMillis = 15_000) {
+            composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("home_dashboard_list").performScrollToNode(hasText("مجموعه Big English"))
+        composeRule.onNodeWithText("مجموعه Big English").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("series_level_card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("فقط بسته آموزشی موجود در زبانینو", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۶"))
+        composeRule.onNodeWithText("هنوز در اپ پیاده‌سازی نشده", substring = true).assertIsDisplayed()
+
+        composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۱"))
+        composeRule.onNodeWithText("ادامه یادگیری موجود").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Good Morning, Class!", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    @Test
     fun homeNavigation_visitsCurriculumGamesSettingsNonMathParentGateAndAboutZabanino() {
         val vm = createTestViewModel()
         composeRule.setContent {

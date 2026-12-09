@@ -59,6 +59,14 @@ class LearningSeriesCatalogRepository(
         if (level.packStatus == LearningPackStatus.CURRENT_APP_PACK && level.currentContentManifest.isNullOrBlank()) {
             errors += "Current pack '${level.levelId}' has no content manifest path."
         }
+        level.currentContentManifest?.let { manifestPath ->
+            if (manifestPath.startsWith("/") || manifestPath.split('/').any { it.isBlank() || it == ".." || it == "." }) {
+                errors += "Unsafe content manifest path '$manifestPath' for '${level.levelId}'."
+            } else if (level.packStatus == LearningPackStatus.CURRENT_APP_PACK) {
+                runCatching { dataSource.readTextAsset(manifestPath) }
+                    .onFailure { errors += "Content manifest '$manifestPath' is missing for '${level.levelId}'." }
+            }
+        }
         if (level.packStatus == LearningPackStatus.NOT_IMPLEMENTED && level.currentContentManifest != null) {
             errors += "Unimplemented pack '${level.levelId}' must not point at another level's content."
         }

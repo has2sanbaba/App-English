@@ -27,7 +27,7 @@ UNIT_EN_META = {
         "subtitleEn": "Everyday school supplies and classroom items",
         "phonicsTitleEn": "Short Vowel /a/ & Consonants p, b, c",
         "phonicsExpEn": "Practice blending crisp starting sounds like /p/ in pen and /b/ in book so reading feels easy and playful.",
-        "clilSumEn": "Group classroom objects by shape, size, and how we use them for art and writing.",
+        "clilSumEn": "See the numbers from 1 to 10, count in English, and tap each card to hear its spoken name.",
         "cultureSumEn": "Around the world, students keep their pencils, crayons, and notebooks ready inside colorful school backpacks.",
         "valuesDescEn": "Take good care of your school supplies, keep your desk tidy, and share crayons with friends.",
     },
