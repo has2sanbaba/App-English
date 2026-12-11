@@ -1,0 +1,599 @@
+{
+  "id": "be2_unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "BE2-U5",
+  "titleEn": "My Dream Job",
+  "titleFa": "شغل رؤیایی من",
+  "subtitleEn": "Original practice for my dream job",
+  "subtitleFa": "شغل‌ها و بیان علاقه",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 56–67",
+  "objectives": [
+    {
+      "en": "Use English to talk about my dream job.",
+      "fa": "شغل‌ها و بیان علاقه"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be2_unit_05_v01",
+      "unitId": "be2_unit_05",
+      "wordEn": "artist",
+      "meaningFa": "هنرمند",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_05_v01_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_05_v01_example.ogg",
+      "imageKey": "artist",
+      "exampleEn": "The artist paints a mountain.",
+      "exampleFa": "این مثال را بخوان و با «هنرمند» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_05_v02",
+      "unitId": "be2_unit_05",
+      "wordEn": "athlete",
+      "meaningFa": "ورزشکار",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_05_v02_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_05_v02_example.ogg",
+      "imageKey": "athlete",
+      "exampleEn": "The athlete trains every day.",
+      "exampleFa": "این مثال را بخوان و با «ورزشکار» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_05_v03",
+      "unitId": "be2_unit_05",
+      "wordEn": "chef",
+      "meaningFa": "سرآشپز",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_05_v03_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_05_v03_example.ogg",
+      "imageKey": "chef",
+      "exampleEn": "The chef makes a healthy lunch.",
+      "exampleFa": "این مثال را بخوان و با «سرآشپز» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_05_v04",
+      "unitId": "be2_unit_05",
+      "wordEn": "pilot",
+      "meaningFa": "خلبان",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_05_v04_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_05_v04_example.ogg",
+      "imageKey": "pilot",
+      "exampleEn": "A pilot flies an airplane.",
+      "exampleFa": "این مثال را بخوان و با «خلبان» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_05_v05",
+      "unitId": "be2_unit_05",
+      "wordEn": "writer",
+      "meaningFa": "نویسنده",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_05_v05_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_05_v05_example.ogg",
+      "imageKey": "writer",
+      "exampleEn": "The writer creates a new story.",
+      "exampleFa": "این مثال را بخوان و با «نویسنده» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be2_unit_05_grammar",
+      "unitId": "be2_unit_05",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What would you like to be? — I would like to be a vet.",
+      "examples": [
+        {
+          "en": "What would you like to be?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be2_unit_05_grammar_question.ogg"
+        },
+        {
+          "en": "I would like to be a vet.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be2_unit_05_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be2_unit_05_dialogue",
+      "unitId": "be2_unit_05",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What would you like to be?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be2_unit_05_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I would like to be a vet.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be2_unit_05_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be2_unit_05_phonics_all.ogg",
+    "audioTextEn": "artist. athlete. chef",
+    "blendWords": [
+      {
+        "parts": "artist",
+        "word": "artist",
+        "fa": "هنرمند",
+        "audioAsset": "audio/be2_unit_05_phonics_01.ogg"
+      },
+      {
+        "parts": "athlete",
+        "word": "athlete",
+        "fa": "ورزشکار",
+        "audioAsset": "audio/be2_unit_05_phonics_02.ogg"
+      },
+      {
+        "parts": "chef",
+        "word": "chef",
+        "fa": "سرآشپز",
+        "audioAsset": "audio/be2_unit_05_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my dream job and describe one example.",
+    "summaryFa": "شغل‌ها و بیان علاقه",
+    "keyWords": [
+      {
+        "en": "artist",
+        "fa": "هنرمند"
+      },
+      {
+        "en": "athlete",
+        "fa": "ورزشکار"
+      },
+      {
+        "en": "chef",
+        "fa": "سرآشپز"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Dream Job”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «شغل رؤیایی من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be2_unit_05_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my dream job.",
+        "fa": "سام و مینا دربارهٔ شغل رؤیایی من یاد می‌گیرند.",
+        "audioAsset": "audio/be2_unit_05_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be2_unit_05_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be2_unit_05_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be2_unit_05_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be2_unit_05_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be2_unit_05_lesson1",
+      "unitId": "be2_unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my dream job."
+      ],
+      "vocabularyIds": [
+        "be2_unit_05_v01",
+        "be2_unit_05_v02",
+        "be2_unit_05_v03",
+        "be2_unit_05_v04",
+        "be2_unit_05_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_05_ex01",
+        "be2_unit_05_ex02",
+        "be2_unit_05_ex03",
+        "be2_unit_05_ex04",
+        "be2_unit_05_ex05"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be2_unit_05_lesson2",
+      "unitId": "be2_unit_05",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my dream job."
+      ],
+      "vocabularyIds": [
+        "be2_unit_05_v01",
+        "be2_unit_05_v02",
+        "be2_unit_05_v03",
+        "be2_unit_05_v04",
+        "be2_unit_05_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_05_ex_blank",
+        "be2_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be2_unit_05_lesson3",
+      "unitId": "be2_unit_05",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my dream job."
+      ],
+      "vocabularyIds": [
+        "be2_unit_05_v01",
+        "be2_unit_05_v02",
+        "be2_unit_05_v03",
+        "be2_unit_05_v04",
+        "be2_unit_05_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_05_ex01",
+        "be2_unit_05_ex02",
+        "be2_unit_05_ex03",
+        "be2_unit_05_ex04",
+        "be2_unit_05_ex05",
+        "be2_unit_05_ex_blank",
+        "be2_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be2_unit_05_ex01",
+      "unitId": "be2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of artist.",
+      "promptEnOnly": "Choose the meaning of artist.",
+      "promptFa": "معنی فارسی واژهٔ artist کدام است؟",
+      "options": [
+        "هنرمند",
+        "ورزشکار",
+        "سرآشپز",
+        "خلبان"
+      ],
+      "optionsEn": [
+        "artist",
+        "athlete",
+        "chef",
+        "pilot"
+      ],
+      "correctAnswer": "هنرمند",
+      "correctAnswerEn": "artist",
+      "audioAsset": "audio/be2_unit_05_v01_word.ogg",
+      "audioTextEn": "artist",
+      "answerAudioAsset": "audio/be2_unit_05_v01_example.ogg",
+      "answerAudioTextEn": "The artist paints a mountain.",
+      "explanationEn": "artist: The artist paints a mountain.",
+      "explanationFa": "artist یعنی «هنرمند». مثال: The artist paints a mountain.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "artist",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_05_v01"
+    },
+    {
+      "id": "be2_unit_05_ex02",
+      "unitId": "be2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of athlete.",
+      "promptEnOnly": "Choose the meaning of athlete.",
+      "promptFa": "معنی فارسی واژهٔ athlete کدام است؟",
+      "options": [
+        "ورزشکار",
+        "هنرمند",
+        "سرآشپز",
+        "خلبان"
+      ],
+      "optionsEn": [
+        "athlete",
+        "artist",
+        "chef",
+        "pilot"
+      ],
+      "correctAnswer": "ورزشکار",
+      "correctAnswerEn": "athlete",
+      "audioAsset": "audio/be2_unit_05_v02_word.ogg",
+      "audioTextEn": "athlete",
+      "answerAudioAsset": "audio/be2_unit_05_v02_example.ogg",
+      "answerAudioTextEn": "The athlete trains every day.",
+      "explanationEn": "athlete: The athlete trains every day.",
+      "explanationFa": "athlete یعنی «ورزشکار». مثال: The athlete trains every day.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "athlete",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_05_v02"
+    },
+    {
+      "id": "be2_unit_05_ex03",
+      "unitId": "be2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of chef.",
+      "promptEnOnly": "Choose the meaning of chef.",
+      "promptFa": "معنی فارسی واژهٔ chef کدام است؟",
+      "options": [
+        "سرآشپز",
+        "هنرمند",
+        "ورزشکار",
+        "خلبان"
+      ],
+      "optionsEn": [
+        "chef",
+        "artist",
+        "athlete",
+        "pilot"
+      ],
+      "correctAnswer": "سرآشپز",
+      "correctAnswerEn": "chef",
+      "audioAsset": "audio/be2_unit_05_v03_word.ogg",
+      "audioTextEn": "chef",
+      "answerAudioAsset": "audio/be2_unit_05_v03_example.ogg",
+      "answerAudioTextEn": "The chef makes a healthy lunch.",
+      "explanationEn": "chef: The chef makes a healthy lunch.",
+      "explanationFa": "chef یعنی «سرآشپز». مثال: The chef makes a healthy lunch.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "chef",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_05_v03"
+    },
+    {
+      "id": "be2_unit_05_ex04",
+      "unitId": "be2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of pilot.",
+      "promptEnOnly": "Choose the meaning of pilot.",
+      "promptFa": "معنی فارسی واژهٔ pilot کدام است؟",
+      "options": [
+        "خلبان",
+        "هنرمند",
+        "ورزشکار",
+        "سرآشپز"
+      ],
+      "optionsEn": [
+        "pilot",
+        "artist",
+        "athlete",
+        "chef"
+      ],
+      "correctAnswer": "خلبان",
+      "correctAnswerEn": "pilot",
+      "audioAsset": "audio/be2_unit_05_v04_word.ogg",
+      "audioTextEn": "pilot",
+      "answerAudioAsset": "audio/be2_unit_05_v04_example.ogg",
+      "answerAudioTextEn": "A pilot flies an airplane.",
+      "explanationEn": "pilot: A pilot flies an airplane.",
+      "explanationFa": "pilot یعنی «خلبان». مثال: A pilot flies an airplane.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "pilot",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_05_v04"
+    },
+    {
+      "id": "be2_unit_05_ex05",
+      "unitId": "be2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of writer.",
+      "promptEnOnly": "Choose the meaning of writer.",
+      "promptFa": "معنی فارسی واژهٔ writer کدام است؟",
+      "options": [
+        "نویسنده",
+        "هنرمند",
+        "ورزشکار",
+        "سرآشپز"
+      ],
+      "optionsEn": [
+        "writer",
+        "artist",
+        "athlete",
+        "chef"
+      ],
+      "correctAnswer": "نویسنده",
+      "correctAnswerEn": "writer",
+      "audioAsset": "audio/be2_unit_05_v05_word.ogg",
+      "audioTextEn": "writer",
+      "answerAudioAsset": "audio/be2_unit_05_v05_example.ogg",
+      "answerAudioTextEn": "The writer creates a new story.",
+      "explanationEn": "writer: The writer creates a new story.",
+      "explanationFa": "writer یعنی «نویسنده». مثال: The writer creates a new story.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "writer",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_05_v05"
+    },
+    {
+      "id": "be2_unit_05_ex_blank",
+      "unitId": "be2_unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I would like to be a _____.",
+      "promptEnOnly": "Complete the model answer: I would like to be a _____.",
+      "promptFa": "پاسخ را کامل کن: I would like to be a _____.",
+      "options": [
+        "vet",
+        "artist",
+        "athlete",
+        "chef"
+      ],
+      "optionsEn": [
+        "vet",
+        "artist",
+        "athlete",
+        "chef"
+      ],
+      "correctAnswer": "vet",
+      "correctAnswerEn": "vet",
+      "explanationEn": "The complete answer is: I would like to be a vet.",
+      "explanationFa": "پاسخ کامل این است: I would like to be a vet.",
+      "answerAudioAsset": "audio/be2_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I would like to be a vet.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_05_ex_grammar",
+      "unitId": "be2_unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "would",
+        "like",
+        "to",
+        "be",
+        "a",
+        "vet."
+      ],
+      "optionsEn": [
+        "I",
+        "would",
+        "like",
+        "to",
+        "be",
+        "a",
+        "vet."
+      ],
+      "correctAnswer": "I would like to be a vet.",
+      "correctAnswerEn": "I would like to be a vet.",
+      "explanationEn": "Read the sentence aloud: I would like to be a vet.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be2_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I would like to be a vet.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 56–67",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

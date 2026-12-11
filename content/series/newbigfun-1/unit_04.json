@@ -1,0 +1,543 @@
+{
+  "id": "nbf1_unit_04",
+  "order": 4,
+  "unitNumber": 4,
+  "code": "NBF1-U4",
+  "titleEn": "My Toys",
+  "titleFa": "اسباب‌بازی‌های من",
+  "subtitleEn": "Original practice for my toys",
+  "subtitleFa": "اسباب‌بازی‌ها، رنگ و تعداد",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 43–56",
+  "objectives": [
+    {
+      "en": "Use English to talk about my toys.",
+      "fa": "اسباب‌بازی‌ها، رنگ و تعداد"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf1_unit_04_v01",
+      "unitId": "nbf1_unit_04",
+      "wordEn": "ball",
+      "meaningFa": "توپ",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_04_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_04_v01_example.ogg",
+      "imageKey": "ball",
+      "exampleEn": "We can talk about “ball” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «توپ» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_04_v02",
+      "unitId": "nbf1_unit_04",
+      "wordEn": "doll",
+      "meaningFa": "عروسک",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_04_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_04_v02_example.ogg",
+      "imageKey": "doll",
+      "exampleEn": "We can talk about “doll” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «عروسک» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_04_v03",
+      "unitId": "nbf1_unit_04",
+      "wordEn": "toy car",
+      "meaningFa": "ماشین اسباب‌بازی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_04_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_04_v03_example.ogg",
+      "imageKey": "toy_car",
+      "exampleEn": "We can talk about “toy car” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «ماشین اسباب‌بازی» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_04_v04",
+      "unitId": "nbf1_unit_04",
+      "wordEn": "blocks",
+      "meaningFa": "مکعب‌های بازی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_04_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_04_v04_example.ogg",
+      "imageKey": "blocks",
+      "exampleEn": "We can talk about “blocks” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «مکعب‌های بازی» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf1_unit_04_grammar",
+      "unitId": "nbf1_unit_04",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "How many toy cars do you have? — I have two blue cars.",
+      "examples": [
+        {
+          "en": "How many toy cars do you have?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf1_unit_04_grammar_question.ogg"
+        },
+        {
+          "en": "I have two blue cars.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf1_unit_04_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf1_unit_04_dialogue",
+      "unitId": "nbf1_unit_04",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "How many toy cars do you have?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf1_unit_04_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I have two blue cars.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf1_unit_04_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf1_unit_04_phonics_all.ogg",
+    "audioTextEn": "ball. doll. toy car",
+    "blendWords": [
+      {
+        "parts": "ball",
+        "word": "ball",
+        "fa": "توپ",
+        "audioAsset": "audio/nbf1_unit_04_phonics_01.ogg"
+      },
+      {
+        "parts": "doll",
+        "word": "doll",
+        "fa": "عروسک",
+        "audioAsset": "audio/nbf1_unit_04_phonics_02.ogg"
+      },
+      {
+        "parts": "toy car",
+        "word": "toy car",
+        "fa": "ماشین اسباب‌بازی",
+        "audioAsset": "audio/nbf1_unit_04_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my toys and describe one example.",
+    "summaryFa": "اسباب‌بازی‌ها، رنگ و تعداد",
+    "keyWords": [
+      {
+        "en": "ball",
+        "fa": "توپ"
+      },
+      {
+        "en": "doll",
+        "fa": "عروسک"
+      },
+      {
+        "en": "toy car",
+        "fa": "ماشین اسباب‌بازی"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Toys”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «اسباب‌بازی‌های من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf1_unit_04_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my toys.",
+        "fa": "سام و مینا دربارهٔ اسباب‌بازی‌های من یاد می‌گیرند.",
+        "audioAsset": "audio/nbf1_unit_04_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf1_unit_04_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf1_unit_04_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf1_unit_04_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf1_unit_04_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf1_unit_04_lesson1",
+      "unitId": "nbf1_unit_04",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my toys."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_04_v01",
+        "nbf1_unit_04_v02",
+        "nbf1_unit_04_v03",
+        "nbf1_unit_04_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_04_ex01",
+        "nbf1_unit_04_ex02",
+        "nbf1_unit_04_ex03",
+        "nbf1_unit_04_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf1_unit_04_lesson2",
+      "unitId": "nbf1_unit_04",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my toys."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_04_v01",
+        "nbf1_unit_04_v02",
+        "nbf1_unit_04_v03",
+        "nbf1_unit_04_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_04_ex_blank",
+        "nbf1_unit_04_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf1_unit_04_lesson3",
+      "unitId": "nbf1_unit_04",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my toys."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_04_v01",
+        "nbf1_unit_04_v02",
+        "nbf1_unit_04_v03",
+        "nbf1_unit_04_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_04_ex01",
+        "nbf1_unit_04_ex02",
+        "nbf1_unit_04_ex03",
+        "nbf1_unit_04_ex04",
+        "nbf1_unit_04_ex_blank",
+        "nbf1_unit_04_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf1_unit_04_ex01",
+      "unitId": "nbf1_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of ball.",
+      "promptEnOnly": "Choose the meaning of ball.",
+      "promptFa": "معنی فارسی واژهٔ ball کدام است؟",
+      "options": [
+        "توپ",
+        "عروسک",
+        "ماشین اسباب‌بازی",
+        "مکعب‌های بازی"
+      ],
+      "optionsEn": [
+        "ball",
+        "doll",
+        "toy car",
+        "blocks"
+      ],
+      "correctAnswer": "توپ",
+      "correctAnswerEn": "ball",
+      "audioAsset": "audio/nbf1_unit_04_v01_word.ogg",
+      "audioTextEn": "ball",
+      "answerAudioAsset": "audio/nbf1_unit_04_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “ball” in this lesson.",
+      "explanationEn": "ball: We can talk about “ball” in this lesson.",
+      "explanationFa": "ball یعنی «توپ». مثال: We can talk about “ball” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "ball",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_04_v01"
+    },
+    {
+      "id": "nbf1_unit_04_ex02",
+      "unitId": "nbf1_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of doll.",
+      "promptEnOnly": "Choose the meaning of doll.",
+      "promptFa": "معنی فارسی واژهٔ doll کدام است؟",
+      "options": [
+        "عروسک",
+        "توپ",
+        "ماشین اسباب‌بازی",
+        "مکعب‌های بازی"
+      ],
+      "optionsEn": [
+        "doll",
+        "ball",
+        "toy car",
+        "blocks"
+      ],
+      "correctAnswer": "عروسک",
+      "correctAnswerEn": "doll",
+      "audioAsset": "audio/nbf1_unit_04_v02_word.ogg",
+      "audioTextEn": "doll",
+      "answerAudioAsset": "audio/nbf1_unit_04_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “doll” in this lesson.",
+      "explanationEn": "doll: We can talk about “doll” in this lesson.",
+      "explanationFa": "doll یعنی «عروسک». مثال: We can talk about “doll” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "doll",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_04_v02"
+    },
+    {
+      "id": "nbf1_unit_04_ex03",
+      "unitId": "nbf1_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of toy car.",
+      "promptEnOnly": "Choose the meaning of toy car.",
+      "promptFa": "معنی فارسی واژهٔ toy car کدام است؟",
+      "options": [
+        "ماشین اسباب‌بازی",
+        "توپ",
+        "عروسک",
+        "مکعب‌های بازی"
+      ],
+      "optionsEn": [
+        "toy car",
+        "ball",
+        "doll",
+        "blocks"
+      ],
+      "correctAnswer": "ماشین اسباب‌بازی",
+      "correctAnswerEn": "toy car",
+      "audioAsset": "audio/nbf1_unit_04_v03_word.ogg",
+      "audioTextEn": "toy car",
+      "answerAudioAsset": "audio/nbf1_unit_04_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “toy car” in this lesson.",
+      "explanationEn": "toy car: We can talk about “toy car” in this lesson.",
+      "explanationFa": "toy car یعنی «ماشین اسباب‌بازی». مثال: We can talk about “toy car” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "toy_car",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_04_v03"
+    },
+    {
+      "id": "nbf1_unit_04_ex04",
+      "unitId": "nbf1_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of blocks.",
+      "promptEnOnly": "Choose the meaning of blocks.",
+      "promptFa": "معنی فارسی واژهٔ blocks کدام است؟",
+      "options": [
+        "مکعب‌های بازی",
+        "توپ",
+        "عروسک",
+        "ماشین اسباب‌بازی"
+      ],
+      "optionsEn": [
+        "blocks",
+        "ball",
+        "doll",
+        "toy car"
+      ],
+      "correctAnswer": "مکعب‌های بازی",
+      "correctAnswerEn": "blocks",
+      "audioAsset": "audio/nbf1_unit_04_v04_word.ogg",
+      "audioTextEn": "blocks",
+      "answerAudioAsset": "audio/nbf1_unit_04_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “blocks” in this lesson.",
+      "explanationEn": "blocks: We can talk about “blocks” in this lesson.",
+      "explanationFa": "blocks یعنی «مکعب‌های بازی». مثال: We can talk about “blocks” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "blocks",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_04_v04"
+    },
+    {
+      "id": "nbf1_unit_04_ex_blank",
+      "unitId": "nbf1_unit_04",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I have two blue _____.",
+      "promptEnOnly": "Complete the model answer: I have two blue _____.",
+      "promptFa": "پاسخ را کامل کن: I have two blue _____.",
+      "options": [
+        "cars",
+        "ball",
+        "doll",
+        "toy car"
+      ],
+      "optionsEn": [
+        "cars",
+        "ball",
+        "doll",
+        "toy car"
+      ],
+      "correctAnswer": "cars",
+      "correctAnswerEn": "cars",
+      "explanationEn": "The complete answer is: I have two blue cars.",
+      "explanationFa": "پاسخ کامل این است: I have two blue cars.",
+      "answerAudioAsset": "audio/nbf1_unit_04_grammar_answer.ogg",
+      "answerAudioTextEn": "I have two blue cars.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_04_ex_grammar",
+      "unitId": "nbf1_unit_04",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "have",
+        "two",
+        "blue",
+        "cars."
+      ],
+      "optionsEn": [
+        "I",
+        "have",
+        "two",
+        "blue",
+        "cars."
+      ],
+      "correctAnswer": "I have two blue cars.",
+      "correctAnswerEn": "I have two blue cars.",
+      "explanationEn": "Read the sentence aloud: I have two blue cars.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf1_unit_04_grammar_answer.ogg",
+      "answerAudioTextEn": "I have two blue cars.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 43–56",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "pp. 31–40",
+    "workbookPageStatus": "VERIFIED",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

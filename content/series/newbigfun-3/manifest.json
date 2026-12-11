@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 3,
+  "appBrand": "Zabanino",
+  "appBrandFa": "زبانینو",
+  "referenceBook": "Original companion material informed by New Big Fun 3 Student Book contents",
+  "unitFiles": [
+    "series/newbigfun-3/unit_01.json",
+    "series/newbigfun-3/unit_02.json",
+    "series/newbigfun-3/unit_03.json",
+    "series/newbigfun-3/unit_04.json",
+    "series/newbigfun-3/unit_05.json",
+    "series/newbigfun-3/unit_06.json",
+    "series/newbigfun-3/unit_07.json",
+    "series/newbigfun-3/unit_08.json",
+    "series/newbigfun-3/unit_09.json"
+  ],
+  "checkpointFiles": [],
+  "startersFile": "starters.json",
+  "cutoutsFile": "cutouts.json"
+}

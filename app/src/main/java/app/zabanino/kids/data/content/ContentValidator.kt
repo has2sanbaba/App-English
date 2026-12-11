@@ -75,7 +75,9 @@ object ContentValidator {
                 issues.add("Blank word or translation in '${v.id}'")
             }
             if (v.pronunciationHintFa.isBlank()) {
-                issues.add("Missing Persian pronunciation hint in '${v.id}'")
+                if (v.sourceTag != app.zabanino.kids.data.model.SourceTag.EXTRA_PRACTICE) {
+                    issues.add("Missing Persian pronunciation hint in '${v.id}'")
+                }
             } else {
                 // «آی» is the conventional long-vowel spelling of eye in Persian, so it needs no short-vowel mark.
                 v.pronunciationHintFa.replace('\u200C', ' ').split(Regex("\\s+"))

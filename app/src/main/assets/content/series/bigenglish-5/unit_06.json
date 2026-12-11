@@ -1,0 +1,543 @@
+{
+  "id": "be5_unit_06",
+  "order": 6,
+  "unitNumber": 6,
+  "code": "BE5-U6",
+  "titleEn": "The Future!",
+  "titleFa": "آینده!",
+  "subtitleEn": "Original practice for the future!",
+  "subtitleFa": "پیش‌بینی با will و ضمیرهای کلی",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 68–79",
+  "objectives": [
+    {
+      "en": "Use English to talk about the future!.",
+      "fa": "پیش‌بینی با will و ضمیرهای کلی"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be5_unit_06_v01",
+      "unitId": "be5_unit_06",
+      "wordEn": "driverless car",
+      "meaningFa": "خودروی خودران",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_06_v01_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_06_v01_example.ogg",
+      "imageKey": "driverless_car",
+      "exampleEn": "We can talk about “driverless car” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «خودروی خودران» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_06_v02",
+      "unitId": "be5_unit_06",
+      "wordEn": "smartphone",
+      "meaningFa": "گوشی هوشمند",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_06_v02_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_06_v02_example.ogg",
+      "imageKey": "smartphone",
+      "exampleEn": "We can talk about “smartphone” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «گوشی هوشمند» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_06_v03",
+      "unitId": "be5_unit_06",
+      "wordEn": "tablet",
+      "meaningFa": "تبلت",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_06_v03_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_06_v03_example.ogg",
+      "imageKey": "tablet",
+      "exampleEn": "We can talk about “tablet” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «تبلت» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_06_v04",
+      "unitId": "be5_unit_06",
+      "wordEn": "probably",
+      "meaningFa": "احتمالاً",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_06_v04_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_06_v04_example.ogg",
+      "imageKey": "probably",
+      "exampleEn": "We can talk about “probably” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «احتمالاً» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be5_unit_06_grammar",
+      "unitId": "be5_unit_06",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "How will people travel in the future? — People will use cleaner buses.",
+      "examples": [
+        {
+          "en": "How will people travel in the future?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be5_unit_06_grammar_question.ogg"
+        },
+        {
+          "en": "People will use cleaner buses.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be5_unit_06_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be5_unit_06_dialogue",
+      "unitId": "be5_unit_06",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "How will people travel in the future?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be5_unit_06_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "People will use cleaner buses.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be5_unit_06_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be5_unit_06_phonics_all.ogg",
+    "audioTextEn": "driverless car. smartphone. tablet",
+    "blendWords": [
+      {
+        "parts": "driverless car",
+        "word": "driverless car",
+        "fa": "خودروی خودران",
+        "audioAsset": "audio/be5_unit_06_phonics_01.ogg"
+      },
+      {
+        "parts": "smartphone",
+        "word": "smartphone",
+        "fa": "گوشی هوشمند",
+        "audioAsset": "audio/be5_unit_06_phonics_02.ogg"
+      },
+      {
+        "parts": "tablet",
+        "word": "tablet",
+        "fa": "تبلت",
+        "audioAsset": "audio/be5_unit_06_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about the future! and describe one example.",
+    "summaryFa": "پیش‌بینی با will و ضمیرهای کلی",
+    "keyWords": [
+      {
+        "en": "driverless car",
+        "fa": "خودروی خودران"
+      },
+      {
+        "en": "smartphone",
+        "fa": "گوشی هوشمند"
+      },
+      {
+        "en": "tablet",
+        "fa": "تبلت"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “The Future!”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «آینده!» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be5_unit_06_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about the future!.",
+        "fa": "سام و مینا دربارهٔ آینده! یاد می‌گیرند.",
+        "audioAsset": "audio/be5_unit_06_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be5_unit_06_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be5_unit_06_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be5_unit_06_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be5_unit_06_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be5_unit_06_lesson1",
+      "unitId": "be5_unit_06",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about the future!."
+      ],
+      "vocabularyIds": [
+        "be5_unit_06_v01",
+        "be5_unit_06_v02",
+        "be5_unit_06_v03",
+        "be5_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "be5_unit_06_ex01",
+        "be5_unit_06_ex02",
+        "be5_unit_06_ex03",
+        "be5_unit_06_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be5_unit_06_lesson2",
+      "unitId": "be5_unit_06",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about the future!."
+      ],
+      "vocabularyIds": [
+        "be5_unit_06_v01",
+        "be5_unit_06_v02",
+        "be5_unit_06_v03",
+        "be5_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "be5_unit_06_ex_blank",
+        "be5_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be5_unit_06_lesson3",
+      "unitId": "be5_unit_06",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about the future!."
+      ],
+      "vocabularyIds": [
+        "be5_unit_06_v01",
+        "be5_unit_06_v02",
+        "be5_unit_06_v03",
+        "be5_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "be5_unit_06_ex01",
+        "be5_unit_06_ex02",
+        "be5_unit_06_ex03",
+        "be5_unit_06_ex04",
+        "be5_unit_06_ex_blank",
+        "be5_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be5_unit_06_ex01",
+      "unitId": "be5_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of driverless car.",
+      "promptEnOnly": "Choose the meaning of driverless car.",
+      "promptFa": "معنی فارسی واژهٔ driverless car کدام است؟",
+      "options": [
+        "خودروی خودران",
+        "گوشی هوشمند",
+        "تبلت",
+        "احتمالاً"
+      ],
+      "optionsEn": [
+        "driverless car",
+        "smartphone",
+        "tablet",
+        "probably"
+      ],
+      "correctAnswer": "خودروی خودران",
+      "correctAnswerEn": "driverless car",
+      "audioAsset": "audio/be5_unit_06_v01_word.ogg",
+      "audioTextEn": "driverless car",
+      "answerAudioAsset": "audio/be5_unit_06_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “driverless car” in this lesson.",
+      "explanationEn": "driverless car: We can talk about “driverless car” in this lesson.",
+      "explanationFa": "driverless car یعنی «خودروی خودران». مثال: We can talk about “driverless car” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "driverless_car",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_06_v01"
+    },
+    {
+      "id": "be5_unit_06_ex02",
+      "unitId": "be5_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of smartphone.",
+      "promptEnOnly": "Choose the meaning of smartphone.",
+      "promptFa": "معنی فارسی واژهٔ smartphone کدام است؟",
+      "options": [
+        "گوشی هوشمند",
+        "خودروی خودران",
+        "تبلت",
+        "احتمالاً"
+      ],
+      "optionsEn": [
+        "smartphone",
+        "driverless car",
+        "tablet",
+        "probably"
+      ],
+      "correctAnswer": "گوشی هوشمند",
+      "correctAnswerEn": "smartphone",
+      "audioAsset": "audio/be5_unit_06_v02_word.ogg",
+      "audioTextEn": "smartphone",
+      "answerAudioAsset": "audio/be5_unit_06_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “smartphone” in this lesson.",
+      "explanationEn": "smartphone: We can talk about “smartphone” in this lesson.",
+      "explanationFa": "smartphone یعنی «گوشی هوشمند». مثال: We can talk about “smartphone” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "smartphone",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_06_v02"
+    },
+    {
+      "id": "be5_unit_06_ex03",
+      "unitId": "be5_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of tablet.",
+      "promptEnOnly": "Choose the meaning of tablet.",
+      "promptFa": "معنی فارسی واژهٔ tablet کدام است؟",
+      "options": [
+        "تبلت",
+        "خودروی خودران",
+        "گوشی هوشمند",
+        "احتمالاً"
+      ],
+      "optionsEn": [
+        "tablet",
+        "driverless car",
+        "smartphone",
+        "probably"
+      ],
+      "correctAnswer": "تبلت",
+      "correctAnswerEn": "tablet",
+      "audioAsset": "audio/be5_unit_06_v03_word.ogg",
+      "audioTextEn": "tablet",
+      "answerAudioAsset": "audio/be5_unit_06_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “tablet” in this lesson.",
+      "explanationEn": "tablet: We can talk about “tablet” in this lesson.",
+      "explanationFa": "tablet یعنی «تبلت». مثال: We can talk about “tablet” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "tablet",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_06_v03"
+    },
+    {
+      "id": "be5_unit_06_ex04",
+      "unitId": "be5_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of probably.",
+      "promptEnOnly": "Choose the meaning of probably.",
+      "promptFa": "معنی فارسی واژهٔ probably کدام است؟",
+      "options": [
+        "احتمالاً",
+        "خودروی خودران",
+        "گوشی هوشمند",
+        "تبلت"
+      ],
+      "optionsEn": [
+        "probably",
+        "driverless car",
+        "smartphone",
+        "tablet"
+      ],
+      "correctAnswer": "احتمالاً",
+      "correctAnswerEn": "probably",
+      "audioAsset": "audio/be5_unit_06_v04_word.ogg",
+      "audioTextEn": "probably",
+      "answerAudioAsset": "audio/be5_unit_06_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “probably” in this lesson.",
+      "explanationEn": "probably: We can talk about “probably” in this lesson.",
+      "explanationFa": "probably یعنی «احتمالاً». مثال: We can talk about “probably” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "probably",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_06_v04"
+    },
+    {
+      "id": "be5_unit_06_ex_blank",
+      "unitId": "be5_unit_06",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: People will use cleaner _____.",
+      "promptEnOnly": "Complete the model answer: People will use cleaner _____.",
+      "promptFa": "پاسخ را کامل کن: People will use cleaner _____.",
+      "options": [
+        "buses",
+        "driverless car",
+        "smartphone",
+        "tablet"
+      ],
+      "optionsEn": [
+        "buses",
+        "driverless car",
+        "smartphone",
+        "tablet"
+      ],
+      "correctAnswer": "buses",
+      "correctAnswerEn": "buses",
+      "explanationEn": "The complete answer is: People will use cleaner buses.",
+      "explanationFa": "پاسخ کامل این است: People will use cleaner buses.",
+      "answerAudioAsset": "audio/be5_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "People will use cleaner buses.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_06_ex_grammar",
+      "unitId": "be5_unit_06",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "People",
+        "will",
+        "use",
+        "cleaner",
+        "buses."
+      ],
+      "optionsEn": [
+        "People",
+        "will",
+        "use",
+        "cleaner",
+        "buses."
+      ],
+      "correctAnswer": "People will use cleaner buses.",
+      "correctAnswerEn": "People will use cleaner buses.",
+      "explanationEn": "Read the sentence aloud: People will use cleaner buses.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be5_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "People will use cleaner buses.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 68–79",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

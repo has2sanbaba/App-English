@@ -1,0 +1,549 @@
+{
+  "id": "be6_unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "BE6-U5",
+  "titleEn": "If I Could Fly...",
+  "titleFa": "اگر می‌توانستم پرواز کنم...",
+  "subtitleEn": "Original practice for if i could fly...",
+  "subtitleFa": "فرض‌های خیالی و شرط نوع دوم",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 56–67",
+  "objectives": [
+    {
+      "en": "Use English to talk about if i could fly....",
+      "fa": "فرض‌های خیالی و شرط نوع دوم"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be6_unit_05_v01",
+      "unitId": "be6_unit_05",
+      "wordEn": "invisible",
+      "meaningFa": "نامرئی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_05_v01_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_05_v01_example.ogg",
+      "imageKey": "invisible",
+      "exampleEn": "We can talk about “invisible” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «نامرئی» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_05_v02",
+      "unitId": "be6_unit_05",
+      "wordEn": "strength",
+      "meaningFa": "قدرت",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_05_v02_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_05_v02_example.ogg",
+      "imageKey": "strength",
+      "exampleEn": "We can talk about “strength” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «قدرت» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_05_v03",
+      "unitId": "be6_unit_05",
+      "wordEn": "lightning speed",
+      "meaningFa": "سرعت برق‌آسا",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_05_v03_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_05_v03_example.ogg",
+      "imageKey": "lightning_speed",
+      "exampleEn": "We can talk about “lightning speed” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «سرعت برق‌آسا» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_05_v04",
+      "unitId": "be6_unit_05",
+      "wordEn": "imagine",
+      "meaningFa": "تصور کردن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_05_v04_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_05_v04_example.ogg",
+      "imageKey": "imagine",
+      "exampleEn": "We can talk about “imagine” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «تصور کردن» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be6_unit_05_grammar",
+      "unitId": "be6_unit_05",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "If you could visit any planet, where would you go? — I would visit Mars to learn about it.",
+      "examples": [
+        {
+          "en": "If you could visit any planet, where would you go?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be6_unit_05_grammar_question.ogg"
+        },
+        {
+          "en": "I would visit Mars to learn about it.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be6_unit_05_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be6_unit_05_dialogue",
+      "unitId": "be6_unit_05",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "If you could visit any planet, where would you go?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be6_unit_05_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I would visit Mars to learn about it.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be6_unit_05_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be6_unit_05_phonics_all.ogg",
+    "audioTextEn": "invisible. strength. lightning speed",
+    "blendWords": [
+      {
+        "parts": "invisible",
+        "word": "invisible",
+        "fa": "نامرئی",
+        "audioAsset": "audio/be6_unit_05_phonics_01.ogg"
+      },
+      {
+        "parts": "strength",
+        "word": "strength",
+        "fa": "قدرت",
+        "audioAsset": "audio/be6_unit_05_phonics_02.ogg"
+      },
+      {
+        "parts": "lightning speed",
+        "word": "lightning speed",
+        "fa": "سرعت برق‌آسا",
+        "audioAsset": "audio/be6_unit_05_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about if i could fly... and describe one example.",
+    "summaryFa": "فرض‌های خیالی و شرط نوع دوم",
+    "keyWords": [
+      {
+        "en": "invisible",
+        "fa": "نامرئی"
+      },
+      {
+        "en": "strength",
+        "fa": "قدرت"
+      },
+      {
+        "en": "lightning speed",
+        "fa": "سرعت برق‌آسا"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “If I Could Fly...”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «اگر می‌توانستم پرواز کنم...» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be6_unit_05_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about if i could fly....",
+        "fa": "سام و مینا دربارهٔ اگر می‌توانستم پرواز کنم... یاد می‌گیرند.",
+        "audioAsset": "audio/be6_unit_05_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be6_unit_05_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be6_unit_05_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be6_unit_05_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be6_unit_05_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be6_unit_05_lesson1",
+      "unitId": "be6_unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about if i could fly...."
+      ],
+      "vocabularyIds": [
+        "be6_unit_05_v01",
+        "be6_unit_05_v02",
+        "be6_unit_05_v03",
+        "be6_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_05_ex01",
+        "be6_unit_05_ex02",
+        "be6_unit_05_ex03",
+        "be6_unit_05_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be6_unit_05_lesson2",
+      "unitId": "be6_unit_05",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about if i could fly...."
+      ],
+      "vocabularyIds": [
+        "be6_unit_05_v01",
+        "be6_unit_05_v02",
+        "be6_unit_05_v03",
+        "be6_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_05_ex_blank",
+        "be6_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be6_unit_05_lesson3",
+      "unitId": "be6_unit_05",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about if i could fly...."
+      ],
+      "vocabularyIds": [
+        "be6_unit_05_v01",
+        "be6_unit_05_v02",
+        "be6_unit_05_v03",
+        "be6_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_05_ex01",
+        "be6_unit_05_ex02",
+        "be6_unit_05_ex03",
+        "be6_unit_05_ex04",
+        "be6_unit_05_ex_blank",
+        "be6_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be6_unit_05_ex01",
+      "unitId": "be6_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of invisible.",
+      "promptEnOnly": "Choose the meaning of invisible.",
+      "promptFa": "معنی فارسی واژهٔ invisible کدام است؟",
+      "options": [
+        "نامرئی",
+        "قدرت",
+        "سرعت برق‌آسا",
+        "تصور کردن"
+      ],
+      "optionsEn": [
+        "invisible",
+        "strength",
+        "lightning speed",
+        "imagine"
+      ],
+      "correctAnswer": "نامرئی",
+      "correctAnswerEn": "invisible",
+      "audioAsset": "audio/be6_unit_05_v01_word.ogg",
+      "audioTextEn": "invisible",
+      "answerAudioAsset": "audio/be6_unit_05_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “invisible” in this lesson.",
+      "explanationEn": "invisible: We can talk about “invisible” in this lesson.",
+      "explanationFa": "invisible یعنی «نامرئی». مثال: We can talk about “invisible” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "invisible",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_05_v01"
+    },
+    {
+      "id": "be6_unit_05_ex02",
+      "unitId": "be6_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of strength.",
+      "promptEnOnly": "Choose the meaning of strength.",
+      "promptFa": "معنی فارسی واژهٔ strength کدام است؟",
+      "options": [
+        "قدرت",
+        "نامرئی",
+        "سرعت برق‌آسا",
+        "تصور کردن"
+      ],
+      "optionsEn": [
+        "strength",
+        "invisible",
+        "lightning speed",
+        "imagine"
+      ],
+      "correctAnswer": "قدرت",
+      "correctAnswerEn": "strength",
+      "audioAsset": "audio/be6_unit_05_v02_word.ogg",
+      "audioTextEn": "strength",
+      "answerAudioAsset": "audio/be6_unit_05_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “strength” in this lesson.",
+      "explanationEn": "strength: We can talk about “strength” in this lesson.",
+      "explanationFa": "strength یعنی «قدرت». مثال: We can talk about “strength” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "strength",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_05_v02"
+    },
+    {
+      "id": "be6_unit_05_ex03",
+      "unitId": "be6_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of lightning speed.",
+      "promptEnOnly": "Choose the meaning of lightning speed.",
+      "promptFa": "معنی فارسی واژهٔ lightning speed کدام است؟",
+      "options": [
+        "سرعت برق‌آسا",
+        "نامرئی",
+        "قدرت",
+        "تصور کردن"
+      ],
+      "optionsEn": [
+        "lightning speed",
+        "invisible",
+        "strength",
+        "imagine"
+      ],
+      "correctAnswer": "سرعت برق‌آسا",
+      "correctAnswerEn": "lightning speed",
+      "audioAsset": "audio/be6_unit_05_v03_word.ogg",
+      "audioTextEn": "lightning speed",
+      "answerAudioAsset": "audio/be6_unit_05_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “lightning speed” in this lesson.",
+      "explanationEn": "lightning speed: We can talk about “lightning speed” in this lesson.",
+      "explanationFa": "lightning speed یعنی «سرعت برق‌آسا». مثال: We can talk about “lightning speed” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "lightning_speed",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_05_v03"
+    },
+    {
+      "id": "be6_unit_05_ex04",
+      "unitId": "be6_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of imagine.",
+      "promptEnOnly": "Choose the meaning of imagine.",
+      "promptFa": "معنی فارسی واژهٔ imagine کدام است؟",
+      "options": [
+        "تصور کردن",
+        "نامرئی",
+        "قدرت",
+        "سرعت برق‌آسا"
+      ],
+      "optionsEn": [
+        "imagine",
+        "invisible",
+        "strength",
+        "lightning speed"
+      ],
+      "correctAnswer": "تصور کردن",
+      "correctAnswerEn": "imagine",
+      "audioAsset": "audio/be6_unit_05_v04_word.ogg",
+      "audioTextEn": "imagine",
+      "answerAudioAsset": "audio/be6_unit_05_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “imagine” in this lesson.",
+      "explanationEn": "imagine: We can talk about “imagine” in this lesson.",
+      "explanationFa": "imagine یعنی «تصور کردن». مثال: We can talk about “imagine” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "imagine",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_05_v04"
+    },
+    {
+      "id": "be6_unit_05_ex_blank",
+      "unitId": "be6_unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I would vis_____ Mars to learn about it.",
+      "promptEnOnly": "Complete the model answer: I would vis_____ Mars to learn about it.",
+      "promptFa": "پاسخ را کامل کن: I would vis_____ Mars to learn about it.",
+      "options": [
+        "it",
+        "invisible",
+        "strength",
+        "lightning speed"
+      ],
+      "optionsEn": [
+        "it",
+        "invisible",
+        "strength",
+        "lightning speed"
+      ],
+      "correctAnswer": "it",
+      "correctAnswerEn": "it",
+      "explanationEn": "The complete answer is: I would visit Mars to learn about it.",
+      "explanationFa": "پاسخ کامل این است: I would visit Mars to learn about it.",
+      "answerAudioAsset": "audio/be6_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I would visit Mars to learn about it.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_05_ex_grammar",
+      "unitId": "be6_unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "would",
+        "visit",
+        "Mars",
+        "to",
+        "learn",
+        "about",
+        "it."
+      ],
+      "optionsEn": [
+        "I",
+        "would",
+        "visit",
+        "Mars",
+        "to",
+        "learn",
+        "about",
+        "it."
+      ],
+      "correctAnswer": "I would visit Mars to learn about it.",
+      "correctAnswerEn": "I would visit Mars to learn about it.",
+      "explanationEn": "Read the sentence aloud: I would visit Mars to learn about it.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be6_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I would visit Mars to learn about it.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 56–67",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

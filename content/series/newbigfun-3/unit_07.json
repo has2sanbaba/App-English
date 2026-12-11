@@ -1,0 +1,545 @@
+{
+  "id": "nbf3_unit_07",
+  "order": 7,
+  "unitNumber": 7,
+  "code": "NBF3-U7",
+  "titleEn": "Animals",
+  "titleFa": "جانوران",
+  "subtitleEn": "Original practice for animals",
+  "subtitleFa": "جانوران و ویژگی‌هایشان",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "",
+  "objectives": [
+    {
+      "en": "Use English to talk about animals.",
+      "fa": "جانوران و ویژگی‌هایشان"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf3_unit_07_v01",
+      "unitId": "nbf3_unit_07",
+      "wordEn": "giraffe",
+      "meaningFa": "زرافه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf3_unit_07_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf3_unit_07_v01_example.ogg",
+      "imageKey": "giraffe",
+      "exampleEn": "We can talk about “giraffe” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «زرافه» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf3_unit_07_v02",
+      "unitId": "nbf3_unit_07",
+      "wordEn": "leaves",
+      "meaningFa": "برگ‌ها",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf3_unit_07_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf3_unit_07_v02_example.ogg",
+      "imageKey": "leaves",
+      "exampleEn": "We can talk about “leaves” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «برگ‌ها» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf3_unit_07_v03",
+      "unitId": "nbf3_unit_07",
+      "wordEn": "feathers",
+      "meaningFa": "پرها",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf3_unit_07_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf3_unit_07_v03_example.ogg",
+      "imageKey": "feathers",
+      "exampleEn": "We can talk about “feathers” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پرها» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf3_unit_07_v04",
+      "unitId": "nbf3_unit_07",
+      "wordEn": "wild",
+      "meaningFa": "وحشی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf3_unit_07_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf3_unit_07_v04_example.ogg",
+      "imageKey": "wild",
+      "exampleEn": "We can talk about “wild” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «وحشی» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf3_unit_07_grammar",
+      "unitId": "nbf3_unit_07",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What does a giraffe eat? — It eats leaves from tall trees.",
+      "examples": [
+        {
+          "en": "What does a giraffe eat?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf3_unit_07_grammar_question.ogg"
+        },
+        {
+          "en": "It eats leaves from tall trees.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf3_unit_07_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf3_unit_07_dialogue",
+      "unitId": "nbf3_unit_07",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What does a giraffe eat?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf3_unit_07_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "It eats leaves from tall trees.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf3_unit_07_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf3_unit_07_phonics_all.ogg",
+    "audioTextEn": "giraffe. leaves. feathers",
+    "blendWords": [
+      {
+        "parts": "giraffe",
+        "word": "giraffe",
+        "fa": "زرافه",
+        "audioAsset": "audio/nbf3_unit_07_phonics_01.ogg"
+      },
+      {
+        "parts": "leaves",
+        "word": "leaves",
+        "fa": "برگ‌ها",
+        "audioAsset": "audio/nbf3_unit_07_phonics_02.ogg"
+      },
+      {
+        "parts": "feathers",
+        "word": "feathers",
+        "fa": "پرها",
+        "audioAsset": "audio/nbf3_unit_07_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about animals and describe one example.",
+    "summaryFa": "جانوران و ویژگی‌هایشان",
+    "keyWords": [
+      {
+        "en": "giraffe",
+        "fa": "زرافه"
+      },
+      {
+        "en": "leaves",
+        "fa": "برگ‌ها"
+      },
+      {
+        "en": "feathers",
+        "fa": "پرها"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Animals”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «جانوران» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf3_unit_07_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about animals.",
+        "fa": "سام و مینا دربارهٔ جانوران یاد می‌گیرند.",
+        "audioAsset": "audio/nbf3_unit_07_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf3_unit_07_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf3_unit_07_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf3_unit_07_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf3_unit_07_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf3_unit_07_lesson1",
+      "unitId": "nbf3_unit_07",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about animals."
+      ],
+      "vocabularyIds": [
+        "nbf3_unit_07_v01",
+        "nbf3_unit_07_v02",
+        "nbf3_unit_07_v03",
+        "nbf3_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "nbf3_unit_07_ex01",
+        "nbf3_unit_07_ex02",
+        "nbf3_unit_07_ex03",
+        "nbf3_unit_07_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf3_unit_07_lesson2",
+      "unitId": "nbf3_unit_07",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about animals."
+      ],
+      "vocabularyIds": [
+        "nbf3_unit_07_v01",
+        "nbf3_unit_07_v02",
+        "nbf3_unit_07_v03",
+        "nbf3_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "nbf3_unit_07_ex_blank",
+        "nbf3_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf3_unit_07_lesson3",
+      "unitId": "nbf3_unit_07",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about animals."
+      ],
+      "vocabularyIds": [
+        "nbf3_unit_07_v01",
+        "nbf3_unit_07_v02",
+        "nbf3_unit_07_v03",
+        "nbf3_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "nbf3_unit_07_ex01",
+        "nbf3_unit_07_ex02",
+        "nbf3_unit_07_ex03",
+        "nbf3_unit_07_ex04",
+        "nbf3_unit_07_ex_blank",
+        "nbf3_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf3_unit_07_ex01",
+      "unitId": "nbf3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of giraffe.",
+      "promptEnOnly": "Choose the meaning of giraffe.",
+      "promptFa": "معنی فارسی واژهٔ giraffe کدام است؟",
+      "options": [
+        "زرافه",
+        "برگ‌ها",
+        "پرها",
+        "وحشی"
+      ],
+      "optionsEn": [
+        "giraffe",
+        "leaves",
+        "feathers",
+        "wild"
+      ],
+      "correctAnswer": "زرافه",
+      "correctAnswerEn": "giraffe",
+      "audioAsset": "audio/nbf3_unit_07_v01_word.ogg",
+      "audioTextEn": "giraffe",
+      "answerAudioAsset": "audio/nbf3_unit_07_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “giraffe” in this lesson.",
+      "explanationEn": "giraffe: We can talk about “giraffe” in this lesson.",
+      "explanationFa": "giraffe یعنی «زرافه». مثال: We can talk about “giraffe” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "giraffe",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf3_unit_07_v01"
+    },
+    {
+      "id": "nbf3_unit_07_ex02",
+      "unitId": "nbf3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of leaves.",
+      "promptEnOnly": "Choose the meaning of leaves.",
+      "promptFa": "معنی فارسی واژهٔ leaves کدام است؟",
+      "options": [
+        "برگ‌ها",
+        "زرافه",
+        "پرها",
+        "وحشی"
+      ],
+      "optionsEn": [
+        "leaves",
+        "giraffe",
+        "feathers",
+        "wild"
+      ],
+      "correctAnswer": "برگ‌ها",
+      "correctAnswerEn": "leaves",
+      "audioAsset": "audio/nbf3_unit_07_v02_word.ogg",
+      "audioTextEn": "leaves",
+      "answerAudioAsset": "audio/nbf3_unit_07_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “leaves” in this lesson.",
+      "explanationEn": "leaves: We can talk about “leaves” in this lesson.",
+      "explanationFa": "leaves یعنی «برگ‌ها». مثال: We can talk about “leaves” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "leaves",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf3_unit_07_v02"
+    },
+    {
+      "id": "nbf3_unit_07_ex03",
+      "unitId": "nbf3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of feathers.",
+      "promptEnOnly": "Choose the meaning of feathers.",
+      "promptFa": "معنی فارسی واژهٔ feathers کدام است؟",
+      "options": [
+        "پرها",
+        "زرافه",
+        "برگ‌ها",
+        "وحشی"
+      ],
+      "optionsEn": [
+        "feathers",
+        "giraffe",
+        "leaves",
+        "wild"
+      ],
+      "correctAnswer": "پرها",
+      "correctAnswerEn": "feathers",
+      "audioAsset": "audio/nbf3_unit_07_v03_word.ogg",
+      "audioTextEn": "feathers",
+      "answerAudioAsset": "audio/nbf3_unit_07_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “feathers” in this lesson.",
+      "explanationEn": "feathers: We can talk about “feathers” in this lesson.",
+      "explanationFa": "feathers یعنی «پرها». مثال: We can talk about “feathers” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "feathers",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf3_unit_07_v03"
+    },
+    {
+      "id": "nbf3_unit_07_ex04",
+      "unitId": "nbf3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of wild.",
+      "promptEnOnly": "Choose the meaning of wild.",
+      "promptFa": "معنی فارسی واژهٔ wild کدام است؟",
+      "options": [
+        "وحشی",
+        "زرافه",
+        "برگ‌ها",
+        "پرها"
+      ],
+      "optionsEn": [
+        "wild",
+        "giraffe",
+        "leaves",
+        "feathers"
+      ],
+      "correctAnswer": "وحشی",
+      "correctAnswerEn": "wild",
+      "audioAsset": "audio/nbf3_unit_07_v04_word.ogg",
+      "audioTextEn": "wild",
+      "answerAudioAsset": "audio/nbf3_unit_07_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “wild” in this lesson.",
+      "explanationEn": "wild: We can talk about “wild” in this lesson.",
+      "explanationFa": "wild یعنی «وحشی». مثال: We can talk about “wild” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "wild",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf3_unit_07_v04"
+    },
+    {
+      "id": "nbf3_unit_07_ex_blank",
+      "unitId": "nbf3_unit_07",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: It eats leaves from tall _____.",
+      "promptEnOnly": "Complete the model answer: It eats leaves from tall _____.",
+      "promptFa": "پاسخ را کامل کن: It eats leaves from tall _____.",
+      "options": [
+        "trees",
+        "giraffe",
+        "leaves",
+        "feathers"
+      ],
+      "optionsEn": [
+        "trees",
+        "giraffe",
+        "leaves",
+        "feathers"
+      ],
+      "correctAnswer": "trees",
+      "correctAnswerEn": "trees",
+      "explanationEn": "The complete answer is: It eats leaves from tall trees.",
+      "explanationFa": "پاسخ کامل این است: It eats leaves from tall trees.",
+      "answerAudioAsset": "audio/nbf3_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "It eats leaves from tall trees.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf3_unit_07_ex_grammar",
+      "unitId": "nbf3_unit_07",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "It",
+        "eats",
+        "leaves",
+        "from",
+        "tall",
+        "trees."
+      ],
+      "optionsEn": [
+        "It",
+        "eats",
+        "leaves",
+        "from",
+        "tall",
+        "trees."
+      ],
+      "correctAnswer": "It eats leaves from tall trees.",
+      "correctAnswerEn": "It eats leaves from tall trees.",
+      "explanationEn": "Read the sentence aloud: It eats leaves from tall trees.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf3_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "It eats leaves from tall trees.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "",
+    "studentBookPageStatus": "PENDING_VERIFICATION",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

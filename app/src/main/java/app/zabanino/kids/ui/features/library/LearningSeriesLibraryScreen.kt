@@ -37,21 +37,21 @@ import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.data.model.LearningBookLevel
 import app.zabanino.kids.data.model.LearningPackStatus
 import app.zabanino.kids.data.model.LearningSeries
-import app.zabanino.kids.data.model.LearningVerificationStatus
 import app.zabanino.kids.ui.components.PetalCard
 import app.zabanino.kids.ui.components.PetalTopBar
 import app.zabanino.kids.ui.components.PipEmotion
 import app.zabanino.kids.ui.components.PipSpeechCard
 import app.zabanino.kids.ui.components.PrimaryPillButton
-import app.zabanino.kids.ui.components.ProgressPillBar
 import app.zabanino.kids.ui.components.TagPill
-import app.zabanino.kids.ui.state.AppUiState
 import app.zabanino.kids.ui.state.LearningSeriesCatalogUiState
+
+private fun Int.toPersianDigits(): String = toString().map { digit ->
+    if (digit in '0'..'9') ('۰'.code + (digit - '0')).toChar() else digit
+}.joinToString("")
 
 @Composable
 fun LearningSeriesLibraryScreen(
     catalogState: LearningSeriesCatalogUiState,
-    appState: AppUiState,
     onBack: () -> Unit,
     onOpenAvailableLevel: (LearningBookLevel) -> Unit,
 ) {
@@ -116,7 +116,6 @@ fun LearningSeriesLibraryScreen(
                         ) { level ->
                             LevelCard(
                                 level = level,
-                                appState = appState,
                                 onOpen = { onOpenAvailableLevel(level) },
                             )
                         }
@@ -140,16 +139,10 @@ private fun SeriesHeader(series: LearningSeries) {
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        if (series.verificationStatus != LearningVerificationStatus.VERIFIED) {
-            TagPill(
-                text = tr("راستی‌آزمایی اطلاعات مجموعه در انتظار است", "Series metadata verification is pending"),
-                color = PetalColors.WarmOrange,
-            )
-        }
         PipSpeechCard(
             emotion = PipEmotion.TEACHING,
-            messageFa = "فعلاً فقط بسته آموزشی موجود در زبانینو باز است. سطح‌های دیگر تا آماده‌شدن محتوای مستقل و بررسی منبع و حقوق، قفل می‌مانند.",
-            messageEn = "Only the existing Zabanino learning pack is available now. Other levels stay locked until original content and source and rights reviews are ready.",
+            messageFa = "هر سطح مسیر یادگیری مستقل خودش را دارد. یک سطح را انتخاب کن تا با واژه‌ها، جمله‌سازی و تمرین‌های تازه شروع کنی.",
+            messageEn = "Each level has its own learning path. Choose one to begin with vocabulary, sentence patterns, and original practice.",
         )
     }
 }
@@ -157,17 +150,9 @@ private fun SeriesHeader(series: LearningSeries) {
 @Composable
 private fun LevelCard(
     level: LearningBookLevel,
-    appState: AppUiState,
     onOpen: () -> Unit,
 ) {
     val available = level.packStatus == LearningPackStatus.CURRENT_APP_PACK
-    val totalLessons = if (available) appState.allUnits.sumOf { it.lessons.size } else 0
-    val completedLessons = if (available) {
-        appState.allUnits.flatMap { it.lessons }.count { appState.lessonProgress[it.id]?.completed == true }
-    } else {
-        0
-    }
-    val progress = if (totalLessons > 0) completedLessons.toFloat() / totalLessons else 0f
     val accent = if (available) PetalColors.Teal else PetalColors.TextSecondary
 
     PetalCard(
@@ -200,7 +185,7 @@ private fun LevelCard(
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(
-                    text = tr("سطح ${level.levelNumber}", "Level ${level.levelNumber}"),
+                    text = tr("سطح ${level.levelNumber.toPersianDigits()}", "Level ${level.levelNumber}"),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -214,36 +199,13 @@ private fun LevelCard(
                     else tr("هنوز در اپ پیاده‌سازی نشده", "Not implemented in the app yet"),
                     color = accent,
                 )
-                if (level.pageMappingStatus != LearningVerificationStatus.VERIFIED ||
-                    level.sourceVerificationStatus != LearningVerificationStatus.VERIFIED ||
-                    level.rightsReviewStatus != LearningVerificationStatus.VERIFIED
-                ) {
-                    Text(
-                        text = tr(
-                            "نقشه صفحه، منبع و حقوق این سطح هنوز مستقل تأیید نشده‌اند.",
-                            "Page mapping, source, and rights for this level are not independently verified.",
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
                 if (available) {
                     Spacer(Modifier.height(3.dp))
-                    ProgressPillBar(progress = progress, color = accent)
-                    Text(
-                        text = tr(
-                            "$completedLessons از $totalLessons درس تکمیل شده",
-                            "$completedLessons of $totalLessons lessons completed",
-                        ),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Spacer(Modifier.height(3.dp))
                     PrimaryPillButton(
-                        text = tr("ادامه یادگیری موجود", "Continue available learning"),
+                        text = tr("شروع یادگیری", "Open course"),
                         icon = Icons.Rounded.PlayArrow,
                         containerColor = accent,
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().testTag("series_open_${level.levelId}"),
                         onClick = onOpen,
                     )
                 } else {

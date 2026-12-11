@@ -133,6 +133,8 @@ data class ClilSection(
     val summaryEn: String = "",
     val summaryFa: String,
     val keyWords: List<BilingualItem> = emptyList(),
+    val projectPromptEn: String = "",
+    val projectPromptFa: String = "",
 )
 
 @Serializable
@@ -174,6 +176,8 @@ data class LessonContent(
     val instructionEn: String = "",
     val instructionFa: String,
     val objectives: List<String> = emptyList(),
+    val selfCheckEn: String = "",
+    val selfCheckFa: String = "",
     val vocabularyIds: List<String> = emptyList(),
     val exerciseIds: List<String> = emptyList(),
     val sourceTag: SourceTag = SourceTag.CORE_CURRICULUM,
@@ -214,6 +218,23 @@ data class Exercise(
 )
 
 @Serializable
+enum class BookReferenceStatus {
+    VERIFIED,
+    PENDING_VERIFICATION,
+}
+
+@Serializable
+data class BookAlignment(
+    val studentBookPages: String = "",
+    val studentBookPageStatus: BookReferenceStatus = BookReferenceStatus.PENDING_VERIFICATION,
+    val workbookPages: String = "",
+    val workbookPageStatus: BookReferenceStatus = BookReferenceStatus.PENDING_VERIFICATION,
+    val alignedSections: List<BilingualItem> = emptyList(),
+    val noteEn: String = "",
+    val noteFa: String = "",
+)
+
+@Serializable
 data class UnitContent(
     val id: String,
     val order: Int,
@@ -238,6 +259,7 @@ data class UnitContent(
     val lessons: List<LessonContent> = emptyList(),
     val exercises: List<Exercise> = emptyList(),
     val gameIds: List<String> = emptyList(),
+    val bookAlignment: BookAlignment = BookAlignment(),
 )
 
 @Serializable

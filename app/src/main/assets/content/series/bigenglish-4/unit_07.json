@@ -1,0 +1,549 @@
+{
+  "id": "be4_unit_07",
+  "order": 7,
+  "unitNumber": 7,
+  "code": "BE4-U7",
+  "titleEn": "Special Days",
+  "titleFa": "روزهای ویژه",
+  "subtitleEn": "Original practice for special days",
+  "subtitleFa": "جشن‌ها و برنامه‌ریزی برای آینده",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 84–95",
+  "objectives": [
+    {
+      "en": "Use English to talk about special days.",
+      "fa": "جشن‌ها و برنامه‌ریزی برای آینده"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be4_unit_07_v01",
+      "unitId": "be4_unit_07",
+      "wordEn": "anniversary",
+      "meaningFa": "سالگرد",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_07_v01_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_07_v01_example.ogg",
+      "imageKey": "anniversary",
+      "exampleEn": "We can talk about “anniversary” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «سالگرد» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_07_v02",
+      "unitId": "be4_unit_07",
+      "wordEn": "parade",
+      "meaningFa": "رژه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_07_v02_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_07_v02_example.ogg",
+      "imageKey": "parade",
+      "exampleEn": "We can talk about “parade” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «رژه» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_07_v03",
+      "unitId": "be4_unit_07",
+      "wordEn": "fireworks",
+      "meaningFa": "آتش‌بازی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_07_v03_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_07_v03_example.ogg",
+      "imageKey": "fireworks",
+      "exampleEn": "We can talk about “fireworks” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «آتش‌بازی» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_07_v04",
+      "unitId": "be4_unit_07",
+      "wordEn": "celebrate",
+      "meaningFa": "جشن گرفتن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_07_v04_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_07_v04_example.ogg",
+      "imageKey": "celebrate",
+      "exampleEn": "We can talk about “celebrate” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «جشن گرفتن» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be4_unit_07_grammar",
+      "unitId": "be4_unit_07",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What are you going to do on your birthday? — I am going to have a small party.",
+      "examples": [
+        {
+          "en": "What are you going to do on your birthday?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be4_unit_07_grammar_question.ogg"
+        },
+        {
+          "en": "I am going to have a small party.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be4_unit_07_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be4_unit_07_dialogue",
+      "unitId": "be4_unit_07",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What are you going to do on your birthday?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be4_unit_07_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I am going to have a small party.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be4_unit_07_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be4_unit_07_phonics_all.ogg",
+    "audioTextEn": "anniversary. parade. fireworks",
+    "blendWords": [
+      {
+        "parts": "anniversary",
+        "word": "anniversary",
+        "fa": "سالگرد",
+        "audioAsset": "audio/be4_unit_07_phonics_01.ogg"
+      },
+      {
+        "parts": "parade",
+        "word": "parade",
+        "fa": "رژه",
+        "audioAsset": "audio/be4_unit_07_phonics_02.ogg"
+      },
+      {
+        "parts": "fireworks",
+        "word": "fireworks",
+        "fa": "آتش‌بازی",
+        "audioAsset": "audio/be4_unit_07_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about special days and describe one example.",
+    "summaryFa": "جشن‌ها و برنامه‌ریزی برای آینده",
+    "keyWords": [
+      {
+        "en": "anniversary",
+        "fa": "سالگرد"
+      },
+      {
+        "en": "parade",
+        "fa": "رژه"
+      },
+      {
+        "en": "fireworks",
+        "fa": "آتش‌بازی"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Special Days”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «روزهای ویژه» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be4_unit_07_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about special days.",
+        "fa": "سام و مینا دربارهٔ روزهای ویژه یاد می‌گیرند.",
+        "audioAsset": "audio/be4_unit_07_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be4_unit_07_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be4_unit_07_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be4_unit_07_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be4_unit_07_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be4_unit_07_lesson1",
+      "unitId": "be4_unit_07",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about special days."
+      ],
+      "vocabularyIds": [
+        "be4_unit_07_v01",
+        "be4_unit_07_v02",
+        "be4_unit_07_v03",
+        "be4_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_07_ex01",
+        "be4_unit_07_ex02",
+        "be4_unit_07_ex03",
+        "be4_unit_07_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be4_unit_07_lesson2",
+      "unitId": "be4_unit_07",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about special days."
+      ],
+      "vocabularyIds": [
+        "be4_unit_07_v01",
+        "be4_unit_07_v02",
+        "be4_unit_07_v03",
+        "be4_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_07_ex_blank",
+        "be4_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be4_unit_07_lesson3",
+      "unitId": "be4_unit_07",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about special days."
+      ],
+      "vocabularyIds": [
+        "be4_unit_07_v01",
+        "be4_unit_07_v02",
+        "be4_unit_07_v03",
+        "be4_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_07_ex01",
+        "be4_unit_07_ex02",
+        "be4_unit_07_ex03",
+        "be4_unit_07_ex04",
+        "be4_unit_07_ex_blank",
+        "be4_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be4_unit_07_ex01",
+      "unitId": "be4_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of anniversary.",
+      "promptEnOnly": "Choose the meaning of anniversary.",
+      "promptFa": "معنی فارسی واژهٔ anniversary کدام است؟",
+      "options": [
+        "سالگرد",
+        "رژه",
+        "آتش‌بازی",
+        "جشن گرفتن"
+      ],
+      "optionsEn": [
+        "anniversary",
+        "parade",
+        "fireworks",
+        "celebrate"
+      ],
+      "correctAnswer": "سالگرد",
+      "correctAnswerEn": "anniversary",
+      "audioAsset": "audio/be4_unit_07_v01_word.ogg",
+      "audioTextEn": "anniversary",
+      "answerAudioAsset": "audio/be4_unit_07_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “anniversary” in this lesson.",
+      "explanationEn": "anniversary: We can talk about “anniversary” in this lesson.",
+      "explanationFa": "anniversary یعنی «سالگرد». مثال: We can talk about “anniversary” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "anniversary",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_07_v01"
+    },
+    {
+      "id": "be4_unit_07_ex02",
+      "unitId": "be4_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of parade.",
+      "promptEnOnly": "Choose the meaning of parade.",
+      "promptFa": "معنی فارسی واژهٔ parade کدام است؟",
+      "options": [
+        "رژه",
+        "سالگرد",
+        "آتش‌بازی",
+        "جشن گرفتن"
+      ],
+      "optionsEn": [
+        "parade",
+        "anniversary",
+        "fireworks",
+        "celebrate"
+      ],
+      "correctAnswer": "رژه",
+      "correctAnswerEn": "parade",
+      "audioAsset": "audio/be4_unit_07_v02_word.ogg",
+      "audioTextEn": "parade",
+      "answerAudioAsset": "audio/be4_unit_07_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “parade” in this lesson.",
+      "explanationEn": "parade: We can talk about “parade” in this lesson.",
+      "explanationFa": "parade یعنی «رژه». مثال: We can talk about “parade” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "parade",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_07_v02"
+    },
+    {
+      "id": "be4_unit_07_ex03",
+      "unitId": "be4_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of fireworks.",
+      "promptEnOnly": "Choose the meaning of fireworks.",
+      "promptFa": "معنی فارسی واژهٔ fireworks کدام است؟",
+      "options": [
+        "آتش‌بازی",
+        "سالگرد",
+        "رژه",
+        "جشن گرفتن"
+      ],
+      "optionsEn": [
+        "fireworks",
+        "anniversary",
+        "parade",
+        "celebrate"
+      ],
+      "correctAnswer": "آتش‌بازی",
+      "correctAnswerEn": "fireworks",
+      "audioAsset": "audio/be4_unit_07_v03_word.ogg",
+      "audioTextEn": "fireworks",
+      "answerAudioAsset": "audio/be4_unit_07_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “fireworks” in this lesson.",
+      "explanationEn": "fireworks: We can talk about “fireworks” in this lesson.",
+      "explanationFa": "fireworks یعنی «آتش‌بازی». مثال: We can talk about “fireworks” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "fireworks",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_07_v03"
+    },
+    {
+      "id": "be4_unit_07_ex04",
+      "unitId": "be4_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of celebrate.",
+      "promptEnOnly": "Choose the meaning of celebrate.",
+      "promptFa": "معنی فارسی واژهٔ celebrate کدام است؟",
+      "options": [
+        "جشن گرفتن",
+        "سالگرد",
+        "رژه",
+        "آتش‌بازی"
+      ],
+      "optionsEn": [
+        "celebrate",
+        "anniversary",
+        "parade",
+        "fireworks"
+      ],
+      "correctAnswer": "جشن گرفتن",
+      "correctAnswerEn": "celebrate",
+      "audioAsset": "audio/be4_unit_07_v04_word.ogg",
+      "audioTextEn": "celebrate",
+      "answerAudioAsset": "audio/be4_unit_07_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “celebrate” in this lesson.",
+      "explanationEn": "celebrate: We can talk about “celebrate” in this lesson.",
+      "explanationFa": "celebrate یعنی «جشن گرفتن». مثال: We can talk about “celebrate” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "celebrate",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_07_v04"
+    },
+    {
+      "id": "be4_unit_07_ex_blank",
+      "unitId": "be4_unit_07",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I am going to have a small _____.",
+      "promptEnOnly": "Complete the model answer: I am going to have a small _____.",
+      "promptFa": "پاسخ را کامل کن: I am going to have a small _____.",
+      "options": [
+        "party",
+        "anniversary",
+        "parade",
+        "fireworks"
+      ],
+      "optionsEn": [
+        "party",
+        "anniversary",
+        "parade",
+        "fireworks"
+      ],
+      "correctAnswer": "party",
+      "correctAnswerEn": "party",
+      "explanationEn": "The complete answer is: I am going to have a small party.",
+      "explanationFa": "پاسخ کامل این است: I am going to have a small party.",
+      "answerAudioAsset": "audio/be4_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "I am going to have a small party.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_07_ex_grammar",
+      "unitId": "be4_unit_07",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "am",
+        "going",
+        "to",
+        "have",
+        "a",
+        "small",
+        "party."
+      ],
+      "optionsEn": [
+        "I",
+        "am",
+        "going",
+        "to",
+        "have",
+        "a",
+        "small",
+        "party."
+      ],
+      "correctAnswer": "I am going to have a small party.",
+      "correctAnswerEn": "I am going to have a small party.",
+      "explanationEn": "Read the sentence aloud: I am going to have a small party.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be4_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "I am going to have a small party.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 84–95",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

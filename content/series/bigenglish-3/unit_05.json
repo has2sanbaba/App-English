@@ -1,0 +1,543 @@
+{
+  "id": "be3_unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "BE3-U5",
+  "titleEn": "Wonderful Weather!",
+  "titleFa": "آب‌وهوای شگفت‌انگیز",
+  "subtitleEn": "Original practice for wonderful weather!",
+  "subtitleFa": "آب‌وهوا، لباس و گذشته/اکنون",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 56–67",
+  "objectives": [
+    {
+      "en": "Use English to talk about wonderful weather!.",
+      "fa": "آب‌وهوا، لباس و گذشته/اکنون"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be3_unit_05_v01",
+      "unitId": "be3_unit_05",
+      "wordEn": "cloudy",
+      "meaningFa": "ابری",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_05_v01_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_05_v01_example.ogg",
+      "imageKey": "cloudy",
+      "exampleEn": "We can talk about “cloudy” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «ابری» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_05_v02",
+      "unitId": "be3_unit_05",
+      "wordEn": "rainy",
+      "meaningFa": "بارانی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_05_v02_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_05_v02_example.ogg",
+      "imageKey": "rainy",
+      "exampleEn": "We can talk about “rainy” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «بارانی» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_05_v03",
+      "unitId": "be3_unit_05",
+      "wordEn": "windy",
+      "meaningFa": "بادخیز",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_05_v03_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_05_v03_example.ogg",
+      "imageKey": "windy",
+      "exampleEn": "We can talk about “windy” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «بادخیز» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_05_v04",
+      "unitId": "be3_unit_05",
+      "wordEn": "umbrella",
+      "meaningFa": "چتر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_05_v04_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_05_v04_example.ogg",
+      "imageKey": "umbrella",
+      "exampleEn": "We can talk about “umbrella” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «چتر» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be3_unit_05_grammar",
+      "unitId": "be3_unit_05",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What was the weather like yesterday? — It was cool and windy.",
+      "examples": [
+        {
+          "en": "What was the weather like yesterday?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be3_unit_05_grammar_question.ogg"
+        },
+        {
+          "en": "It was cool and windy.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be3_unit_05_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be3_unit_05_dialogue",
+      "unitId": "be3_unit_05",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What was the weather like yesterday?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be3_unit_05_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "It was cool and windy.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be3_unit_05_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be3_unit_05_phonics_all.ogg",
+    "audioTextEn": "cloudy. rainy. windy",
+    "blendWords": [
+      {
+        "parts": "cloudy",
+        "word": "cloudy",
+        "fa": "ابری",
+        "audioAsset": "audio/be3_unit_05_phonics_01.ogg"
+      },
+      {
+        "parts": "rainy",
+        "word": "rainy",
+        "fa": "بارانی",
+        "audioAsset": "audio/be3_unit_05_phonics_02.ogg"
+      },
+      {
+        "parts": "windy",
+        "word": "windy",
+        "fa": "بادخیز",
+        "audioAsset": "audio/be3_unit_05_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about wonderful weather! and describe one example.",
+    "summaryFa": "آب‌وهوا، لباس و گذشته/اکنون",
+    "keyWords": [
+      {
+        "en": "cloudy",
+        "fa": "ابری"
+      },
+      {
+        "en": "rainy",
+        "fa": "بارانی"
+      },
+      {
+        "en": "windy",
+        "fa": "بادخیز"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Wonderful Weather!”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «آب‌وهوای شگفت‌انگیز» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be3_unit_05_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about wonderful weather!.",
+        "fa": "سام و مینا دربارهٔ آب‌وهوای شگفت‌انگیز یاد می‌گیرند.",
+        "audioAsset": "audio/be3_unit_05_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be3_unit_05_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be3_unit_05_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be3_unit_05_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be3_unit_05_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be3_unit_05_lesson1",
+      "unitId": "be3_unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about wonderful weather!."
+      ],
+      "vocabularyIds": [
+        "be3_unit_05_v01",
+        "be3_unit_05_v02",
+        "be3_unit_05_v03",
+        "be3_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_05_ex01",
+        "be3_unit_05_ex02",
+        "be3_unit_05_ex03",
+        "be3_unit_05_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be3_unit_05_lesson2",
+      "unitId": "be3_unit_05",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about wonderful weather!."
+      ],
+      "vocabularyIds": [
+        "be3_unit_05_v01",
+        "be3_unit_05_v02",
+        "be3_unit_05_v03",
+        "be3_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_05_ex_blank",
+        "be3_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be3_unit_05_lesson3",
+      "unitId": "be3_unit_05",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about wonderful weather!."
+      ],
+      "vocabularyIds": [
+        "be3_unit_05_v01",
+        "be3_unit_05_v02",
+        "be3_unit_05_v03",
+        "be3_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_05_ex01",
+        "be3_unit_05_ex02",
+        "be3_unit_05_ex03",
+        "be3_unit_05_ex04",
+        "be3_unit_05_ex_blank",
+        "be3_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be3_unit_05_ex01",
+      "unitId": "be3_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of cloudy.",
+      "promptEnOnly": "Choose the meaning of cloudy.",
+      "promptFa": "معنی فارسی واژهٔ cloudy کدام است؟",
+      "options": [
+        "ابری",
+        "بارانی",
+        "بادخیز",
+        "چتر"
+      ],
+      "optionsEn": [
+        "cloudy",
+        "rainy",
+        "windy",
+        "umbrella"
+      ],
+      "correctAnswer": "ابری",
+      "correctAnswerEn": "cloudy",
+      "audioAsset": "audio/be3_unit_05_v01_word.ogg",
+      "audioTextEn": "cloudy",
+      "answerAudioAsset": "audio/be3_unit_05_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “cloudy” in this lesson.",
+      "explanationEn": "cloudy: We can talk about “cloudy” in this lesson.",
+      "explanationFa": "cloudy یعنی «ابری». مثال: We can talk about “cloudy” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "cloudy",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_05_v01"
+    },
+    {
+      "id": "be3_unit_05_ex02",
+      "unitId": "be3_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of rainy.",
+      "promptEnOnly": "Choose the meaning of rainy.",
+      "promptFa": "معنی فارسی واژهٔ rainy کدام است؟",
+      "options": [
+        "بارانی",
+        "ابری",
+        "بادخیز",
+        "چتر"
+      ],
+      "optionsEn": [
+        "rainy",
+        "cloudy",
+        "windy",
+        "umbrella"
+      ],
+      "correctAnswer": "بارانی",
+      "correctAnswerEn": "rainy",
+      "audioAsset": "audio/be3_unit_05_v02_word.ogg",
+      "audioTextEn": "rainy",
+      "answerAudioAsset": "audio/be3_unit_05_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “rainy” in this lesson.",
+      "explanationEn": "rainy: We can talk about “rainy” in this lesson.",
+      "explanationFa": "rainy یعنی «بارانی». مثال: We can talk about “rainy” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "rainy",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_05_v02"
+    },
+    {
+      "id": "be3_unit_05_ex03",
+      "unitId": "be3_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of windy.",
+      "promptEnOnly": "Choose the meaning of windy.",
+      "promptFa": "معنی فارسی واژهٔ windy کدام است؟",
+      "options": [
+        "بادخیز",
+        "ابری",
+        "بارانی",
+        "چتر"
+      ],
+      "optionsEn": [
+        "windy",
+        "cloudy",
+        "rainy",
+        "umbrella"
+      ],
+      "correctAnswer": "بادخیز",
+      "correctAnswerEn": "windy",
+      "audioAsset": "audio/be3_unit_05_v03_word.ogg",
+      "audioTextEn": "windy",
+      "answerAudioAsset": "audio/be3_unit_05_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “windy” in this lesson.",
+      "explanationEn": "windy: We can talk about “windy” in this lesson.",
+      "explanationFa": "windy یعنی «بادخیز». مثال: We can talk about “windy” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "windy",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_05_v03"
+    },
+    {
+      "id": "be3_unit_05_ex04",
+      "unitId": "be3_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of umbrella.",
+      "promptEnOnly": "Choose the meaning of umbrella.",
+      "promptFa": "معنی فارسی واژهٔ umbrella کدام است؟",
+      "options": [
+        "چتر",
+        "ابری",
+        "بارانی",
+        "بادخیز"
+      ],
+      "optionsEn": [
+        "umbrella",
+        "cloudy",
+        "rainy",
+        "windy"
+      ],
+      "correctAnswer": "چتر",
+      "correctAnswerEn": "umbrella",
+      "audioAsset": "audio/be3_unit_05_v04_word.ogg",
+      "audioTextEn": "umbrella",
+      "answerAudioAsset": "audio/be3_unit_05_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “umbrella” in this lesson.",
+      "explanationEn": "umbrella: We can talk about “umbrella” in this lesson.",
+      "explanationFa": "umbrella یعنی «چتر». مثال: We can talk about “umbrella” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "umbrella",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_05_v04"
+    },
+    {
+      "id": "be3_unit_05_ex_blank",
+      "unitId": "be3_unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: It was cool and _____.",
+      "promptEnOnly": "Complete the model answer: It was cool and _____.",
+      "promptFa": "پاسخ را کامل کن: It was cool and _____.",
+      "options": [
+        "windy",
+        "cloudy",
+        "rainy",
+        "umbrella"
+      ],
+      "optionsEn": [
+        "windy",
+        "cloudy",
+        "rainy",
+        "umbrella"
+      ],
+      "correctAnswer": "windy",
+      "correctAnswerEn": "windy",
+      "explanationEn": "The complete answer is: It was cool and windy.",
+      "explanationFa": "پاسخ کامل این است: It was cool and windy.",
+      "answerAudioAsset": "audio/be3_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "It was cool and windy.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_05_ex_grammar",
+      "unitId": "be3_unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "It",
+        "was",
+        "cool",
+        "and",
+        "windy."
+      ],
+      "optionsEn": [
+        "It",
+        "was",
+        "cool",
+        "and",
+        "windy."
+      ],
+      "correctAnswer": "It was cool and windy.",
+      "correctAnswerEn": "It was cool and windy.",
+      "explanationEn": "Read the sentence aloud: It was cool and windy.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be3_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "It was cool and windy.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 56–67",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

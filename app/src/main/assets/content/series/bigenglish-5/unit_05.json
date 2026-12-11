@@ -1,0 +1,549 @@
+{
+  "id": "be5_unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "BE5-U5",
+  "titleEn": "Vacation Time",
+  "titleFa": "وقت تعطیلات",
+  "subtitleEn": "Original practice for vacation time",
+  "subtitleFa": "اتفاق گذشته در جریان و پیوند when/while",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 56–67",
+  "objectives": [
+    {
+      "en": "Use English to talk about vacation time.",
+      "fa": "اتفاق گذشته در جریان و پیوند when/while"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be5_unit_05_v01",
+      "unitId": "be5_unit_05",
+      "wordEn": "campsite",
+      "meaningFa": "محل اردو",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_05_v01_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_05_v01_example.ogg",
+      "imageKey": "campsite",
+      "exampleEn": "We can talk about “campsite” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «محل اردو» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_05_v02",
+      "unitId": "be5_unit_05",
+      "wordEn": "helmet",
+      "meaningFa": "کلاه ایمنی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_05_v02_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_05_v02_example.ogg",
+      "imageKey": "helmet",
+      "exampleEn": "We can talk about “helmet” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «کلاه ایمنی» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_05_v03",
+      "unitId": "be5_unit_05",
+      "wordEn": "life jacket",
+      "meaningFa": "جلیقهٔ نجات",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_05_v03_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_05_v03_example.ogg",
+      "imageKey": "life_jacket",
+      "exampleEn": "We can talk about “life jacket” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «جلیقهٔ نجات» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_05_v04",
+      "unitId": "be5_unit_05",
+      "wordEn": "while",
+      "meaningFa": "درحالی‌که",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be5_unit_05_v04_word.ogg",
+      "exampleAudioAsset": "audio/be5_unit_05_v04_example.ogg",
+      "imageKey": "while",
+      "exampleEn": "We can talk about “while” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «درحالی‌که» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be5_unit_05_grammar",
+      "unitId": "be5_unit_05",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What were you doing when it began to rain? — I was hiking when it began to rain.",
+      "examples": [
+        {
+          "en": "What were you doing when it began to rain?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be5_unit_05_grammar_question.ogg"
+        },
+        {
+          "en": "I was hiking when it began to rain.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be5_unit_05_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be5_unit_05_dialogue",
+      "unitId": "be5_unit_05",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What were you doing when it began to rain?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be5_unit_05_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I was hiking when it began to rain.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be5_unit_05_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be5_unit_05_phonics_all.ogg",
+    "audioTextEn": "campsite. helmet. life jacket",
+    "blendWords": [
+      {
+        "parts": "campsite",
+        "word": "campsite",
+        "fa": "محل اردو",
+        "audioAsset": "audio/be5_unit_05_phonics_01.ogg"
+      },
+      {
+        "parts": "helmet",
+        "word": "helmet",
+        "fa": "کلاه ایمنی",
+        "audioAsset": "audio/be5_unit_05_phonics_02.ogg"
+      },
+      {
+        "parts": "life jacket",
+        "word": "life jacket",
+        "fa": "جلیقهٔ نجات",
+        "audioAsset": "audio/be5_unit_05_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about vacation time and describe one example.",
+    "summaryFa": "اتفاق گذشته در جریان و پیوند when/while",
+    "keyWords": [
+      {
+        "en": "campsite",
+        "fa": "محل اردو"
+      },
+      {
+        "en": "helmet",
+        "fa": "کلاه ایمنی"
+      },
+      {
+        "en": "life jacket",
+        "fa": "جلیقهٔ نجات"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Vacation Time”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «وقت تعطیلات» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be5_unit_05_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about vacation time.",
+        "fa": "سام و مینا دربارهٔ وقت تعطیلات یاد می‌گیرند.",
+        "audioAsset": "audio/be5_unit_05_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be5_unit_05_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be5_unit_05_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be5_unit_05_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be5_unit_05_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be5_unit_05_lesson1",
+      "unitId": "be5_unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about vacation time."
+      ],
+      "vocabularyIds": [
+        "be5_unit_05_v01",
+        "be5_unit_05_v02",
+        "be5_unit_05_v03",
+        "be5_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be5_unit_05_ex01",
+        "be5_unit_05_ex02",
+        "be5_unit_05_ex03",
+        "be5_unit_05_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be5_unit_05_lesson2",
+      "unitId": "be5_unit_05",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about vacation time."
+      ],
+      "vocabularyIds": [
+        "be5_unit_05_v01",
+        "be5_unit_05_v02",
+        "be5_unit_05_v03",
+        "be5_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be5_unit_05_ex_blank",
+        "be5_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be5_unit_05_lesson3",
+      "unitId": "be5_unit_05",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about vacation time."
+      ],
+      "vocabularyIds": [
+        "be5_unit_05_v01",
+        "be5_unit_05_v02",
+        "be5_unit_05_v03",
+        "be5_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "be5_unit_05_ex01",
+        "be5_unit_05_ex02",
+        "be5_unit_05_ex03",
+        "be5_unit_05_ex04",
+        "be5_unit_05_ex_blank",
+        "be5_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be5_unit_05_ex01",
+      "unitId": "be5_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of campsite.",
+      "promptEnOnly": "Choose the meaning of campsite.",
+      "promptFa": "معنی فارسی واژهٔ campsite کدام است؟",
+      "options": [
+        "محل اردو",
+        "کلاه ایمنی",
+        "جلیقهٔ نجات",
+        "درحالی‌که"
+      ],
+      "optionsEn": [
+        "campsite",
+        "helmet",
+        "life jacket",
+        "while"
+      ],
+      "correctAnswer": "محل اردو",
+      "correctAnswerEn": "campsite",
+      "audioAsset": "audio/be5_unit_05_v01_word.ogg",
+      "audioTextEn": "campsite",
+      "answerAudioAsset": "audio/be5_unit_05_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “campsite” in this lesson.",
+      "explanationEn": "campsite: We can talk about “campsite” in this lesson.",
+      "explanationFa": "campsite یعنی «محل اردو». مثال: We can talk about “campsite” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "campsite",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_05_v01"
+    },
+    {
+      "id": "be5_unit_05_ex02",
+      "unitId": "be5_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of helmet.",
+      "promptEnOnly": "Choose the meaning of helmet.",
+      "promptFa": "معنی فارسی واژهٔ helmet کدام است؟",
+      "options": [
+        "کلاه ایمنی",
+        "محل اردو",
+        "جلیقهٔ نجات",
+        "درحالی‌که"
+      ],
+      "optionsEn": [
+        "helmet",
+        "campsite",
+        "life jacket",
+        "while"
+      ],
+      "correctAnswer": "کلاه ایمنی",
+      "correctAnswerEn": "helmet",
+      "audioAsset": "audio/be5_unit_05_v02_word.ogg",
+      "audioTextEn": "helmet",
+      "answerAudioAsset": "audio/be5_unit_05_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “helmet” in this lesson.",
+      "explanationEn": "helmet: We can talk about “helmet” in this lesson.",
+      "explanationFa": "helmet یعنی «کلاه ایمنی». مثال: We can talk about “helmet” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "helmet",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_05_v02"
+    },
+    {
+      "id": "be5_unit_05_ex03",
+      "unitId": "be5_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of life jacket.",
+      "promptEnOnly": "Choose the meaning of life jacket.",
+      "promptFa": "معنی فارسی واژهٔ life jacket کدام است؟",
+      "options": [
+        "جلیقهٔ نجات",
+        "محل اردو",
+        "کلاه ایمنی",
+        "درحالی‌که"
+      ],
+      "optionsEn": [
+        "life jacket",
+        "campsite",
+        "helmet",
+        "while"
+      ],
+      "correctAnswer": "جلیقهٔ نجات",
+      "correctAnswerEn": "life jacket",
+      "audioAsset": "audio/be5_unit_05_v03_word.ogg",
+      "audioTextEn": "life jacket",
+      "answerAudioAsset": "audio/be5_unit_05_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “life jacket” in this lesson.",
+      "explanationEn": "life jacket: We can talk about “life jacket” in this lesson.",
+      "explanationFa": "life jacket یعنی «جلیقهٔ نجات». مثال: We can talk about “life jacket” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "life_jacket",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_05_v03"
+    },
+    {
+      "id": "be5_unit_05_ex04",
+      "unitId": "be5_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of while.",
+      "promptEnOnly": "Choose the meaning of while.",
+      "promptFa": "معنی فارسی واژهٔ while کدام است؟",
+      "options": [
+        "درحالی‌که",
+        "محل اردو",
+        "کلاه ایمنی",
+        "جلیقهٔ نجات"
+      ],
+      "optionsEn": [
+        "while",
+        "campsite",
+        "helmet",
+        "life jacket"
+      ],
+      "correctAnswer": "درحالی‌که",
+      "correctAnswerEn": "while",
+      "audioAsset": "audio/be5_unit_05_v04_word.ogg",
+      "audioTextEn": "while",
+      "answerAudioAsset": "audio/be5_unit_05_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “while” in this lesson.",
+      "explanationEn": "while: We can talk about “while” in this lesson.",
+      "explanationFa": "while یعنی «درحالی‌که». مثال: We can talk about “while” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "while",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be5_unit_05_v04"
+    },
+    {
+      "id": "be5_unit_05_ex_blank",
+      "unitId": "be5_unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I was hiking when it began to _____.",
+      "promptEnOnly": "Complete the model answer: I was hiking when it began to _____.",
+      "promptFa": "پاسخ را کامل کن: I was hiking when it began to _____.",
+      "options": [
+        "rain",
+        "campsite",
+        "helmet",
+        "life jacket"
+      ],
+      "optionsEn": [
+        "rain",
+        "campsite",
+        "helmet",
+        "life jacket"
+      ],
+      "correctAnswer": "rain",
+      "correctAnswerEn": "rain",
+      "explanationEn": "The complete answer is: I was hiking when it began to rain.",
+      "explanationFa": "پاسخ کامل این است: I was hiking when it began to rain.",
+      "answerAudioAsset": "audio/be5_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I was hiking when it began to rain.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be5_unit_05_ex_grammar",
+      "unitId": "be5_unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "was",
+        "hiking",
+        "when",
+        "it",
+        "began",
+        "to",
+        "rain."
+      ],
+      "optionsEn": [
+        "I",
+        "was",
+        "hiking",
+        "when",
+        "it",
+        "began",
+        "to",
+        "rain."
+      ],
+      "correctAnswer": "I was hiking when it began to rain.",
+      "correctAnswerEn": "I was hiking when it began to rain.",
+      "explanationEn": "Read the sentence aloud: I was hiking when it began to rain.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be5_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I was hiking when it began to rain.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 56–67",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

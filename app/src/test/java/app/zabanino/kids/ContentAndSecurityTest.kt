@@ -21,6 +21,7 @@ import app.zabanino.kids.data.model.LearningPackStatus
 import app.zabanino.kids.data.model.LearningVerificationStatus
 import app.zabanino.kids.data.database.FeedbackCategory
 import app.zabanino.kids.data.database.FeedbackReportEntity
+import app.zabanino.kids.data.model.BookReferenceStatus
 import app.zabanino.kids.data.model.ExerciseType
 import app.zabanino.kids.data.model.LearnerAgePolicy
 import app.zabanino.kids.ui.components.WordIllustrationRegistry
@@ -43,21 +44,26 @@ class ContentAndSecurityTest {
         text?.any { it in '\u0600'..'\u06FF' } == true
 
     @Test
-    fun learningSeriesCatalogKeepsSixLevelsDistinctAndUnverifiedPacksUnavailable() {
+    fun learningSeriesCatalogKeepsSixLevelsDistinctAndOnlyEnablesPacksWithManifests() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val repository = LearningSeriesCatalogRepository(AssetContentDataSource(context))
         val catalog = repository.load()
         val report = repository.validate(catalog)
 
         assertTrue("Catalog errors: ${report.errors}", report.isValid)
-        assertEquals(1, catalog.series.size)
-        val levels = catalog.series.single().levels.sortedBy { it.levelNumber }
+        assertEquals(2, catalog.series.size)
+        val levels = catalog.series.first { it.seriesId == "bigenglish" }.levels.sortedBy { it.levelNumber }
+        val bigFunLevels = catalog.series.first { it.seriesId == "newbigfun" }.levels.sortedBy { it.levelNumber }
+        assertEquals((1..3).toList(), bigFunLevels.map { it.levelNumber })
+        assertTrue(bigFunLevels.all { it.packStatus == LearningPackStatus.CURRENT_APP_PACK })
+        assertEquals((1..3).map { "series/newbigfun-$it/manifest.json" }, bigFunLevels.map { it.currentContentManifest })
         assertEquals((1..6).toList(), levels.map { it.levelNumber })
         assertEquals(6, levels.map { it.levelId }.distinct().size)
         assertEquals(LearningPackStatus.CURRENT_APP_PACK, levels.first().packStatus)
         assertEquals("manifest.json", levels.first().currentContentManifest)
-        assertTrue(levels.drop(1).all { it.packStatus == LearningPackStatus.NOT_IMPLEMENTED })
-        assertTrue(levels.drop(1).all { it.currentContentManifest == null })
+        assertTrue(levels.drop(1).all { it.packStatus == LearningPackStatus.CURRENT_APP_PACK })
+        assertEquals("series/bigenglish-2/manifest.json", levels[1].currentContentManifest)
+        assertEquals((3..6).map { "series/bigenglish-$it/manifest.json" }, levels.drop(2).map { it.currentContentManifest })
         assertTrue(levels.all { it.pageMappingStatus == LearningVerificationStatus.PENDING_VERIFICATION })
         assertTrue(levels.all { it.sourceVerificationStatus == LearningVerificationStatus.PENDING_VERIFICATION })
         assertTrue(levels.all { it.rightsReviewStatus == LearningVerificationStatus.PENDING_VERIFICATION })
@@ -65,11 +71,67 @@ class ContentAndSecurityTest {
     }
 
     @Test
+    fun bigEnglishLevelTwoPackLoadsAsNineOriginalValidatedUnits() = runTest {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val repository = ContentRepository(AssetContentDataSource(context))
+        val bundle = repository.loadCurriculum("series/bigenglish-2/manifest.json")
+
+        assertEquals(9, bundle.units.size)
+        assertTrue(bundle.validationIssues.joinToString("\\n"), bundle.validationIssues.isEmpty())
+        assertTrue(bundle.units.all { it.exercises.size == it.vocabulary.size + 2 && it.lessons.size == 3 })
+        assertTrue(bundle.units.all { unit ->
+            unit.lessons[0].exerciseIds.size == unit.vocabulary.size &&
+                unit.lessons[1].exerciseIds.size == 2 &&
+                unit.lessons[2].exerciseIds.size == unit.exercises.size
+        })
+        assertTrue(bundle.units.all { unit ->
+            unit.vocabulary.all { it.sourceTag.name == "EXTRA_PRACTICE" } &&
+                unit.exercises.all { it.sourceTag.name == "EXTRA_PRACTICE" }
+        })
+    }
+
+    @Test
+    fun everyBookLevelLoadsItsOwnNineUnitCourse() = runTest {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val catalog = LearningSeriesCatalogRepository(AssetContentDataSource(context)).load()
+        val content = ContentRepository(AssetContentDataSource(context))
+        val levels = catalog.series.flatMap { it.levels }
+
+        assertEquals(9, levels.size)
+        levels.forEach { level ->
+            val manifest = requireNotNull(level.currentContentManifest)
+            val bundle = content.loadCurriculum(manifest)
+            assertTrue("${level.levelId}: ${bundle.validationIssues}", bundle.validationIssues.isEmpty())
+            assertTrue("${level.levelId} must show which companion sections are covered", bundle.units.all { it.bookAlignment.alignedSections.isNotEmpty() })
+            assertTrue("${level.levelId} lessons need a child-friendly reflection prompt", bundle.units.all { unit -> unit.lessons.all { it.selfCheckEn.isNotBlank() && it.selfCheckFa.isNotBlank() } })
+            assertTrue("${level.levelId} units need an original cross-curricular task", bundle.units.all { it.clil.projectPromptEn.isNotBlank() && it.clil.projectPromptFa.isNotBlank() })
+            if (level.levelId == "bigenglish.ae.2e.level1") {
+                assertEquals("pp. 4–15", bundle.units.first { it.unitNumber == 1 }.bookAlignment.studentBookPages)
+                assertEquals("pp. a–d", bundle.units.first { it.unitNumber == 0 }.bookAlignment.studentBookPages)
+            }
+            if (level.levelId == "bigenglish.ae.2e.level2") {
+                assertEquals("pp. 4–15", bundle.units.first().bookAlignment.studentBookPages)
+                assertEquals(BookReferenceStatus.VERIFIED, bundle.units.first().bookAlignment.studentBookPageStatus)
+            }
+            if (level.levelId == "newbigfun.level1") {
+                assertEquals("pp. 1–14", bundle.units.first().bookAlignment.studentBookPages)
+                assertEquals("pp. 1–10", bundle.units.first().bookAlignment.workbookPages)
+                assertEquals(BookReferenceStatus.VERIFIED, bundle.units.first().bookAlignment.workbookPageStatus)
+            }
+            if (level.levelId != "bigenglish.ae.2e.level1") {
+                assertEquals("${level.levelId} must have nine units", 9, bundle.units.size)
+                assertTrue(bundle.units.all { it.lessons.size == 3 })
+                assertTrue("${level.levelId} must have multiple usable practice activities per unit", bundle.units.all { it.exercises.size >= 6 })
+            }
+        }
+    }
+
+    @Test
     fun seriesCatalogRejectsUnsafeOrMissingManifestForCurrentPack() {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val repository = LearningSeriesCatalogRepository(AssetContentDataSource(context))
         val catalog = repository.load()
-        val series = catalog.series.single()
+        val series = catalog.series.first { it.seriesId == "bigenglish" }
         val currentLevel = series.levels.first { it.packStatus == LearningPackStatus.CURRENT_APP_PACK }
 
         val unsafe = catalog.copy(

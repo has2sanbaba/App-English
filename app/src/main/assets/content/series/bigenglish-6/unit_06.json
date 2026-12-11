@@ -1,0 +1,545 @@
+{
+  "id": "be6_unit_06",
+  "order": 6,
+  "unitNumber": 6,
+  "code": "BE6-U6",
+  "titleEn": "The Coolest School Subjects",
+  "titleFa": "جذاب‌ترین درس‌های مدرسه",
+  "subtitleEn": "Original practice for the coolest school subjects",
+  "subtitleFa": "مقایسهٔ مقدار با more/less/fewer",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 68–79",
+  "objectives": [
+    {
+      "en": "Use English to talk about the coolest school subjects.",
+      "fa": "مقایسهٔ مقدار با more/less/fewer"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be6_unit_06_v01",
+      "unitId": "be6_unit_06",
+      "wordEn": "literature",
+      "meaningFa": "ادبیات",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_06_v01_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_06_v01_example.ogg",
+      "imageKey": "literature",
+      "exampleEn": "We can talk about “literature” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «ادبیات» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_06_v02",
+      "unitId": "be6_unit_06",
+      "wordEn": "democracy",
+      "meaningFa": "مردم‌سالاری",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_06_v02_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_06_v02_example.ogg",
+      "imageKey": "democracy",
+      "exampleEn": "We can talk about “democracy” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «مردم‌سالاری» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_06_v03",
+      "unitId": "be6_unit_06",
+      "wordEn": "mammal",
+      "meaningFa": "پستاندار",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_06_v03_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_06_v03_example.ogg",
+      "imageKey": "mammal",
+      "exampleEn": "We can talk about “mammal” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پستاندار» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_06_v04",
+      "unitId": "be6_unit_06",
+      "wordEn": "fewer",
+      "meaningFa": "تعداد کمتر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_06_v04_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_06_v04_example.ogg",
+      "imageKey": "fewer",
+      "exampleEn": "We can talk about “fewer” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «تعداد کمتر» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be6_unit_06_grammar",
+      "unitId": "be6_unit_06",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Which subject has the most projects? — Science has more projects this term.",
+      "examples": [
+        {
+          "en": "Which subject has the most projects?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be6_unit_06_grammar_question.ogg"
+        },
+        {
+          "en": "Science has more projects this term.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be6_unit_06_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be6_unit_06_dialogue",
+      "unitId": "be6_unit_06",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Which subject has the most projects?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be6_unit_06_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Science has more projects this term.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be6_unit_06_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be6_unit_06_phonics_all.ogg",
+    "audioTextEn": "literature. democracy. mammal",
+    "blendWords": [
+      {
+        "parts": "literature",
+        "word": "literature",
+        "fa": "ادبیات",
+        "audioAsset": "audio/be6_unit_06_phonics_01.ogg"
+      },
+      {
+        "parts": "democracy",
+        "word": "democracy",
+        "fa": "مردم‌سالاری",
+        "audioAsset": "audio/be6_unit_06_phonics_02.ogg"
+      },
+      {
+        "parts": "mammal",
+        "word": "mammal",
+        "fa": "پستاندار",
+        "audioAsset": "audio/be6_unit_06_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about the coolest school subjects and describe one example.",
+    "summaryFa": "مقایسهٔ مقدار با more/less/fewer",
+    "keyWords": [
+      {
+        "en": "literature",
+        "fa": "ادبیات"
+      },
+      {
+        "en": "democracy",
+        "fa": "مردم‌سالاری"
+      },
+      {
+        "en": "mammal",
+        "fa": "پستاندار"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “The Coolest School Subjects”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «جذاب‌ترین درس‌های مدرسه» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be6_unit_06_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about the coolest school subjects.",
+        "fa": "سام و مینا دربارهٔ جذاب‌ترین درس‌های مدرسه یاد می‌گیرند.",
+        "audioAsset": "audio/be6_unit_06_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be6_unit_06_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be6_unit_06_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be6_unit_06_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be6_unit_06_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be6_unit_06_lesson1",
+      "unitId": "be6_unit_06",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about the coolest school subjects."
+      ],
+      "vocabularyIds": [
+        "be6_unit_06_v01",
+        "be6_unit_06_v02",
+        "be6_unit_06_v03",
+        "be6_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_06_ex01",
+        "be6_unit_06_ex02",
+        "be6_unit_06_ex03",
+        "be6_unit_06_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be6_unit_06_lesson2",
+      "unitId": "be6_unit_06",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about the coolest school subjects."
+      ],
+      "vocabularyIds": [
+        "be6_unit_06_v01",
+        "be6_unit_06_v02",
+        "be6_unit_06_v03",
+        "be6_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_06_ex_blank",
+        "be6_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be6_unit_06_lesson3",
+      "unitId": "be6_unit_06",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about the coolest school subjects."
+      ],
+      "vocabularyIds": [
+        "be6_unit_06_v01",
+        "be6_unit_06_v02",
+        "be6_unit_06_v03",
+        "be6_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_06_ex01",
+        "be6_unit_06_ex02",
+        "be6_unit_06_ex03",
+        "be6_unit_06_ex04",
+        "be6_unit_06_ex_blank",
+        "be6_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be6_unit_06_ex01",
+      "unitId": "be6_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of literature.",
+      "promptEnOnly": "Choose the meaning of literature.",
+      "promptFa": "معنی فارسی واژهٔ literature کدام است؟",
+      "options": [
+        "ادبیات",
+        "مردم‌سالاری",
+        "پستاندار",
+        "تعداد کمتر"
+      ],
+      "optionsEn": [
+        "literature",
+        "democracy",
+        "mammal",
+        "fewer"
+      ],
+      "correctAnswer": "ادبیات",
+      "correctAnswerEn": "literature",
+      "audioAsset": "audio/be6_unit_06_v01_word.ogg",
+      "audioTextEn": "literature",
+      "answerAudioAsset": "audio/be6_unit_06_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “literature” in this lesson.",
+      "explanationEn": "literature: We can talk about “literature” in this lesson.",
+      "explanationFa": "literature یعنی «ادبیات». مثال: We can talk about “literature” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "literature",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_06_v01"
+    },
+    {
+      "id": "be6_unit_06_ex02",
+      "unitId": "be6_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of democracy.",
+      "promptEnOnly": "Choose the meaning of democracy.",
+      "promptFa": "معنی فارسی واژهٔ democracy کدام است؟",
+      "options": [
+        "مردم‌سالاری",
+        "ادبیات",
+        "پستاندار",
+        "تعداد کمتر"
+      ],
+      "optionsEn": [
+        "democracy",
+        "literature",
+        "mammal",
+        "fewer"
+      ],
+      "correctAnswer": "مردم‌سالاری",
+      "correctAnswerEn": "democracy",
+      "audioAsset": "audio/be6_unit_06_v02_word.ogg",
+      "audioTextEn": "democracy",
+      "answerAudioAsset": "audio/be6_unit_06_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “democracy” in this lesson.",
+      "explanationEn": "democracy: We can talk about “democracy” in this lesson.",
+      "explanationFa": "democracy یعنی «مردم‌سالاری». مثال: We can talk about “democracy” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "democracy",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_06_v02"
+    },
+    {
+      "id": "be6_unit_06_ex03",
+      "unitId": "be6_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of mammal.",
+      "promptEnOnly": "Choose the meaning of mammal.",
+      "promptFa": "معنی فارسی واژهٔ mammal کدام است؟",
+      "options": [
+        "پستاندار",
+        "ادبیات",
+        "مردم‌سالاری",
+        "تعداد کمتر"
+      ],
+      "optionsEn": [
+        "mammal",
+        "literature",
+        "democracy",
+        "fewer"
+      ],
+      "correctAnswer": "پستاندار",
+      "correctAnswerEn": "mammal",
+      "audioAsset": "audio/be6_unit_06_v03_word.ogg",
+      "audioTextEn": "mammal",
+      "answerAudioAsset": "audio/be6_unit_06_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “mammal” in this lesson.",
+      "explanationEn": "mammal: We can talk about “mammal” in this lesson.",
+      "explanationFa": "mammal یعنی «پستاندار». مثال: We can talk about “mammal” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "mammal",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_06_v03"
+    },
+    {
+      "id": "be6_unit_06_ex04",
+      "unitId": "be6_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of fewer.",
+      "promptEnOnly": "Choose the meaning of fewer.",
+      "promptFa": "معنی فارسی واژهٔ fewer کدام است؟",
+      "options": [
+        "تعداد کمتر",
+        "ادبیات",
+        "مردم‌سالاری",
+        "پستاندار"
+      ],
+      "optionsEn": [
+        "fewer",
+        "literature",
+        "democracy",
+        "mammal"
+      ],
+      "correctAnswer": "تعداد کمتر",
+      "correctAnswerEn": "fewer",
+      "audioAsset": "audio/be6_unit_06_v04_word.ogg",
+      "audioTextEn": "fewer",
+      "answerAudioAsset": "audio/be6_unit_06_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “fewer” in this lesson.",
+      "explanationEn": "fewer: We can talk about “fewer” in this lesson.",
+      "explanationFa": "fewer یعنی «تعداد کمتر». مثال: We can talk about “fewer” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "fewer",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_06_v04"
+    },
+    {
+      "id": "be6_unit_06_ex_blank",
+      "unitId": "be6_unit_06",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Science has more projects this _____.",
+      "promptEnOnly": "Complete the model answer: Science has more projects this _____.",
+      "promptFa": "پاسخ را کامل کن: Science has more projects this _____.",
+      "options": [
+        "term",
+        "literature",
+        "democracy",
+        "mammal"
+      ],
+      "optionsEn": [
+        "term",
+        "literature",
+        "democracy",
+        "mammal"
+      ],
+      "correctAnswer": "term",
+      "correctAnswerEn": "term",
+      "explanationEn": "The complete answer is: Science has more projects this term.",
+      "explanationFa": "پاسخ کامل این است: Science has more projects this term.",
+      "answerAudioAsset": "audio/be6_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "Science has more projects this term.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_06_ex_grammar",
+      "unitId": "be6_unit_06",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Science",
+        "has",
+        "more",
+        "projects",
+        "this",
+        "term."
+      ],
+      "optionsEn": [
+        "Science",
+        "has",
+        "more",
+        "projects",
+        "this",
+        "term."
+      ],
+      "correctAnswer": "Science has more projects this term.",
+      "correctAnswerEn": "Science has more projects this term.",
+      "explanationEn": "Read the sentence aloud: Science has more projects this term.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be6_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "Science has more projects this term.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 68–79",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "id": "be4_unit_02",
+  "order": 2,
+  "unitNumber": 2,
+  "code": "BE4-U2",
+  "titleEn": "Our Schedule",
+  "titleFa": "برنامهٔ ما",
+  "subtitleEn": "Original practice for our schedule",
+  "subtitleFa": "برنامه‌ها، آیندهٔ نزدیک و دفعات انجام کار",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 16–27",
+  "objectives": [
+    {
+      "en": "Use English to talk about our schedule.",
+      "fa": "برنامه‌ها، آیندهٔ نزدیک و دفعات انجام کار"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be4_unit_02_v01",
+      "unitId": "be4_unit_02",
+      "wordEn": "schedule",
+      "meaningFa": "برنامهٔ زمانی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_02_v01_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_02_v01_example.ogg",
+      "imageKey": "schedule",
+      "exampleEn": "We can talk about “schedule” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «برنامهٔ زمانی» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_02_v02",
+      "unitId": "be4_unit_02",
+      "wordEn": "once a week",
+      "meaningFa": "هفته‌ای یک بار",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_02_v02_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_02_v02_example.ogg",
+      "imageKey": "once_a_week",
+      "exampleEn": "We can talk about “once a week” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «هفته‌ای یک بار» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_02_v03",
+      "unitId": "be4_unit_02",
+      "wordEn": "after school",
+      "meaningFa": "بعد از مدرسه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_02_v03_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_02_v03_example.ogg",
+      "imageKey": "after_school",
+      "exampleEn": "We can talk about “after school” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «بعد از مدرسه» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_02_v04",
+      "unitId": "be4_unit_02",
+      "wordEn": "practice",
+      "meaningFa": "تمرین کردن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_02_v04_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_02_v04_example.ogg",
+      "imageKey": "practice",
+      "exampleEn": "We can talk about “practice” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «تمرین کردن» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be4_unit_02_grammar",
+      "unitId": "be4_unit_02",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "How often do you practice music? — I practice twice a week.",
+      "examples": [
+        {
+          "en": "How often do you practice music?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be4_unit_02_grammar_question.ogg"
+        },
+        {
+          "en": "I practice twice a week.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be4_unit_02_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be4_unit_02_dialogue",
+      "unitId": "be4_unit_02",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "How often do you practice music?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be4_unit_02_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I practice twice a week.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be4_unit_02_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be4_unit_02_phonics_all.ogg",
+    "audioTextEn": "schedule. once a week. after school",
+    "blendWords": [
+      {
+        "parts": "schedule",
+        "word": "schedule",
+        "fa": "برنامهٔ زمانی",
+        "audioAsset": "audio/be4_unit_02_phonics_01.ogg"
+      },
+      {
+        "parts": "once a week",
+        "word": "once a week",
+        "fa": "هفته‌ای یک بار",
+        "audioAsset": "audio/be4_unit_02_phonics_02.ogg"
+      },
+      {
+        "parts": "after school",
+        "word": "after school",
+        "fa": "بعد از مدرسه",
+        "audioAsset": "audio/be4_unit_02_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about our schedule and describe one example.",
+    "summaryFa": "برنامه‌ها، آیندهٔ نزدیک و دفعات انجام کار",
+    "keyWords": [
+      {
+        "en": "schedule",
+        "fa": "برنامهٔ زمانی"
+      },
+      {
+        "en": "once a week",
+        "fa": "هفته‌ای یک بار"
+      },
+      {
+        "en": "after school",
+        "fa": "بعد از مدرسه"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Our Schedule”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «برنامهٔ ما» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be4_unit_02_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about our schedule.",
+        "fa": "سام و مینا دربارهٔ برنامهٔ ما یاد می‌گیرند.",
+        "audioAsset": "audio/be4_unit_02_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be4_unit_02_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be4_unit_02_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be4_unit_02_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be4_unit_02_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be4_unit_02_lesson1",
+      "unitId": "be4_unit_02",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about our schedule."
+      ],
+      "vocabularyIds": [
+        "be4_unit_02_v01",
+        "be4_unit_02_v02",
+        "be4_unit_02_v03",
+        "be4_unit_02_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_02_ex01",
+        "be4_unit_02_ex02",
+        "be4_unit_02_ex03",
+        "be4_unit_02_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be4_unit_02_lesson2",
+      "unitId": "be4_unit_02",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about our schedule."
+      ],
+      "vocabularyIds": [
+        "be4_unit_02_v01",
+        "be4_unit_02_v02",
+        "be4_unit_02_v03",
+        "be4_unit_02_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_02_ex_blank",
+        "be4_unit_02_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be4_unit_02_lesson3",
+      "unitId": "be4_unit_02",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about our schedule."
+      ],
+      "vocabularyIds": [
+        "be4_unit_02_v01",
+        "be4_unit_02_v02",
+        "be4_unit_02_v03",
+        "be4_unit_02_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_02_ex01",
+        "be4_unit_02_ex02",
+        "be4_unit_02_ex03",
+        "be4_unit_02_ex04",
+        "be4_unit_02_ex_blank",
+        "be4_unit_02_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be4_unit_02_ex01",
+      "unitId": "be4_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of schedule.",
+      "promptEnOnly": "Choose the meaning of schedule.",
+      "promptFa": "معنی فارسی واژهٔ schedule کدام است؟",
+      "options": [
+        "برنامهٔ زمانی",
+        "هفته‌ای یک بار",
+        "بعد از مدرسه",
+        "تمرین کردن"
+      ],
+      "optionsEn": [
+        "schedule",
+        "once a week",
+        "after school",
+        "practice"
+      ],
+      "correctAnswer": "برنامهٔ زمانی",
+      "correctAnswerEn": "schedule",
+      "audioAsset": "audio/be4_unit_02_v01_word.ogg",
+      "audioTextEn": "schedule",
+      "answerAudioAsset": "audio/be4_unit_02_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “schedule” in this lesson.",
+      "explanationEn": "schedule: We can talk about “schedule” in this lesson.",
+      "explanationFa": "schedule یعنی «برنامهٔ زمانی». مثال: We can talk about “schedule” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "schedule",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_02_v01"
+    },
+    {
+      "id": "be4_unit_02_ex02",
+      "unitId": "be4_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of once a week.",
+      "promptEnOnly": "Choose the meaning of once a week.",
+      "promptFa": "معنی فارسی واژهٔ once a week کدام است؟",
+      "options": [
+        "هفته‌ای یک بار",
+        "برنامهٔ زمانی",
+        "بعد از مدرسه",
+        "تمرین کردن"
+      ],
+      "optionsEn": [
+        "once a week",
+        "schedule",
+        "after school",
+        "practice"
+      ],
+      "correctAnswer": "هفته‌ای یک بار",
+      "correctAnswerEn": "once a week",
+      "audioAsset": "audio/be4_unit_02_v02_word.ogg",
+      "audioTextEn": "once a week",
+      "answerAudioAsset": "audio/be4_unit_02_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “once a week” in this lesson.",
+      "explanationEn": "once a week: We can talk about “once a week” in this lesson.",
+      "explanationFa": "once a week یعنی «هفته‌ای یک بار». مثال: We can talk about “once a week” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "once_a_week",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_02_v02"
+    },
+    {
+      "id": "be4_unit_02_ex03",
+      "unitId": "be4_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of after school.",
+      "promptEnOnly": "Choose the meaning of after school.",
+      "promptFa": "معنی فارسی واژهٔ after school کدام است؟",
+      "options": [
+        "بعد از مدرسه",
+        "برنامهٔ زمانی",
+        "هفته‌ای یک بار",
+        "تمرین کردن"
+      ],
+      "optionsEn": [
+        "after school",
+        "schedule",
+        "once a week",
+        "practice"
+      ],
+      "correctAnswer": "بعد از مدرسه",
+      "correctAnswerEn": "after school",
+      "audioAsset": "audio/be4_unit_02_v03_word.ogg",
+      "audioTextEn": "after school",
+      "answerAudioAsset": "audio/be4_unit_02_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “after school” in this lesson.",
+      "explanationEn": "after school: We can talk about “after school” in this lesson.",
+      "explanationFa": "after school یعنی «بعد از مدرسه». مثال: We can talk about “after school” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "after_school",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_02_v03"
+    },
+    {
+      "id": "be4_unit_02_ex04",
+      "unitId": "be4_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of practice.",
+      "promptEnOnly": "Choose the meaning of practice.",
+      "promptFa": "معنی فارسی واژهٔ practice کدام است؟",
+      "options": [
+        "تمرین کردن",
+        "برنامهٔ زمانی",
+        "هفته‌ای یک بار",
+        "بعد از مدرسه"
+      ],
+      "optionsEn": [
+        "practice",
+        "schedule",
+        "once a week",
+        "after school"
+      ],
+      "correctAnswer": "تمرین کردن",
+      "correctAnswerEn": "practice",
+      "audioAsset": "audio/be4_unit_02_v04_word.ogg",
+      "audioTextEn": "practice",
+      "answerAudioAsset": "audio/be4_unit_02_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “practice” in this lesson.",
+      "explanationEn": "practice: We can talk about “practice” in this lesson.",
+      "explanationFa": "practice یعنی «تمرین کردن». مثال: We can talk about “practice” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "practice",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_02_v04"
+    },
+    {
+      "id": "be4_unit_02_ex_blank",
+      "unitId": "be4_unit_02",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I practice twice a _____.",
+      "promptEnOnly": "Complete the model answer: I practice twice a _____.",
+      "promptFa": "پاسخ را کامل کن: I practice twice a _____.",
+      "options": [
+        "week",
+        "schedule",
+        "once a week",
+        "after school"
+      ],
+      "optionsEn": [
+        "week",
+        "schedule",
+        "once a week",
+        "after school"
+      ],
+      "correctAnswer": "week",
+      "correctAnswerEn": "week",
+      "explanationEn": "The complete answer is: I practice twice a week.",
+      "explanationFa": "پاسخ کامل این است: I practice twice a week.",
+      "answerAudioAsset": "audio/be4_unit_02_grammar_answer.ogg",
+      "answerAudioTextEn": "I practice twice a week.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_02_ex_grammar",
+      "unitId": "be4_unit_02",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "practice",
+        "twice",
+        "a",
+        "week."
+      ],
+      "optionsEn": [
+        "I",
+        "practice",
+        "twice",
+        "a",
+        "week."
+      ],
+      "correctAnswer": "I practice twice a week.",
+      "correctAnswerEn": "I practice twice a week.",
+      "explanationEn": "Read the sentence aloud: I practice twice a week.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be4_unit_02_grammar_answer.ogg",
+      "answerAudioTextEn": "I practice twice a week.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 16–27",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

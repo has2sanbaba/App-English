@@ -524,9 +524,9 @@ private fun ZabaninoNavHost(
         composable(Routes.SERIES_LIBRARY) {
             LearningSeriesLibraryScreen(
                 catalogState = seriesCatalogState,
-                appState = state,
                 onBack = { navController.popBackStack() },
-                onOpenAvailableLevel = { _: LearningBookLevel ->
+                onOpenAvailableLevel = { level: LearningBookLevel ->
+                    level.currentContentManifest?.let(viewModel::selectLearningPack)
                     navController.navigate(Routes.CURRICULUM) {
                         launchSingleTop = true
                     }

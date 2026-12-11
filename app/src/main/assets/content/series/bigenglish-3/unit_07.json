@@ -1,0 +1,543 @@
+{
+  "id": "be3_unit_07",
+  "order": 7,
+  "unitNumber": 7,
+  "code": "BE3-U7",
+  "titleEn": "Fabulous Food!",
+  "titleFa": "خوراکی‌های عالی",
+  "subtitleEn": "Original practice for fabulous food!",
+  "subtitleFa": "خوراکی‌ها و some/any",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 84–95",
+  "objectives": [
+    {
+      "en": "Use English to talk about fabulous food!.",
+      "fa": "خوراکی‌ها و some/any"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be3_unit_07_v01",
+      "unitId": "be3_unit_07",
+      "wordEn": "cucumber",
+      "meaningFa": "خیار",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_07_v01_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_07_v01_example.ogg",
+      "imageKey": "cucumber",
+      "exampleEn": "We can talk about “cucumber” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «خیار» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_07_v02",
+      "unitId": "be3_unit_07",
+      "wordEn": "lettuce",
+      "meaningFa": "کاهو",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_07_v02_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_07_v02_example.ogg",
+      "imageKey": "lettuce",
+      "exampleEn": "We can talk about “lettuce” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «کاهو» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_07_v03",
+      "unitId": "be3_unit_07",
+      "wordEn": "olive",
+      "meaningFa": "زیتون",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_07_v03_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_07_v03_example.ogg",
+      "imageKey": "olive",
+      "exampleEn": "We can talk about “olive” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «زیتون» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_07_v04",
+      "unitId": "be3_unit_07",
+      "wordEn": "turkey",
+      "meaningFa": "بوقلمون",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_07_v04_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_07_v04_example.ogg",
+      "imageKey": "turkey",
+      "exampleEn": "We can talk about “turkey” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «بوقلمون» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be3_unit_07_grammar",
+      "unitId": "be3_unit_07",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Are there any olives? — Yes, there are some olives.",
+      "examples": [
+        {
+          "en": "Are there any olives?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be3_unit_07_grammar_question.ogg"
+        },
+        {
+          "en": "Yes, there are some olives.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be3_unit_07_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be3_unit_07_dialogue",
+      "unitId": "be3_unit_07",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Are there any olives?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be3_unit_07_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Yes, there are some olives.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be3_unit_07_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be3_unit_07_phonics_all.ogg",
+    "audioTextEn": "cucumber. lettuce. olive",
+    "blendWords": [
+      {
+        "parts": "cucumber",
+        "word": "cucumber",
+        "fa": "خیار",
+        "audioAsset": "audio/be3_unit_07_phonics_01.ogg"
+      },
+      {
+        "parts": "lettuce",
+        "word": "lettuce",
+        "fa": "کاهو",
+        "audioAsset": "audio/be3_unit_07_phonics_02.ogg"
+      },
+      {
+        "parts": "olive",
+        "word": "olive",
+        "fa": "زیتون",
+        "audioAsset": "audio/be3_unit_07_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about fabulous food! and describe one example.",
+    "summaryFa": "خوراکی‌ها و some/any",
+    "keyWords": [
+      {
+        "en": "cucumber",
+        "fa": "خیار"
+      },
+      {
+        "en": "lettuce",
+        "fa": "کاهو"
+      },
+      {
+        "en": "olive",
+        "fa": "زیتون"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Fabulous Food!”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «خوراکی‌های عالی» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be3_unit_07_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about fabulous food!.",
+        "fa": "سام و مینا دربارهٔ خوراکی‌های عالی یاد می‌گیرند.",
+        "audioAsset": "audio/be3_unit_07_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be3_unit_07_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be3_unit_07_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be3_unit_07_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be3_unit_07_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be3_unit_07_lesson1",
+      "unitId": "be3_unit_07",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about fabulous food!."
+      ],
+      "vocabularyIds": [
+        "be3_unit_07_v01",
+        "be3_unit_07_v02",
+        "be3_unit_07_v03",
+        "be3_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_07_ex01",
+        "be3_unit_07_ex02",
+        "be3_unit_07_ex03",
+        "be3_unit_07_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be3_unit_07_lesson2",
+      "unitId": "be3_unit_07",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about fabulous food!."
+      ],
+      "vocabularyIds": [
+        "be3_unit_07_v01",
+        "be3_unit_07_v02",
+        "be3_unit_07_v03",
+        "be3_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_07_ex_blank",
+        "be3_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be3_unit_07_lesson3",
+      "unitId": "be3_unit_07",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about fabulous food!."
+      ],
+      "vocabularyIds": [
+        "be3_unit_07_v01",
+        "be3_unit_07_v02",
+        "be3_unit_07_v03",
+        "be3_unit_07_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_07_ex01",
+        "be3_unit_07_ex02",
+        "be3_unit_07_ex03",
+        "be3_unit_07_ex04",
+        "be3_unit_07_ex_blank",
+        "be3_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be3_unit_07_ex01",
+      "unitId": "be3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of cucumber.",
+      "promptEnOnly": "Choose the meaning of cucumber.",
+      "promptFa": "معنی فارسی واژهٔ cucumber کدام است؟",
+      "options": [
+        "خیار",
+        "کاهو",
+        "زیتون",
+        "بوقلمون"
+      ],
+      "optionsEn": [
+        "cucumber",
+        "lettuce",
+        "olive",
+        "turkey"
+      ],
+      "correctAnswer": "خیار",
+      "correctAnswerEn": "cucumber",
+      "audioAsset": "audio/be3_unit_07_v01_word.ogg",
+      "audioTextEn": "cucumber",
+      "answerAudioAsset": "audio/be3_unit_07_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “cucumber” in this lesson.",
+      "explanationEn": "cucumber: We can talk about “cucumber” in this lesson.",
+      "explanationFa": "cucumber یعنی «خیار». مثال: We can talk about “cucumber” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "cucumber",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_07_v01"
+    },
+    {
+      "id": "be3_unit_07_ex02",
+      "unitId": "be3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of lettuce.",
+      "promptEnOnly": "Choose the meaning of lettuce.",
+      "promptFa": "معنی فارسی واژهٔ lettuce کدام است؟",
+      "options": [
+        "کاهو",
+        "خیار",
+        "زیتون",
+        "بوقلمون"
+      ],
+      "optionsEn": [
+        "lettuce",
+        "cucumber",
+        "olive",
+        "turkey"
+      ],
+      "correctAnswer": "کاهو",
+      "correctAnswerEn": "lettuce",
+      "audioAsset": "audio/be3_unit_07_v02_word.ogg",
+      "audioTextEn": "lettuce",
+      "answerAudioAsset": "audio/be3_unit_07_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “lettuce” in this lesson.",
+      "explanationEn": "lettuce: We can talk about “lettuce” in this lesson.",
+      "explanationFa": "lettuce یعنی «کاهو». مثال: We can talk about “lettuce” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "lettuce",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_07_v02"
+    },
+    {
+      "id": "be3_unit_07_ex03",
+      "unitId": "be3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of olive.",
+      "promptEnOnly": "Choose the meaning of olive.",
+      "promptFa": "معنی فارسی واژهٔ olive کدام است؟",
+      "options": [
+        "زیتون",
+        "خیار",
+        "کاهو",
+        "بوقلمون"
+      ],
+      "optionsEn": [
+        "olive",
+        "cucumber",
+        "lettuce",
+        "turkey"
+      ],
+      "correctAnswer": "زیتون",
+      "correctAnswerEn": "olive",
+      "audioAsset": "audio/be3_unit_07_v03_word.ogg",
+      "audioTextEn": "olive",
+      "answerAudioAsset": "audio/be3_unit_07_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “olive” in this lesson.",
+      "explanationEn": "olive: We can talk about “olive” in this lesson.",
+      "explanationFa": "olive یعنی «زیتون». مثال: We can talk about “olive” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "olive",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_07_v03"
+    },
+    {
+      "id": "be3_unit_07_ex04",
+      "unitId": "be3_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of turkey.",
+      "promptEnOnly": "Choose the meaning of turkey.",
+      "promptFa": "معنی فارسی واژهٔ turkey کدام است؟",
+      "options": [
+        "بوقلمون",
+        "خیار",
+        "کاهو",
+        "زیتون"
+      ],
+      "optionsEn": [
+        "turkey",
+        "cucumber",
+        "lettuce",
+        "olive"
+      ],
+      "correctAnswer": "بوقلمون",
+      "correctAnswerEn": "turkey",
+      "audioAsset": "audio/be3_unit_07_v04_word.ogg",
+      "audioTextEn": "turkey",
+      "answerAudioAsset": "audio/be3_unit_07_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “turkey” in this lesson.",
+      "explanationEn": "turkey: We can talk about “turkey” in this lesson.",
+      "explanationFa": "turkey یعنی «بوقلمون». مثال: We can talk about “turkey” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "turkey",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_07_v04"
+    },
+    {
+      "id": "be3_unit_07_ex_blank",
+      "unitId": "be3_unit_07",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Yes, there are some _____.",
+      "promptEnOnly": "Complete the model answer: Yes, there are some _____.",
+      "promptFa": "پاسخ را کامل کن: Yes, there are some _____.",
+      "options": [
+        "olives",
+        "cucumber",
+        "lettuce",
+        "olive"
+      ],
+      "optionsEn": [
+        "olives",
+        "cucumber",
+        "lettuce",
+        "olive"
+      ],
+      "correctAnswer": "olives",
+      "correctAnswerEn": "olives",
+      "explanationEn": "The complete answer is: Yes, there are some olives.",
+      "explanationFa": "پاسخ کامل این است: Yes, there are some olives.",
+      "answerAudioAsset": "audio/be3_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, there are some olives.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_07_ex_grammar",
+      "unitId": "be3_unit_07",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Yes,",
+        "there",
+        "are",
+        "some",
+        "olives."
+      ],
+      "optionsEn": [
+        "Yes,",
+        "there",
+        "are",
+        "some",
+        "olives."
+      ],
+      "correctAnswer": "Yes, there are some olives.",
+      "correctAnswerEn": "Yes, there are some olives.",
+      "explanationEn": "Read the sentence aloud: Yes, there are some olives.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be3_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, there are some olives.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 84–95",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

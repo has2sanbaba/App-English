@@ -34,14 +34,13 @@ class ContentRepository(
         coerceInputValues = true
     }
 
-    @Volatile
-    private var cachedBundle: CurriculumBundle? = null
+    private val cachedBundles = mutableMapOf<String, CurriculumBundle>()
 
-    suspend fun loadCurriculum(): CurriculumBundle = withContext(ioDispatcher) {
-        cachedBundle?.let { return@withContext it }
+    suspend fun loadCurriculum(manifestPath: String = "manifest.json"): CurriculumBundle = withContext(ioDispatcher) {
+        synchronized(cachedBundles) { cachedBundles[manifestPath] }?.let { return@withContext it }
 
         val issues = mutableListOf<String>()
-        val manifest = parseSafe("manifest.json", ContentManifest(), issues) {
+        val manifest = parseSafe(manifestPath, ContentManifest(), issues) {
             json.decodeFromString<ContentManifest>(it)
         }
 
@@ -98,7 +97,7 @@ class ContentRepository(
 
         val report = ContentValidator.validate(rawBundle)
         val finalBundle = rawBundle.copy(validationIssues = issues + report.issues)
-        cachedBundle = finalBundle
+        synchronized(cachedBundles) { cachedBundles[manifestPath] = finalBundle }
         finalBundle
     }
 
