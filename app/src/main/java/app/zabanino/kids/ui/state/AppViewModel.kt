@@ -291,6 +291,21 @@ class AppViewModel(
         loadLearningSeriesCatalog()
     }
 
+    /** Loads the independently bundled course selected from the learning-series library. */
+    fun selectLearningPack(manifestPath: String) {
+        if (manifestPath.isBlank() || manifestPath.startsWith("/") || manifestPath.split('/').any { it == ".." || it == "." || it.isBlank() }) return
+        viewModelScope.launch {
+            runCatching { container.contentRepository.loadCurriculum(manifestPath) }
+                .onSuccess { bundle ->
+                    curriculumState.value = bundle
+                    contentErrorState.value = null
+                }
+                .onFailure { error ->
+                    contentErrorState.value = error.message ?: "Failed to load the selected learning pack."
+                }
+        }
+    }
+
     private fun loadLearningSeriesCatalog() {
         viewModelScope.launch(Dispatchers.IO) {
             mutableSeriesCatalogState.value = LearningSeriesCatalogUiState(isLoading = true)

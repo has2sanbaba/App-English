@@ -1,0 +1,543 @@
+{
+  "id": "be4_unit_01",
+  "order": 1,
+  "unitNumber": 1,
+  "code": "BE4-U1",
+  "titleEn": "Kids in My Class",
+  "titleFa": "دانش‌آموزان کلاس من",
+  "subtitleEn": "Original practice for kids in my class",
+  "subtitleFa": "توصیف ظاهر و مقایسهٔ آدم‌ها",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 4–15",
+  "objectives": [
+    {
+      "en": "Use English to talk about kids in my class.",
+      "fa": "توصیف ظاهر و مقایسهٔ آدم‌ها"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be4_unit_01_v01",
+      "unitId": "be4_unit_01",
+      "wordEn": "curly",
+      "meaningFa": "فِر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_01_v01_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_01_v01_example.ogg",
+      "imageKey": "curly",
+      "exampleEn": "We can talk about “curly” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «فِر» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_01_v02",
+      "unitId": "be4_unit_01",
+      "wordEn": "straight",
+      "meaningFa": "صاف",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_01_v02_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_01_v02_example.ogg",
+      "imageKey": "straight",
+      "exampleEn": "We can talk about “straight” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «صاف» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_01_v03",
+      "unitId": "be4_unit_01",
+      "wordEn": "friendly",
+      "meaningFa": "خوش‌برخورد",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_01_v03_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_01_v03_example.ogg",
+      "imageKey": "friendly",
+      "exampleEn": "We can talk about “friendly” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «خوش‌برخورد» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_01_v04",
+      "unitId": "be4_unit_01",
+      "wordEn": "glasses",
+      "meaningFa": "عینک",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be4_unit_01_v04_word.ogg",
+      "exampleAudioAsset": "audio/be4_unit_01_v04_example.ogg",
+      "imageKey": "glasses",
+      "exampleEn": "We can talk about “glasses” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «عینک» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be4_unit_01_grammar",
+      "unitId": "be4_unit_01",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Who is taller, Mina or Sara? — Mina is taller than Sara.",
+      "examples": [
+        {
+          "en": "Who is taller, Mina or Sara?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be4_unit_01_grammar_question.ogg"
+        },
+        {
+          "en": "Mina is taller than Sara.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be4_unit_01_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be4_unit_01_dialogue",
+      "unitId": "be4_unit_01",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Who is taller, Mina or Sara?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be4_unit_01_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Mina is taller than Sara.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be4_unit_01_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be4_unit_01_phonics_all.ogg",
+    "audioTextEn": "curly. straight. friendly",
+    "blendWords": [
+      {
+        "parts": "curly",
+        "word": "curly",
+        "fa": "فِر",
+        "audioAsset": "audio/be4_unit_01_phonics_01.ogg"
+      },
+      {
+        "parts": "straight",
+        "word": "straight",
+        "fa": "صاف",
+        "audioAsset": "audio/be4_unit_01_phonics_02.ogg"
+      },
+      {
+        "parts": "friendly",
+        "word": "friendly",
+        "fa": "خوش‌برخورد",
+        "audioAsset": "audio/be4_unit_01_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about kids in my class and describe one example.",
+    "summaryFa": "توصیف ظاهر و مقایسهٔ آدم‌ها",
+    "keyWords": [
+      {
+        "en": "curly",
+        "fa": "فِر"
+      },
+      {
+        "en": "straight",
+        "fa": "صاف"
+      },
+      {
+        "en": "friendly",
+        "fa": "خوش‌برخورد"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Kids in My Class”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «دانش‌آموزان کلاس من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be4_unit_01_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about kids in my class.",
+        "fa": "سام و مینا دربارهٔ دانش‌آموزان کلاس من یاد می‌گیرند.",
+        "audioAsset": "audio/be4_unit_01_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be4_unit_01_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be4_unit_01_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be4_unit_01_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be4_unit_01_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be4_unit_01_lesson1",
+      "unitId": "be4_unit_01",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about kids in my class."
+      ],
+      "vocabularyIds": [
+        "be4_unit_01_v01",
+        "be4_unit_01_v02",
+        "be4_unit_01_v03",
+        "be4_unit_01_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_01_ex01",
+        "be4_unit_01_ex02",
+        "be4_unit_01_ex03",
+        "be4_unit_01_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be4_unit_01_lesson2",
+      "unitId": "be4_unit_01",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about kids in my class."
+      ],
+      "vocabularyIds": [
+        "be4_unit_01_v01",
+        "be4_unit_01_v02",
+        "be4_unit_01_v03",
+        "be4_unit_01_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_01_ex_blank",
+        "be4_unit_01_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be4_unit_01_lesson3",
+      "unitId": "be4_unit_01",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about kids in my class."
+      ],
+      "vocabularyIds": [
+        "be4_unit_01_v01",
+        "be4_unit_01_v02",
+        "be4_unit_01_v03",
+        "be4_unit_01_v04"
+      ],
+      "exerciseIds": [
+        "be4_unit_01_ex01",
+        "be4_unit_01_ex02",
+        "be4_unit_01_ex03",
+        "be4_unit_01_ex04",
+        "be4_unit_01_ex_blank",
+        "be4_unit_01_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be4_unit_01_ex01",
+      "unitId": "be4_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of curly.",
+      "promptEnOnly": "Choose the meaning of curly.",
+      "promptFa": "معنی فارسی واژهٔ curly کدام است؟",
+      "options": [
+        "فِر",
+        "صاف",
+        "خوش‌برخورد",
+        "عینک"
+      ],
+      "optionsEn": [
+        "curly",
+        "straight",
+        "friendly",
+        "glasses"
+      ],
+      "correctAnswer": "فِر",
+      "correctAnswerEn": "curly",
+      "audioAsset": "audio/be4_unit_01_v01_word.ogg",
+      "audioTextEn": "curly",
+      "answerAudioAsset": "audio/be4_unit_01_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “curly” in this lesson.",
+      "explanationEn": "curly: We can talk about “curly” in this lesson.",
+      "explanationFa": "curly یعنی «فِر». مثال: We can talk about “curly” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "curly",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_01_v01"
+    },
+    {
+      "id": "be4_unit_01_ex02",
+      "unitId": "be4_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of straight.",
+      "promptEnOnly": "Choose the meaning of straight.",
+      "promptFa": "معنی فارسی واژهٔ straight کدام است؟",
+      "options": [
+        "صاف",
+        "فِر",
+        "خوش‌برخورد",
+        "عینک"
+      ],
+      "optionsEn": [
+        "straight",
+        "curly",
+        "friendly",
+        "glasses"
+      ],
+      "correctAnswer": "صاف",
+      "correctAnswerEn": "straight",
+      "audioAsset": "audio/be4_unit_01_v02_word.ogg",
+      "audioTextEn": "straight",
+      "answerAudioAsset": "audio/be4_unit_01_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “straight” in this lesson.",
+      "explanationEn": "straight: We can talk about “straight” in this lesson.",
+      "explanationFa": "straight یعنی «صاف». مثال: We can talk about “straight” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "straight",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_01_v02"
+    },
+    {
+      "id": "be4_unit_01_ex03",
+      "unitId": "be4_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of friendly.",
+      "promptEnOnly": "Choose the meaning of friendly.",
+      "promptFa": "معنی فارسی واژهٔ friendly کدام است؟",
+      "options": [
+        "خوش‌برخورد",
+        "فِر",
+        "صاف",
+        "عینک"
+      ],
+      "optionsEn": [
+        "friendly",
+        "curly",
+        "straight",
+        "glasses"
+      ],
+      "correctAnswer": "خوش‌برخورد",
+      "correctAnswerEn": "friendly",
+      "audioAsset": "audio/be4_unit_01_v03_word.ogg",
+      "audioTextEn": "friendly",
+      "answerAudioAsset": "audio/be4_unit_01_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “friendly” in this lesson.",
+      "explanationEn": "friendly: We can talk about “friendly” in this lesson.",
+      "explanationFa": "friendly یعنی «خوش‌برخورد». مثال: We can talk about “friendly” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "friendly",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_01_v03"
+    },
+    {
+      "id": "be4_unit_01_ex04",
+      "unitId": "be4_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of glasses.",
+      "promptEnOnly": "Choose the meaning of glasses.",
+      "promptFa": "معنی فارسی واژهٔ glasses کدام است؟",
+      "options": [
+        "عینک",
+        "فِر",
+        "صاف",
+        "خوش‌برخورد"
+      ],
+      "optionsEn": [
+        "glasses",
+        "curly",
+        "straight",
+        "friendly"
+      ],
+      "correctAnswer": "عینک",
+      "correctAnswerEn": "glasses",
+      "audioAsset": "audio/be4_unit_01_v04_word.ogg",
+      "audioTextEn": "glasses",
+      "answerAudioAsset": "audio/be4_unit_01_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “glasses” in this lesson.",
+      "explanationEn": "glasses: We can talk about “glasses” in this lesson.",
+      "explanationFa": "glasses یعنی «عینک». مثال: We can talk about “glasses” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "glasses",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be4_unit_01_v04"
+    },
+    {
+      "id": "be4_unit_01_ex_blank",
+      "unitId": "be4_unit_01",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Mina is taller than _____.",
+      "promptEnOnly": "Complete the model answer: Mina is taller than _____.",
+      "promptFa": "پاسخ را کامل کن: Mina is taller than _____.",
+      "options": [
+        "Sara",
+        "curly",
+        "straight",
+        "friendly"
+      ],
+      "optionsEn": [
+        "Sara",
+        "curly",
+        "straight",
+        "friendly"
+      ],
+      "correctAnswer": "Sara",
+      "correctAnswerEn": "Sara",
+      "explanationEn": "The complete answer is: Mina is taller than Sara.",
+      "explanationFa": "پاسخ کامل این است: Mina is taller than Sara.",
+      "answerAudioAsset": "audio/be4_unit_01_grammar_answer.ogg",
+      "answerAudioTextEn": "Mina is taller than Sara.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be4_unit_01_ex_grammar",
+      "unitId": "be4_unit_01",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Mina",
+        "is",
+        "taller",
+        "than",
+        "Sara."
+      ],
+      "optionsEn": [
+        "Mina",
+        "is",
+        "taller",
+        "than",
+        "Sara."
+      ],
+      "correctAnswer": "Mina is taller than Sara.",
+      "correctAnswerEn": "Mina is taller than Sara.",
+      "explanationEn": "Read the sentence aloud: Mina is taller than Sara.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be4_unit_01_grammar_answer.ogg",
+      "answerAudioTextEn": "Mina is taller than Sara.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 4–15",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

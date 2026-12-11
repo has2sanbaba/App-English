@@ -1,0 +1,545 @@
+{
+  "id": "nbf1_unit_08",
+  "order": 8,
+  "unitNumber": 8,
+  "code": "NBF1-U8",
+  "titleEn": "My World",
+  "titleFa": "دنیای من",
+  "subtitleEn": "Original practice for my world",
+  "subtitleFa": "خانه، طبیعت و مکان‌های اطراف",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 99–112",
+  "objectives": [
+    {
+      "en": "Use English to talk about my world.",
+      "fa": "خانه، طبیعت و مکان‌های اطراف"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf1_unit_08_v01",
+      "unitId": "nbf1_unit_08",
+      "wordEn": "home",
+      "meaningFa": "خانه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_08_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_08_v01_example.ogg",
+      "imageKey": "home",
+      "exampleEn": "We can talk about “home” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «خانه» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_08_v02",
+      "unitId": "nbf1_unit_08",
+      "wordEn": "tree",
+      "meaningFa": "درخت",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_08_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_08_v02_example.ogg",
+      "imageKey": "tree",
+      "exampleEn": "We can talk about “tree” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «درخت» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_08_v03",
+      "unitId": "nbf1_unit_08",
+      "wordEn": "park",
+      "meaningFa": "پارک",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_08_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_08_v03_example.ogg",
+      "imageKey": "park",
+      "exampleEn": "We can talk about “park” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پارک» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_08_v04",
+      "unitId": "nbf1_unit_08",
+      "wordEn": "garden",
+      "meaningFa": "باغ",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_08_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_08_v04_example.ogg",
+      "imageKey": "garden",
+      "exampleEn": "We can talk about “garden” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «باغ» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf1_unit_08_grammar",
+      "unitId": "nbf1_unit_08",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Where do you see trees? — I see trees in the park.",
+      "examples": [
+        {
+          "en": "Where do you see trees?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf1_unit_08_grammar_question.ogg"
+        },
+        {
+          "en": "I see trees in the park.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf1_unit_08_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf1_unit_08_dialogue",
+      "unitId": "nbf1_unit_08",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Where do you see trees?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf1_unit_08_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I see trees in the park.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf1_unit_08_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf1_unit_08_phonics_all.ogg",
+    "audioTextEn": "home. tree. park",
+    "blendWords": [
+      {
+        "parts": "home",
+        "word": "home",
+        "fa": "خانه",
+        "audioAsset": "audio/nbf1_unit_08_phonics_01.ogg"
+      },
+      {
+        "parts": "tree",
+        "word": "tree",
+        "fa": "درخت",
+        "audioAsset": "audio/nbf1_unit_08_phonics_02.ogg"
+      },
+      {
+        "parts": "park",
+        "word": "park",
+        "fa": "پارک",
+        "audioAsset": "audio/nbf1_unit_08_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my world and describe one example.",
+    "summaryFa": "خانه، طبیعت و مکان‌های اطراف",
+    "keyWords": [
+      {
+        "en": "home",
+        "fa": "خانه"
+      },
+      {
+        "en": "tree",
+        "fa": "درخت"
+      },
+      {
+        "en": "park",
+        "fa": "پارک"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My World”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «دنیای من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf1_unit_08_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my world.",
+        "fa": "سام و مینا دربارهٔ دنیای من یاد می‌گیرند.",
+        "audioAsset": "audio/nbf1_unit_08_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf1_unit_08_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf1_unit_08_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf1_unit_08_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf1_unit_08_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf1_unit_08_lesson1",
+      "unitId": "nbf1_unit_08",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my world."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_08_v01",
+        "nbf1_unit_08_v02",
+        "nbf1_unit_08_v03",
+        "nbf1_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_08_ex01",
+        "nbf1_unit_08_ex02",
+        "nbf1_unit_08_ex03",
+        "nbf1_unit_08_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf1_unit_08_lesson2",
+      "unitId": "nbf1_unit_08",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my world."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_08_v01",
+        "nbf1_unit_08_v02",
+        "nbf1_unit_08_v03",
+        "nbf1_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_08_ex_blank",
+        "nbf1_unit_08_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf1_unit_08_lesson3",
+      "unitId": "nbf1_unit_08",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my world."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_08_v01",
+        "nbf1_unit_08_v02",
+        "nbf1_unit_08_v03",
+        "nbf1_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_08_ex01",
+        "nbf1_unit_08_ex02",
+        "nbf1_unit_08_ex03",
+        "nbf1_unit_08_ex04",
+        "nbf1_unit_08_ex_blank",
+        "nbf1_unit_08_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf1_unit_08_ex01",
+      "unitId": "nbf1_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of home.",
+      "promptEnOnly": "Choose the meaning of home.",
+      "promptFa": "معنی فارسی واژهٔ home کدام است؟",
+      "options": [
+        "خانه",
+        "درخت",
+        "پارک",
+        "باغ"
+      ],
+      "optionsEn": [
+        "home",
+        "tree",
+        "park",
+        "garden"
+      ],
+      "correctAnswer": "خانه",
+      "correctAnswerEn": "home",
+      "audioAsset": "audio/nbf1_unit_08_v01_word.ogg",
+      "audioTextEn": "home",
+      "answerAudioAsset": "audio/nbf1_unit_08_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “home” in this lesson.",
+      "explanationEn": "home: We can talk about “home” in this lesson.",
+      "explanationFa": "home یعنی «خانه». مثال: We can talk about “home” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "home",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_08_v01"
+    },
+    {
+      "id": "nbf1_unit_08_ex02",
+      "unitId": "nbf1_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of tree.",
+      "promptEnOnly": "Choose the meaning of tree.",
+      "promptFa": "معنی فارسی واژهٔ tree کدام است؟",
+      "options": [
+        "درخت",
+        "خانه",
+        "پارک",
+        "باغ"
+      ],
+      "optionsEn": [
+        "tree",
+        "home",
+        "park",
+        "garden"
+      ],
+      "correctAnswer": "درخت",
+      "correctAnswerEn": "tree",
+      "audioAsset": "audio/nbf1_unit_08_v02_word.ogg",
+      "audioTextEn": "tree",
+      "answerAudioAsset": "audio/nbf1_unit_08_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “tree” in this lesson.",
+      "explanationEn": "tree: We can talk about “tree” in this lesson.",
+      "explanationFa": "tree یعنی «درخت». مثال: We can talk about “tree” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "tree",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_08_v02"
+    },
+    {
+      "id": "nbf1_unit_08_ex03",
+      "unitId": "nbf1_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of park.",
+      "promptEnOnly": "Choose the meaning of park.",
+      "promptFa": "معنی فارسی واژهٔ park کدام است؟",
+      "options": [
+        "پارک",
+        "خانه",
+        "درخت",
+        "باغ"
+      ],
+      "optionsEn": [
+        "park",
+        "home",
+        "tree",
+        "garden"
+      ],
+      "correctAnswer": "پارک",
+      "correctAnswerEn": "park",
+      "audioAsset": "audio/nbf1_unit_08_v03_word.ogg",
+      "audioTextEn": "park",
+      "answerAudioAsset": "audio/nbf1_unit_08_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “park” in this lesson.",
+      "explanationEn": "park: We can talk about “park” in this lesson.",
+      "explanationFa": "park یعنی «پارک». مثال: We can talk about “park” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "park",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_08_v03"
+    },
+    {
+      "id": "nbf1_unit_08_ex04",
+      "unitId": "nbf1_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of garden.",
+      "promptEnOnly": "Choose the meaning of garden.",
+      "promptFa": "معنی فارسی واژهٔ garden کدام است؟",
+      "options": [
+        "باغ",
+        "خانه",
+        "درخت",
+        "پارک"
+      ],
+      "optionsEn": [
+        "garden",
+        "home",
+        "tree",
+        "park"
+      ],
+      "correctAnswer": "باغ",
+      "correctAnswerEn": "garden",
+      "audioAsset": "audio/nbf1_unit_08_v04_word.ogg",
+      "audioTextEn": "garden",
+      "answerAudioAsset": "audio/nbf1_unit_08_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “garden” in this lesson.",
+      "explanationEn": "garden: We can talk about “garden” in this lesson.",
+      "explanationFa": "garden یعنی «باغ». مثال: We can talk about “garden” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "garden",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_08_v04"
+    },
+    {
+      "id": "nbf1_unit_08_ex_blank",
+      "unitId": "nbf1_unit_08",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I see trees in the _____.",
+      "promptEnOnly": "Complete the model answer: I see trees in the _____.",
+      "promptFa": "پاسخ را کامل کن: I see trees in the _____.",
+      "options": [
+        "park",
+        "home",
+        "tree",
+        "garden"
+      ],
+      "optionsEn": [
+        "park",
+        "home",
+        "tree",
+        "garden"
+      ],
+      "correctAnswer": "park",
+      "correctAnswerEn": "park",
+      "explanationEn": "The complete answer is: I see trees in the park.",
+      "explanationFa": "پاسخ کامل این است: I see trees in the park.",
+      "answerAudioAsset": "audio/nbf1_unit_08_grammar_answer.ogg",
+      "answerAudioTextEn": "I see trees in the park.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_08_ex_grammar",
+      "unitId": "nbf1_unit_08",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "see",
+        "trees",
+        "in",
+        "the",
+        "park."
+      ],
+      "optionsEn": [
+        "I",
+        "see",
+        "trees",
+        "in",
+        "the",
+        "park."
+      ],
+      "correctAnswer": "I see trees in the park.",
+      "correctAnswerEn": "I see trees in the park.",
+      "explanationEn": "Read the sentence aloud: I see trees in the park.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf1_unit_08_grammar_answer.ogg",
+      "answerAudioTextEn": "I see trees in the park.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 99–112",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "pp. 71–80",
+    "workbookPageStatus": "VERIFIED",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

@@ -1,0 +1,597 @@
+{
+  "id": "be2_unit_04",
+  "order": 4,
+  "unitNumber": 4,
+  "code": "BE2-U4",
+  "titleEn": "In My Town",
+  "titleFa": "در شهر من",
+  "subtitleEn": "Original practice for in my town",
+  "subtitleFa": "مکان‌های شهری و مسیرپرسیدن",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 44–55",
+  "objectives": [
+    {
+      "en": "Use English to talk about in my town.",
+      "fa": "مکان‌های شهری و مسیرپرسیدن"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be2_unit_04_v01",
+      "unitId": "be2_unit_04",
+      "wordEn": "bank",
+      "meaningFa": "بانک",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_04_v01_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_04_v01_example.ogg",
+      "imageKey": "bank",
+      "exampleEn": "The bank is next to the café.",
+      "exampleFa": "این مثال را بخوان و با «بانک» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_04_v02",
+      "unitId": "be2_unit_04",
+      "wordEn": "bookstore",
+      "meaningFa": "کتاب‌فروشی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_04_v02_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_04_v02_example.ogg",
+      "imageKey": "bookstore",
+      "exampleEn": "I want to buy a storybook.",
+      "exampleFa": "این مثال را بخوان و با «کتاب‌فروشی» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_04_v03",
+      "unitId": "be2_unit_04",
+      "wordEn": "bus stop",
+      "meaningFa": "ایستگاه اتوبوس",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_04_v03_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_04_v03_example.ogg",
+      "imageKey": "bus_stop",
+      "exampleEn": "We wait at the bus stop.",
+      "exampleFa": "این مثال را بخوان و با «ایستگاه اتوبوس» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_04_v04",
+      "unitId": "be2_unit_04",
+      "wordEn": "post office",
+      "meaningFa": "ادارهٔ پست",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_04_v04_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_04_v04_example.ogg",
+      "imageKey": "post_office",
+      "exampleEn": "She sends a card at the post office.",
+      "exampleFa": "این مثال را بخوان و با «ادارهٔ پست» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_04_v05",
+      "unitId": "be2_unit_04",
+      "wordEn": "supermarket",
+      "meaningFa": "سوپرمارکت",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_04_v05_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_04_v05_example.ogg",
+      "imageKey": "supermarket",
+      "exampleEn": "Dad buys fruit at the supermarket.",
+      "exampleFa": "این مثال را بخوان و با «سوپرمارکت» یک جملهٔ تازه بساز.",
+      "category": "unit_4",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be2_unit_04_grammar",
+      "unitId": "be2_unit_04",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Is there a bookstore nearby? — Yes, there is, across the street.",
+      "examples": [
+        {
+          "en": "Is there a bookstore nearby?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be2_unit_04_grammar_question.ogg"
+        },
+        {
+          "en": "Yes, there is, across the street.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be2_unit_04_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be2_unit_04_dialogue",
+      "unitId": "be2_unit_04",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Is there a bookstore nearby?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be2_unit_04_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Yes, there is, across the street.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be2_unit_04_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be2_unit_04_phonics_all.ogg",
+    "audioTextEn": "bank. bookstore. bus stop",
+    "blendWords": [
+      {
+        "parts": "bank",
+        "word": "bank",
+        "fa": "بانک",
+        "audioAsset": "audio/be2_unit_04_phonics_01.ogg"
+      },
+      {
+        "parts": "bookstore",
+        "word": "bookstore",
+        "fa": "کتاب‌فروشی",
+        "audioAsset": "audio/be2_unit_04_phonics_02.ogg"
+      },
+      {
+        "parts": "bus stop",
+        "word": "bus stop",
+        "fa": "ایستگاه اتوبوس",
+        "audioAsset": "audio/be2_unit_04_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about in my town and describe one example.",
+    "summaryFa": "مکان‌های شهری و مسیرپرسیدن",
+    "keyWords": [
+      {
+        "en": "bank",
+        "fa": "بانک"
+      },
+      {
+        "en": "bookstore",
+        "fa": "کتاب‌فروشی"
+      },
+      {
+        "en": "bus stop",
+        "fa": "ایستگاه اتوبوس"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “In My Town”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «در شهر من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be2_unit_04_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about in my town.",
+        "fa": "سام و مینا دربارهٔ در شهر من یاد می‌گیرند.",
+        "audioAsset": "audio/be2_unit_04_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be2_unit_04_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be2_unit_04_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be2_unit_04_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be2_unit_04_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be2_unit_04_lesson1",
+      "unitId": "be2_unit_04",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about in my town."
+      ],
+      "vocabularyIds": [
+        "be2_unit_04_v01",
+        "be2_unit_04_v02",
+        "be2_unit_04_v03",
+        "be2_unit_04_v04",
+        "be2_unit_04_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_04_ex01",
+        "be2_unit_04_ex02",
+        "be2_unit_04_ex03",
+        "be2_unit_04_ex04",
+        "be2_unit_04_ex05"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be2_unit_04_lesson2",
+      "unitId": "be2_unit_04",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about in my town."
+      ],
+      "vocabularyIds": [
+        "be2_unit_04_v01",
+        "be2_unit_04_v02",
+        "be2_unit_04_v03",
+        "be2_unit_04_v04",
+        "be2_unit_04_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_04_ex_blank",
+        "be2_unit_04_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be2_unit_04_lesson3",
+      "unitId": "be2_unit_04",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about in my town."
+      ],
+      "vocabularyIds": [
+        "be2_unit_04_v01",
+        "be2_unit_04_v02",
+        "be2_unit_04_v03",
+        "be2_unit_04_v04",
+        "be2_unit_04_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_04_ex01",
+        "be2_unit_04_ex02",
+        "be2_unit_04_ex03",
+        "be2_unit_04_ex04",
+        "be2_unit_04_ex05",
+        "be2_unit_04_ex_blank",
+        "be2_unit_04_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be2_unit_04_ex01",
+      "unitId": "be2_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of bank.",
+      "promptEnOnly": "Choose the meaning of bank.",
+      "promptFa": "معنی فارسی واژهٔ bank کدام است؟",
+      "options": [
+        "بانک",
+        "کتاب‌فروشی",
+        "ایستگاه اتوبوس",
+        "ادارهٔ پست"
+      ],
+      "optionsEn": [
+        "bank",
+        "bookstore",
+        "bus stop",
+        "post office"
+      ],
+      "correctAnswer": "بانک",
+      "correctAnswerEn": "bank",
+      "audioAsset": "audio/be2_unit_04_v01_word.ogg",
+      "audioTextEn": "bank",
+      "answerAudioAsset": "audio/be2_unit_04_v01_example.ogg",
+      "answerAudioTextEn": "The bank is next to the café.",
+      "explanationEn": "bank: The bank is next to the café.",
+      "explanationFa": "bank یعنی «بانک». مثال: The bank is next to the café.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "bank",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_04_v01"
+    },
+    {
+      "id": "be2_unit_04_ex02",
+      "unitId": "be2_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of bookstore.",
+      "promptEnOnly": "Choose the meaning of bookstore.",
+      "promptFa": "معنی فارسی واژهٔ bookstore کدام است؟",
+      "options": [
+        "کتاب‌فروشی",
+        "بانک",
+        "ایستگاه اتوبوس",
+        "ادارهٔ پست"
+      ],
+      "optionsEn": [
+        "bookstore",
+        "bank",
+        "bus stop",
+        "post office"
+      ],
+      "correctAnswer": "کتاب‌فروشی",
+      "correctAnswerEn": "bookstore",
+      "audioAsset": "audio/be2_unit_04_v02_word.ogg",
+      "audioTextEn": "bookstore",
+      "answerAudioAsset": "audio/be2_unit_04_v02_example.ogg",
+      "answerAudioTextEn": "I want to buy a storybook.",
+      "explanationEn": "bookstore: I want to buy a storybook.",
+      "explanationFa": "bookstore یعنی «کتاب‌فروشی». مثال: I want to buy a storybook.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "bookstore",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_04_v02"
+    },
+    {
+      "id": "be2_unit_04_ex03",
+      "unitId": "be2_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of bus stop.",
+      "promptEnOnly": "Choose the meaning of bus stop.",
+      "promptFa": "معنی فارسی واژهٔ bus stop کدام است؟",
+      "options": [
+        "ایستگاه اتوبوس",
+        "بانک",
+        "کتاب‌فروشی",
+        "ادارهٔ پست"
+      ],
+      "optionsEn": [
+        "bus stop",
+        "bank",
+        "bookstore",
+        "post office"
+      ],
+      "correctAnswer": "ایستگاه اتوبوس",
+      "correctAnswerEn": "bus stop",
+      "audioAsset": "audio/be2_unit_04_v03_word.ogg",
+      "audioTextEn": "bus stop",
+      "answerAudioAsset": "audio/be2_unit_04_v03_example.ogg",
+      "answerAudioTextEn": "We wait at the bus stop.",
+      "explanationEn": "bus stop: We wait at the bus stop.",
+      "explanationFa": "bus stop یعنی «ایستگاه اتوبوس». مثال: We wait at the bus stop.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "bus_stop",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_04_v03"
+    },
+    {
+      "id": "be2_unit_04_ex04",
+      "unitId": "be2_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of post office.",
+      "promptEnOnly": "Choose the meaning of post office.",
+      "promptFa": "معنی فارسی واژهٔ post office کدام است؟",
+      "options": [
+        "ادارهٔ پست",
+        "بانک",
+        "کتاب‌فروشی",
+        "ایستگاه اتوبوس"
+      ],
+      "optionsEn": [
+        "post office",
+        "bank",
+        "bookstore",
+        "bus stop"
+      ],
+      "correctAnswer": "ادارهٔ پست",
+      "correctAnswerEn": "post office",
+      "audioAsset": "audio/be2_unit_04_v04_word.ogg",
+      "audioTextEn": "post office",
+      "answerAudioAsset": "audio/be2_unit_04_v04_example.ogg",
+      "answerAudioTextEn": "She sends a card at the post office.",
+      "explanationEn": "post office: She sends a card at the post office.",
+      "explanationFa": "post office یعنی «ادارهٔ پست». مثال: She sends a card at the post office.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "post_office",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_04_v04"
+    },
+    {
+      "id": "be2_unit_04_ex05",
+      "unitId": "be2_unit_04",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of supermarket.",
+      "promptEnOnly": "Choose the meaning of supermarket.",
+      "promptFa": "معنی فارسی واژهٔ supermarket کدام است؟",
+      "options": [
+        "سوپرمارکت",
+        "بانک",
+        "کتاب‌فروشی",
+        "ایستگاه اتوبوس"
+      ],
+      "optionsEn": [
+        "supermarket",
+        "bank",
+        "bookstore",
+        "bus stop"
+      ],
+      "correctAnswer": "سوپرمارکت",
+      "correctAnswerEn": "supermarket",
+      "audioAsset": "audio/be2_unit_04_v05_word.ogg",
+      "audioTextEn": "supermarket",
+      "answerAudioAsset": "audio/be2_unit_04_v05_example.ogg",
+      "answerAudioTextEn": "Dad buys fruit at the supermarket.",
+      "explanationEn": "supermarket: Dad buys fruit at the supermarket.",
+      "explanationFa": "supermarket یعنی «سوپرمارکت». مثال: Dad buys fruit at the supermarket.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "supermarket",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_04_v05"
+    },
+    {
+      "id": "be2_unit_04_ex_blank",
+      "unitId": "be2_unit_04",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Yes, there is, across the _____.",
+      "promptEnOnly": "Complete the model answer: Yes, there is, across the _____.",
+      "promptFa": "پاسخ را کامل کن: Yes, there is, across the _____.",
+      "options": [
+        "street",
+        "bank",
+        "bookstore",
+        "bus stop"
+      ],
+      "optionsEn": [
+        "street",
+        "bank",
+        "bookstore",
+        "bus stop"
+      ],
+      "correctAnswer": "street",
+      "correctAnswerEn": "street",
+      "explanationEn": "The complete answer is: Yes, there is, across the street.",
+      "explanationFa": "پاسخ کامل این است: Yes, there is, across the street.",
+      "answerAudioAsset": "audio/be2_unit_04_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, there is, across the street.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_04_ex_grammar",
+      "unitId": "be2_unit_04",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Yes,",
+        "there",
+        "is,",
+        "across",
+        "the",
+        "street."
+      ],
+      "optionsEn": [
+        "Yes,",
+        "there",
+        "is,",
+        "across",
+        "the",
+        "street."
+      ],
+      "correctAnswer": "Yes, there is, across the street.",
+      "correctAnswerEn": "Yes, there is, across the street.",
+      "explanationEn": "Read the sentence aloud: Yes, there is, across the street.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be2_unit_04_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, there is, across the street.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 44–55",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

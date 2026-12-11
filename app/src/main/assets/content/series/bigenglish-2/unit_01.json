@@ -1,0 +1,595 @@
+{
+  "id": "be2_unit_01",
+  "order": 1,
+  "unitNumber": 1,
+  "code": "BE2-U1",
+  "titleEn": "In My Classroom",
+  "titleFa": "در کلاس من",
+  "subtitleEn": "Original practice for in my classroom",
+  "subtitleFa": "وسایل کلاس و کارهای هنری",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 4–15",
+  "objectives": [
+    {
+      "en": "Use English to talk about in my classroom.",
+      "fa": "وسایل کلاس و کارهای هنری"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be2_unit_01_v01",
+      "unitId": "be2_unit_01",
+      "wordEn": "notebook",
+      "meaningFa": "دفتر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_01_v01_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_01_v01_example.ogg",
+      "imageKey": "notebook",
+      "exampleEn": "This is my new notebook.",
+      "exampleFa": "این مثال را بخوان و با «دفتر» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_01_v02",
+      "unitId": "be2_unit_01",
+      "wordEn": "pencil case",
+      "meaningFa": "جامدادی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_01_v02_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_01_v02_example.ogg",
+      "imageKey": "pencil_case",
+      "exampleEn": "My pencils are in the pencil case.",
+      "exampleFa": "این مثال را بخوان و با «جامدادی» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_01_v03",
+      "unitId": "be2_unit_01",
+      "wordEn": "scissors",
+      "meaningFa": "قیچی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_01_v03_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_01_v03_example.ogg",
+      "imageKey": "scissors",
+      "exampleEn": "Please use the scissors carefully.",
+      "exampleFa": "این مثال را بخوان و با «قیچی» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_01_v04",
+      "unitId": "be2_unit_01",
+      "wordEn": "shelf",
+      "meaningFa": "قفسه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_01_v04_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_01_v04_example.ogg",
+      "imageKey": "shelf",
+      "exampleEn": "The storybooks are on the shelf.",
+      "exampleFa": "این مثال را بخوان و با «قفسه» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_01_v05",
+      "unitId": "be2_unit_01",
+      "wordEn": "poster",
+      "meaningFa": "پوستر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_01_v05_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_01_v05_example.ogg",
+      "imageKey": "poster",
+      "exampleEn": "Our class made a colorful poster.",
+      "exampleFa": "این مثال را بخوان و با «پوستر» یک جملهٔ تازه بساز.",
+      "category": "unit_1",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be2_unit_01_grammar",
+      "unitId": "be2_unit_01",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What are the children doing? — They are making a poster.",
+      "examples": [
+        {
+          "en": "What are the children doing?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be2_unit_01_grammar_question.ogg"
+        },
+        {
+          "en": "They are making a poster.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be2_unit_01_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be2_unit_01_dialogue",
+      "unitId": "be2_unit_01",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What are the children doing?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be2_unit_01_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "They are making a poster.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be2_unit_01_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be2_unit_01_phonics_all.ogg",
+    "audioTextEn": "notebook. pencil case. scissors",
+    "blendWords": [
+      {
+        "parts": "notebook",
+        "word": "notebook",
+        "fa": "دفتر",
+        "audioAsset": "audio/be2_unit_01_phonics_01.ogg"
+      },
+      {
+        "parts": "pencil case",
+        "word": "pencil case",
+        "fa": "جامدادی",
+        "audioAsset": "audio/be2_unit_01_phonics_02.ogg"
+      },
+      {
+        "parts": "scissors",
+        "word": "scissors",
+        "fa": "قیچی",
+        "audioAsset": "audio/be2_unit_01_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about in my classroom and describe one example.",
+    "summaryFa": "وسایل کلاس و کارهای هنری",
+    "keyWords": [
+      {
+        "en": "notebook",
+        "fa": "دفتر"
+      },
+      {
+        "en": "pencil case",
+        "fa": "جامدادی"
+      },
+      {
+        "en": "scissors",
+        "fa": "قیچی"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “In My Classroom”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «در کلاس من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be2_unit_01_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about in my classroom.",
+        "fa": "سام و مینا دربارهٔ در کلاس من یاد می‌گیرند.",
+        "audioAsset": "audio/be2_unit_01_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be2_unit_01_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be2_unit_01_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be2_unit_01_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be2_unit_01_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be2_unit_01_lesson1",
+      "unitId": "be2_unit_01",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about in my classroom."
+      ],
+      "vocabularyIds": [
+        "be2_unit_01_v01",
+        "be2_unit_01_v02",
+        "be2_unit_01_v03",
+        "be2_unit_01_v04",
+        "be2_unit_01_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_01_ex01",
+        "be2_unit_01_ex02",
+        "be2_unit_01_ex03",
+        "be2_unit_01_ex04",
+        "be2_unit_01_ex05"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be2_unit_01_lesson2",
+      "unitId": "be2_unit_01",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about in my classroom."
+      ],
+      "vocabularyIds": [
+        "be2_unit_01_v01",
+        "be2_unit_01_v02",
+        "be2_unit_01_v03",
+        "be2_unit_01_v04",
+        "be2_unit_01_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_01_ex_blank",
+        "be2_unit_01_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be2_unit_01_lesson3",
+      "unitId": "be2_unit_01",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about in my classroom."
+      ],
+      "vocabularyIds": [
+        "be2_unit_01_v01",
+        "be2_unit_01_v02",
+        "be2_unit_01_v03",
+        "be2_unit_01_v04",
+        "be2_unit_01_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_01_ex01",
+        "be2_unit_01_ex02",
+        "be2_unit_01_ex03",
+        "be2_unit_01_ex04",
+        "be2_unit_01_ex05",
+        "be2_unit_01_ex_blank",
+        "be2_unit_01_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be2_unit_01_ex01",
+      "unitId": "be2_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of notebook.",
+      "promptEnOnly": "Choose the meaning of notebook.",
+      "promptFa": "معنی فارسی واژهٔ notebook کدام است؟",
+      "options": [
+        "دفتر",
+        "جامدادی",
+        "قیچی",
+        "قفسه"
+      ],
+      "optionsEn": [
+        "notebook",
+        "pencil case",
+        "scissors",
+        "shelf"
+      ],
+      "correctAnswer": "دفتر",
+      "correctAnswerEn": "notebook",
+      "audioAsset": "audio/be2_unit_01_v01_word.ogg",
+      "audioTextEn": "notebook",
+      "answerAudioAsset": "audio/be2_unit_01_v01_example.ogg",
+      "answerAudioTextEn": "This is my new notebook.",
+      "explanationEn": "notebook: This is my new notebook.",
+      "explanationFa": "notebook یعنی «دفتر». مثال: This is my new notebook.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "notebook",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_01_v01"
+    },
+    {
+      "id": "be2_unit_01_ex02",
+      "unitId": "be2_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of pencil case.",
+      "promptEnOnly": "Choose the meaning of pencil case.",
+      "promptFa": "معنی فارسی واژهٔ pencil case کدام است؟",
+      "options": [
+        "جامدادی",
+        "دفتر",
+        "قیچی",
+        "قفسه"
+      ],
+      "optionsEn": [
+        "pencil case",
+        "notebook",
+        "scissors",
+        "shelf"
+      ],
+      "correctAnswer": "جامدادی",
+      "correctAnswerEn": "pencil case",
+      "audioAsset": "audio/be2_unit_01_v02_word.ogg",
+      "audioTextEn": "pencil case",
+      "answerAudioAsset": "audio/be2_unit_01_v02_example.ogg",
+      "answerAudioTextEn": "My pencils are in the pencil case.",
+      "explanationEn": "pencil case: My pencils are in the pencil case.",
+      "explanationFa": "pencil case یعنی «جامدادی». مثال: My pencils are in the pencil case.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "pencil_case",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_01_v02"
+    },
+    {
+      "id": "be2_unit_01_ex03",
+      "unitId": "be2_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of scissors.",
+      "promptEnOnly": "Choose the meaning of scissors.",
+      "promptFa": "معنی فارسی واژهٔ scissors کدام است؟",
+      "options": [
+        "قیچی",
+        "دفتر",
+        "جامدادی",
+        "قفسه"
+      ],
+      "optionsEn": [
+        "scissors",
+        "notebook",
+        "pencil case",
+        "shelf"
+      ],
+      "correctAnswer": "قیچی",
+      "correctAnswerEn": "scissors",
+      "audioAsset": "audio/be2_unit_01_v03_word.ogg",
+      "audioTextEn": "scissors",
+      "answerAudioAsset": "audio/be2_unit_01_v03_example.ogg",
+      "answerAudioTextEn": "Please use the scissors carefully.",
+      "explanationEn": "scissors: Please use the scissors carefully.",
+      "explanationFa": "scissors یعنی «قیچی». مثال: Please use the scissors carefully.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "scissors",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_01_v03"
+    },
+    {
+      "id": "be2_unit_01_ex04",
+      "unitId": "be2_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of shelf.",
+      "promptEnOnly": "Choose the meaning of shelf.",
+      "promptFa": "معنی فارسی واژهٔ shelf کدام است؟",
+      "options": [
+        "قفسه",
+        "دفتر",
+        "جامدادی",
+        "قیچی"
+      ],
+      "optionsEn": [
+        "shelf",
+        "notebook",
+        "pencil case",
+        "scissors"
+      ],
+      "correctAnswer": "قفسه",
+      "correctAnswerEn": "shelf",
+      "audioAsset": "audio/be2_unit_01_v04_word.ogg",
+      "audioTextEn": "shelf",
+      "answerAudioAsset": "audio/be2_unit_01_v04_example.ogg",
+      "answerAudioTextEn": "The storybooks are on the shelf.",
+      "explanationEn": "shelf: The storybooks are on the shelf.",
+      "explanationFa": "shelf یعنی «قفسه». مثال: The storybooks are on the shelf.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "shelf",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_01_v04"
+    },
+    {
+      "id": "be2_unit_01_ex05",
+      "unitId": "be2_unit_01",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of poster.",
+      "promptEnOnly": "Choose the meaning of poster.",
+      "promptFa": "معنی فارسی واژهٔ poster کدام است؟",
+      "options": [
+        "پوستر",
+        "دفتر",
+        "جامدادی",
+        "قیچی"
+      ],
+      "optionsEn": [
+        "poster",
+        "notebook",
+        "pencil case",
+        "scissors"
+      ],
+      "correctAnswer": "پوستر",
+      "correctAnswerEn": "poster",
+      "audioAsset": "audio/be2_unit_01_v05_word.ogg",
+      "audioTextEn": "poster",
+      "answerAudioAsset": "audio/be2_unit_01_v05_example.ogg",
+      "answerAudioTextEn": "Our class made a colorful poster.",
+      "explanationEn": "poster: Our class made a colorful poster.",
+      "explanationFa": "poster یعنی «پوستر». مثال: Our class made a colorful poster.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "poster",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_01_v05"
+    },
+    {
+      "id": "be2_unit_01_ex_blank",
+      "unitId": "be2_unit_01",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: They are making a _____.",
+      "promptEnOnly": "Complete the model answer: They are making a _____.",
+      "promptFa": "پاسخ را کامل کن: They are making a _____.",
+      "options": [
+        "poster",
+        "notebook",
+        "pencil case",
+        "scissors"
+      ],
+      "optionsEn": [
+        "poster",
+        "notebook",
+        "pencil case",
+        "scissors"
+      ],
+      "correctAnswer": "poster",
+      "correctAnswerEn": "poster",
+      "explanationEn": "The complete answer is: They are making a poster.",
+      "explanationFa": "پاسخ کامل این است: They are making a poster.",
+      "answerAudioAsset": "audio/be2_unit_01_grammar_answer.ogg",
+      "answerAudioTextEn": "They are making a poster.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_01_ex_grammar",
+      "unitId": "be2_unit_01",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "They",
+        "are",
+        "making",
+        "a",
+        "poster."
+      ],
+      "optionsEn": [
+        "They",
+        "are",
+        "making",
+        "a",
+        "poster."
+      ],
+      "correctAnswer": "They are making a poster.",
+      "correctAnswerEn": "They are making a poster.",
+      "explanationEn": "Read the sentence aloud: They are making a poster.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be2_unit_01_grammar_answer.ogg",
+      "answerAudioTextEn": "They are making a poster.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 4–15",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

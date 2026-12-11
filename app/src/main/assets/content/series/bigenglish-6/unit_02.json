@@ -1,0 +1,547 @@
+{
+  "id": "be6_unit_02",
+  "order": 2,
+  "unitNumber": 2,
+  "code": "BE6-U2",
+  "titleEn": "Amazing Young People",
+  "titleFa": "جوانان شگفت‌انگیز",
+  "subtitleEn": "Original practice for amazing young people",
+  "subtitleFa": "دستاوردها و مدت زمان با for/since",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 16–27",
+  "objectives": [
+    {
+      "en": "Use English to talk about amazing young people.",
+      "fa": "دستاوردها و مدت زمان با for/since"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be6_unit_02_v01",
+      "unitId": "be6_unit_02",
+      "wordEn": "achievement",
+      "meaningFa": "دستاورد",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_02_v01_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_02_v01_example.ogg",
+      "imageKey": "achievement",
+      "exampleEn": "We can talk about “achievement” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «دستاورد» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_02_v02",
+      "unitId": "be6_unit_02",
+      "wordEn": "invent",
+      "meaningFa": "اختراع کردن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_02_v02_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_02_v02_example.ogg",
+      "imageKey": "invent",
+      "exampleEn": "We can talk about “invent” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «اختراع کردن» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_02_v03",
+      "unitId": "be6_unit_02",
+      "wordEn": "tournament",
+      "meaningFa": "مسابقات",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_02_v03_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_02_v03_example.ogg",
+      "imageKey": "tournament",
+      "exampleEn": "We can talk about “tournament” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «مسابقات» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_02_v04",
+      "unitId": "be6_unit_02",
+      "wordEn": "publish",
+      "meaningFa": "منتشر کردن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_02_v04_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_02_v04_example.ogg",
+      "imageKey": "publish",
+      "exampleEn": "We can talk about “publish” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «منتشر کردن» یک جملهٔ تازه بساز.",
+      "category": "unit_2",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be6_unit_02_grammar",
+      "unitId": "be6_unit_02",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "How long have you played the violin? — I have played it for three years.",
+      "examples": [
+        {
+          "en": "How long have you played the violin?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be6_unit_02_grammar_question.ogg"
+        },
+        {
+          "en": "I have played it for three years.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be6_unit_02_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be6_unit_02_dialogue",
+      "unitId": "be6_unit_02",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "How long have you played the violin?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be6_unit_02_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I have played it for three years.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be6_unit_02_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be6_unit_02_phonics_all.ogg",
+    "audioTextEn": "achievement. invent. tournament",
+    "blendWords": [
+      {
+        "parts": "achievement",
+        "word": "achievement",
+        "fa": "دستاورد",
+        "audioAsset": "audio/be6_unit_02_phonics_01.ogg"
+      },
+      {
+        "parts": "invent",
+        "word": "invent",
+        "fa": "اختراع کردن",
+        "audioAsset": "audio/be6_unit_02_phonics_02.ogg"
+      },
+      {
+        "parts": "tournament",
+        "word": "tournament",
+        "fa": "مسابقات",
+        "audioAsset": "audio/be6_unit_02_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about amazing young people and describe one example.",
+    "summaryFa": "دستاوردها و مدت زمان با for/since",
+    "keyWords": [
+      {
+        "en": "achievement",
+        "fa": "دستاورد"
+      },
+      {
+        "en": "invent",
+        "fa": "اختراع کردن"
+      },
+      {
+        "en": "tournament",
+        "fa": "مسابقات"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Amazing Young People”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «جوانان شگفت‌انگیز» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be6_unit_02_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about amazing young people.",
+        "fa": "سام و مینا دربارهٔ جوانان شگفت‌انگیز یاد می‌گیرند.",
+        "audioAsset": "audio/be6_unit_02_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be6_unit_02_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be6_unit_02_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be6_unit_02_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be6_unit_02_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be6_unit_02_lesson1",
+      "unitId": "be6_unit_02",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about amazing young people."
+      ],
+      "vocabularyIds": [
+        "be6_unit_02_v01",
+        "be6_unit_02_v02",
+        "be6_unit_02_v03",
+        "be6_unit_02_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_02_ex01",
+        "be6_unit_02_ex02",
+        "be6_unit_02_ex03",
+        "be6_unit_02_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be6_unit_02_lesson2",
+      "unitId": "be6_unit_02",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about amazing young people."
+      ],
+      "vocabularyIds": [
+        "be6_unit_02_v01",
+        "be6_unit_02_v02",
+        "be6_unit_02_v03",
+        "be6_unit_02_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_02_ex_blank",
+        "be6_unit_02_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be6_unit_02_lesson3",
+      "unitId": "be6_unit_02",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about amazing young people."
+      ],
+      "vocabularyIds": [
+        "be6_unit_02_v01",
+        "be6_unit_02_v02",
+        "be6_unit_02_v03",
+        "be6_unit_02_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_02_ex01",
+        "be6_unit_02_ex02",
+        "be6_unit_02_ex03",
+        "be6_unit_02_ex04",
+        "be6_unit_02_ex_blank",
+        "be6_unit_02_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be6_unit_02_ex01",
+      "unitId": "be6_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of achievement.",
+      "promptEnOnly": "Choose the meaning of achievement.",
+      "promptFa": "معنی فارسی واژهٔ achievement کدام است؟",
+      "options": [
+        "دستاورد",
+        "اختراع کردن",
+        "مسابقات",
+        "منتشر کردن"
+      ],
+      "optionsEn": [
+        "achievement",
+        "invent",
+        "tournament",
+        "publish"
+      ],
+      "correctAnswer": "دستاورد",
+      "correctAnswerEn": "achievement",
+      "audioAsset": "audio/be6_unit_02_v01_word.ogg",
+      "audioTextEn": "achievement",
+      "answerAudioAsset": "audio/be6_unit_02_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “achievement” in this lesson.",
+      "explanationEn": "achievement: We can talk about “achievement” in this lesson.",
+      "explanationFa": "achievement یعنی «دستاورد». مثال: We can talk about “achievement” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "achievement",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_02_v01"
+    },
+    {
+      "id": "be6_unit_02_ex02",
+      "unitId": "be6_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of invent.",
+      "promptEnOnly": "Choose the meaning of invent.",
+      "promptFa": "معنی فارسی واژهٔ invent کدام است؟",
+      "options": [
+        "اختراع کردن",
+        "دستاورد",
+        "مسابقات",
+        "منتشر کردن"
+      ],
+      "optionsEn": [
+        "invent",
+        "achievement",
+        "tournament",
+        "publish"
+      ],
+      "correctAnswer": "اختراع کردن",
+      "correctAnswerEn": "invent",
+      "audioAsset": "audio/be6_unit_02_v02_word.ogg",
+      "audioTextEn": "invent",
+      "answerAudioAsset": "audio/be6_unit_02_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “invent” in this lesson.",
+      "explanationEn": "invent: We can talk about “invent” in this lesson.",
+      "explanationFa": "invent یعنی «اختراع کردن». مثال: We can talk about “invent” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "invent",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_02_v02"
+    },
+    {
+      "id": "be6_unit_02_ex03",
+      "unitId": "be6_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of tournament.",
+      "promptEnOnly": "Choose the meaning of tournament.",
+      "promptFa": "معنی فارسی واژهٔ tournament کدام است؟",
+      "options": [
+        "مسابقات",
+        "دستاورد",
+        "اختراع کردن",
+        "منتشر کردن"
+      ],
+      "optionsEn": [
+        "tournament",
+        "achievement",
+        "invent",
+        "publish"
+      ],
+      "correctAnswer": "مسابقات",
+      "correctAnswerEn": "tournament",
+      "audioAsset": "audio/be6_unit_02_v03_word.ogg",
+      "audioTextEn": "tournament",
+      "answerAudioAsset": "audio/be6_unit_02_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “tournament” in this lesson.",
+      "explanationEn": "tournament: We can talk about “tournament” in this lesson.",
+      "explanationFa": "tournament یعنی «مسابقات». مثال: We can talk about “tournament” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "tournament",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_02_v03"
+    },
+    {
+      "id": "be6_unit_02_ex04",
+      "unitId": "be6_unit_02",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of publish.",
+      "promptEnOnly": "Choose the meaning of publish.",
+      "promptFa": "معنی فارسی واژهٔ publish کدام است؟",
+      "options": [
+        "منتشر کردن",
+        "دستاورد",
+        "اختراع کردن",
+        "مسابقات"
+      ],
+      "optionsEn": [
+        "publish",
+        "achievement",
+        "invent",
+        "tournament"
+      ],
+      "correctAnswer": "منتشر کردن",
+      "correctAnswerEn": "publish",
+      "audioAsset": "audio/be6_unit_02_v04_word.ogg",
+      "audioTextEn": "publish",
+      "answerAudioAsset": "audio/be6_unit_02_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “publish” in this lesson.",
+      "explanationEn": "publish: We can talk about “publish” in this lesson.",
+      "explanationFa": "publish یعنی «منتشر کردن». مثال: We can talk about “publish” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "publish",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_02_v04"
+    },
+    {
+      "id": "be6_unit_02_ex_blank",
+      "unitId": "be6_unit_02",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I have played it for three _____.",
+      "promptEnOnly": "Complete the model answer: I have played it for three _____.",
+      "promptFa": "پاسخ را کامل کن: I have played it for three _____.",
+      "options": [
+        "years",
+        "achievement",
+        "invent",
+        "tournament"
+      ],
+      "optionsEn": [
+        "years",
+        "achievement",
+        "invent",
+        "tournament"
+      ],
+      "correctAnswer": "years",
+      "correctAnswerEn": "years",
+      "explanationEn": "The complete answer is: I have played it for three years.",
+      "explanationFa": "پاسخ کامل این است: I have played it for three years.",
+      "answerAudioAsset": "audio/be6_unit_02_grammar_answer.ogg",
+      "answerAudioTextEn": "I have played it for three years.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_02_ex_grammar",
+      "unitId": "be6_unit_02",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "have",
+        "played",
+        "it",
+        "for",
+        "three",
+        "years."
+      ],
+      "optionsEn": [
+        "I",
+        "have",
+        "played",
+        "it",
+        "for",
+        "three",
+        "years."
+      ],
+      "correctAnswer": "I have played it for three years.",
+      "correctAnswerEn": "I have played it for three years.",
+      "explanationEn": "Read the sentence aloud: I have played it for three years.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be6_unit_02_grammar_answer.ogg",
+      "answerAudioTextEn": "I have played it for three years.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 16–27",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

@@ -83,7 +83,7 @@ class ComposeUiAndNavigationTest {
     }
 
     @Test
-    fun learningSeriesLibraryOpensOnlyTheExistingPackAndClearlyMarksOtherLevelsUnavailable() {
+    fun learningSeriesLibraryOpensTheSelectedCourseFromBothBookSeries() {
         val vm = createTestViewModel()
         composeRule.setContent {
             ZabaninoAppRoot(
@@ -100,14 +100,35 @@ class ComposeUiAndNavigationTest {
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("series_level_card").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("فقط بسته آموزشی موجود در زبانینو", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithText("هر سطح مسیر یادگیری مستقل", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۶"))
-        composeRule.onNodeWithText("هنوز در اپ پیاده‌سازی نشده", substring = true).assertIsDisplayed()
+// All five unimplemented levels share this status; asserting the count avoids an ambiguous selector.
+        composeRule.onAllNodesWithText("هنوز در اپ پیاده‌سازی نشده", substring = true).assertCountEquals(5)
 
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۱"))
-        composeRule.onNodeWithText("ادامه یادگیری موجود").performClick()
+        composeRule.onNodeWithTag("series_open_bigenglish.ae.2e.level1").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithText("Good Morning, Class!", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("series_library_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("Big English 2"))
+        composeRule.onNodeWithTag("series_open_bigenglish.ae.2e.level2").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("In My Classroom", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("series_library_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("New Big Fun 3"))
+        composeRule.onNodeWithTag("series_open_newbigfun.level3").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("At School", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
     }
 

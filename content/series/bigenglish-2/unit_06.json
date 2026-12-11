@@ -1,0 +1,595 @@
+{
+  "id": "be2_unit_06",
+  "order": 6,
+  "unitNumber": 6,
+  "code": "BE2-U6",
+  "titleEn": "My Day",
+  "titleFa": "روز من",
+  "subtitleEn": "Original practice for my day",
+  "subtitleFa": "ساعت و کارهای روزانه",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 68–79",
+  "objectives": [
+    {
+      "en": "Use English to talk about my day.",
+      "fa": "ساعت و کارهای روزانه"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be2_unit_06_v01",
+      "unitId": "be2_unit_06",
+      "wordEn": "get up",
+      "meaningFa": "از خواب بیدارشدن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_06_v01_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_06_v01_example.ogg",
+      "imageKey": "get_up",
+      "exampleEn": "I get up early on school days.",
+      "exampleFa": "این مثال را بخوان و با «از خواب بیدارشدن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_06_v02",
+      "unitId": "be2_unit_06",
+      "wordEn": "finish",
+      "meaningFa": "تمام‌کردن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_06_v02_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_06_v02_example.ogg",
+      "imageKey": "finish",
+      "exampleEn": "We finish our lesson at noon.",
+      "exampleFa": "این مثال را بخوان و با «تمام‌کردن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_06_v03",
+      "unitId": "be2_unit_06",
+      "wordEn": "go to bed",
+      "meaningFa": "به رختخواب رفتن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_06_v03_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_06_v03_example.ogg",
+      "imageKey": "go_to_bed",
+      "exampleEn": "I go to bed before nine.",
+      "exampleFa": "این مثال را بخوان و با «به رختخواب رفتن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_06_v04",
+      "unitId": "be2_unit_06",
+      "wordEn": "start",
+      "meaningFa": "شروع‌شدن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_06_v04_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_06_v04_example.ogg",
+      "imageKey": "start",
+      "exampleEn": "The show starts at six.",
+      "exampleFa": "این مثال را بخوان و با «شروع‌شدن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_06_v05",
+      "unitId": "be2_unit_06",
+      "wordEn": "watch TV",
+      "meaningFa": "تلویزیون تماشا کردن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_06_v05_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_06_v05_example.ogg",
+      "imageKey": "watch_tv",
+      "exampleEn": "We watch TV together on Saturday.",
+      "exampleFa": "این مثال را بخوان و با «تلویزیون تماشا کردن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be2_unit_06_grammar",
+      "unitId": "be2_unit_06",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "When does your class start? — It starts at eight o'clock.",
+      "examples": [
+        {
+          "en": "When does your class start?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be2_unit_06_grammar_question.ogg"
+        },
+        {
+          "en": "It starts at eight o'clock.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be2_unit_06_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be2_unit_06_dialogue",
+      "unitId": "be2_unit_06",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "When does your class start?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be2_unit_06_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "It starts at eight o'clock.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be2_unit_06_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be2_unit_06_phonics_all.ogg",
+    "audioTextEn": "get up. finish. go to bed",
+    "blendWords": [
+      {
+        "parts": "get up",
+        "word": "get up",
+        "fa": "از خواب بیدارشدن",
+        "audioAsset": "audio/be2_unit_06_phonics_01.ogg"
+      },
+      {
+        "parts": "finish",
+        "word": "finish",
+        "fa": "تمام‌کردن",
+        "audioAsset": "audio/be2_unit_06_phonics_02.ogg"
+      },
+      {
+        "parts": "go to bed",
+        "word": "go to bed",
+        "fa": "به رختخواب رفتن",
+        "audioAsset": "audio/be2_unit_06_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my day and describe one example.",
+    "summaryFa": "ساعت و کارهای روزانه",
+    "keyWords": [
+      {
+        "en": "get up",
+        "fa": "از خواب بیدارشدن"
+      },
+      {
+        "en": "finish",
+        "fa": "تمام‌کردن"
+      },
+      {
+        "en": "go to bed",
+        "fa": "به رختخواب رفتن"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Day”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «روز من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be2_unit_06_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my day.",
+        "fa": "سام و مینا دربارهٔ روز من یاد می‌گیرند.",
+        "audioAsset": "audio/be2_unit_06_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be2_unit_06_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be2_unit_06_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be2_unit_06_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be2_unit_06_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be2_unit_06_lesson1",
+      "unitId": "be2_unit_06",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my day."
+      ],
+      "vocabularyIds": [
+        "be2_unit_06_v01",
+        "be2_unit_06_v02",
+        "be2_unit_06_v03",
+        "be2_unit_06_v04",
+        "be2_unit_06_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_06_ex01",
+        "be2_unit_06_ex02",
+        "be2_unit_06_ex03",
+        "be2_unit_06_ex04",
+        "be2_unit_06_ex05"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be2_unit_06_lesson2",
+      "unitId": "be2_unit_06",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my day."
+      ],
+      "vocabularyIds": [
+        "be2_unit_06_v01",
+        "be2_unit_06_v02",
+        "be2_unit_06_v03",
+        "be2_unit_06_v04",
+        "be2_unit_06_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_06_ex_blank",
+        "be2_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be2_unit_06_lesson3",
+      "unitId": "be2_unit_06",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my day."
+      ],
+      "vocabularyIds": [
+        "be2_unit_06_v01",
+        "be2_unit_06_v02",
+        "be2_unit_06_v03",
+        "be2_unit_06_v04",
+        "be2_unit_06_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_06_ex01",
+        "be2_unit_06_ex02",
+        "be2_unit_06_ex03",
+        "be2_unit_06_ex04",
+        "be2_unit_06_ex05",
+        "be2_unit_06_ex_blank",
+        "be2_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be2_unit_06_ex01",
+      "unitId": "be2_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of get up.",
+      "promptEnOnly": "Choose the meaning of get up.",
+      "promptFa": "معنی فارسی واژهٔ get up کدام است؟",
+      "options": [
+        "از خواب بیدارشدن",
+        "تمام‌کردن",
+        "به رختخواب رفتن",
+        "شروع‌شدن"
+      ],
+      "optionsEn": [
+        "get up",
+        "finish",
+        "go to bed",
+        "start"
+      ],
+      "correctAnswer": "از خواب بیدارشدن",
+      "correctAnswerEn": "get up",
+      "audioAsset": "audio/be2_unit_06_v01_word.ogg",
+      "audioTextEn": "get up",
+      "answerAudioAsset": "audio/be2_unit_06_v01_example.ogg",
+      "answerAudioTextEn": "I get up early on school days.",
+      "explanationEn": "get up: I get up early on school days.",
+      "explanationFa": "get up یعنی «از خواب بیدارشدن». مثال: I get up early on school days.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "get_up",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_06_v01"
+    },
+    {
+      "id": "be2_unit_06_ex02",
+      "unitId": "be2_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of finish.",
+      "promptEnOnly": "Choose the meaning of finish.",
+      "promptFa": "معنی فارسی واژهٔ finish کدام است؟",
+      "options": [
+        "تمام‌کردن",
+        "از خواب بیدارشدن",
+        "به رختخواب رفتن",
+        "شروع‌شدن"
+      ],
+      "optionsEn": [
+        "finish",
+        "get up",
+        "go to bed",
+        "start"
+      ],
+      "correctAnswer": "تمام‌کردن",
+      "correctAnswerEn": "finish",
+      "audioAsset": "audio/be2_unit_06_v02_word.ogg",
+      "audioTextEn": "finish",
+      "answerAudioAsset": "audio/be2_unit_06_v02_example.ogg",
+      "answerAudioTextEn": "We finish our lesson at noon.",
+      "explanationEn": "finish: We finish our lesson at noon.",
+      "explanationFa": "finish یعنی «تمام‌کردن». مثال: We finish our lesson at noon.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "finish",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_06_v02"
+    },
+    {
+      "id": "be2_unit_06_ex03",
+      "unitId": "be2_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of go to bed.",
+      "promptEnOnly": "Choose the meaning of go to bed.",
+      "promptFa": "معنی فارسی واژهٔ go to bed کدام است؟",
+      "options": [
+        "به رختخواب رفتن",
+        "از خواب بیدارشدن",
+        "تمام‌کردن",
+        "شروع‌شدن"
+      ],
+      "optionsEn": [
+        "go to bed",
+        "get up",
+        "finish",
+        "start"
+      ],
+      "correctAnswer": "به رختخواب رفتن",
+      "correctAnswerEn": "go to bed",
+      "audioAsset": "audio/be2_unit_06_v03_word.ogg",
+      "audioTextEn": "go to bed",
+      "answerAudioAsset": "audio/be2_unit_06_v03_example.ogg",
+      "answerAudioTextEn": "I go to bed before nine.",
+      "explanationEn": "go to bed: I go to bed before nine.",
+      "explanationFa": "go to bed یعنی «به رختخواب رفتن». مثال: I go to bed before nine.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "go_to_bed",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_06_v03"
+    },
+    {
+      "id": "be2_unit_06_ex04",
+      "unitId": "be2_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of start.",
+      "promptEnOnly": "Choose the meaning of start.",
+      "promptFa": "معنی فارسی واژهٔ start کدام است؟",
+      "options": [
+        "شروع‌شدن",
+        "از خواب بیدارشدن",
+        "تمام‌کردن",
+        "به رختخواب رفتن"
+      ],
+      "optionsEn": [
+        "start",
+        "get up",
+        "finish",
+        "go to bed"
+      ],
+      "correctAnswer": "شروع‌شدن",
+      "correctAnswerEn": "start",
+      "audioAsset": "audio/be2_unit_06_v04_word.ogg",
+      "audioTextEn": "start",
+      "answerAudioAsset": "audio/be2_unit_06_v04_example.ogg",
+      "answerAudioTextEn": "The show starts at six.",
+      "explanationEn": "start: The show starts at six.",
+      "explanationFa": "start یعنی «شروع‌شدن». مثال: The show starts at six.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "start",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_06_v04"
+    },
+    {
+      "id": "be2_unit_06_ex05",
+      "unitId": "be2_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of watch TV.",
+      "promptEnOnly": "Choose the meaning of watch TV.",
+      "promptFa": "معنی فارسی واژهٔ watch TV کدام است؟",
+      "options": [
+        "تلویزیون تماشا کردن",
+        "از خواب بیدارشدن",
+        "تمام‌کردن",
+        "به رختخواب رفتن"
+      ],
+      "optionsEn": [
+        "watch TV",
+        "get up",
+        "finish",
+        "go to bed"
+      ],
+      "correctAnswer": "تلویزیون تماشا کردن",
+      "correctAnswerEn": "watch TV",
+      "audioAsset": "audio/be2_unit_06_v05_word.ogg",
+      "audioTextEn": "watch TV",
+      "answerAudioAsset": "audio/be2_unit_06_v05_example.ogg",
+      "answerAudioTextEn": "We watch TV together on Saturday.",
+      "explanationEn": "watch TV: We watch TV together on Saturday.",
+      "explanationFa": "watch TV یعنی «تلویزیون تماشا کردن». مثال: We watch TV together on Saturday.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "watch_tv",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_06_v05"
+    },
+    {
+      "id": "be2_unit_06_ex_blank",
+      "unitId": "be2_unit_06",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: It starts at eight _____.",
+      "promptEnOnly": "Complete the model answer: It starts at eight _____.",
+      "promptFa": "پاسخ را کامل کن: It starts at eight _____.",
+      "options": [
+        "o'clock",
+        "get up",
+        "finish",
+        "go to bed"
+      ],
+      "optionsEn": [
+        "o'clock",
+        "get up",
+        "finish",
+        "go to bed"
+      ],
+      "correctAnswer": "o'clock",
+      "correctAnswerEn": "o'clock",
+      "explanationEn": "The complete answer is: It starts at eight o'clock.",
+      "explanationFa": "پاسخ کامل این است: It starts at eight o'clock.",
+      "answerAudioAsset": "audio/be2_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "It starts at eight o'clock.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_06_ex_grammar",
+      "unitId": "be2_unit_06",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "It",
+        "starts",
+        "at",
+        "eight",
+        "o'clock."
+      ],
+      "optionsEn": [
+        "It",
+        "starts",
+        "at",
+        "eight",
+        "o'clock."
+      ],
+      "correctAnswer": "It starts at eight o'clock.",
+      "correctAnswerEn": "It starts at eight o'clock.",
+      "explanationEn": "Read the sentence aloud: It starts at eight o'clock.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be2_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "It starts at eight o'clock.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 68–79",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

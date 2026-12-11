@@ -1,0 +1,543 @@
+{
+  "id": "nbf2_unit_03",
+  "order": 3,
+  "unitNumber": 3,
+  "code": "NBF2-U3",
+  "titleEn": "My Family",
+  "titleFa": "خانوادهٔ من",
+  "subtitleEn": "Original practice for my family",
+  "subtitleFa": "روابط خانوادگی و توصیف ویژگی‌ها",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "",
+  "objectives": [
+    {
+      "en": "Use English to talk about my family.",
+      "fa": "روابط خانوادگی و توصیف ویژگی‌ها"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf2_unit_03_v01",
+      "unitId": "nbf2_unit_03",
+      "wordEn": "cousin",
+      "meaningFa": "پسرعمو یا دخترعمو",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_03_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_03_v01_example.ogg",
+      "imageKey": "cousin",
+      "exampleEn": "We can talk about “cousin” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پسرعمو یا دخترعمو» یک جملهٔ تازه بساز.",
+      "category": "unit_3",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_03_v02",
+      "unitId": "nbf2_unit_03",
+      "wordEn": "grandparent",
+      "meaningFa": "پدربزرگ یا مادربزرگ",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_03_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_03_v02_example.ogg",
+      "imageKey": "grandparent",
+      "exampleEn": "We can talk about “grandparent” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پدربزرگ یا مادربزرگ» یک جملهٔ تازه بساز.",
+      "category": "unit_3",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_03_v03",
+      "unitId": "nbf2_unit_03",
+      "wordEn": "curly",
+      "meaningFa": "فِر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_03_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_03_v03_example.ogg",
+      "imageKey": "curly",
+      "exampleEn": "We can talk about “curly” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «فِر» یک جملهٔ تازه بساز.",
+      "category": "unit_3",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_03_v04",
+      "unitId": "nbf2_unit_03",
+      "wordEn": "tall",
+      "meaningFa": "قدبلند",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_03_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_03_v04_example.ogg",
+      "imageKey": "tall",
+      "exampleEn": "We can talk about “tall” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «قدبلند» یک جملهٔ تازه بساز.",
+      "category": "unit_3",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf2_unit_03_grammar",
+      "unitId": "nbf2_unit_03",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What does your cousin look like? — My cousin has curly hair.",
+      "examples": [
+        {
+          "en": "What does your cousin look like?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf2_unit_03_grammar_question.ogg"
+        },
+        {
+          "en": "My cousin has curly hair.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf2_unit_03_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf2_unit_03_dialogue",
+      "unitId": "nbf2_unit_03",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What does your cousin look like?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf2_unit_03_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "My cousin has curly hair.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf2_unit_03_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf2_unit_03_phonics_all.ogg",
+    "audioTextEn": "cousin. grandparent. curly",
+    "blendWords": [
+      {
+        "parts": "cousin",
+        "word": "cousin",
+        "fa": "پسرعمو یا دخترعمو",
+        "audioAsset": "audio/nbf2_unit_03_phonics_01.ogg"
+      },
+      {
+        "parts": "grandparent",
+        "word": "grandparent",
+        "fa": "پدربزرگ یا مادربزرگ",
+        "audioAsset": "audio/nbf2_unit_03_phonics_02.ogg"
+      },
+      {
+        "parts": "curly",
+        "word": "curly",
+        "fa": "فِر",
+        "audioAsset": "audio/nbf2_unit_03_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my family and describe one example.",
+    "summaryFa": "روابط خانوادگی و توصیف ویژگی‌ها",
+    "keyWords": [
+      {
+        "en": "cousin",
+        "fa": "پسرعمو یا دخترعمو"
+      },
+      {
+        "en": "grandparent",
+        "fa": "پدربزرگ یا مادربزرگ"
+      },
+      {
+        "en": "curly",
+        "fa": "فِر"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Family”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «خانوادهٔ من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf2_unit_03_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my family.",
+        "fa": "سام و مینا دربارهٔ خانوادهٔ من یاد می‌گیرند.",
+        "audioAsset": "audio/nbf2_unit_03_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf2_unit_03_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf2_unit_03_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf2_unit_03_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf2_unit_03_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf2_unit_03_lesson1",
+      "unitId": "nbf2_unit_03",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my family."
+      ],
+      "vocabularyIds": [
+        "nbf2_unit_03_v01",
+        "nbf2_unit_03_v02",
+        "nbf2_unit_03_v03",
+        "nbf2_unit_03_v04"
+      ],
+      "exerciseIds": [
+        "nbf2_unit_03_ex01",
+        "nbf2_unit_03_ex02",
+        "nbf2_unit_03_ex03",
+        "nbf2_unit_03_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf2_unit_03_lesson2",
+      "unitId": "nbf2_unit_03",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my family."
+      ],
+      "vocabularyIds": [
+        "nbf2_unit_03_v01",
+        "nbf2_unit_03_v02",
+        "nbf2_unit_03_v03",
+        "nbf2_unit_03_v04"
+      ],
+      "exerciseIds": [
+        "nbf2_unit_03_ex_blank",
+        "nbf2_unit_03_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf2_unit_03_lesson3",
+      "unitId": "nbf2_unit_03",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my family."
+      ],
+      "vocabularyIds": [
+        "nbf2_unit_03_v01",
+        "nbf2_unit_03_v02",
+        "nbf2_unit_03_v03",
+        "nbf2_unit_03_v04"
+      ],
+      "exerciseIds": [
+        "nbf2_unit_03_ex01",
+        "nbf2_unit_03_ex02",
+        "nbf2_unit_03_ex03",
+        "nbf2_unit_03_ex04",
+        "nbf2_unit_03_ex_blank",
+        "nbf2_unit_03_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf2_unit_03_ex01",
+      "unitId": "nbf2_unit_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of cousin.",
+      "promptEnOnly": "Choose the meaning of cousin.",
+      "promptFa": "معنی فارسی واژهٔ cousin کدام است؟",
+      "options": [
+        "پسرعمو یا دخترعمو",
+        "پدربزرگ یا مادربزرگ",
+        "فِر",
+        "قدبلند"
+      ],
+      "optionsEn": [
+        "cousin",
+        "grandparent",
+        "curly",
+        "tall"
+      ],
+      "correctAnswer": "پسرعمو یا دخترعمو",
+      "correctAnswerEn": "cousin",
+      "audioAsset": "audio/nbf2_unit_03_v01_word.ogg",
+      "audioTextEn": "cousin",
+      "answerAudioAsset": "audio/nbf2_unit_03_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “cousin” in this lesson.",
+      "explanationEn": "cousin: We can talk about “cousin” in this lesson.",
+      "explanationFa": "cousin یعنی «پسرعمو یا دخترعمو». مثال: We can talk about “cousin” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "cousin",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_03_v01"
+    },
+    {
+      "id": "nbf2_unit_03_ex02",
+      "unitId": "nbf2_unit_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of grandparent.",
+      "promptEnOnly": "Choose the meaning of grandparent.",
+      "promptFa": "معنی فارسی واژهٔ grandparent کدام است؟",
+      "options": [
+        "پدربزرگ یا مادربزرگ",
+        "پسرعمو یا دخترعمو",
+        "فِر",
+        "قدبلند"
+      ],
+      "optionsEn": [
+        "grandparent",
+        "cousin",
+        "curly",
+        "tall"
+      ],
+      "correctAnswer": "پدربزرگ یا مادربزرگ",
+      "correctAnswerEn": "grandparent",
+      "audioAsset": "audio/nbf2_unit_03_v02_word.ogg",
+      "audioTextEn": "grandparent",
+      "answerAudioAsset": "audio/nbf2_unit_03_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “grandparent” in this lesson.",
+      "explanationEn": "grandparent: We can talk about “grandparent” in this lesson.",
+      "explanationFa": "grandparent یعنی «پدربزرگ یا مادربزرگ». مثال: We can talk about “grandparent” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "grandparent",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_03_v02"
+    },
+    {
+      "id": "nbf2_unit_03_ex03",
+      "unitId": "nbf2_unit_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of curly.",
+      "promptEnOnly": "Choose the meaning of curly.",
+      "promptFa": "معنی فارسی واژهٔ curly کدام است؟",
+      "options": [
+        "فِر",
+        "پسرعمو یا دخترعمو",
+        "پدربزرگ یا مادربزرگ",
+        "قدبلند"
+      ],
+      "optionsEn": [
+        "curly",
+        "cousin",
+        "grandparent",
+        "tall"
+      ],
+      "correctAnswer": "فِر",
+      "correctAnswerEn": "curly",
+      "audioAsset": "audio/nbf2_unit_03_v03_word.ogg",
+      "audioTextEn": "curly",
+      "answerAudioAsset": "audio/nbf2_unit_03_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “curly” in this lesson.",
+      "explanationEn": "curly: We can talk about “curly” in this lesson.",
+      "explanationFa": "curly یعنی «فِر». مثال: We can talk about “curly” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "curly",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_03_v03"
+    },
+    {
+      "id": "nbf2_unit_03_ex04",
+      "unitId": "nbf2_unit_03",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of tall.",
+      "promptEnOnly": "Choose the meaning of tall.",
+      "promptFa": "معنی فارسی واژهٔ tall کدام است؟",
+      "options": [
+        "قدبلند",
+        "پسرعمو یا دخترعمو",
+        "پدربزرگ یا مادربزرگ",
+        "فِر"
+      ],
+      "optionsEn": [
+        "tall",
+        "cousin",
+        "grandparent",
+        "curly"
+      ],
+      "correctAnswer": "قدبلند",
+      "correctAnswerEn": "tall",
+      "audioAsset": "audio/nbf2_unit_03_v04_word.ogg",
+      "audioTextEn": "tall",
+      "answerAudioAsset": "audio/nbf2_unit_03_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “tall” in this lesson.",
+      "explanationEn": "tall: We can talk about “tall” in this lesson.",
+      "explanationFa": "tall یعنی «قدبلند». مثال: We can talk about “tall” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "EASY",
+      "imageKey": "tall",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_03_v04"
+    },
+    {
+      "id": "nbf2_unit_03_ex_blank",
+      "unitId": "nbf2_unit_03",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: My cousin has curly _____.",
+      "promptEnOnly": "Complete the model answer: My cousin has curly _____.",
+      "promptFa": "پاسخ را کامل کن: My cousin has curly _____.",
+      "options": [
+        "hair",
+        "cousin",
+        "grandparent",
+        "curly"
+      ],
+      "optionsEn": [
+        "hair",
+        "cousin",
+        "grandparent",
+        "curly"
+      ],
+      "correctAnswer": "hair",
+      "correctAnswerEn": "hair",
+      "explanationEn": "The complete answer is: My cousin has curly hair.",
+      "explanationFa": "پاسخ کامل این است: My cousin has curly hair.",
+      "answerAudioAsset": "audio/nbf2_unit_03_grammar_answer.ogg",
+      "answerAudioTextEn": "My cousin has curly hair.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_03_ex_grammar",
+      "unitId": "nbf2_unit_03",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "My",
+        "cousin",
+        "has",
+        "curly",
+        "hair."
+      ],
+      "optionsEn": [
+        "My",
+        "cousin",
+        "has",
+        "curly",
+        "hair."
+      ],
+      "correctAnswer": "My cousin has curly hair.",
+      "correctAnswerEn": "My cousin has curly hair.",
+      "explanationEn": "Read the sentence aloud: My cousin has curly hair.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf2_unit_03_grammar_answer.ogg",
+      "answerAudioTextEn": "My cousin has curly hair.",
+      "difficulty": "EASY",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "",
+    "studentBookPageStatus": "PENDING_VERIFICATION",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

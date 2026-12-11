@@ -1,0 +1,599 @@
+{
+  "id": "be2_unit_07",
+  "order": 7,
+  "unitNumber": 7,
+  "code": "BE2-U7",
+  "titleEn": "My Favorite Food",
+  "titleFa": "غذای مورد علاقهٔ من",
+  "subtitleEn": "Original practice for my favorite food",
+  "subtitleFa": "خوراکی‌ها و سلیقه",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 84–95",
+  "objectives": [
+    {
+      "en": "Use English to talk about my favorite food.",
+      "fa": "خوراکی‌ها و سلیقه"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be2_unit_07_v01",
+      "unitId": "be2_unit_07",
+      "wordEn": "carrot",
+      "meaningFa": "هویج",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_07_v01_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_07_v01_example.ogg",
+      "imageKey": "carrot",
+      "exampleEn": "A carrot is a crunchy vegetable.",
+      "exampleFa": "این مثال را بخوان و با «هویج» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_07_v02",
+      "unitId": "be2_unit_07",
+      "wordEn": "lemonade",
+      "meaningFa": "لیموناد",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_07_v02_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_07_v02_example.ogg",
+      "imageKey": "lemonade",
+      "exampleEn": "We drink lemonade on a warm day.",
+      "exampleFa": "این مثال را بخوان و با «لیموناد» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_07_v03",
+      "unitId": "be2_unit_07",
+      "wordEn": "mango",
+      "meaningFa": "انبه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_07_v03_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_07_v03_example.ogg",
+      "imageKey": "mango",
+      "exampleEn": "This mango is ripe.",
+      "exampleFa": "این مثال را بخوان و با «انبه» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_07_v04",
+      "unitId": "be2_unit_07",
+      "wordEn": "spaghetti",
+      "meaningFa": "اسپاگتی",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_07_v04_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_07_v04_example.ogg",
+      "imageKey": "spaghetti",
+      "exampleEn": "We have spaghetti for dinner.",
+      "exampleFa": "این مثال را بخوان و با «اسپاگتی» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_07_v05",
+      "unitId": "be2_unit_07",
+      "wordEn": "yogurt",
+      "meaningFa": "ماست",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be2_unit_07_v05_word.ogg",
+      "exampleAudioAsset": "audio/be2_unit_07_v05_example.ogg",
+      "imageKey": "yogurt",
+      "exampleEn": "I eat yogurt with fruit.",
+      "exampleFa": "این مثال را بخوان و با «ماست» یک جملهٔ تازه بساز.",
+      "category": "unit_7",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be2_unit_07_grammar",
+      "unitId": "be2_unit_07",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Do you like strawberries? — Yes, I do. I like sweet fruit.",
+      "examples": [
+        {
+          "en": "Do you like strawberries?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be2_unit_07_grammar_question.ogg"
+        },
+        {
+          "en": "Yes, I do. I like sweet fruit.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be2_unit_07_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be2_unit_07_dialogue",
+      "unitId": "be2_unit_07",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Do you like strawberries?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be2_unit_07_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Yes, I do. I like sweet fruit.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be2_unit_07_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be2_unit_07_phonics_all.ogg",
+    "audioTextEn": "carrot. lemonade. mango",
+    "blendWords": [
+      {
+        "parts": "carrot",
+        "word": "carrot",
+        "fa": "هویج",
+        "audioAsset": "audio/be2_unit_07_phonics_01.ogg"
+      },
+      {
+        "parts": "lemonade",
+        "word": "lemonade",
+        "fa": "لیموناد",
+        "audioAsset": "audio/be2_unit_07_phonics_02.ogg"
+      },
+      {
+        "parts": "mango",
+        "word": "mango",
+        "fa": "انبه",
+        "audioAsset": "audio/be2_unit_07_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my favorite food and describe one example.",
+    "summaryFa": "خوراکی‌ها و سلیقه",
+    "keyWords": [
+      {
+        "en": "carrot",
+        "fa": "هویج"
+      },
+      {
+        "en": "lemonade",
+        "fa": "لیموناد"
+      },
+      {
+        "en": "mango",
+        "fa": "انبه"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Favorite Food”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «غذای مورد علاقهٔ من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be2_unit_07_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my favorite food.",
+        "fa": "سام و مینا دربارهٔ غذای مورد علاقهٔ من یاد می‌گیرند.",
+        "audioAsset": "audio/be2_unit_07_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be2_unit_07_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be2_unit_07_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be2_unit_07_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be2_unit_07_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be2_unit_07_lesson1",
+      "unitId": "be2_unit_07",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my favorite food."
+      ],
+      "vocabularyIds": [
+        "be2_unit_07_v01",
+        "be2_unit_07_v02",
+        "be2_unit_07_v03",
+        "be2_unit_07_v04",
+        "be2_unit_07_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_07_ex01",
+        "be2_unit_07_ex02",
+        "be2_unit_07_ex03",
+        "be2_unit_07_ex04",
+        "be2_unit_07_ex05"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be2_unit_07_lesson2",
+      "unitId": "be2_unit_07",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my favorite food."
+      ],
+      "vocabularyIds": [
+        "be2_unit_07_v01",
+        "be2_unit_07_v02",
+        "be2_unit_07_v03",
+        "be2_unit_07_v04",
+        "be2_unit_07_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_07_ex_blank",
+        "be2_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be2_unit_07_lesson3",
+      "unitId": "be2_unit_07",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my favorite food."
+      ],
+      "vocabularyIds": [
+        "be2_unit_07_v01",
+        "be2_unit_07_v02",
+        "be2_unit_07_v03",
+        "be2_unit_07_v04",
+        "be2_unit_07_v05"
+      ],
+      "exerciseIds": [
+        "be2_unit_07_ex01",
+        "be2_unit_07_ex02",
+        "be2_unit_07_ex03",
+        "be2_unit_07_ex04",
+        "be2_unit_07_ex05",
+        "be2_unit_07_ex_blank",
+        "be2_unit_07_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be2_unit_07_ex01",
+      "unitId": "be2_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of carrot.",
+      "promptEnOnly": "Choose the meaning of carrot.",
+      "promptFa": "معنی فارسی واژهٔ carrot کدام است؟",
+      "options": [
+        "هویج",
+        "لیموناد",
+        "انبه",
+        "اسپاگتی"
+      ],
+      "optionsEn": [
+        "carrot",
+        "lemonade",
+        "mango",
+        "spaghetti"
+      ],
+      "correctAnswer": "هویج",
+      "correctAnswerEn": "carrot",
+      "audioAsset": "audio/be2_unit_07_v01_word.ogg",
+      "audioTextEn": "carrot",
+      "answerAudioAsset": "audio/be2_unit_07_v01_example.ogg",
+      "answerAudioTextEn": "A carrot is a crunchy vegetable.",
+      "explanationEn": "carrot: A carrot is a crunchy vegetable.",
+      "explanationFa": "carrot یعنی «هویج». مثال: A carrot is a crunchy vegetable.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "carrot",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_07_v01"
+    },
+    {
+      "id": "be2_unit_07_ex02",
+      "unitId": "be2_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of lemonade.",
+      "promptEnOnly": "Choose the meaning of lemonade.",
+      "promptFa": "معنی فارسی واژهٔ lemonade کدام است؟",
+      "options": [
+        "لیموناد",
+        "هویج",
+        "انبه",
+        "اسپاگتی"
+      ],
+      "optionsEn": [
+        "lemonade",
+        "carrot",
+        "mango",
+        "spaghetti"
+      ],
+      "correctAnswer": "لیموناد",
+      "correctAnswerEn": "lemonade",
+      "audioAsset": "audio/be2_unit_07_v02_word.ogg",
+      "audioTextEn": "lemonade",
+      "answerAudioAsset": "audio/be2_unit_07_v02_example.ogg",
+      "answerAudioTextEn": "We drink lemonade on a warm day.",
+      "explanationEn": "lemonade: We drink lemonade on a warm day.",
+      "explanationFa": "lemonade یعنی «لیموناد». مثال: We drink lemonade on a warm day.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "lemonade",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_07_v02"
+    },
+    {
+      "id": "be2_unit_07_ex03",
+      "unitId": "be2_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of mango.",
+      "promptEnOnly": "Choose the meaning of mango.",
+      "promptFa": "معنی فارسی واژهٔ mango کدام است؟",
+      "options": [
+        "انبه",
+        "هویج",
+        "لیموناد",
+        "اسپاگتی"
+      ],
+      "optionsEn": [
+        "mango",
+        "carrot",
+        "lemonade",
+        "spaghetti"
+      ],
+      "correctAnswer": "انبه",
+      "correctAnswerEn": "mango",
+      "audioAsset": "audio/be2_unit_07_v03_word.ogg",
+      "audioTextEn": "mango",
+      "answerAudioAsset": "audio/be2_unit_07_v03_example.ogg",
+      "answerAudioTextEn": "This mango is ripe.",
+      "explanationEn": "mango: This mango is ripe.",
+      "explanationFa": "mango یعنی «انبه». مثال: This mango is ripe.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "mango",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_07_v03"
+    },
+    {
+      "id": "be2_unit_07_ex04",
+      "unitId": "be2_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of spaghetti.",
+      "promptEnOnly": "Choose the meaning of spaghetti.",
+      "promptFa": "معنی فارسی واژهٔ spaghetti کدام است؟",
+      "options": [
+        "اسپاگتی",
+        "هویج",
+        "لیموناد",
+        "انبه"
+      ],
+      "optionsEn": [
+        "spaghetti",
+        "carrot",
+        "lemonade",
+        "mango"
+      ],
+      "correctAnswer": "اسپاگتی",
+      "correctAnswerEn": "spaghetti",
+      "audioAsset": "audio/be2_unit_07_v04_word.ogg",
+      "audioTextEn": "spaghetti",
+      "answerAudioAsset": "audio/be2_unit_07_v04_example.ogg",
+      "answerAudioTextEn": "We have spaghetti for dinner.",
+      "explanationEn": "spaghetti: We have spaghetti for dinner.",
+      "explanationFa": "spaghetti یعنی «اسپاگتی». مثال: We have spaghetti for dinner.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "spaghetti",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_07_v04"
+    },
+    {
+      "id": "be2_unit_07_ex05",
+      "unitId": "be2_unit_07",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of yogurt.",
+      "promptEnOnly": "Choose the meaning of yogurt.",
+      "promptFa": "معنی فارسی واژهٔ yogurt کدام است؟",
+      "options": [
+        "ماست",
+        "هویج",
+        "لیموناد",
+        "انبه"
+      ],
+      "optionsEn": [
+        "yogurt",
+        "carrot",
+        "lemonade",
+        "mango"
+      ],
+      "correctAnswer": "ماست",
+      "correctAnswerEn": "yogurt",
+      "audioAsset": "audio/be2_unit_07_v05_word.ogg",
+      "audioTextEn": "yogurt",
+      "answerAudioAsset": "audio/be2_unit_07_v05_example.ogg",
+      "answerAudioTextEn": "I eat yogurt with fruit.",
+      "explanationEn": "yogurt: I eat yogurt with fruit.",
+      "explanationFa": "yogurt یعنی «ماست». مثال: I eat yogurt with fruit.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "yogurt",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be2_unit_07_v05"
+    },
+    {
+      "id": "be2_unit_07_ex_blank",
+      "unitId": "be2_unit_07",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Yes, I do. I like sweet _____.",
+      "promptEnOnly": "Complete the model answer: Yes, I do. I like sweet _____.",
+      "promptFa": "پاسخ را کامل کن: Yes, I do. I like sweet _____.",
+      "options": [
+        "fruit",
+        "carrot",
+        "lemonade",
+        "mango"
+      ],
+      "optionsEn": [
+        "fruit",
+        "carrot",
+        "lemonade",
+        "mango"
+      ],
+      "correctAnswer": "fruit",
+      "correctAnswerEn": "fruit",
+      "explanationEn": "The complete answer is: Yes, I do. I like sweet fruit.",
+      "explanationFa": "پاسخ کامل این است: Yes, I do. I like sweet fruit.",
+      "answerAudioAsset": "audio/be2_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, I do. I like sweet fruit.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be2_unit_07_ex_grammar",
+      "unitId": "be2_unit_07",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Yes,",
+        "I",
+        "do.",
+        "I",
+        "like",
+        "sweet",
+        "fruit."
+      ],
+      "optionsEn": [
+        "Yes,",
+        "I",
+        "do.",
+        "I",
+        "like",
+        "sweet",
+        "fruit."
+      ],
+      "correctAnswer": "Yes, I do. I like sweet fruit.",
+      "correctAnswerEn": "Yes, I do. I like sweet fruit.",
+      "explanationEn": "Read the sentence aloud: Yes, I do. I like sweet fruit.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be2_unit_07_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, I do. I like sweet fruit.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 84–95",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

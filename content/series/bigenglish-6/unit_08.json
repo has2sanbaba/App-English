@@ -1,0 +1,551 @@
+{
+  "id": "be6_unit_08",
+  "order": 8,
+  "unitNumber": 8,
+  "code": "BE6-U8",
+  "titleEn": "Why Is It Famous?",
+  "titleFa": "چرا مشهور است؟",
+  "subtitleEn": "Original practice for why is it famous?",
+  "subtitleFa": "مکان‌های تاریخی، جملهٔ موصولی و مجهول گذشته",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 96–107",
+  "objectives": [
+    {
+      "en": "Use English to talk about why is it famous?.",
+      "fa": "مکان‌های تاریخی، جملهٔ موصولی و مجهول گذشته"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be6_unit_08_v01",
+      "unitId": "be6_unit_08",
+      "wordEn": "monument",
+      "meaningFa": "یادمان",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_08_v01_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_08_v01_example.ogg",
+      "imageKey": "monument",
+      "exampleEn": "We can talk about “monument” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «یادمان» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_08_v02",
+      "unitId": "be6_unit_08",
+      "wordEn": "cathedral",
+      "meaningFa": "کلیسای جامع",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_08_v02_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_08_v02_example.ogg",
+      "imageKey": "cathedral",
+      "exampleEn": "We can talk about “cathedral” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «کلیسای جامع» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_08_v03",
+      "unitId": "be6_unit_08",
+      "wordEn": "mausoleum",
+      "meaningFa": "آرامگاه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_08_v03_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_08_v03_example.ogg",
+      "imageKey": "mausoleum",
+      "exampleEn": "We can talk about “mausoleum” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «آرامگاه» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_08_v04",
+      "unitId": "be6_unit_08",
+      "wordEn": "landmark",
+      "meaningFa": "مکان شاخص",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_08_v04_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_08_v04_example.ogg",
+      "imageKey": "landmark",
+      "exampleEn": "We can talk about “landmark” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «مکان شاخص» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be6_unit_08_grammar",
+      "unitId": "be6_unit_08",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Why is this monument well known? — It is famous because it was built long ago.",
+      "examples": [
+        {
+          "en": "Why is this monument well known?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be6_unit_08_grammar_question.ogg"
+        },
+        {
+          "en": "It is famous because it was built long ago.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be6_unit_08_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be6_unit_08_dialogue",
+      "unitId": "be6_unit_08",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Why is this monument well known?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be6_unit_08_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "It is famous because it was built long ago.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be6_unit_08_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be6_unit_08_phonics_all.ogg",
+    "audioTextEn": "monument. cathedral. mausoleum",
+    "blendWords": [
+      {
+        "parts": "monument",
+        "word": "monument",
+        "fa": "یادمان",
+        "audioAsset": "audio/be6_unit_08_phonics_01.ogg"
+      },
+      {
+        "parts": "cathedral",
+        "word": "cathedral",
+        "fa": "کلیسای جامع",
+        "audioAsset": "audio/be6_unit_08_phonics_02.ogg"
+      },
+      {
+        "parts": "mausoleum",
+        "word": "mausoleum",
+        "fa": "آرامگاه",
+        "audioAsset": "audio/be6_unit_08_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about why is it famous? and describe one example.",
+    "summaryFa": "مکان‌های تاریخی، جملهٔ موصولی و مجهول گذشته",
+    "keyWords": [
+      {
+        "en": "monument",
+        "fa": "یادمان"
+      },
+      {
+        "en": "cathedral",
+        "fa": "کلیسای جامع"
+      },
+      {
+        "en": "mausoleum",
+        "fa": "آرامگاه"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Why Is It Famous?”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «چرا مشهور است؟» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be6_unit_08_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about why is it famous?.",
+        "fa": "سام و مینا دربارهٔ چرا مشهور است؟ یاد می‌گیرند.",
+        "audioAsset": "audio/be6_unit_08_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be6_unit_08_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be6_unit_08_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be6_unit_08_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be6_unit_08_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be6_unit_08_lesson1",
+      "unitId": "be6_unit_08",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about why is it famous?."
+      ],
+      "vocabularyIds": [
+        "be6_unit_08_v01",
+        "be6_unit_08_v02",
+        "be6_unit_08_v03",
+        "be6_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_08_ex01",
+        "be6_unit_08_ex02",
+        "be6_unit_08_ex03",
+        "be6_unit_08_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be6_unit_08_lesson2",
+      "unitId": "be6_unit_08",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about why is it famous?."
+      ],
+      "vocabularyIds": [
+        "be6_unit_08_v01",
+        "be6_unit_08_v02",
+        "be6_unit_08_v03",
+        "be6_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_08_ex_blank",
+        "be6_unit_08_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be6_unit_08_lesson3",
+      "unitId": "be6_unit_08",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about why is it famous?."
+      ],
+      "vocabularyIds": [
+        "be6_unit_08_v01",
+        "be6_unit_08_v02",
+        "be6_unit_08_v03",
+        "be6_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_08_ex01",
+        "be6_unit_08_ex02",
+        "be6_unit_08_ex03",
+        "be6_unit_08_ex04",
+        "be6_unit_08_ex_blank",
+        "be6_unit_08_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be6_unit_08_ex01",
+      "unitId": "be6_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of monument.",
+      "promptEnOnly": "Choose the meaning of monument.",
+      "promptFa": "معنی فارسی واژهٔ monument کدام است؟",
+      "options": [
+        "یادمان",
+        "کلیسای جامع",
+        "آرامگاه",
+        "مکان شاخص"
+      ],
+      "optionsEn": [
+        "monument",
+        "cathedral",
+        "mausoleum",
+        "landmark"
+      ],
+      "correctAnswer": "یادمان",
+      "correctAnswerEn": "monument",
+      "audioAsset": "audio/be6_unit_08_v01_word.ogg",
+      "audioTextEn": "monument",
+      "answerAudioAsset": "audio/be6_unit_08_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “monument” in this lesson.",
+      "explanationEn": "monument: We can talk about “monument” in this lesson.",
+      "explanationFa": "monument یعنی «یادمان». مثال: We can talk about “monument” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "monument",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_08_v01"
+    },
+    {
+      "id": "be6_unit_08_ex02",
+      "unitId": "be6_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of cathedral.",
+      "promptEnOnly": "Choose the meaning of cathedral.",
+      "promptFa": "معنی فارسی واژهٔ cathedral کدام است؟",
+      "options": [
+        "کلیسای جامع",
+        "یادمان",
+        "آرامگاه",
+        "مکان شاخص"
+      ],
+      "optionsEn": [
+        "cathedral",
+        "monument",
+        "mausoleum",
+        "landmark"
+      ],
+      "correctAnswer": "کلیسای جامع",
+      "correctAnswerEn": "cathedral",
+      "audioAsset": "audio/be6_unit_08_v02_word.ogg",
+      "audioTextEn": "cathedral",
+      "answerAudioAsset": "audio/be6_unit_08_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “cathedral” in this lesson.",
+      "explanationEn": "cathedral: We can talk about “cathedral” in this lesson.",
+      "explanationFa": "cathedral یعنی «کلیسای جامع». مثال: We can talk about “cathedral” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "cathedral",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_08_v02"
+    },
+    {
+      "id": "be6_unit_08_ex03",
+      "unitId": "be6_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of mausoleum.",
+      "promptEnOnly": "Choose the meaning of mausoleum.",
+      "promptFa": "معنی فارسی واژهٔ mausoleum کدام است؟",
+      "options": [
+        "آرامگاه",
+        "یادمان",
+        "کلیسای جامع",
+        "مکان شاخص"
+      ],
+      "optionsEn": [
+        "mausoleum",
+        "monument",
+        "cathedral",
+        "landmark"
+      ],
+      "correctAnswer": "آرامگاه",
+      "correctAnswerEn": "mausoleum",
+      "audioAsset": "audio/be6_unit_08_v03_word.ogg",
+      "audioTextEn": "mausoleum",
+      "answerAudioAsset": "audio/be6_unit_08_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “mausoleum” in this lesson.",
+      "explanationEn": "mausoleum: We can talk about “mausoleum” in this lesson.",
+      "explanationFa": "mausoleum یعنی «آرامگاه». مثال: We can talk about “mausoleum” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "mausoleum",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_08_v03"
+    },
+    {
+      "id": "be6_unit_08_ex04",
+      "unitId": "be6_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of landmark.",
+      "promptEnOnly": "Choose the meaning of landmark.",
+      "promptFa": "معنی فارسی واژهٔ landmark کدام است؟",
+      "options": [
+        "مکان شاخص",
+        "یادمان",
+        "کلیسای جامع",
+        "آرامگاه"
+      ],
+      "optionsEn": [
+        "landmark",
+        "monument",
+        "cathedral",
+        "mausoleum"
+      ],
+      "correctAnswer": "مکان شاخص",
+      "correctAnswerEn": "landmark",
+      "audioAsset": "audio/be6_unit_08_v04_word.ogg",
+      "audioTextEn": "landmark",
+      "answerAudioAsset": "audio/be6_unit_08_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “landmark” in this lesson.",
+      "explanationEn": "landmark: We can talk about “landmark” in this lesson.",
+      "explanationFa": "landmark یعنی «مکان شاخص». مثال: We can talk about “landmark” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "landmark",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_08_v04"
+    },
+    {
+      "id": "be6_unit_08_ex_blank",
+      "unitId": "be6_unit_08",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: It is famous because it was built long _____.",
+      "promptEnOnly": "Complete the model answer: It is famous because it was built long _____.",
+      "promptFa": "پاسخ را کامل کن: It is famous because it was built long _____.",
+      "options": [
+        "ago",
+        "monument",
+        "cathedral",
+        "mausoleum"
+      ],
+      "optionsEn": [
+        "ago",
+        "monument",
+        "cathedral",
+        "mausoleum"
+      ],
+      "correctAnswer": "ago",
+      "correctAnswerEn": "ago",
+      "explanationEn": "The complete answer is: It is famous because it was built long ago.",
+      "explanationFa": "پاسخ کامل این است: It is famous because it was built long ago.",
+      "answerAudioAsset": "audio/be6_unit_08_grammar_answer.ogg",
+      "answerAudioTextEn": "It is famous because it was built long ago.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_08_ex_grammar",
+      "unitId": "be6_unit_08",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "It",
+        "is",
+        "famous",
+        "because",
+        "it",
+        "was",
+        "built",
+        "long",
+        "ago."
+      ],
+      "optionsEn": [
+        "It",
+        "is",
+        "famous",
+        "because",
+        "it",
+        "was",
+        "built",
+        "long",
+        "ago."
+      ],
+      "correctAnswer": "It is famous because it was built long ago.",
+      "correctAnswerEn": "It is famous because it was built long ago.",
+      "explanationEn": "Read the sentence aloud: It is famous because it was built long ago.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be6_unit_08_grammar_answer.ogg",
+      "answerAudioTextEn": "It is famous because it was built long ago.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 96–107",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

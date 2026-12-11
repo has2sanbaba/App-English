@@ -1,0 +1,545 @@
+{
+  "id": "nbf1_unit_06",
+  "order": 6,
+  "unitNumber": 6,
+  "code": "NBF1-U6",
+  "titleEn": "My Clothes",
+  "titleFa": "لباس‌های من",
+  "subtitleEn": "Original practice for my clothes",
+  "subtitleFa": "لباس‌ها و توصیف پوشش",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 71–84",
+  "objectives": [
+    {
+      "en": "Use English to talk about my clothes.",
+      "fa": "لباس‌ها و توصیف پوشش"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf1_unit_06_v01",
+      "unitId": "nbf1_unit_06",
+      "wordEn": "shirt",
+      "meaningFa": "پیراهن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_06_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_06_v01_example.ogg",
+      "imageKey": "shirt",
+      "exampleEn": "We can talk about “shirt” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پیراهن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_06_v02",
+      "unitId": "nbf1_unit_06",
+      "wordEn": "shoes",
+      "meaningFa": "کفش",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_06_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_06_v02_example.ogg",
+      "imageKey": "shoes",
+      "exampleEn": "We can talk about “shoes” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «کفش» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_06_v03",
+      "unitId": "nbf1_unit_06",
+      "wordEn": "hat",
+      "meaningFa": "کلاه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_06_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_06_v03_example.ogg",
+      "imageKey": "hat",
+      "exampleEn": "We can talk about “hat” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «کلاه» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_06_v04",
+      "unitId": "nbf1_unit_06",
+      "wordEn": "jacket",
+      "meaningFa": "کاپشن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_06_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_06_v04_example.ogg",
+      "imageKey": "jacket",
+      "exampleEn": "We can talk about “jacket” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «کاپشن» یک جملهٔ تازه بساز.",
+      "category": "unit_6",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf1_unit_06_grammar",
+      "unitId": "nbf1_unit_06",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What are you wearing today? — I am wearing a red shirt.",
+      "examples": [
+        {
+          "en": "What are you wearing today?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf1_unit_06_grammar_question.ogg"
+        },
+        {
+          "en": "I am wearing a red shirt.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf1_unit_06_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf1_unit_06_dialogue",
+      "unitId": "nbf1_unit_06",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What are you wearing today?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf1_unit_06_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I am wearing a red shirt.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf1_unit_06_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf1_unit_06_phonics_all.ogg",
+    "audioTextEn": "shirt. shoes. hat",
+    "blendWords": [
+      {
+        "parts": "shirt",
+        "word": "shirt",
+        "fa": "پیراهن",
+        "audioAsset": "audio/nbf1_unit_06_phonics_01.ogg"
+      },
+      {
+        "parts": "shoes",
+        "word": "shoes",
+        "fa": "کفش",
+        "audioAsset": "audio/nbf1_unit_06_phonics_02.ogg"
+      },
+      {
+        "parts": "hat",
+        "word": "hat",
+        "fa": "کلاه",
+        "audioAsset": "audio/nbf1_unit_06_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my clothes and describe one example.",
+    "summaryFa": "لباس‌ها و توصیف پوشش",
+    "keyWords": [
+      {
+        "en": "shirt",
+        "fa": "پیراهن"
+      },
+      {
+        "en": "shoes",
+        "fa": "کفش"
+      },
+      {
+        "en": "hat",
+        "fa": "کلاه"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Clothes”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «لباس‌های من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf1_unit_06_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my clothes.",
+        "fa": "سام و مینا دربارهٔ لباس‌های من یاد می‌گیرند.",
+        "audioAsset": "audio/nbf1_unit_06_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf1_unit_06_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf1_unit_06_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf1_unit_06_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf1_unit_06_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf1_unit_06_lesson1",
+      "unitId": "nbf1_unit_06",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my clothes."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_06_v01",
+        "nbf1_unit_06_v02",
+        "nbf1_unit_06_v03",
+        "nbf1_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_06_ex01",
+        "nbf1_unit_06_ex02",
+        "nbf1_unit_06_ex03",
+        "nbf1_unit_06_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf1_unit_06_lesson2",
+      "unitId": "nbf1_unit_06",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my clothes."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_06_v01",
+        "nbf1_unit_06_v02",
+        "nbf1_unit_06_v03",
+        "nbf1_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_06_ex_blank",
+        "nbf1_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf1_unit_06_lesson3",
+      "unitId": "nbf1_unit_06",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my clothes."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_06_v01",
+        "nbf1_unit_06_v02",
+        "nbf1_unit_06_v03",
+        "nbf1_unit_06_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_06_ex01",
+        "nbf1_unit_06_ex02",
+        "nbf1_unit_06_ex03",
+        "nbf1_unit_06_ex04",
+        "nbf1_unit_06_ex_blank",
+        "nbf1_unit_06_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf1_unit_06_ex01",
+      "unitId": "nbf1_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of shirt.",
+      "promptEnOnly": "Choose the meaning of shirt.",
+      "promptFa": "معنی فارسی واژهٔ shirt کدام است؟",
+      "options": [
+        "پیراهن",
+        "کفش",
+        "کلاه",
+        "کاپشن"
+      ],
+      "optionsEn": [
+        "shirt",
+        "shoes",
+        "hat",
+        "jacket"
+      ],
+      "correctAnswer": "پیراهن",
+      "correctAnswerEn": "shirt",
+      "audioAsset": "audio/nbf1_unit_06_v01_word.ogg",
+      "audioTextEn": "shirt",
+      "answerAudioAsset": "audio/nbf1_unit_06_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “shirt” in this lesson.",
+      "explanationEn": "shirt: We can talk about “shirt” in this lesson.",
+      "explanationFa": "shirt یعنی «پیراهن». مثال: We can talk about “shirt” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "shirt",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_06_v01"
+    },
+    {
+      "id": "nbf1_unit_06_ex02",
+      "unitId": "nbf1_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of shoes.",
+      "promptEnOnly": "Choose the meaning of shoes.",
+      "promptFa": "معنی فارسی واژهٔ shoes کدام است؟",
+      "options": [
+        "کفش",
+        "پیراهن",
+        "کلاه",
+        "کاپشن"
+      ],
+      "optionsEn": [
+        "shoes",
+        "shirt",
+        "hat",
+        "jacket"
+      ],
+      "correctAnswer": "کفش",
+      "correctAnswerEn": "shoes",
+      "audioAsset": "audio/nbf1_unit_06_v02_word.ogg",
+      "audioTextEn": "shoes",
+      "answerAudioAsset": "audio/nbf1_unit_06_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “shoes” in this lesson.",
+      "explanationEn": "shoes: We can talk about “shoes” in this lesson.",
+      "explanationFa": "shoes یعنی «کفش». مثال: We can talk about “shoes” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "shoes",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_06_v02"
+    },
+    {
+      "id": "nbf1_unit_06_ex03",
+      "unitId": "nbf1_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of hat.",
+      "promptEnOnly": "Choose the meaning of hat.",
+      "promptFa": "معنی فارسی واژهٔ hat کدام است؟",
+      "options": [
+        "کلاه",
+        "پیراهن",
+        "کفش",
+        "کاپشن"
+      ],
+      "optionsEn": [
+        "hat",
+        "shirt",
+        "shoes",
+        "jacket"
+      ],
+      "correctAnswer": "کلاه",
+      "correctAnswerEn": "hat",
+      "audioAsset": "audio/nbf1_unit_06_v03_word.ogg",
+      "audioTextEn": "hat",
+      "answerAudioAsset": "audio/nbf1_unit_06_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “hat” in this lesson.",
+      "explanationEn": "hat: We can talk about “hat” in this lesson.",
+      "explanationFa": "hat یعنی «کلاه». مثال: We can talk about “hat” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "hat",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_06_v03"
+    },
+    {
+      "id": "nbf1_unit_06_ex04",
+      "unitId": "nbf1_unit_06",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of jacket.",
+      "promptEnOnly": "Choose the meaning of jacket.",
+      "promptFa": "معنی فارسی واژهٔ jacket کدام است؟",
+      "options": [
+        "کاپشن",
+        "پیراهن",
+        "کفش",
+        "کلاه"
+      ],
+      "optionsEn": [
+        "jacket",
+        "shirt",
+        "shoes",
+        "hat"
+      ],
+      "correctAnswer": "کاپشن",
+      "correctAnswerEn": "jacket",
+      "audioAsset": "audio/nbf1_unit_06_v04_word.ogg",
+      "audioTextEn": "jacket",
+      "answerAudioAsset": "audio/nbf1_unit_06_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “jacket” in this lesson.",
+      "explanationEn": "jacket: We can talk about “jacket” in this lesson.",
+      "explanationFa": "jacket یعنی «کاپشن». مثال: We can talk about “jacket” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "jacket",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_06_v04"
+    },
+    {
+      "id": "nbf1_unit_06_ex_blank",
+      "unitId": "nbf1_unit_06",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I am wearing a red _____.",
+      "promptEnOnly": "Complete the model answer: I am wearing a red _____.",
+      "promptFa": "پاسخ را کامل کن: I am wearing a red _____.",
+      "options": [
+        "shirt",
+        "shoes",
+        "hat",
+        "jacket"
+      ],
+      "optionsEn": [
+        "shirt",
+        "shoes",
+        "hat",
+        "jacket"
+      ],
+      "correctAnswer": "shirt",
+      "correctAnswerEn": "shirt",
+      "explanationEn": "The complete answer is: I am wearing a red shirt.",
+      "explanationFa": "پاسخ کامل این است: I am wearing a red shirt.",
+      "answerAudioAsset": "audio/nbf1_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "I am wearing a red shirt.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_06_ex_grammar",
+      "unitId": "nbf1_unit_06",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "am",
+        "wearing",
+        "a",
+        "red",
+        "shirt."
+      ],
+      "optionsEn": [
+        "I",
+        "am",
+        "wearing",
+        "a",
+        "red",
+        "shirt."
+      ],
+      "correctAnswer": "I am wearing a red shirt.",
+      "correctAnswerEn": "I am wearing a red shirt.",
+      "explanationEn": "Read the sentence aloud: I am wearing a red shirt.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf1_unit_06_grammar_answer.ogg",
+      "answerAudioTextEn": "I am wearing a red shirt.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 71–84",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "pp. 51–60",
+    "workbookPageStatus": "VERIFIED",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

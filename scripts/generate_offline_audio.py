@@ -113,7 +113,9 @@ def collect_speech_targets() -> dict[str, str]:
         if fname.endswith(".ogg"):
             targets.setdefault(fname, clean)
 
-    for json_path in sorted(CONTENT_DIR.glob("*.json")):
+    # Series bundles live below content/series/<pack>/; recurse so their vocabulary,
+    # dialogue, story and activity audio is synthesized into the offline APK as well.
+    for json_path in sorted(CONTENT_DIR.rglob("*.json")):
         if json_path.name in ("manifest.json", "cutouts.json"):
             continue
         data = json.loads(json_path.read_text(encoding="utf-8"))

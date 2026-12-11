@@ -25,6 +25,9 @@ keystore.properties
 app/build/outputs/roborazzi/
 app/src/test/snapshots/
 
+# Local-only source downloads, extracted references, and tooling caches
+.cache/
+
 # Python bytecode
 __pycache__/
 *.pyc

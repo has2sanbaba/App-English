@@ -1,0 +1,543 @@
+{
+  "id": "nbf1_unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "NBF1-U5",
+  "titleEn": "My Lunch",
+  "titleFa": "ناهار من",
+  "subtitleEn": "Original practice for my lunch",
+  "subtitleFa": "خوراکی‌ها و بیان دوست‌داشتن",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 57–70",
+  "objectives": [
+    {
+      "en": "Use English to talk about my lunch.",
+      "fa": "خوراکی‌ها و بیان دوست‌داشتن"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf1_unit_05_v01",
+      "unitId": "nbf1_unit_05",
+      "wordEn": "bread",
+      "meaningFa": "نان",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_05_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_05_v01_example.ogg",
+      "imageKey": "bread",
+      "exampleEn": "We can talk about “bread” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «نان» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_05_v02",
+      "unitId": "nbf1_unit_05",
+      "wordEn": "cheese",
+      "meaningFa": "پنیر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_05_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_05_v02_example.ogg",
+      "imageKey": "cheese",
+      "exampleEn": "We can talk about “cheese” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «پنیر» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_05_v03",
+      "unitId": "nbf1_unit_05",
+      "wordEn": "apple",
+      "meaningFa": "سیب",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_05_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_05_v03_example.ogg",
+      "imageKey": "apple",
+      "exampleEn": "We can talk about “apple” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «سیب» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_05_v04",
+      "unitId": "nbf1_unit_05",
+      "wordEn": "milk",
+      "meaningFa": "شیر",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf1_unit_05_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf1_unit_05_v04_example.ogg",
+      "imageKey": "milk",
+      "exampleEn": "We can talk about “milk” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «شیر» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf1_unit_05_grammar",
+      "unitId": "nbf1_unit_05",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What do you like for lunch? — I like cheese and bread.",
+      "examples": [
+        {
+          "en": "What do you like for lunch?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf1_unit_05_grammar_question.ogg"
+        },
+        {
+          "en": "I like cheese and bread.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf1_unit_05_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf1_unit_05_dialogue",
+      "unitId": "nbf1_unit_05",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What do you like for lunch?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf1_unit_05_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "I like cheese and bread.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf1_unit_05_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf1_unit_05_phonics_all.ogg",
+    "audioTextEn": "bread. cheese. apple",
+    "blendWords": [
+      {
+        "parts": "bread",
+        "word": "bread",
+        "fa": "نان",
+        "audioAsset": "audio/nbf1_unit_05_phonics_01.ogg"
+      },
+      {
+        "parts": "cheese",
+        "word": "cheese",
+        "fa": "پنیر",
+        "audioAsset": "audio/nbf1_unit_05_phonics_02.ogg"
+      },
+      {
+        "parts": "apple",
+        "word": "apple",
+        "fa": "سیب",
+        "audioAsset": "audio/nbf1_unit_05_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about my lunch and describe one example.",
+    "summaryFa": "خوراکی‌ها و بیان دوست‌داشتن",
+    "keyWords": [
+      {
+        "en": "bread",
+        "fa": "نان"
+      },
+      {
+        "en": "cheese",
+        "fa": "پنیر"
+      },
+      {
+        "en": "apple",
+        "fa": "سیب"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “My Lunch”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «ناهار من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf1_unit_05_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about my lunch.",
+        "fa": "سام و مینا دربارهٔ ناهار من یاد می‌گیرند.",
+        "audioAsset": "audio/nbf1_unit_05_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf1_unit_05_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf1_unit_05_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf1_unit_05_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf1_unit_05_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf1_unit_05_lesson1",
+      "unitId": "nbf1_unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about my lunch."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_05_v01",
+        "nbf1_unit_05_v02",
+        "nbf1_unit_05_v03",
+        "nbf1_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_05_ex01",
+        "nbf1_unit_05_ex02",
+        "nbf1_unit_05_ex03",
+        "nbf1_unit_05_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf1_unit_05_lesson2",
+      "unitId": "nbf1_unit_05",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about my lunch."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_05_v01",
+        "nbf1_unit_05_v02",
+        "nbf1_unit_05_v03",
+        "nbf1_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_05_ex_blank",
+        "nbf1_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf1_unit_05_lesson3",
+      "unitId": "nbf1_unit_05",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about my lunch."
+      ],
+      "vocabularyIds": [
+        "nbf1_unit_05_v01",
+        "nbf1_unit_05_v02",
+        "nbf1_unit_05_v03",
+        "nbf1_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "nbf1_unit_05_ex01",
+        "nbf1_unit_05_ex02",
+        "nbf1_unit_05_ex03",
+        "nbf1_unit_05_ex04",
+        "nbf1_unit_05_ex_blank",
+        "nbf1_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf1_unit_05_ex01",
+      "unitId": "nbf1_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of bread.",
+      "promptEnOnly": "Choose the meaning of bread.",
+      "promptFa": "معنی فارسی واژهٔ bread کدام است؟",
+      "options": [
+        "نان",
+        "پنیر",
+        "سیب",
+        "شیر"
+      ],
+      "optionsEn": [
+        "bread",
+        "cheese",
+        "apple",
+        "milk"
+      ],
+      "correctAnswer": "نان",
+      "correctAnswerEn": "bread",
+      "audioAsset": "audio/nbf1_unit_05_v01_word.ogg",
+      "audioTextEn": "bread",
+      "answerAudioAsset": "audio/nbf1_unit_05_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “bread” in this lesson.",
+      "explanationEn": "bread: We can talk about “bread” in this lesson.",
+      "explanationFa": "bread یعنی «نان». مثال: We can talk about “bread” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "bread",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_05_v01"
+    },
+    {
+      "id": "nbf1_unit_05_ex02",
+      "unitId": "nbf1_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of cheese.",
+      "promptEnOnly": "Choose the meaning of cheese.",
+      "promptFa": "معنی فارسی واژهٔ cheese کدام است؟",
+      "options": [
+        "پنیر",
+        "نان",
+        "سیب",
+        "شیر"
+      ],
+      "optionsEn": [
+        "cheese",
+        "bread",
+        "apple",
+        "milk"
+      ],
+      "correctAnswer": "پنیر",
+      "correctAnswerEn": "cheese",
+      "audioAsset": "audio/nbf1_unit_05_v02_word.ogg",
+      "audioTextEn": "cheese",
+      "answerAudioAsset": "audio/nbf1_unit_05_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “cheese” in this lesson.",
+      "explanationEn": "cheese: We can talk about “cheese” in this lesson.",
+      "explanationFa": "cheese یعنی «پنیر». مثال: We can talk about “cheese” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "cheese",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_05_v02"
+    },
+    {
+      "id": "nbf1_unit_05_ex03",
+      "unitId": "nbf1_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of apple.",
+      "promptEnOnly": "Choose the meaning of apple.",
+      "promptFa": "معنی فارسی واژهٔ apple کدام است؟",
+      "options": [
+        "سیب",
+        "نان",
+        "پنیر",
+        "شیر"
+      ],
+      "optionsEn": [
+        "apple",
+        "bread",
+        "cheese",
+        "milk"
+      ],
+      "correctAnswer": "سیب",
+      "correctAnswerEn": "apple",
+      "audioAsset": "audio/nbf1_unit_05_v03_word.ogg",
+      "audioTextEn": "apple",
+      "answerAudioAsset": "audio/nbf1_unit_05_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “apple” in this lesson.",
+      "explanationEn": "apple: We can talk about “apple” in this lesson.",
+      "explanationFa": "apple یعنی «سیب». مثال: We can talk about “apple” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "apple",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_05_v03"
+    },
+    {
+      "id": "nbf1_unit_05_ex04",
+      "unitId": "nbf1_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of milk.",
+      "promptEnOnly": "Choose the meaning of milk.",
+      "promptFa": "معنی فارسی واژهٔ milk کدام است؟",
+      "options": [
+        "شیر",
+        "نان",
+        "پنیر",
+        "سیب"
+      ],
+      "optionsEn": [
+        "milk",
+        "bread",
+        "cheese",
+        "apple"
+      ],
+      "correctAnswer": "شیر",
+      "correctAnswerEn": "milk",
+      "audioAsset": "audio/nbf1_unit_05_v04_word.ogg",
+      "audioTextEn": "milk",
+      "answerAudioAsset": "audio/nbf1_unit_05_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “milk” in this lesson.",
+      "explanationEn": "milk: We can talk about “milk” in this lesson.",
+      "explanationFa": "milk یعنی «شیر». مثال: We can talk about “milk” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "milk",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf1_unit_05_v04"
+    },
+    {
+      "id": "nbf1_unit_05_ex_blank",
+      "unitId": "nbf1_unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: I like cheese and _____.",
+      "promptEnOnly": "Complete the model answer: I like cheese and _____.",
+      "promptFa": "پاسخ را کامل کن: I like cheese and _____.",
+      "options": [
+        "bread",
+        "cheese",
+        "apple",
+        "milk"
+      ],
+      "optionsEn": [
+        "bread",
+        "cheese",
+        "apple",
+        "milk"
+      ],
+      "correctAnswer": "bread",
+      "correctAnswerEn": "bread",
+      "explanationEn": "The complete answer is: I like cheese and bread.",
+      "explanationFa": "پاسخ کامل این است: I like cheese and bread.",
+      "answerAudioAsset": "audio/nbf1_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I like cheese and bread.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf1_unit_05_ex_grammar",
+      "unitId": "nbf1_unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "I",
+        "like",
+        "cheese",
+        "and",
+        "bread."
+      ],
+      "optionsEn": [
+        "I",
+        "like",
+        "cheese",
+        "and",
+        "bread."
+      ],
+      "correctAnswer": "I like cheese and bread.",
+      "correctAnswerEn": "I like cheese and bread.",
+      "explanationEn": "Read the sentence aloud: I like cheese and bread.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf1_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "I like cheese and bread.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 57–70",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "pp. 41–50",
+    "workbookPageStatus": "VERIFIED",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

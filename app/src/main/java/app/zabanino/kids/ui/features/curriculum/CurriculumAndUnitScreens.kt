@@ -351,6 +351,53 @@ fun UnitOverviewScreen(
                 }
             }
 
+            item(key = "book_alignment") {
+                val alignment = unit.bookAlignment
+                PetalCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    containerColor = PetalColors.TealLight.copy(alpha = 0.35f),
+                    borderColor = PetalColors.Teal.copy(alpha = 0.3f),
+                ) {
+                    Text(
+                        text = tr("هماهنگی این تمرین با کتاب", "Book companion alignment"),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = PetalColors.Teal,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    val studentRef = alignment.studentBookPages.takeIf { it.isNotBlank() }
+                        ?: tr("صفحه‌ها هنوز تطبیق نشده‌اند", "Page mapping is pending")
+                    val workbookRef = alignment.workbookPages.takeIf { it.isNotBlank() }
+                        ?: tr("صفحه‌های Workbook هنوز تطبیق نشده‌اند", "Workbook page mapping is pending")
+                    Text(
+                        text = tr("کتاب دانش‌آموز: $studentRef", "Student Book: $studentRef"),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Text(
+                        text = tr("Workbook: $workbookRef", "Workbook: $workbookRef"),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (alignment.alignedSections.isNotEmpty()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            text = tr("بخش‌های این تمرین مکمل:", "Companion sections:"),
+                            style = MaterialTheme.typography.labelLarge,
+                        )
+                        Text(
+                            text = tr(
+                                alignment.alignedSections.joinToString(" • ") { it.fa },
+                                alignment.alignedSections.joinToString(" • ") { it.en },
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    val note = tr(alignment.noteFa, alignment.noteEn)
+                    if (note.isNotBlank()) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+
             // Quick Unit Tools Row
             item(key = "tools") {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

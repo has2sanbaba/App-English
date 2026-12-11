@@ -364,6 +364,8 @@
         "fa": "خشک"
       }
     ],
+    "projectPromptEn": "Create a small poster about the unit topic ‘My Favorite Clothes’. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «لباس‌های مورد علاقه من» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده.",
     "summaryEn": "Choose the right clothing for sunny, rainy, and snowy weather around the year."
   },
   "culture": {
@@ -432,6 +434,8 @@
         "unit_04_ex_04"
       ],
       "sourceTag": "CORE_CURRICULUM",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم.",
       "instructionEn": "Tap each illustrated card to hear American English pronunciation and practice saying the word aloud."
     },
     {
@@ -461,6 +465,8 @@
         "unit_04_ex_08"
       ],
       "sourceTag": "CORE_CURRICULUM",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم.",
       "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
@@ -489,6 +495,8 @@
         "unit_04_ex_12"
       ],
       "sourceTag": "CORE_CURRICULUM",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم.",
       "instructionEn": "Study the sentence pattern with Zino, listen to the examples, and try making your own sentence."
     },
     {
@@ -516,6 +524,8 @@
         "unit_04_ex_15"
       ],
       "sourceTag": "CORE_CURRICULUM",
+      "selfCheckEn": "I can notice and say the target sounds.",
+      "selfCheckFa": "می‌توانم صداهای هدف را تشخیص بدهم و بگویم.",
       "instructionEn": "Listen to the friendly conversation line by line, then practice speaking both roles aloud."
     },
     {
@@ -543,6 +553,8 @@
         "unit_04_ex_18"
       ],
       "sourceTag": "CORE_CURRICULUM",
+      "selfCheckEn": "I can connect this topic to something I know.",
+      "selfCheckFa": "می‌توانم موضوع درس را به دانسته‌هایم پیوند بدهم.",
       "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     },
     {
@@ -577,6 +589,8 @@
         "unit_04_ex_20"
       ],
       "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can say what I learned and what I want to practise next.",
+      "selfCheckFa": "می‌توانم بگویم چه یاد گرفتم و چه چیزی را می‌خواهم بیشتر تمرین کنم.",
       "instructionEn": "Put everything you learned into practice with fun interactive challenges!"
     }
   ],
@@ -1198,5 +1212,43 @@
     "dialogue_theater",
     "unit_challenge"
   ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 44–55",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  },
   "subtitleEn": "Clothes we wear in every season plus new and old"
 }

@@ -14,6 +14,7 @@ import os
 import random
 import sys
 from pathlib import Path
+from book_alignment import get_book_alignment, get_lesson_self_check
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "app" / "src" / "main" / "assets" / "content"
@@ -2357,8 +2358,71 @@ def write_json(path: Path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
+def validate_pack_manifest(manifest_relative: str):
+    """Validate supplemental app-authored bundles without treating them as publisher content."""
+
+    def check_english_fields(value, context="unit"):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if isinstance(child, str) and (key.endswith("En") or key == "promptEnOnly"):
+                    if any("\u0600" <= char <= "\u06ff" for char in child):
+                        raise SystemExit(f"Persian text leaked into English field {context}.{key}")
+                check_english_fields(child, f"{context}.{key}")
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                check_english_fields(child, f"{context}[{index}]")
+    manifest_path = ASSETS_DIR / manifest_relative
+    mirror_path = CONTENT_MIRROR_DIR / manifest_relative
+    if not manifest_path.is_file() or not mirror_path.is_file():
+        raise SystemExit(f"Missing companion pack manifest or mirror: {manifest_relative}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest != json.loads(mirror_path.read_text(encoding="utf-8")):
+        raise SystemExit(f"Companion pack manifest differs from mirror: {manifest_relative}")
+    if len(manifest.get("unitFiles", [])) != 9:
+        raise SystemExit(f"Companion pack must contain nine ordered units: {manifest_relative}")
+    ids = set()
+    for relative in manifest["unitFiles"]:
+        unit_path = ASSETS_DIR / relative
+        mirror_unit_path = CONTENT_MIRROR_DIR / relative
+        if not unit_path.is_file() or not mirror_unit_path.is_file():
+            raise SystemExit(f"Missing companion unit or mirror: {relative}")
+        raw = unit_path.read_text(encoding="utf-8")
+        unit = json.loads(raw)
+        check_english_fields(unit, relative)
+        if raw != mirror_unit_path.read_text(encoding="utf-8"):
+            raise SystemExit(f"Companion unit differs from mirror: {relative}")
+        vocab_ids = {item["id"] for item in unit.get("vocabulary", [])}
+        exercise_ids = {item["id"] for item in unit.get("exercises", [])}
+        records = [unit["id"]] + list(vocab_ids) + list(exercise_ids) + [item["id"] for item in unit.get("lessons", [])]
+        if len(records) != len(set(records)) or ids.intersection(records):
+            raise SystemExit(f"Duplicate ID in companion pack unit: {relative}")
+        ids.update(records)
+        if any(item.get("sourceTag") != "EXTRA_PRACTICE" for item in unit.get("vocabulary", []) + unit.get("exercises", [])):
+            raise SystemExit(f"Supplemental exercise is missing EXTRA_PRACTICE source tag: {relative}")
+        if len(unit.get("lessons", [])) != 3 or len(unit.get("exercises", [])) < 6:
+            raise SystemExit(f"Companion unit lacks the expected three lessons or six practice activities: {relative}")
+        alignment = unit.get("bookAlignment", {})
+        if not alignment.get("alignedSections") or not alignment.get("noteEn") or not alignment.get("noteFa"):
+            raise SystemExit(f"Companion unit is missing its book-section alignment note: {relative}")
+        if not unit.get("clil", {}).get("projectPromptEn") or not unit.get("clil", {}).get("projectPromptFa"):
+            raise SystemExit(f"Companion unit is missing its original cross-curricular mini-project: {relative}")
+        for component in ("studentBook", "workbook"):
+            status = alignment.get(f"{component}PageStatus")
+            pages = alignment.get(f"{component}Pages", "")
+            if status not in {"VERIFIED", "PENDING_VERIFICATION"} or (status == "VERIFIED" and not pages):
+                raise SystemExit(f"Invalid {component} page mapping status in {relative}")
+        for lesson in unit.get("lessons", []):
+            if not lesson.get("selfCheckEn") or not lesson.get("selfCheckFa"):
+                raise SystemExit(f"Lesson lacks a bilingual self-assessment prompt: {lesson['id']}")
+            if not set(lesson.get("vocabularyIds", [])).issubset(vocab_ids):
+                raise SystemExit(f"Unknown vocabulary reference in {lesson['id']}")
+            if not set(lesson.get("exerciseIds", [])).issubset(exercise_ids):
+                raise SystemExit(f"Unknown exercise reference in {lesson['id']}")
+    print(f"Companion pack validated: {manifest_relative}, {len(manifest['unitFiles'])} units, {len(ids)} unique IDs.")
+
+
 def validate_series_catalog_index():
-    """Check the six-level planning index without inventing or promoting page mappings."""
+    """Check the learning-series index without inventing or promoting page mappings."""
     asset_path = ASSETS_DIR / "series_catalog.json"
     mirror_path = CONTENT_MIRROR_DIR / "series_catalog.json"
     if not asset_path.exists() or not mirror_path.exists():
@@ -2372,14 +2436,19 @@ def validate_series_catalog_index():
         raise SystemExit("Unsupported series catalog schemaVersion.")
 
     series = catalog.get("series", [])
-    if len(series) != 1 or series[0].get("seriesId") != "bigenglish":
-        raise SystemExit("Expected exactly one Big English series entry in the current catalog.")
-    levels = series[0].get("levels", [])
-    if [level.get("levelNumber") for level in levels] != list(range(1, 7)):
+    by_id = {item.get("seriesId"): item for item in series}
+    if len(by_id) != len(series) or not {"bigenglish", "newbigfun"}.issubset(by_id):
+        raise SystemExit("Catalog must contain unique Big English and New Big Fun series entries.")
+    big_english_levels = by_id["bigenglish"].get("levels", [])
+    if [level.get("levelNumber") for level in big_english_levels] != list(range(1, 7)):
         raise SystemExit("Big English catalog must list levels 1 through 6 in order.")
+    big_fun_levels = by_id["newbigfun"].get("levels", [])
+    if [level.get("levelNumber") for level in big_fun_levels] != [1, 2, 3]:
+        raise SystemExit("New Big Fun catalog must list levels 1 through 3 in order.")
+    levels = big_english_levels + big_fun_levels
     ids = [level.get("levelId") for level in levels]
-    if len(set(ids)) != 6 or any(not value for value in ids):
-        raise SystemExit("Big English level IDs must be present and unique.")
+    if len(set(ids)) != len(ids) or any(not value for value in ids):
+        raise SystemExit("Catalog level IDs must be present and unique.")
 
     current_packs = 0
     warnings = []
@@ -2390,6 +2459,8 @@ def validate_series_catalog_index():
             manifest = level.get("currentContentManifest")
             if not manifest or not (ASSETS_DIR / manifest).is_file():
                 raise SystemExit(f"Current content manifest missing for {level['levelId']}.")
+            if manifest.startswith("series/"):
+                validate_pack_manifest(manifest)
         elif level.get("currentContentManifest") is not None:
             raise SystemExit(f"Unimplemented level {level['levelId']} points to another pack.")
         if level.get("sourceVerificationStatus") != "PENDING_VERIFICATION":
@@ -2405,14 +2476,15 @@ def validate_series_catalog_index():
                     f"{component.get('isbn', '')}"
                 )
 
-    if current_packs != 1 or levels[0].get("packStatus") != "CURRENT_APP_PACK":
-        raise SystemExit("Only the existing Level 1 pack may be marked as current at this stage.")
-    if any(level.get("packStatus") != "NOT_IMPLEMENTED" for level in levels[1:]):
-        raise SystemExit("Levels 2–6 must remain explicitly unavailable until content is audited and built.")
+    if current_packs < 1 or levels[0].get("packStatus") != "CURRENT_APP_PACK":
+        raise SystemExit("The existing Level 1 pack must remain available.")
+    for level in levels:
+        if level.get("packStatus") not in {"CURRENT_APP_PACK", "NOT_IMPLEMENTED"}:
+            raise SystemExit(f"Unknown pack status for {level['levelId']}.")
 
     print(
-        f"Series catalog validated: 1 series, 6 ordered levels, {current_packs} existing content pack, "
-        f"{len(levels) - current_packs} pending content packs; page/rights audits remain pending."
+        f"Series catalog validated: {len(series)} series, {len(levels)} ordered levels, {current_packs} available content packs, "
+        f"{len(levels) - current_packs} pending content packs; source/page/rights audits remain pending."
     )
     for warning in warnings:
         print(f"WARNING: {warning}")
@@ -2428,6 +2500,20 @@ def isbn13_checksum_valid(value: str) -> bool:
 
 def main():
     units = build_units()
+    for unit in units:
+        unit["bookAlignment"] = get_book_alignment("be1", unit.get("unitNumber", 0))
+        unit["bookPagesRef"] = unit["bookAlignment"]["studentBookPages"]
+        for lesson in unit.get("lessons", []):
+            lesson.update(get_lesson_self_check(lesson.get("order", 6)))
+        clil = unit.get("clil", {})
+        clil.setdefault(
+            "projectPromptEn",
+            f"Create a small poster about the unit topic ‘{unit['titleEn']}’. Draw one example, label it with three unit words, and present it to a partner.",
+        )
+        clil.setdefault(
+            "projectPromptFa",
+            f"روی کاغذ یک پوستر کوچک دربارهٔ «{unit['titleFa']}» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده.",
+        )
     units_by_id = {u["id"]: u for u in units}
     checkpoints = build_checkpoints(units_by_id)
     starters = build_starters()

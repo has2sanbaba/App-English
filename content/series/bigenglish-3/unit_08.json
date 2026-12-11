@@ -1,0 +1,551 @@
+{
+  "id": "be3_unit_08",
+  "order": 8,
+  "unitNumber": 8,
+  "code": "BE3-U8",
+  "titleEn": "Healthy Living",
+  "titleFa": "زندگی سالم",
+  "subtitleEn": "Original practice for healthy living",
+  "subtitleFa": "عادت‌های سالم و پرسش در گذشته",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 96–107",
+  "objectives": [
+    {
+      "en": "Use English to talk about healthy living.",
+      "fa": "عادت‌های سالم و پرسش در گذشته"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be3_unit_08_v01",
+      "unitId": "be3_unit_08",
+      "wordEn": "exercise",
+      "meaningFa": "ورزش",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_08_v01_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_08_v01_example.ogg",
+      "imageKey": "exercise",
+      "exampleEn": "We can talk about “exercise” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «ورزش» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_08_v02",
+      "unitId": "be3_unit_08",
+      "wordEn": "sleep",
+      "meaningFa": "خواب",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_08_v02_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_08_v02_example.ogg",
+      "imageKey": "sleep",
+      "exampleEn": "We can talk about “sleep” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «خواب» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_08_v03",
+      "unitId": "be3_unit_08",
+      "wordEn": "drink water",
+      "meaningFa": "آب نوشیدن",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_08_v03_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_08_v03_example.ogg",
+      "imageKey": "drink_water",
+      "exampleEn": "We can talk about “drink water” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «آب نوشیدن» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_08_v04",
+      "unitId": "be3_unit_08",
+      "wordEn": "healthy",
+      "meaningFa": "سالم",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be3_unit_08_v04_word.ogg",
+      "exampleAudioAsset": "audio/be3_unit_08_v04_example.ogg",
+      "imageKey": "healthy",
+      "exampleEn": "We can talk about “healthy” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «سالم» یک جملهٔ تازه بساز.",
+      "category": "unit_8",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be3_unit_08_grammar",
+      "unitId": "be3_unit_08",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Did you get enough sleep? — Yes, I did. I feel ready for the day.",
+      "examples": [
+        {
+          "en": "Did you get enough sleep?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be3_unit_08_grammar_question.ogg"
+        },
+        {
+          "en": "Yes, I did. I feel ready for the day.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be3_unit_08_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be3_unit_08_dialogue",
+      "unitId": "be3_unit_08",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Did you get enough sleep?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be3_unit_08_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Yes, I did. I feel ready for the day.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be3_unit_08_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be3_unit_08_phonics_all.ogg",
+    "audioTextEn": "exercise. sleep. drink water",
+    "blendWords": [
+      {
+        "parts": "exercise",
+        "word": "exercise",
+        "fa": "ورزش",
+        "audioAsset": "audio/be3_unit_08_phonics_01.ogg"
+      },
+      {
+        "parts": "sleep",
+        "word": "sleep",
+        "fa": "خواب",
+        "audioAsset": "audio/be3_unit_08_phonics_02.ogg"
+      },
+      {
+        "parts": "drink water",
+        "word": "drink water",
+        "fa": "آب نوشیدن",
+        "audioAsset": "audio/be3_unit_08_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about healthy living and describe one example.",
+    "summaryFa": "عادت‌های سالم و پرسش در گذشته",
+    "keyWords": [
+      {
+        "en": "exercise",
+        "fa": "ورزش"
+      },
+      {
+        "en": "sleep",
+        "fa": "خواب"
+      },
+      {
+        "en": "drink water",
+        "fa": "آب نوشیدن"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Healthy Living”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «زندگی سالم» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be3_unit_08_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about healthy living.",
+        "fa": "سام و مینا دربارهٔ زندگی سالم یاد می‌گیرند.",
+        "audioAsset": "audio/be3_unit_08_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be3_unit_08_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be3_unit_08_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be3_unit_08_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be3_unit_08_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be3_unit_08_lesson1",
+      "unitId": "be3_unit_08",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about healthy living."
+      ],
+      "vocabularyIds": [
+        "be3_unit_08_v01",
+        "be3_unit_08_v02",
+        "be3_unit_08_v03",
+        "be3_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_08_ex01",
+        "be3_unit_08_ex02",
+        "be3_unit_08_ex03",
+        "be3_unit_08_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be3_unit_08_lesson2",
+      "unitId": "be3_unit_08",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about healthy living."
+      ],
+      "vocabularyIds": [
+        "be3_unit_08_v01",
+        "be3_unit_08_v02",
+        "be3_unit_08_v03",
+        "be3_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_08_ex_blank",
+        "be3_unit_08_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be3_unit_08_lesson3",
+      "unitId": "be3_unit_08",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about healthy living."
+      ],
+      "vocabularyIds": [
+        "be3_unit_08_v01",
+        "be3_unit_08_v02",
+        "be3_unit_08_v03",
+        "be3_unit_08_v04"
+      ],
+      "exerciseIds": [
+        "be3_unit_08_ex01",
+        "be3_unit_08_ex02",
+        "be3_unit_08_ex03",
+        "be3_unit_08_ex04",
+        "be3_unit_08_ex_blank",
+        "be3_unit_08_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be3_unit_08_ex01",
+      "unitId": "be3_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of exercise.",
+      "promptEnOnly": "Choose the meaning of exercise.",
+      "promptFa": "معنی فارسی واژهٔ exercise کدام است؟",
+      "options": [
+        "ورزش",
+        "خواب",
+        "آب نوشیدن",
+        "سالم"
+      ],
+      "optionsEn": [
+        "exercise",
+        "sleep",
+        "drink water",
+        "healthy"
+      ],
+      "correctAnswer": "ورزش",
+      "correctAnswerEn": "exercise",
+      "audioAsset": "audio/be3_unit_08_v01_word.ogg",
+      "audioTextEn": "exercise",
+      "answerAudioAsset": "audio/be3_unit_08_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “exercise” in this lesson.",
+      "explanationEn": "exercise: We can talk about “exercise” in this lesson.",
+      "explanationFa": "exercise یعنی «ورزش». مثال: We can talk about “exercise” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "exercise",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_08_v01"
+    },
+    {
+      "id": "be3_unit_08_ex02",
+      "unitId": "be3_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of sleep.",
+      "promptEnOnly": "Choose the meaning of sleep.",
+      "promptFa": "معنی فارسی واژهٔ sleep کدام است؟",
+      "options": [
+        "خواب",
+        "ورزش",
+        "آب نوشیدن",
+        "سالم"
+      ],
+      "optionsEn": [
+        "sleep",
+        "exercise",
+        "drink water",
+        "healthy"
+      ],
+      "correctAnswer": "خواب",
+      "correctAnswerEn": "sleep",
+      "audioAsset": "audio/be3_unit_08_v02_word.ogg",
+      "audioTextEn": "sleep",
+      "answerAudioAsset": "audio/be3_unit_08_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “sleep” in this lesson.",
+      "explanationEn": "sleep: We can talk about “sleep” in this lesson.",
+      "explanationFa": "sleep یعنی «خواب». مثال: We can talk about “sleep” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "sleep",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_08_v02"
+    },
+    {
+      "id": "be3_unit_08_ex03",
+      "unitId": "be3_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of drink water.",
+      "promptEnOnly": "Choose the meaning of drink water.",
+      "promptFa": "معنی فارسی واژهٔ drink water کدام است؟",
+      "options": [
+        "آب نوشیدن",
+        "ورزش",
+        "خواب",
+        "سالم"
+      ],
+      "optionsEn": [
+        "drink water",
+        "exercise",
+        "sleep",
+        "healthy"
+      ],
+      "correctAnswer": "آب نوشیدن",
+      "correctAnswerEn": "drink water",
+      "audioAsset": "audio/be3_unit_08_v03_word.ogg",
+      "audioTextEn": "drink water",
+      "answerAudioAsset": "audio/be3_unit_08_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “drink water” in this lesson.",
+      "explanationEn": "drink water: We can talk about “drink water” in this lesson.",
+      "explanationFa": "drink water یعنی «آب نوشیدن». مثال: We can talk about “drink water” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "drink_water",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_08_v03"
+    },
+    {
+      "id": "be3_unit_08_ex04",
+      "unitId": "be3_unit_08",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of healthy.",
+      "promptEnOnly": "Choose the meaning of healthy.",
+      "promptFa": "معنی فارسی واژهٔ healthy کدام است؟",
+      "options": [
+        "سالم",
+        "ورزش",
+        "خواب",
+        "آب نوشیدن"
+      ],
+      "optionsEn": [
+        "healthy",
+        "exercise",
+        "sleep",
+        "drink water"
+      ],
+      "correctAnswer": "سالم",
+      "correctAnswerEn": "healthy",
+      "audioAsset": "audio/be3_unit_08_v04_word.ogg",
+      "audioTextEn": "healthy",
+      "answerAudioAsset": "audio/be3_unit_08_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “healthy” in this lesson.",
+      "explanationEn": "healthy: We can talk about “healthy” in this lesson.",
+      "explanationFa": "healthy یعنی «سالم». مثال: We can talk about “healthy” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "healthy",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be3_unit_08_v04"
+    },
+    {
+      "id": "be3_unit_08_ex_blank",
+      "unitId": "be3_unit_08",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Yes, I did. I feel ready for the _____.",
+      "promptEnOnly": "Complete the model answer: Yes, I did. I feel ready for the _____.",
+      "promptFa": "پاسخ را کامل کن: Yes, I did. I feel ready for the _____.",
+      "options": [
+        "day",
+        "exercise",
+        "sleep",
+        "drink water"
+      ],
+      "optionsEn": [
+        "day",
+        "exercise",
+        "sleep",
+        "drink water"
+      ],
+      "correctAnswer": "day",
+      "correctAnswerEn": "day",
+      "explanationEn": "The complete answer is: Yes, I did. I feel ready for the day.",
+      "explanationFa": "پاسخ کامل این است: Yes, I did. I feel ready for the day.",
+      "answerAudioAsset": "audio/be3_unit_08_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, I did. I feel ready for the day.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be3_unit_08_ex_grammar",
+      "unitId": "be3_unit_08",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Yes,",
+        "I",
+        "did.",
+        "I",
+        "feel",
+        "ready",
+        "for",
+        "the",
+        "day."
+      ],
+      "optionsEn": [
+        "Yes,",
+        "I",
+        "did.",
+        "I",
+        "feel",
+        "ready",
+        "for",
+        "the",
+        "day."
+      ],
+      "correctAnswer": "Yes, I did. I feel ready for the day.",
+      "correctAnswerEn": "Yes, I did. I feel ready for the day.",
+      "explanationEn": "Read the sentence aloud: Yes, I did. I feel ready for the day.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be3_unit_08_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, I did. I feel ready for the day.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 96–107",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

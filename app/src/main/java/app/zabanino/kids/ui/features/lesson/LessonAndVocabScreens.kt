@@ -86,6 +86,7 @@ fun LessonScreen(
     var step by rememberSaveable { mutableIntStateOf(0) }
     val totalSteps = 5
     var completed by rememberSaveable { mutableStateOf(false) }
+    var selfAssessment by rememberSaveable { mutableIntStateOf(-1) }
     val lessonListState = rememberLazyListState()
 
     LaunchedEffect(step) {
@@ -124,7 +125,7 @@ fun LessonScreen(
                             PipSpeechCard(
                                 emotion = PipEmotion.TEACHING,
                                 messageFa = lesson.instructionFa,
-                                messageEn = "Tap each word and sentence to hear native American English!",
+                                messageEn = lesson.instructionEn.ifBlank { "Look at the picture cues, predict the topic, then listen and try the new words." },
                                 englishSubtitle = if (app.zabanino.kids.core.localization.LocalAppLanguage.current == app.zabanino.kids.core.localization.AppLanguage.EN) null else lesson.titleEn,
                             )
                         }
@@ -397,6 +398,25 @@ fun LessonScreen(
                                     tr(unit.clil.summaryFa, unit.clil.summaryEn.ifBlank { unit.clil.titleEn }),
                                     style = MaterialTheme.typography.bodySmall,
                                 )
+                                if (unit.clil.projectPromptEn.isNotBlank() || unit.clil.projectPromptFa.isNotBlank()) {
+                                    Spacer(Modifier.height(8.dp))
+                                    Surface(
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = PetalColors.Teal.copy(alpha = 0.08f),
+                                    ) {
+                                        Column(modifier = Modifier.fillMaxWidth().padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Text(
+                                                tr("پروژهٔ کوتاه تألیفی", "Original mini-project"),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                color = PetalColors.Teal,
+                                            )
+                                            Text(
+                                                tr(unit.clil.projectPromptFa, unit.clil.projectPromptEn),
+                                                style = MaterialTheme.typography.bodySmall,
+                                            )
+                                        }
+                                    }
+                                }
                                 if (unit.clil.titleEn.equals("Counting 1 to 10", ignoreCase = true)) {
                                     Spacer(Modifier.height(10.dp))
                                     FlowRow(
@@ -487,6 +507,23 @@ fun LessonScreen(
                                 )
                             }
                         }
+                        item(key = "s3_active_rehearsal") {
+                            PetalCard(containerColor = accent.copy(alpha = 0.08f), borderColor = accent.copy(alpha = 0.3f)) {
+                                Text(
+                                    text = tr("تمرین حرکتی کوتاه", "Quick move-and-say practice"),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = accent,
+                                )
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    text = tr(
+                                        "بلند شو، یکی از واژه‌ها را با حرکت نشان بده و با الگوی جملهٔ درس درباره‌اش حرف بزن. اگر دوست نداری حرکت کنی، به یک واژه اشاره کن.",
+                                        "Stand up, act out a word, and use the lesson pattern to talk about it. Prefer not to move? Point to a word instead.",
+                                    ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                        }
                     }
 
                     // Step 4: Completion Celebration
@@ -498,6 +535,39 @@ fun LessonScreen(
                                 messageEn = "Bravo champion! You completed this lesson and earned stars!",
                                 englishSubtitle = "Great job! Keep shining!",
                             )
+                        }
+                        item(key = "s4_reflection") {
+                            PetalCard(borderColor = PetalColors.MeadowGreen.copy(alpha = 0.35f)) {
+                                Text(
+                                    text = tr("به یادگیری‌ات فکر کن", "Reflect on your learning"),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = PetalColors.MeadowGreen,
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                val selfCheck = tr(lesson.selfCheckFa, lesson.selfCheckEn).ifBlank {
+                                    tr("یک واژه و یک جمله را برای هم‌کلاسی‌ات بگو.", "Say one new word and one sentence to a partner.")
+                                }
+                                Text(selfCheck, style = MaterialTheme.typography.bodyMedium)
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    text = tr("حالا خودت انتخاب کن:", "Choose how you feel:"),
+                                    style = MaterialTheme.typography.labelLarge,
+                                )
+                                Spacer(Modifier.height(6.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    PrimaryPillButton(
+                                        text = tr("می‌توانم به‌کار ببرم", "I can use it"),
+                                        onClick = { selfAssessment = 1 },
+                                        modifier = Modifier.weight(1f),
+                                        containerColor = if (selfAssessment == 1) PetalColors.MeadowGreen else accent,
+                                    )
+                                    SecondaryPillButton(
+                                        text = if (selfAssessment == 0) tr("✓ بیشتر تمرین می‌کنم", "✓ I need more practice") else tr("بیشتر تمرین می‌کنم", "I need more practice"),
+                                        onClick = { selfAssessment = 0 },
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                }
+                            }
                         }
                         item(key = "s4_next") {
                             PetalCard {
@@ -535,17 +605,14 @@ fun LessonScreen(
                     icon = if (step < totalSteps - 1) Icons.Rounded.PlayArrow else Icons.Rounded.CheckCircle,
                     containerColor = accent,
                     modifier = Modifier.weight(1.4f),
+                    enabled = step < totalSteps - 1 || selfAssessment >= 0,
                     onClick = {
                         if (step < totalSteps - 1) {
                             step += 1
-                            if (step == totalSteps - 1 && !completed) {
-                                completed = true
-                                onCompleteLesson(100)
-                            }
                         } else {
                             if (!completed) {
                                 completed = true
-                                onCompleteLesson(100)
+                                onCompleteLesson(if (selfAssessment == 1) 100 else 70)
                             }
                             onBack()
                         }

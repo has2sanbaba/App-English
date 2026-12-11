@@ -107,8 +107,8 @@
           ],
           "gseMinimum": 17,
           "gseMaximum": 33,
-          "currentContentManifest": null,
-          "packStatus": "NOT_IMPLEMENTED",
+          "currentContentManifest": "series/bigenglish-2/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
           "pageMappingStatus": "PENDING_VERIFICATION",
           "sourceVerificationStatus": "PENDING_VERIFICATION",
           "rightsReviewStatus": "PENDING_VERIFICATION"
@@ -158,8 +158,8 @@
           ],
           "gseMinimum": 20,
           "gseMaximum": 37,
-          "currentContentManifest": null,
-          "packStatus": "NOT_IMPLEMENTED",
+          "currentContentManifest": "series/bigenglish-3/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
           "pageMappingStatus": "PENDING_VERIFICATION",
           "sourceVerificationStatus": "PENDING_VERIFICATION",
           "rightsReviewStatus": "PENDING_VERIFICATION"
@@ -209,8 +209,8 @@
           ],
           "gseMinimum": 23,
           "gseMaximum": 40,
-          "currentContentManifest": null,
-          "packStatus": "NOT_IMPLEMENTED",
+          "currentContentManifest": "series/bigenglish-4/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
           "pageMappingStatus": "PENDING_VERIFICATION",
           "sourceVerificationStatus": "PENDING_VERIFICATION",
           "rightsReviewStatus": "PENDING_VERIFICATION"
@@ -260,8 +260,8 @@
           ],
           "gseMinimum": 26,
           "gseMaximum": 44,
-          "currentContentManifest": null,
-          "packStatus": "NOT_IMPLEMENTED",
+          "currentContentManifest": "series/bigenglish-5/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
           "pageMappingStatus": "PENDING_VERIFICATION",
           "sourceVerificationStatus": "PENDING_VERIFICATION",
           "rightsReviewStatus": "PENDING_VERIFICATION"
@@ -311,8 +311,92 @@
           ],
           "gseMinimum": 29,
           "gseMaximum": 47,
-          "currentContentManifest": null,
-          "packStatus": "NOT_IMPLEMENTED",
+          "currentContentManifest": "series/bigenglish-6/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        }
+      ]
+    },
+    {
+      "seriesId": "newbigfun",
+      "titleEn": "New Big Fun",
+      "titleFa": "مجموعه New Big Fun",
+      "editionId": "edition_pending",
+      "editionTitle": "2018 edition; component details pending",
+      "languageVariant": "English (variant pending verification)",
+      "metadataSource": "Dropbox Student Book and Workbook PDFs, levels 1–3; New Big Fun 1 Student Book and Workbook ISBNs and New Big Fun 2 Student Book ISBN were read from inspected copyright-page images; remaining metadata pending.",
+      "verificationStatus": "PENDING_VERIFICATION",
+      "levels": [
+        {
+          "levelId": "newbigfun.level1",
+          "levelNumber": 1,
+          "titleEn": "New Big Fun 1",
+          "studentBookIsbn": "9781292265773",
+          "workbookIsbn": "9781292265735",
+          "components": [
+            {
+              "componentId": "student_book",
+              "isbn": "9781292265773",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "workbook",
+              "isbn": "9781292265735",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "currentContentManifest": "series/newbigfun-1/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "newbigfun.level2",
+          "levelNumber": 2,
+          "titleEn": "New Big Fun 2",
+          "studentBookIsbn": "9781292265780",
+          "workbookIsbn": "",
+          "components": [
+            {
+              "componentId": "student_book",
+              "isbn": "9781292265780",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "workbook",
+              "isbn": "",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "currentContentManifest": "series/newbigfun-2/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
+          "pageMappingStatus": "PENDING_VERIFICATION",
+          "sourceVerificationStatus": "PENDING_VERIFICATION",
+          "rightsReviewStatus": "PENDING_VERIFICATION"
+        },
+        {
+          "levelId": "newbigfun.level3",
+          "levelNumber": 3,
+          "titleEn": "New Big Fun 3",
+          "studentBookIsbn": "",
+          "workbookIsbn": "",
+          "components": [
+            {
+              "componentId": "student_book",
+              "isbn": "",
+              "verificationStatus": "PENDING_VERIFICATION"
+            },
+            {
+              "componentId": "workbook",
+              "isbn": "",
+              "verificationStatus": "PENDING_VERIFICATION"
+            }
+          ],
+          "currentContentManifest": "series/newbigfun-3/manifest.json",
+          "packStatus": "CURRENT_APP_PACK",
           "pageMappingStatus": "PENDING_VERIFICATION",
           "sourceVerificationStatus": "PENDING_VERIFICATION",
           "rightsReviewStatus": "PENDING_VERIFICATION"

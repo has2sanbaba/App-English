@@ -1,0 +1,547 @@
+{
+  "id": "be6_unit_09",
+  "order": 9,
+  "unitNumber": 9,
+  "code": "BE6-U9",
+  "titleEn": "That’s Entertainment!",
+  "titleFa": "این است سرگرمی!",
+  "subtitleEn": "Original practice for that’s entertainment!",
+  "subtitleFa": "گزارش گفتهٔ دیگران با نقل‌قول غیرمستقیم",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "pp. 108–119",
+  "objectives": [
+    {
+      "en": "Use English to talk about that’s entertainment!.",
+      "fa": "گزارش گفتهٔ دیگران با نقل‌قول غیرمستقیم"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "be6_unit_09_v01",
+      "unitId": "be6_unit_09",
+      "wordEn": "festival",
+      "meaningFa": "جشنواره",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_09_v01_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_09_v01_example.ogg",
+      "imageKey": "festival",
+      "exampleEn": "We can talk about “festival” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «جشنواره» یک جملهٔ تازه بساز.",
+      "category": "unit_9",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_09_v02",
+      "unitId": "be6_unit_09",
+      "wordEn": "premiere",
+      "meaningFa": "نمایش نخست",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_09_v02_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_09_v02_example.ogg",
+      "imageKey": "premiere",
+      "exampleEn": "We can talk about “premiere” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «نمایش نخست» یک جملهٔ تازه بساز.",
+      "category": "unit_9",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_09_v03",
+      "unitId": "be6_unit_09",
+      "wordEn": "exhibit",
+      "meaningFa": "نمایشگاه",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_09_v03_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_09_v03_example.ogg",
+      "imageKey": "exhibit",
+      "exampleEn": "We can talk about “exhibit” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «نمایشگاه» یک جملهٔ تازه بساز.",
+      "category": "unit_9",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_09_v04",
+      "unitId": "be6_unit_09",
+      "wordEn": "sequel",
+      "meaningFa": "دنبالهٔ داستان",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/be6_unit_09_v04_word.ogg",
+      "exampleAudioAsset": "audio/be6_unit_09_v04_example.ogg",
+      "imageKey": "sequel",
+      "exampleEn": "We can talk about “sequel” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «دنبالهٔ داستان» یک جملهٔ تازه بساز.",
+      "category": "unit_9",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "be6_unit_09_grammar",
+      "unitId": "be6_unit_09",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "What did your friend say about the play? — She said that the play was funny.",
+      "examples": [
+        {
+          "en": "What did your friend say about the play?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/be6_unit_09_grammar_question.ogg"
+        },
+        {
+          "en": "She said that the play was funny.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/be6_unit_09_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "be6_unit_09_dialogue",
+      "unitId": "be6_unit_09",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "What did your friend say about the play?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/be6_unit_09_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "She said that the play was funny.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/be6_unit_09_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/be6_unit_09_phonics_all.ogg",
+    "audioTextEn": "festival. premiere. exhibit",
+    "blendWords": [
+      {
+        "parts": "festival",
+        "word": "festival",
+        "fa": "جشنواره",
+        "audioAsset": "audio/be6_unit_09_phonics_01.ogg"
+      },
+      {
+        "parts": "premiere",
+        "word": "premiere",
+        "fa": "نمایش نخست",
+        "audioAsset": "audio/be6_unit_09_phonics_02.ogg"
+      },
+      {
+        "parts": "exhibit",
+        "word": "exhibit",
+        "fa": "نمایشگاه",
+        "audioAsset": "audio/be6_unit_09_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about that’s entertainment! and describe one example.",
+    "summaryFa": "گزارش گفتهٔ دیگران با نقل‌قول غیرمستقیم",
+    "keyWords": [
+      {
+        "en": "festival",
+        "fa": "جشنواره"
+      },
+      {
+        "en": "premiere",
+        "fa": "نمایش نخست"
+      },
+      {
+        "en": "exhibit",
+        "fa": "نمایشگاه"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “That’s Entertainment!”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «این است سرگرمی!» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/be6_unit_09_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about that’s entertainment!.",
+        "fa": "سام و مینا دربارهٔ این است سرگرمی! یاد می‌گیرند.",
+        "audioAsset": "audio/be6_unit_09_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/be6_unit_09_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/be6_unit_09_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/be6_unit_09_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/be6_unit_09_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "be6_unit_09_lesson1",
+      "unitId": "be6_unit_09",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about that’s entertainment!."
+      ],
+      "vocabularyIds": [
+        "be6_unit_09_v01",
+        "be6_unit_09_v02",
+        "be6_unit_09_v03",
+        "be6_unit_09_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_09_ex01",
+        "be6_unit_09_ex02",
+        "be6_unit_09_ex03",
+        "be6_unit_09_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "be6_unit_09_lesson2",
+      "unitId": "be6_unit_09",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about that’s entertainment!."
+      ],
+      "vocabularyIds": [
+        "be6_unit_09_v01",
+        "be6_unit_09_v02",
+        "be6_unit_09_v03",
+        "be6_unit_09_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_09_ex_blank",
+        "be6_unit_09_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "be6_unit_09_lesson3",
+      "unitId": "be6_unit_09",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about that’s entertainment!."
+      ],
+      "vocabularyIds": [
+        "be6_unit_09_v01",
+        "be6_unit_09_v02",
+        "be6_unit_09_v03",
+        "be6_unit_09_v04"
+      ],
+      "exerciseIds": [
+        "be6_unit_09_ex01",
+        "be6_unit_09_ex02",
+        "be6_unit_09_ex03",
+        "be6_unit_09_ex04",
+        "be6_unit_09_ex_blank",
+        "be6_unit_09_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "be6_unit_09_ex01",
+      "unitId": "be6_unit_09",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of festival.",
+      "promptEnOnly": "Choose the meaning of festival.",
+      "promptFa": "معنی فارسی واژهٔ festival کدام است؟",
+      "options": [
+        "جشنواره",
+        "نمایش نخست",
+        "نمایشگاه",
+        "دنبالهٔ داستان"
+      ],
+      "optionsEn": [
+        "festival",
+        "premiere",
+        "exhibit",
+        "sequel"
+      ],
+      "correctAnswer": "جشنواره",
+      "correctAnswerEn": "festival",
+      "audioAsset": "audio/be6_unit_09_v01_word.ogg",
+      "audioTextEn": "festival",
+      "answerAudioAsset": "audio/be6_unit_09_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “festival” in this lesson.",
+      "explanationEn": "festival: We can talk about “festival” in this lesson.",
+      "explanationFa": "festival یعنی «جشنواره». مثال: We can talk about “festival” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "festival",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_09_v01"
+    },
+    {
+      "id": "be6_unit_09_ex02",
+      "unitId": "be6_unit_09",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of premiere.",
+      "promptEnOnly": "Choose the meaning of premiere.",
+      "promptFa": "معنی فارسی واژهٔ premiere کدام است؟",
+      "options": [
+        "نمایش نخست",
+        "جشنواره",
+        "نمایشگاه",
+        "دنبالهٔ داستان"
+      ],
+      "optionsEn": [
+        "premiere",
+        "festival",
+        "exhibit",
+        "sequel"
+      ],
+      "correctAnswer": "نمایش نخست",
+      "correctAnswerEn": "premiere",
+      "audioAsset": "audio/be6_unit_09_v02_word.ogg",
+      "audioTextEn": "premiere",
+      "answerAudioAsset": "audio/be6_unit_09_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “premiere” in this lesson.",
+      "explanationEn": "premiere: We can talk about “premiere” in this lesson.",
+      "explanationFa": "premiere یعنی «نمایش نخست». مثال: We can talk about “premiere” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "premiere",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_09_v02"
+    },
+    {
+      "id": "be6_unit_09_ex03",
+      "unitId": "be6_unit_09",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of exhibit.",
+      "promptEnOnly": "Choose the meaning of exhibit.",
+      "promptFa": "معنی فارسی واژهٔ exhibit کدام است؟",
+      "options": [
+        "نمایشگاه",
+        "جشنواره",
+        "نمایش نخست",
+        "دنبالهٔ داستان"
+      ],
+      "optionsEn": [
+        "exhibit",
+        "festival",
+        "premiere",
+        "sequel"
+      ],
+      "correctAnswer": "نمایشگاه",
+      "correctAnswerEn": "exhibit",
+      "audioAsset": "audio/be6_unit_09_v03_word.ogg",
+      "audioTextEn": "exhibit",
+      "answerAudioAsset": "audio/be6_unit_09_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “exhibit” in this lesson.",
+      "explanationEn": "exhibit: We can talk about “exhibit” in this lesson.",
+      "explanationFa": "exhibit یعنی «نمایشگاه». مثال: We can talk about “exhibit” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "exhibit",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_09_v03"
+    },
+    {
+      "id": "be6_unit_09_ex04",
+      "unitId": "be6_unit_09",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of sequel.",
+      "promptEnOnly": "Choose the meaning of sequel.",
+      "promptFa": "معنی فارسی واژهٔ sequel کدام است؟",
+      "options": [
+        "دنبالهٔ داستان",
+        "جشنواره",
+        "نمایش نخست",
+        "نمایشگاه"
+      ],
+      "optionsEn": [
+        "sequel",
+        "festival",
+        "premiere",
+        "exhibit"
+      ],
+      "correctAnswer": "دنبالهٔ داستان",
+      "correctAnswerEn": "sequel",
+      "audioAsset": "audio/be6_unit_09_v04_word.ogg",
+      "audioTextEn": "sequel",
+      "answerAudioAsset": "audio/be6_unit_09_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “sequel” in this lesson.",
+      "explanationEn": "sequel: We can talk about “sequel” in this lesson.",
+      "explanationFa": "sequel یعنی «دنبالهٔ داستان». مثال: We can talk about “sequel” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "sequel",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "be6_unit_09_v04"
+    },
+    {
+      "id": "be6_unit_09_ex_blank",
+      "unitId": "be6_unit_09",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: She said that the play was _____.",
+      "promptEnOnly": "Complete the model answer: She said that the play was _____.",
+      "promptFa": "پاسخ را کامل کن: She said that the play was _____.",
+      "options": [
+        "funny",
+        "festival",
+        "premiere",
+        "exhibit"
+      ],
+      "optionsEn": [
+        "funny",
+        "festival",
+        "premiere",
+        "exhibit"
+      ],
+      "correctAnswer": "funny",
+      "correctAnswerEn": "funny",
+      "explanationEn": "The complete answer is: She said that the play was funny.",
+      "explanationFa": "پاسخ کامل این است: She said that the play was funny.",
+      "answerAudioAsset": "audio/be6_unit_09_grammar_answer.ogg",
+      "answerAudioTextEn": "She said that the play was funny.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "be6_unit_09_ex_grammar",
+      "unitId": "be6_unit_09",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "She",
+        "said",
+        "that",
+        "the",
+        "play",
+        "was",
+        "funny."
+      ],
+      "optionsEn": [
+        "She",
+        "said",
+        "that",
+        "the",
+        "play",
+        "was",
+        "funny."
+      ],
+      "correctAnswer": "She said that the play was funny.",
+      "correctAnswerEn": "She said that the play was funny.",
+      "explanationEn": "Read the sentence aloud: She said that the play was funny.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/be6_unit_09_grammar_answer.ogg",
+      "answerAudioTextEn": "She said that the play was funny.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "pp. 108–119",
+    "studentBookPageStatus": "VERIFIED",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary",
+        "fa": "واژگان"
+      },
+      {
+        "en": "Language patterns",
+        "fa": "الگوهای زبانی"
+      },
+      {
+        "en": "Model dialogue and read-aloud",
+        "fa": "گفت‌وگوی نمونه و بلندخوانی"
+      },
+      {
+        "en": "Phonics",
+        "fa": "آواشناسی"
+      },
+      {
+        "en": "Content connection",
+        "fa": "پیوند میان‌رشته‌ای"
+      },
+      {
+        "en": "Culture connection",
+        "fa": "پیوند فرهنگی"
+      },
+      {
+        "en": "Values and practice review",
+        "fa": "ارزش‌ها و مرور تمرین"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}

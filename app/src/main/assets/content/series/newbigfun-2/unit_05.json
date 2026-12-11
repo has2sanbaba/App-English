@@ -1,0 +1,545 @@
+{
+  "id": "nbf2_unit_05",
+  "order": 5,
+  "unitNumber": 5,
+  "code": "NBF2-U5",
+  "titleEn": "Food",
+  "titleFa": "خوراکی‌ها",
+  "subtitleEn": "Original practice for food",
+  "subtitleFa": "خوراکی‌ها و ترجیح‌های ساده",
+  "themeColorHex": "#0F766E",
+  "accentColorHex": "#2DD4BF",
+  "bookPagesRef": "",
+  "objectives": [
+    {
+      "en": "Use English to talk about food.",
+      "fa": "خوراکی‌ها و ترجیح‌های ساده"
+    },
+    {
+      "en": "Use a new English question and answer with confidence.",
+      "fa": "یک پرسش و پاسخ انگلیسی تازه را با اطمینان به کار ببر."
+    }
+  ],
+  "vocabulary": [
+    {
+      "id": "nbf2_unit_05_v01",
+      "unitId": "nbf2_unit_05",
+      "wordEn": "carrot",
+      "meaningFa": "هویج",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_05_v01_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_05_v01_example.ogg",
+      "imageKey": "carrot",
+      "exampleEn": "We can talk about “carrot” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «هویج» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_05_v02",
+      "unitId": "nbf2_unit_05",
+      "wordEn": "rice",
+      "meaningFa": "برنج",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_05_v02_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_05_v02_example.ogg",
+      "imageKey": "rice",
+      "exampleEn": "We can talk about “rice” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «برنج» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_05_v03",
+      "unitId": "nbf2_unit_05",
+      "wordEn": "banana",
+      "meaningFa": "موز",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_05_v03_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_05_v03_example.ogg",
+      "imageKey": "banana",
+      "exampleEn": "We can talk about “banana” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «موز» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_05_v04",
+      "unitId": "nbf2_unit_05",
+      "wordEn": "crunchy",
+      "meaningFa": "ترد",
+      "pronunciationHintFa": "",
+      "audioAsset": "audio/nbf2_unit_05_v04_word.ogg",
+      "exampleAudioAsset": "audio/nbf2_unit_05_v04_example.ogg",
+      "imageKey": "crunchy",
+      "exampleEn": "We can talk about “crunchy” in this lesson.",
+      "exampleFa": "این مثال را بخوان و با «ترد» یک جملهٔ تازه بساز.",
+      "category": "unit_5",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "grammarPatterns": [
+    {
+      "id": "nbf2_unit_05_grammar",
+      "unitId": "nbf2_unit_05",
+      "titleEn": "Useful sentence pattern",
+      "titleFa": "الگوی کاربردی جمله",
+      "explanationEn": "Notice the question and answer, then make a true sentence of your own.",
+      "explanationFa": "به پرسش و پاسخ توجه کن و یک جملهٔ واقعی از خودت بساز.",
+      "pattern": "Do you like carrots? — Yes, I do. They are crunchy.",
+      "examples": [
+        {
+          "en": "Do you like carrots?",
+          "fa": "پرسش را با صدای بلند بخوان.",
+          "audioAsset": "audio/nbf2_unit_05_grammar_question.ogg"
+        },
+        {
+          "en": "Yes, I do. They are crunchy.",
+          "fa": "پاسخ را با اطلاعات خودت تغییر بده.",
+          "audioAsset": "audio/nbf2_unit_05_grammar_answer.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "nbf2_unit_05_dialogue",
+      "unitId": "nbf2_unit_05",
+      "titleEn": "A short original conversation",
+      "titleFa": "گفت‌وگوی کوتاه و تألیفی",
+      "lines": [
+        {
+          "speaker": "A",
+          "textEn": "Do you like carrots?",
+          "textFa": "پرسش را بخوان.",
+          "audioAsset": "audio/nbf2_unit_05_dialogue_l1.ogg"
+        },
+        {
+          "speaker": "B",
+          "textEn": "Yes, I do. They are crunchy.",
+          "textFa": "پاسخ را بخوان و با اطلاعات خودت جایگزین کن.",
+          "audioAsset": "audio/nbf2_unit_05_dialogue_l2.ogg"
+        }
+      ],
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "phonics": {
+    "sounds": "Review and say",
+    "titleEn": "Read aloud",
+    "titleFa": "بلندخوانی",
+    "explanationEn": "Say each word clearly, then read its example sentence.",
+    "explanationFa": "هر واژه را واضح بگو و سپس جملهٔ نمونه‌اش را بخوان.",
+    "audioAsset": "audio/nbf2_unit_05_phonics_all.ogg",
+    "audioTextEn": "carrot. rice. banana",
+    "blendWords": [
+      {
+        "parts": "carrot",
+        "word": "carrot",
+        "fa": "هویج",
+        "audioAsset": "audio/nbf2_unit_05_phonics_01.ogg"
+      },
+      {
+        "parts": "rice",
+        "word": "rice",
+        "fa": "برنج",
+        "audioAsset": "audio/nbf2_unit_05_phonics_02.ogg"
+      },
+      {
+        "parts": "banana",
+        "word": "banana",
+        "fa": "موز",
+        "audioAsset": "audio/nbf2_unit_05_phonics_03.ogg"
+      }
+    ]
+  },
+  "clil": {
+    "area": "Everyday knowledge",
+    "titleEn": "Connect English to life",
+    "titleFa": "پیوند انگلیسی با زندگی",
+    "summaryEn": "Use English to talk about food and describe one example.",
+    "summaryFa": "خوراکی‌ها و ترجیح‌های ساده",
+    "keyWords": [
+      {
+        "en": "carrot",
+        "fa": "هویج"
+      },
+      {
+        "en": "rice",
+        "fa": "برنج"
+      },
+      {
+        "en": "banana",
+        "fa": "موز"
+      }
+    ],
+    "projectPromptEn": "Create a small poster about the unit topic “Food”. Draw one example, label it with three unit words, and present it to a partner.",
+    "projectPromptFa": "روی کاغذ یک پوستر کوچک دربارهٔ «خوراکی‌ها» بساز. یک نمونه بکش، سه واژهٔ این واحد را اضافه کن و آن را برای هم‌کلاسی‌ات توضیح بده."
+  },
+  "culture": {
+    "titleEn": "Curiosity and respect",
+    "titleFa": "کنجکاوی و احترام",
+    "summaryEn": "Ask a kind question and listen to a different answer.",
+    "summaryFa": "با مهربانی سؤال بپرس و به پاسخ متفاوت گوش بده."
+  },
+  "values": {
+    "titleEn": "Be curious",
+    "titleFa": "کنجکاو باش",
+    "descriptionEn": "Learning starts with a thoughtful question.",
+    "descriptionFa": "یادگیری با پرسشی سنجیده آغاز می‌شود.",
+    "practicePhraseEn": "Could you tell me more?",
+    "practicePhraseFa": "می‌شود بیشتر برایم بگویی؟",
+    "audioAsset": "audio/nbf2_unit_05_value.ogg"
+  },
+  "story": {
+    "titleEn": "A small discovery",
+    "titleFa": "یک کشف کوچک",
+    "panels": [
+      {
+        "en": "Sam and Mina are learning about food.",
+        "fa": "سام و مینا دربارهٔ خوراکی‌ها یاد می‌گیرند.",
+        "audioAsset": "audio/nbf2_unit_05_story_1.ogg"
+      },
+      {
+        "en": "Sam asks the unit question.",
+        "fa": "سام پرسش این واحد را می‌پرسد.",
+        "audioAsset": "audio/nbf2_unit_05_story_2.ogg"
+      },
+      {
+        "en": "Mina answers with the model sentence.",
+        "fa": "مینا با جملهٔ الگوی درس پاسخ می‌دهد.",
+        "audioAsset": "audio/nbf2_unit_05_story_3.ogg"
+      },
+      {
+        "en": "Now ask a partner and make the answer true for you.",
+        "fa": "حالا از یک هم‌کلاسی بپرس و پاسخ را با اطلاعات واقعی خودت تغییر بده.",
+        "audioAsset": "audio/nbf2_unit_05_story_4.ogg"
+      }
+    ],
+    "audioAsset": "audio/nbf2_unit_05_story_full.ogg",
+    "sourceTag": "EXTRA_PRACTICE"
+  },
+  "lessons": [
+    {
+      "id": "nbf2_unit_05_lesson1",
+      "unitId": "nbf2_unit_05",
+      "order": 1,
+      "kind": "VOCABULARY",
+      "titleEn": "Notice and Explore",
+      "titleFa": "دقت کن و کشف کن",
+      "instructionEn": "Look at the picture cues, predict the topic, and notice which words are familiar.",
+      "instructionFa": "به نشانه‌های تصویری نگاه کن، موضوع را حدس بزن و واژه‌های آشنا را پیدا کن.",
+      "objectives": [
+        "I can recognize and say the key words about food."
+      ],
+      "vocabularyIds": [
+        "nbf2_unit_05_v01",
+        "nbf2_unit_05_v02",
+        "nbf2_unit_05_v03",
+        "nbf2_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "nbf2_unit_05_ex01",
+        "nbf2_unit_05_ex02",
+        "nbf2_unit_05_ex03",
+        "nbf2_unit_05_ex04"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can recognize and say the key words.",
+      "selfCheckFa": "می‌توانم واژه‌های اصلی را تشخیص بدهم و بگویم."
+    },
+    {
+      "id": "nbf2_unit_05_lesson2",
+      "unitId": "nbf2_unit_05",
+      "order": 2,
+      "kind": "GRAMMAR",
+      "titleEn": "Model and Practise",
+      "titleFa": "الگو را ببین و تمرین کن",
+      "instructionEn": "Listen to the model question and answer. Try changing one detail to make it true for you.",
+      "instructionFa": "به پرسش و پاسخ الگو گوش بده و یک بخش را برای خودت تغییر بده.",
+      "objectives": [
+        "I can use the model question and answer about food."
+      ],
+      "vocabularyIds": [
+        "nbf2_unit_05_v01",
+        "nbf2_unit_05_v02",
+        "nbf2_unit_05_v03",
+        "nbf2_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "nbf2_unit_05_ex_blank",
+        "nbf2_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the model question and answer.",
+      "selfCheckFa": "می‌توانم از پرسش و پاسخ الگو استفاده کنم."
+    },
+    {
+      "id": "nbf2_unit_05_lesson3",
+      "unitId": "nbf2_unit_05",
+      "order": 3,
+      "kind": "REVIEW_TEST",
+      "titleEn": "Use It and Reflect",
+      "titleFa": "به‌کار ببر و بازاندیشی کن",
+      "instructionEn": "Take turns using the words and sentence pattern in a new situation, then reflect on what you can do.",
+      "instructionFa": "با هم‌کلاسی‌ات نوبتی واژه‌ها و الگوی جمله را در موقعیتی تازه به‌کار ببر و بعد به یادگیری‌ات فکر کن.",
+      "objectives": [
+        "I can use one new word in a sentence and say what I learned about food."
+      ],
+      "vocabularyIds": [
+        "nbf2_unit_05_v01",
+        "nbf2_unit_05_v02",
+        "nbf2_unit_05_v03",
+        "nbf2_unit_05_v04"
+      ],
+      "exerciseIds": [
+        "nbf2_unit_05_ex01",
+        "nbf2_unit_05_ex02",
+        "nbf2_unit_05_ex03",
+        "nbf2_unit_05_ex04",
+        "nbf2_unit_05_ex_blank",
+        "nbf2_unit_05_ex_grammar"
+      ],
+      "sourceTag": "EXTRA_PRACTICE",
+      "selfCheckEn": "I can use the new words in a short conversation.",
+      "selfCheckFa": "می‌توانم واژه‌های تازه را در گفت‌وگویی کوتاه به‌کار ببرم."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "nbf2_unit_05_ex01",
+      "unitId": "nbf2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of carrot.",
+      "promptEnOnly": "Choose the meaning of carrot.",
+      "promptFa": "معنی فارسی واژهٔ carrot کدام است؟",
+      "options": [
+        "هویج",
+        "برنج",
+        "موز",
+        "ترد"
+      ],
+      "optionsEn": [
+        "carrot",
+        "rice",
+        "banana",
+        "crunchy"
+      ],
+      "correctAnswer": "هویج",
+      "correctAnswerEn": "carrot",
+      "audioAsset": "audio/nbf2_unit_05_v01_word.ogg",
+      "audioTextEn": "carrot",
+      "answerAudioAsset": "audio/nbf2_unit_05_v01_example.ogg",
+      "answerAudioTextEn": "We can talk about “carrot” in this lesson.",
+      "explanationEn": "carrot: We can talk about “carrot” in this lesson.",
+      "explanationFa": "carrot یعنی «هویج». مثال: We can talk about “carrot” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "carrot",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_05_v01"
+    },
+    {
+      "id": "nbf2_unit_05_ex02",
+      "unitId": "nbf2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of rice.",
+      "promptEnOnly": "Choose the meaning of rice.",
+      "promptFa": "معنی فارسی واژهٔ rice کدام است؟",
+      "options": [
+        "برنج",
+        "هویج",
+        "موز",
+        "ترد"
+      ],
+      "optionsEn": [
+        "rice",
+        "carrot",
+        "banana",
+        "crunchy"
+      ],
+      "correctAnswer": "برنج",
+      "correctAnswerEn": "rice",
+      "audioAsset": "audio/nbf2_unit_05_v02_word.ogg",
+      "audioTextEn": "rice",
+      "answerAudioAsset": "audio/nbf2_unit_05_v02_example.ogg",
+      "answerAudioTextEn": "We can talk about “rice” in this lesson.",
+      "explanationEn": "rice: We can talk about “rice” in this lesson.",
+      "explanationFa": "rice یعنی «برنج». مثال: We can talk about “rice” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "rice",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_05_v02"
+    },
+    {
+      "id": "nbf2_unit_05_ex03",
+      "unitId": "nbf2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of banana.",
+      "promptEnOnly": "Choose the meaning of banana.",
+      "promptFa": "معنی فارسی واژهٔ banana کدام است؟",
+      "options": [
+        "موز",
+        "هویج",
+        "برنج",
+        "ترد"
+      ],
+      "optionsEn": [
+        "banana",
+        "carrot",
+        "rice",
+        "crunchy"
+      ],
+      "correctAnswer": "موز",
+      "correctAnswerEn": "banana",
+      "audioAsset": "audio/nbf2_unit_05_v03_word.ogg",
+      "audioTextEn": "banana",
+      "answerAudioAsset": "audio/nbf2_unit_05_v03_example.ogg",
+      "answerAudioTextEn": "We can talk about “banana” in this lesson.",
+      "explanationEn": "banana: We can talk about “banana” in this lesson.",
+      "explanationFa": "banana یعنی «موز». مثال: We can talk about “banana” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "banana",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_05_v03"
+    },
+    {
+      "id": "nbf2_unit_05_ex04",
+      "unitId": "nbf2_unit_05",
+      "type": "MULTIPLE_CHOICE",
+      "promptEn": "Choose the Persian meaning of crunchy.",
+      "promptEnOnly": "Choose the meaning of crunchy.",
+      "promptFa": "معنی فارسی واژهٔ crunchy کدام است؟",
+      "options": [
+        "ترد",
+        "هویج",
+        "برنج",
+        "موز"
+      ],
+      "optionsEn": [
+        "crunchy",
+        "carrot",
+        "rice",
+        "banana"
+      ],
+      "correctAnswer": "ترد",
+      "correctAnswerEn": "crunchy",
+      "audioAsset": "audio/nbf2_unit_05_v04_word.ogg",
+      "audioTextEn": "crunchy",
+      "answerAudioAsset": "audio/nbf2_unit_05_v04_example.ogg",
+      "answerAudioTextEn": "We can talk about “crunchy” in this lesson.",
+      "explanationEn": "crunchy: We can talk about “crunchy” in this lesson.",
+      "explanationFa": "crunchy یعنی «ترد». مثال: We can talk about “crunchy” in this lesson.",
+      "hintFa": "به جملهٔ نمونه توجه کن.",
+      "difficulty": "MEDIUM",
+      "imageKey": "crunchy",
+      "sourceTag": "EXTRA_PRACTICE",
+      "targetVocabId": "nbf2_unit_05_v04"
+    },
+    {
+      "id": "nbf2_unit_05_ex_blank",
+      "unitId": "nbf2_unit_05",
+      "type": "FILL_IN_BLANKS",
+      "promptEn": "Complete the model answer: Yes, I do. They are _____.",
+      "promptEnOnly": "Complete the model answer: Yes, I do. They are _____.",
+      "promptFa": "پاسخ را کامل کن: Yes, I do. They are _____.",
+      "options": [
+        "crunchy",
+        "carrot",
+        "rice",
+        "banana"
+      ],
+      "optionsEn": [
+        "crunchy",
+        "carrot",
+        "rice",
+        "banana"
+      ],
+      "correctAnswer": "crunchy",
+      "correctAnswerEn": "crunchy",
+      "explanationEn": "The complete answer is: Yes, I do. They are crunchy.",
+      "explanationFa": "پاسخ کامل این است: Yes, I do. They are crunchy.",
+      "answerAudioAsset": "audio/nbf2_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, I do. They are crunchy.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    },
+    {
+      "id": "nbf2_unit_05_ex_grammar",
+      "unitId": "nbf2_unit_05",
+      "type": "SENTENCE_BUILDER",
+      "promptEn": "Build the model answer with the word tiles.",
+      "promptEnOnly": "Build the model answer with the word tiles.",
+      "promptFa": "با واژه‌ها جملهٔ پاسخ را بساز.",
+      "options": [
+        "Yes,",
+        "I",
+        "do.",
+        "They",
+        "are",
+        "crunchy."
+      ],
+      "optionsEn": [
+        "Yes,",
+        "I",
+        "do.",
+        "They",
+        "are",
+        "crunchy."
+      ],
+      "correctAnswer": "Yes, I do. They are crunchy.",
+      "correctAnswerEn": "Yes, I do. They are crunchy.",
+      "explanationEn": "Read the sentence aloud: Yes, I do. They are crunchy.",
+      "explanationFa": "به ترتیب واژه‌ها دقت کن و جمله را یک بار با صدای بلند بخوان.",
+      "answerAudioAsset": "audio/nbf2_unit_05_grammar_answer.ogg",
+      "answerAudioTextEn": "Yes, I do. They are crunchy.",
+      "difficulty": "MEDIUM",
+      "sourceTag": "EXTRA_PRACTICE"
+    }
+  ],
+  "gameIds": [
+    "word_quest",
+    "unit_challenge"
+  ],
+  "bookAlignment": {
+    "studentBookPages": "",
+    "studentBookPageStatus": "PENDING_VERIFICATION",
+    "workbookPages": "",
+    "workbookPageStatus": "PENDING_VERIFICATION",
+    "alignedSections": [
+      {
+        "en": "Vocabulary and picture talk",
+        "fa": "واژگان و گفت‌وگو دربارهٔ تصویر"
+      },
+      {
+        "en": "Oral language patterns",
+        "fa": "الگوهای گفتاری"
+      },
+      {
+        "en": "Listen and answer",
+        "fa": "گوش‌دادن و پاسخ‌گویی"
+      },
+      {
+        "en": "Phonics and read-aloud",
+        "fa": "آواشناسی و بلندخوانی"
+      },
+      {
+        "en": "Content and world connections",
+        "fa": "پیوند با دانش و جهان"
+      },
+      {
+        "en": "Original mini-story and dialogue",
+        "fa": "داستانک و گفت‌وگوی تألیفی"
+      },
+      {
+        "en": "Review and speaking practice",
+        "fa": "مرور و تمرین گفتاری"
+      }
+    ],
+    "noteEn": "Original companion practice follows the book's unit topics; publisher pages and activities are not reproduced.",
+    "noteFa": "تمرین‌های تألیفی با موضوع‌های این واحد هماهنگ‌اند؛ صفحه‌ها و فعالیت‌های ناشر بازنشر نشده‌اند."
+  }
+}
