@@ -102,8 +102,11 @@ class ComposeUiAndNavigationTest {
         }
         composeRule.onNodeWithText("هر سطح مسیر یادگیری مستقل", substring = true).assertIsDisplayed()
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۶"))
-// All five unimplemented levels share this status; asserting the count avoids an ambiguous selector.
-        composeRule.onAllNodesWithText("هنوز در اپ پیاده‌سازی نشده", substring = true).assertCountEquals(5)
+        // The catalog currently ships a pack for level 6; assert the user-facing action, not a stale count
+        // of unavailable levels that changes whenever the catalog gains or loses a pack.
+        composeRule.onNodeWithTag("series_open_bigenglish.ae.2e.level6")
+            .assertIsDisplayed()
+            .assertIsEnabled()
 
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۱"))
         composeRule.onNodeWithTag("series_open_bigenglish.ae.2e.level1").performClick()
