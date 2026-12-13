@@ -26,7 +26,7 @@
 
 - **Bilingual Zero-Leak Modes**: Default UI is Persian (RTL, `Vazirmatn` font), switchable anytime to **100% Full-Immersion English (LTR, `Nunito` font)** with automated checks for Persian text leakage across learning content and activities.
 - **Independence Disclaimer**: Zabanino is an independent educational Learning Companion and is **not affiliated with, endorsed by, or officially connected to Pearson Education or Cambridge University Press & Assessment**.
-- **Six-level library (in progress)**: the in-app catalog lists all six levels, but only the existing Level 1 curriculum pack is open. Levels 2–6 remain unavailable until original content, source checks, page mapping, and rights review are complete. See the [six-level rollout audit](docs/six-level-rollout-fa.md); no coverage claim is made for unverified books.
+- **Original practice library (9 bundled packs)**: the catalog currently loads nine original learning packs across Big English 1–6 and New Big Fun 1–3. These are independent practice materials, not complete books or page-by-page reconstructions. Source verification, page mapping, and rights review remain `PENDING_VERIFICATION`; pack availability does not imply verified book coverage. See the [rollout audit](docs/six-level-rollout-fa.md).
 
 ## What's New in v3.1.0
 
@@ -38,7 +38,7 @@
 - **OpenMoji vector illustrations**: 156 VectorDrawable assets cover 187 curriculum illustration keys, with bundled attribution, key mapping, and CC BY-SA 4.0 license text.
 - **Fair retries and randomized end review**: Wrong answers no longer reveal the solution. Answer choices and tile order reshuffle on retries, missed questions return in randomized review rounds, and the score reflects first-try answers. Two back presses from root screens are required to exit.
 - **Specialized Parental Control Center (Zero Multiplication Gate!)**: Replaced multiplication questions with a **salted SHA-256 4-digit Parent PIN** with a salted security-answer recovery check and future PIN-only access, unlocking a 4-tab Parent Dashboard (Weak-Word Analytics & Unit Breakdown, Screen-Time Limit + Quiet Hours + Study-First Game Lock + Unit Access Cap, Full Multi-Profile Management, PIN Security).
-- **Private In-App Bug Report & Feature Suggestions**: Offline-first Room outbox + HTTPS private serverless relay (`backend/feedback-relay/worker.js`) creating strictly **private** developer issues — zero secrets in the APK, zero public exposure, zero child PII.
+- **Private In-App Bug Report & Feature Suggestions**: Offline-first Room outbox + HTTPS relay to a private developer inbox. No child profile fields are automatically attached; reports contain free-text entered by the parent, so the form warns users not to include a child's name or other identifying details. The relay intake key is a client-side shared value, not a secret; it does not expose the separate GitHub token.
 - **Parent-triggered release check**: Reads GitHub release metadata on demand, compares semantic versions, and opens only the official GitHub release page in the browser. The app does not download or install APKs and does not request package-install permission.
 
 ## One-Click Private Feedback Relay
