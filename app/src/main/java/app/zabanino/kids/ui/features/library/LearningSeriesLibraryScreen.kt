@@ -22,7 +22,12 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,9 +57,14 @@ private fun Int.toPersianDigits(): String = toString().map { digit ->
 @Composable
 fun LearningSeriesLibraryScreen(
     catalogState: LearningSeriesCatalogUiState,
+    activeManifestPath: String = "manifest.json",
     onBack: () -> Unit,
     onOpenAvailableLevel: (LearningBookLevel) -> Unit,
 ) {
+    var selectedSeriesId by rememberSaveable { mutableStateOf<String?>(null) }
+    val series = catalogState.catalog?.series.orEmpty()
+    val selectedSeries = series.firstOrNull { it.seriesId == selectedSeriesId }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -62,9 +72,25 @@ fun LearningSeriesLibraryScreen(
             .testTag("learning_series_library"),
     ) {
         PetalTopBar(
-            title = tr("مجموعه آموزشی", "Learning Library"),
-            subtitle = tr("کتاب‌های قابل استفاده در زبانینو", "Learning series available in Zabanino"),
-            onBack = onBack,
+            title = selectedSeries?.let { tr(it.titleFa, it.titleEn) } ?: tr("انتخاب مجموعه", "Choose a Book Series"),
+            subtitle = selectedSeries?.let {
+                tr("در حال انتخاب سطح از این مجموعه", "Choose a level from this series")
+            } ?: tr("اول مجموعه را انتخاب کن؛ سطح‌ها جداگانه نمایش داده می‌شوند", "Choose a series first; its levels will be shown separately"),
+            onBack = {
+                if (selectedSeriesId != null) selectedSeriesId = null else onBack()
+            },
+            trailing = if (selectedSeriesId != null) {
+                {
+                    TextButton(
+                        onClick = { selectedSeriesId = null },
+                        modifier = Modifier.testTag("change_learning_series"),
+                    ) {
+                        Text(tr("تغییر مجموعه", "Change series"), maxLines = 1)
+                    }
+                }
+            } else {
+                null
+            },
         )
 
         when {
@@ -93,32 +119,109 @@ fun LearningSeriesLibraryScreen(
                     Text(catalogState.error, textAlign = TextAlign.Center)
                 }
             }
-            catalogState.catalog?.series.isNullOrEmpty() -> {
+            series.isEmpty() -> {
                 Text(
                     text = tr("هنوز مجموعه‌ای ثبت نشده است.", "No learning series are registered yet."),
                     modifier = Modifier.padding(24.dp),
                 )
             }
-            else -> {
-                val series = catalogState.catalog!!.series
+            selectedSeries == null -> {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize().testTag("series_library_list"),
-                    contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 28.dp),
+                    contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 28.dp),
+                    verticalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    item(key = "series_picker_intro") {
+                        PipSpeechCard(
+                            emotion = PipEmotion.TEACHING,
+                            messageFa = "برای اینکه مسیرها قاطی نشوند، اول یکی از دو مجموعه را انتخاب کن. بعد فقط سطح‌های همان مجموعه را می‌بینی.",
+                            messageEn = "Choose one of the two series first. You will then see only that series' levels, so the learning paths stay clear.",
+                        )
+                    }
+                    items(series, key = { it.seriesId }) { entry ->
+                        SeriesChoiceCard(
+                            series = entry,
+                            activeLevelNumber = entry.levels.firstOrNull {
+                                it.currentContentManifest == activeManifestPath
+                            }?.levelNumber,
+                            onChoose = { selectedSeriesId = entry.seriesId },
+                        )
+                    }
+                    item(key = "series_picker_rights_note") {
+                        Text(
+                            text = tr(
+                                "این‌ها بسته‌های تمرین مستقل زبانینو هستند؛ کتاب کامل یا بازسازی صفحه‌به‌صفحه نیستند. بررسی منبع، صفحه و حقوق هنوز در انتظار تأیید است.",
+                                "These are independent Zabanino practice packs, not complete books or page-by-page copies. Source, page mapping, and rights checks are still pending.",
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 4.dp),
+                        )
+                    }
+                }
+            }
+            else -> {
+                val accent = seriesAccent(selectedSeries.seriesId)
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize().testTag("series_library_list"),
+                    contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 28.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
-                    series.forEach { entry ->
-                        item(key = "series_header_${entry.seriesId}") {
-                            SeriesHeader(entry)
-                        }
-                        items(
-                            items = entry.levels.sortedBy { it.levelNumber },
-                            key = { it.levelId },
-                        ) { level ->
-                            LevelCard(
-                                level = level,
-                                onOpen = { onOpenAvailableLevel(level) },
+                    item(key = "active_series_banner") {
+                        PetalCard(
+                            modifier = Modifier.fillMaxWidth().testTag("active_series_banner"),
+                            containerColor = accent.copy(alpha = 0.10f),
+                            borderColor = accent.copy(alpha = 0.38f),
+                        ) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                                    contentDescription = null,
+                                    tint = accent,
+                                    modifier = Modifier.size(30.dp),
+                                )
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = tr("مجموعهٔ انتخاب‌شده", "Selected series"),
+                                        style = MaterialTheme.typography.labelLarge,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                    Text(
+                                        text = tr(selectedSeries.titleFa, selectedSeries.titleEn),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = accent,
+                                    )
+                                }
+                                TagPill(
+                                    text = tr("${selectedSeries.levels.size.toPersianDigits()} سطح", "${selectedSeries.levels.size} levels"),
+                                    color = accent,
+                                )
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                text = tr(
+                                    "فقط سطح‌های همین مجموعه نمایش داده می‌شوند.",
+                                    "Only levels from this series are shown below.",
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
+                    }
+                    items(
+                        items = selectedSeries.levels.sortedBy { it.levelNumber },
+                        key = { it.levelId },
+                    ) { level ->
+                        LevelCard(
+                            level = level,
+                            accent = accent,
+                            isCurrentlyLearning = level.currentContentManifest == activeManifestPath,
+                            onOpen = { onOpenAvailableLevel(level) },
+                        )
                     }
                 }
             }
@@ -127,40 +230,103 @@ fun LearningSeriesLibraryScreen(
 }
 
 @Composable
-private fun SeriesHeader(series: LearningSeries) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(
-            text = tr(series.titleFa, series.titleEn),
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.ExtraBold,
-        )
-        EnglishText(
-            text = "${series.editionTitle} · ${series.languageVariant}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        PipSpeechCard(
-            emotion = PipEmotion.TEACHING,
-            messageFa = "هر سطح مسیر یادگیری مستقل خودش را دارد. یک سطح را انتخاب کن تا با واژه‌ها، جمله‌سازی و تمرین‌های تازه شروع کنی.",
-            messageEn = "Each level has its own learning path. Choose one to begin with vocabulary, sentence patterns, and original practice.",
-        )
+private fun SeriesChoiceCard(
+    series: LearningSeries,
+    activeLevelNumber: Int?,
+    onChoose: () -> Unit,
+) {
+    val accent = seriesAccent(series.seriesId)
+    val availableCount = series.levels.count { it.packStatus == LearningPackStatus.CURRENT_APP_PACK }
+    val isBigFun = series.seriesId == "newbigfun"
+
+    PetalCard(
+        modifier = Modifier.fillMaxWidth().testTag("series_choice_${series.seriesId}"),
+        containerColor = accent.copy(alpha = 0.08f),
+        borderColor = accent.copy(alpha = 0.45f),
+        onClick = onChoose,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Column(
+                modifier = Modifier.size(58.dp).clip(CircleShape).background(accent.copy(alpha = 0.16f)),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.MenuBook,
+                    contentDescription = null,
+                    tint = accent,
+                    modifier = Modifier.size(30.dp),
+                )
+            }
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(
+                    text = tr(series.titleFa, series.titleEn),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = accent,
+                )
+                EnglishText(
+                    text = series.editionTitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    text = if (isBigFun) {
+                        tr("بسته‌های تمرین مستقل New Big Fun", "Independent New Big Fun practice packs")
+                    } else {
+                        tr("بسته‌های تمرین مستقل Big English", "Independent Big English practice packs")
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TagPill(text = tr("${series.levels.size.toPersianDigits()} سطح", "${series.levels.size} levels"), color = accent)
+                    TagPill(text = tr("${availableCount.toPersianDigits()} بسته در اپ", "$availableCount in-app packs"), color = accent)
+                }
+                if (activeLevelNumber != null) {
+                    TagPill(
+                        text = tr(
+                            "مجموعهٔ فعلی • سطح ${activeLevelNumber.toPersianDigits()}",
+                            "Currently learning • Level $activeLevelNumber",
+                        ),
+                        color = PetalColors.MeadowGreen,
+                    )
+                }
+            }
+            Icon(
+                imageVector = Icons.Rounded.PlayArrow,
+                contentDescription = tr("انتخاب مجموعه", "Choose series"),
+                tint = accent,
+                modifier = Modifier.size(30.dp),
+            )
+        }
     }
+}
+
+private fun seriesAccent(seriesId: String): Color = when (seriesId) {
+    "newbigfun" -> PetalColors.BerryPink
+    else -> PetalColors.SkyBlue
 }
 
 @Composable
 private fun LevelCard(
     level: LearningBookLevel,
+    accent: Color,
+    isCurrentlyLearning: Boolean,
     onOpen: () -> Unit,
 ) {
     val available = level.packStatus == LearningPackStatus.CURRENT_APP_PACK
-    val accent = if (available) PetalColors.Teal else PetalColors.TextSecondary
+    val cardAccent = if (available) accent else PetalColors.TextSecondary
 
     PetalCard(
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("series_level_card"),
+            .testTag("series_level_${level.levelId}"),
         onClick = if (available) onOpen else null,
-        borderColor = accent.copy(alpha = 0.38f),
+        borderColor = cardAccent.copy(alpha = 0.38f),
         containerColor = if (available) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f),
     ) {
         Row(
@@ -172,15 +338,15 @@ private fun LevelCard(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .background(accent.copy(alpha = 0.14f)),
+                    .background(cardAccent.copy(alpha = 0.14f)),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = level.levelNumber.toString(),
+                    text = level.levelNumber.toPersianDigits(),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.ExtraBold,
-                    color = accent,
+                    color = cardAccent,
                 )
             }
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -195,14 +361,15 @@ private fun LevelCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 TagPill(
-                    text = if (available) tr("بسته موجود در زبانینو", "Zabanino pack available")
+                    text = if (isCurrentlyLearning) tr("مجموعهٔ فعلی", "Currently learning")
+                    else if (available) tr("بستهٔ تمرین موجود در زبانینو", "Practice pack in Zabanino")
                     else tr("هنوز در اپ پیاده‌سازی نشده", "Not implemented in the app yet"),
-                    color = accent,
+                    color = if (isCurrentlyLearning) PetalColors.MeadowGreen else cardAccent,
                 )
                 if (available) {
                     Spacer(Modifier.height(3.dp))
                     PrimaryPillButton(
-                        text = tr("شروع یادگیری", "Open course"),
+                        text = tr("ورود به این مجموعه", "Open this series level"),
                         icon = Icons.Rounded.PlayArrow,
                         containerColor = accent,
                         modifier = Modifier.fillMaxWidth().testTag("series_open_${level.levelId}"),

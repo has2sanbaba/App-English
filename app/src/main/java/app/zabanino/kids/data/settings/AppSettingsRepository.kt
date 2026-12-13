@@ -35,6 +35,7 @@ data class AppSettings(
     val textScaleMultiplier: Float = 1.0f,
     val onboardingCompleted: Boolean = false,
     val activeProfileId: Long = 1L,
+    val activeLearningManifestPath: String = "manifest.json",
     val dailyGoalMinutes: Int = 15,
     val maxUnlockedUnitOrder: Int = 9,
     // Specialized Parental Control & Security fields (v3.0.0)
@@ -54,6 +55,9 @@ data class AppSettings(
     val hasParentPin: Boolean get() = parentPinHash.isNotBlank() && parentPinSalt.isNotBlank()
 }
 
+private fun isSafeLearningManifestPath(path: String): Boolean =
+    path == "manifest.json" || Regex("^series/[a-z0-9_-]+/manifest\\.json$").matches(path)
+
 class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
 
     constructor(context: Context) : this(context.settingsDataStore)
@@ -71,6 +75,8 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
             textScaleMultiplier = (prefs[KEY_TEXT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.4f),
             onboardingCompleted = prefs[KEY_ONBOARDING] ?: false,
             activeProfileId = prefs[KEY_ACTIVE_PROFILE] ?: 1L,
+            activeLearningManifestPath = prefs[KEY_ACTIVE_LEARNING_MANIFEST]
+                ?.takeIf(::isSafeLearningManifestPath) ?: "manifest.json",
             dailyGoalMinutes = (prefs[KEY_DAILY_GOAL] ?: 15).coerceIn(5, 60),
             maxUnlockedUnitOrder = (prefs[KEY_MAX_UNIT] ?: 9).coerceIn(0, 9),
             parentPinHash = prefs[KEY_PARENT_PIN_HASH] ?: "",
@@ -114,6 +120,11 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
 
     suspend fun setActiveProfileId(id: Long) {
         dataStore.edit { it[KEY_ACTIVE_PROFILE] = id }
+    }
+
+    suspend fun setActiveLearningManifestPath(path: String) {
+        if (!isSafeLearningManifestPath(path)) return
+        dataStore.edit { it[KEY_ACTIVE_LEARNING_MANIFEST] = path }
     }
 
     suspend fun setDailyGoalMinutes(minutes: Int) {
@@ -189,6 +200,7 @@ class AppSettingsRepository(private val dataStore: DataStore<Preferences>) {
         private val KEY_TEXT_SCALE = floatPreferencesKey("text_scale")
         private val KEY_ONBOARDING = booleanPreferencesKey("onboarding_done")
         private val KEY_ACTIVE_PROFILE = longPreferencesKey("active_profile_id")
+        private val KEY_ACTIVE_LEARNING_MANIFEST = stringPreferencesKey("active_learning_manifest")
         private val KEY_DAILY_GOAL = intPreferencesKey("daily_goal_minutes")
         private val KEY_MAX_UNIT = intPreferencesKey("max_unlocked_unit_order")
         private val KEY_PARENT_PIN_HASH = stringPreferencesKey("parent_pin_hash")

@@ -63,6 +63,7 @@ import app.zabanino.kids.data.model.Exercise
 import app.zabanino.kids.data.model.ExerciseType
 import app.zabanino.kids.data.model.SourceTag
 import app.zabanino.kids.data.model.VocabularyItem
+import app.zabanino.kids.data.model.learningPackDisplayName
 import app.zabanino.kids.domain.exercisegenerator.QuizEvaluator
 import app.zabanino.kids.ui.components.AudioActionRow
 import app.zabanino.kids.ui.components.PetalCard
@@ -74,6 +75,7 @@ import app.zabanino.kids.ui.components.ProgressPillBar
 import app.zabanino.kids.ui.components.SecondaryPillButton
 import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.components.WordIllustration
+import app.zabanino.kids.ui.components.WordIllustrationRegistry
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -86,6 +88,7 @@ fun ExerciseRunnerScreen(
     onPlaySfx: (SfxKind) -> Unit,
     onFinished: (correct: Int, total: Int) -> Unit,
     allVocab: List<VocabularyItem> = emptyList(),
+    learningSeriesLabel: String? = null,
     onAnswerEvaluated: (exercise: Exercise, isCorrect: Boolean) -> Unit = { _, _ -> },
 ) {
     val isEnglish = LocalAppLanguage.current == AppLanguage.EN
@@ -136,9 +139,12 @@ fun ExerciseRunnerScreen(
             PetalTopBar(
                 title = if (isMistakeRetryMode) tr("اصلاح اشتباهات", "Fix Mistakes") else tr(titleFa, titleEn),
                 subtitle = if (activeQueue.isNotEmpty() && !finished) {
-                    tr("سوال ${index + 1} از ${activeQueue.size}", "Question ${index + 1} of ${activeQueue.size}")
+                    val questionPosition = tr("سوال ${index + 1} از ${activeQueue.size}", "Question ${index + 1} of ${activeQueue.size}")
+                    learningSeriesLabel?.let { series ->
+                        tr("مجموعه: $series • $questionPosition", "$series • $questionPosition")
+                    } ?: questionPosition
                 } else {
-                    null
+                    learningSeriesLabel
                 },
                 onBack = onBack,
             )
@@ -295,6 +301,9 @@ fun ExerciseRunnerScreen(
             val options = if (isEnglish && current.optionsEn.isNotEmpty()) current.optionsEn else current.options
             val shuffled = options.shuffled()
             if (shuffled == options && shuffled.size > 1) shuffled.reversed() else shuffled
+        }
+        val optionIllustrations = remember(current.id, activeOptions, allVocab) {
+            resolveExerciseOptionIllustrations(activeOptions, allVocab)
         }
         val activeCorrectAnswer = remember(current.id, isEnglish) {
             if (isEnglish && !current.correctAnswerEn.isNullOrBlank()) current.correctAnswerEn
@@ -536,7 +545,25 @@ fun ExerciseRunnerScreen(
                                                         size = 44.dp,
                                                     )
                                                 } else {
-                                                    Text(rightFa, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                                                    val pairVocabulary = resolveExerciseOptionIllustration(imgKey, allVocab)
+                                                        ?: resolveExerciseOptionIllustration(rightFa, allVocab)
+                                                    if (pairVocabulary != null &&
+                                                        WordIllustrationRegistry.hasDedicatedIllustration(pairVocabulary.imageKey, pairVocabulary.wordEn)
+                                                    ) {
+                                                        Row(
+                                                            verticalAlignment = Alignment.CenterVertically,
+                                                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                                        ) {
+                                                            WordIllustration(
+                                                                visualTag = pairVocabulary.imageKey,
+                                                                wordEn = pairVocabulary.wordEn,
+                                                                size = 38.dp,
+                                                            )
+                                                            Text(rightFa, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                                                        }
+                                                    } else {
+                                                        Text(rightFa, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                                                    }
                                                 }
                                             }
                                         }
@@ -562,6 +589,7 @@ fun ExerciseRunnerScreen(
                                 answerWasCorrect = lastCorrect,
                                 correctAnswer = activeCorrectAnswer,
                                 eliminated = eliminatedOptions,
+                                illustrations = optionIllustrations,
                                 onSelect = { selectedOption = it },
                             )
                         }
@@ -656,6 +684,7 @@ fun ExerciseRunnerScreen(
                                 answerWasCorrect = lastCorrect,
                                 correctAnswer = activeCorrectAnswer,
                                 eliminated = eliminatedOptions,
+                                illustrations = optionIllustrations,
                                 onSelect = { selectedOption = it },
                             )
                         } else {
@@ -684,6 +713,7 @@ fun ExerciseRunnerScreen(
                             answerWasCorrect = lastCorrect,
                             correctAnswer = activeCorrectAnswer,
                             eliminated = eliminatedOptions,
+                            illustrations = optionIllustrations,
                             onSelect = { selectedOption = it },
                         )
                     }
@@ -914,10 +944,14 @@ private fun OptionButtonList(
     answerWasCorrect: Boolean,
     correctAnswer: String,
     eliminated: List<String>,
+    illustrations: Map<String, VocabularyItem> = emptyMap(),
     onSelect: (String) -> Unit,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         options.forEach { option ->
+            val optionIllustration = illustrations[option]?.takeIf {
+                WordIllustrationRegistry.hasDedicatedIllustration(it.imageKey, it.wordEn)
+            }
             val isEliminated = !submitted && eliminated.any { it.equals(option, ignoreCase = true) }
             val isSelected = selected.equals(option, ignoreCase = true)
             val isRight = option.equals(correctAnswer, ignoreCase = true)
@@ -947,13 +981,26 @@ private fun OptionButtonList(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(
-                    text = option,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = if (isSelected || (submitted && answerWasCorrect && isRight)) FontWeight.Bold else FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                Row(
                     modifier = Modifier.weight(1f),
-                )
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    optionIllustration?.let { item ->
+                        WordIllustration(
+                            visualTag = item.imageKey,
+                            wordEn = item.wordEn,
+                            size = 42.dp,
+                        )
+                    }
+                    Text(
+                        text = option,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = if (isSelected || (submitted && answerWasCorrect && isRight)) FontWeight.Bold else FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
                 // Crystal-clear ✓ / ✗ visual badge after submission!
                 if (submitted && answerWasCorrect && isRight) {
                     Box(

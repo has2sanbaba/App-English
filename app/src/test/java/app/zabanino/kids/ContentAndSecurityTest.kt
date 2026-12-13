@@ -24,6 +24,7 @@ import app.zabanino.kids.data.database.FeedbackReportEntity
 import app.zabanino.kids.data.model.BookReferenceStatus
 import app.zabanino.kids.data.model.ExerciseType
 import app.zabanino.kids.data.model.LearnerAgePolicy
+import app.zabanino.kids.data.model.learningPackDisplayName
 import app.zabanino.kids.ui.components.WordIllustrationRegistry
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -42,6 +43,15 @@ class ContentAndSecurityTest {
 
     private fun containsPersian(text: String?): Boolean =
         text?.any { it in '\u0600'..'\u06FF' } == true
+
+    @Test
+    fun activeLearningPackLabelClearlyDistinguishesBothSeriesAndLevels() {
+        assertEquals("Big English 1", learningPackDisplayName("Big English 1 — Student Book — Second Edition"))
+        assertEquals("Big English 4", learningPackDisplayName("Original companion material informed by Big English 4 Student Book contents"))
+        assertEquals("New Big Fun 2", learningPackDisplayName("Original companion material informed by New Big Fun 2 Student Book contents"))
+        assertNull(learningPackDisplayName("No verified book reference"))
+        assertNull(learningPackDisplayName(null))
+    }
 
     @Test
     fun learningSeriesCatalogKeepsSixLevelsDistinctAndOnlyEnablesPacksWithManifests() {
