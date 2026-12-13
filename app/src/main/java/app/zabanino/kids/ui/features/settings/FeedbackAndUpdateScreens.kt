@@ -208,6 +208,15 @@ fun PrivateFeedbackScreen(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = tr(
+                            "برای حفظ حریم خصوصی، نام کودک یا اطلاعات شناسایی‌کننده را در متن گزارش ننویسید.",
+                            "To protect privacy, do not include a child's name or other identifying information in your report.",
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error,
+                    )
 
                     bannerMessage?.let { msg ->
                         Spacer(Modifier.height(10.dp))

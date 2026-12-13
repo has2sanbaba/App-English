@@ -42,6 +42,9 @@ class FeedbackScreenTest {
         }
 
         composeRule.onNodeWithText("نوع پیام").assertIsDisplayed()
+        composeRule.onNodeWithText(
+            "برای حفظ حریم خصوصی، نام کودک یا اطلاعات شناسایی‌کننده را در متن گزارش ننویسید.",
+        ).assertIsDisplayed()
         val expectedDeliveryStatus = if (relayConfigured) {
             "ارسال خصوصی در این نسخه پیکربندی شده است. برای ارسال، اینترنت لازم است؛ اگر سرویس پاسخ ندهد گزارش در همین دستگاه می‌ماند و می‌توانید دوباره تلاش کنید."
         } else {
