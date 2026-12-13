@@ -48,6 +48,7 @@ import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.core.theme.parseHexColor
 import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.model.UnitContent
+import app.zabanino.kids.data.model.learningPackDisplayName
 import app.zabanino.kids.ui.components.PetalCard
 import app.zabanino.kids.ui.components.PetalTopBar
 import app.zabanino.kids.ui.components.PipEmotion
@@ -68,6 +69,8 @@ fun CurriculumMapScreen(
 ) {
     val adaptive = currentAdaptiveInfo()
     val units = state.allUnits
+    val activePackName = learningPackDisplayName(state.curriculum?.manifest?.referenceBook)
+        ?: tr("مسیر یادگیری فعلی", "Current learning path")
     val checkpoints = state.curriculum?.checkpoints ?: emptyList()
 
     LazyVerticalGrid(
@@ -82,8 +85,8 @@ fun CurriculumMapScreen(
         item(key = "map_intro", span = { GridItemSpan(maxLineSpan) }, contentType = "banner") {
             PipSpeechCard(
                 emotion = PipEmotion.TEACHING,
-                messageFa = "نقشه کامل یادگیری سطح ۱! از خوش‌آمدگویی تا یونیت ۹، ۳ ایستگاه ارزیابی، کمبریج استارترز و کاردستی‌های چاپی.",
-                messageEn = "Complete Level 1 Roadmap! Welcome + Units 1–9, 3 Checkpoints, Cambridge Starters & Printable Cutouts.",
+                messageFa = "مجموعهٔ فعال: $activePackName. این نقشه فقط بخش‌های همین مسیر را نشان می‌دهد؛ برای عوض‌کردن مجموعه به خانه برگرد.",
+                messageEn = "Current series: $activePackName. This roadmap shows only this learning path; return Home to choose another series.",
             )
         }
 
@@ -306,7 +309,7 @@ fun UnitOverviewScreen(
         topBar = {
             PetalTopBar(
                 title = tr(unit.titleFa, unit.titleEn),
-                subtitle = unit.titleEn,
+                subtitle = "${unit.titleEn} • ${learningPackDisplayName(state.curriculum?.manifest?.referenceBook) ?: "Big English 1"}",
                 onBack = onBack,
             )
         },

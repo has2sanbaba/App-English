@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -297,6 +298,7 @@ class AppViewModel(
         viewModelScope.launch {
             runCatching { container.contentRepository.loadCurriculum(manifestPath) }
                 .onSuccess { bundle ->
+                    container.settingsRepository.setActiveLearningManifestPath(manifestPath)
                     curriculumState.value = bundle
                     contentErrorState.value = null
                 }
@@ -333,7 +335,8 @@ class AppViewModel(
         viewModelScope.launch {
             isLoadingState.value = true
             runCatching {
-                container.contentRepository.loadCurriculum()
+                val selectedManifest = settingsFlow.first().activeLearningManifestPath
+                container.contentRepository.loadCurriculum(selectedManifest)
             }.onSuccess { bundle ->
                 curriculumState.value = bundle
                 contentErrorState.value = null

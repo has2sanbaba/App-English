@@ -52,6 +52,7 @@ import app.zabanino.kids.core.localization.EnglishText
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.core.theme.parseHexColor
+import app.zabanino.kids.data.model.learningPackDisplayName
 import app.zabanino.kids.ui.components.ChildAvatarCircle
 import app.zabanino.kids.ui.components.PetalCard
 import app.zabanino.kids.ui.components.PipEmotion
@@ -94,14 +95,16 @@ fun HomeDashboardScreen(
     val units = state.unlockedUnits
     val nextUnit = units.firstOrNull { state.unitCompletionPercent(it.id) < 1f } ?: units.firstOrNull()
     val dueCount = state.dueVocabItems().size
+    val activePackName = learningPackDisplayName(state.curriculum?.manifest?.referenceBook)
+        ?: tr("مسیر یادگیری فعلی", "Current learning path")
 
     val quickTiles = listOf(
         HomeQuickTile(
             id = "series_library",
-            titleFa = "مجموعه Big English",
-            titleEn = "Big English Library",
-            subtitleFa = "فهرست سطح‌ها و بسته‌های موجود",
-            subtitleEn = "Levels and available packs",
+            titleFa = "انتخاب مجموعه کتاب",
+            titleEn = "Choose a Book Series",
+            subtitleFa = "مجموعهٔ فعلی: $activePackName",
+            subtitleEn = "Currently learning: $activePackName",
             icon = Icons.AutoMirrored.Rounded.MenuBook,
             color = PetalColors.SkyBlue,
             onClick = onOpenSeriesLibrary,
@@ -301,6 +304,10 @@ fun HomeDashboardScreen(
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            TagPill(
+                                text = tr("مجموعهٔ فعلی: $activePackName", "Current series: $activePackName"),
+                                color = if (activePackName.startsWith("New Big Fun")) PetalColors.BerryPink else PetalColors.SkyBlue,
+                            )
                             TagPill(
                                 text = tr("ادامه یادگیری", "Continue Learning"),
                                 color = unitColor,

@@ -16,6 +16,14 @@ enum class LearningVerificationStatus {
     NEEDS_CORRECTION,
 }
 
+/** Extracts the currently loaded series and level for clear, consistent in-app context labels. */
+fun learningPackDisplayName(referenceBook: String?): String? {
+    val match = Regex("(?i)(New\\s+Big\\s+Fun|Big\\s+English)\\s+(\\d+)")
+        .find(referenceBook.orEmpty()) ?: return null
+    val series = if (match.groupValues[1].contains("Fun", ignoreCase = true)) "New Big Fun" else "Big English"
+    return "$series ${match.groupValues[2]}"
+}
+
 @Serializable
 data class LearningSeriesCatalog(
     val schemaVersion: Int,

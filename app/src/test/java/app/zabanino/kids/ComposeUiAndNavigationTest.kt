@@ -105,12 +105,19 @@ class ComposeUiAndNavigationTest {
         composeRule.waitUntil(timeoutMillis = 15_000) {
             composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("home_dashboard_list").performScrollToNode(hasText("مجموعه Big English"))
-        composeRule.onNodeWithText("مجموعه Big English").performClick()
+        composeRule.onNodeWithTag("home_dashboard_list").performScrollToNode(hasText("انتخاب مجموعه کتاب"))
+        composeRule.onNodeWithText("انتخاب مجموعه کتاب").performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
-            composeRule.onAllNodesWithTag("series_level_card").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("series_choice_bigenglish").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("هر سطح مسیر یادگیری مستقل", substring = true).assertIsDisplayed()
+        composeRule.onNodeWithTag("series_choice_bigenglish").assertIsDisplayed()
+        composeRule.onNodeWithTag("series_choice_newbigfun").assertIsDisplayed()
+        composeRule.onNodeWithTag("series_choice_bigenglish").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("series_open_bigenglish.ae.2e.level1").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("فقط سطح‌های همین مجموعه نمایش داده می‌شوند", substring = true).assertIsDisplayed()
+        composeRule.onAllNodesWithTag("series_open_newbigfun.level3").assertCountEquals(0)
         composeRule.onNodeWithTag("series_library_list").performScrollToNode(hasText("سطح ۶"))
         // The catalog currently ships a pack for level 6; assert the user-facing action, not a stale count
         // of unavailable levels that changes whenever the catalog gains or loses a pack.
@@ -135,6 +142,14 @@ class ComposeUiAndNavigationTest {
         composeRule.runOnUiThread { composeRule.activity.onBackPressedDispatcher.onBackPressed() }
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("series_library_list").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("change_learning_series").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("series_choice_newbigfun").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("series_choice_newbigfun").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithTag("series_open_newbigfun.level3").fetchSemanticsNodes().isNotEmpty()
         }
         openAvailableCourse("newbigfun.level3")
         composeRule.waitUntil(timeoutMillis = 10_000) {

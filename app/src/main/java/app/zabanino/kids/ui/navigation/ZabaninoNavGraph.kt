@@ -77,6 +77,7 @@ import app.zabanino.kids.core.theme.PetalColors
 import app.zabanino.kids.core.theme.ZabaninoTheme
 import app.zabanino.kids.data.model.EducationalGameType
 import app.zabanino.kids.data.model.LearningBookLevel
+import app.zabanino.kids.data.model.learningPackDisplayName
 import app.zabanino.kids.ui.state.LearningSeriesCatalogUiState
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.domain.exercisegenerator.CustomExerciseGenerator
@@ -524,6 +525,7 @@ private fun ZabaninoNavHost(
         composable(Routes.SERIES_LIBRARY) {
             LearningSeriesLibraryScreen(
                 catalogState = seriesCatalogState,
+                activeManifestPath = state.settings.activeLearningManifestPath,
                 onBack = { navController.popBackStack() },
                 onOpenAvailableLevel = { level: LearningBookLevel ->
                     level.currentContentManifest?.let(viewModel::selectLearningPack)
@@ -657,6 +659,7 @@ private fun ZabaninoNavHost(
                     titleEn = if (extra) "Extra Practice: ${unit.titleEn}" else "Exercises: ${unit.titleEn}",
                     exercises = list,
                     allVocab = state.allVocab,
+                    learningSeriesLabel = learningPackDisplayName(state.curriculum?.manifest?.referenceBook),
                     onBack = { navController.popBackStack() },
                     onPlayAudio = viewModel::playAudio,
                     onPlaySfx = viewModel::playSfx,
