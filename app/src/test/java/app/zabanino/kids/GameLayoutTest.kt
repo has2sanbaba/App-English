@@ -8,7 +8,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.fetchSemanticsNode
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -198,7 +197,7 @@ class GameLayoutTest {
         composeRule.onNodeWithTag("matching_left_apple").performScrollTo().performClick()
         composeRule.onNodeWithTag("matching_left_book").performScrollTo().performClick()
         composeRule.onNodeWithTag("matching_right_کتاب").performScrollTo().performClick()
-        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) { evaluatedCorrectly != null }
         assertEquals(true, evaluatedCorrectly)
     }

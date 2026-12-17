@@ -175,7 +175,7 @@ class ContentAndSecurityTest {
     }
 
     @Test
-    fun realAssetsBundle_loadsAll10Units_3Checkpoints_Starters_And7PrintablePdfs_withZeroIssues() = runTest {
+    fun realAssetsBundle_loadsAll10Units_3Checkpoints_Starters_And3PrintablePdfs_withZeroIssues() = runTest {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
         val repo = ContentRepository(AssetContentDataSource(context))
         val bundle = repo.loadCurriculum()
@@ -191,7 +191,7 @@ class ContentAndSecurityTest {
         assertEquals("unit_09", bundle.units.last().id)
         assertEquals(3, bundle.checkpoints.size)
         assertTrue(bundle.starters.papers.isNotEmpty())
-        assertEquals(7, bundle.cutouts.items.size)
+        assertEquals(3, bundle.cutouts.items.size)
 
         val totalVocab = bundle.units.sumOf { it.vocabulary.size }
         val totalExercises = bundle.units.sumOf { it.exercises.size } +
@@ -201,7 +201,7 @@ class ContentAndSecurityTest {
         assertTrue("Expected >=140 vocab items, got $totalVocab", totalVocab >= 140)
         assertTrue("Expected >=240 exercises, got $totalExercises", totalExercises >= 240)
 
-        // Verify all 7 printable A4 PDFs really exist inside assets/printables/
+        // Verify all 3 printables for the default selected course really exist in assets/printables/
         bundle.cutouts.items.forEach { kit ->
             context.assets.open(kit.pdfAsset).use { stream ->
                 val header = ByteArray(4)
