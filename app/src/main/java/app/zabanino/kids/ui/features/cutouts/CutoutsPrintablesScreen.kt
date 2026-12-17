@@ -45,8 +45,15 @@ import kotlinx.coroutines.launch
 @Composable
 fun CutoutsPrintablesScreen(
     catalog: CutoutsCatalog?,
+    learningSeriesLabel: String = "",
     onBack: () -> Unit,
 ) {
+    val displayCatalog = catalog ?: CutoutsCatalog(
+        id = "cutouts_unavailable",
+        titleEn = "Printables unavailable",
+        titleFa = "برگه‌های چاپی در دسترس نیست",
+        descriptionFa = "برای این مسیر هنوز برگهٔ چاپی آماده نشده است.",
+    )
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -57,14 +64,16 @@ fun CutoutsPrintablesScreen(
         topBar = {
             PetalTopBar(
                 title = tr("کاردستی‌ها و برگه‌های چاپی A4", "Cutouts & A4 Printables"),
-                subtitle = tr("۷ بسته اختصاصی برای چاپ خانگی و کلاس", "7 original printable kits"),
+                subtitle = if (learningSeriesLabel.isNotBlank()) {
+                    tr("برگه‌های متناسب با مجموعهٔ $learningSeriesLabel", "Printables for $learningSeriesLabel")
+                } else {
+                    tr("برگه‌های تمرین متناسب با مجموعهٔ انتخاب‌شده", "Practice sheets for the selected series")
+                },
                 onBack = onBack,
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        if (catalog == null) return@Scaffold
-
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -76,13 +85,15 @@ fun CutoutsPrintablesScreen(
             item(key = "cut_intro") {
                 PipSpeechCard(
                     emotion = PipEmotion.HAPPY,
-                    messageFa = catalog.descriptionFa,
+                    messageFa = if (displayCatalog.items.isEmpty()) {
+                        tr("برای این مجموعه هنوز فایل چاپی ثبت نشده؛ بعداً دوباره بررسی کن.", "No printable files are registered for this series yet. Please check again later.")
+                    } else displayCatalog.descriptionFa,
                     messageEn = "Print A4 flashcards, matching cards, worksheets, and board games to play offline with family and teachers!",
                     englishSubtitle = "Print A4 • Cut • Play Offline!",
                 )
             }
 
-            items(items = catalog.items, key = { it.id }) { kit ->
+            items(items = displayCatalog.items, key = { it.id }) { kit ->
                 val unitLabel = when {
                     kit.unitRef.equals("all", ignoreCase = true) -> tr("همه یونیت‌ها", "All Units")
                     kit.unitRef.equals("welcome", ignoreCase = true) -> tr("خوش‌آمدگویی", "Welcome")

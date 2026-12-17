@@ -1,0 +1,81 @@
+{
+  "id": "cutouts_newbigfun_3",
+  "titleEn": "New Big Fun 3 Printables",
+  "titleFa": "برگه‌های چاپی New Big Fun 3",
+  "descriptionEn": "Original family and classroom practice for New Big Fun 3, generated from the selected Zabanino pack.",
+  "descriptionFa": "برگه‌های تمرین تألیفی و متناسب با مجموعهٔ New Big Fun 3؛ محتوای هر برگه از مسیر انتخاب‌شده می‌آید.",
+  "items": [
+    {
+      "id": "newbigfun_3_word_cards",
+      "titleEn": "New Big Fun 3 — Vocabulary cards",
+      "titleFa": "New Big Fun 3 — فلش‌کارت‌های واژگان این مجموعه",
+      "category": "Word Cards",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_newbigfun_3_word_cards.pdf",
+      "descriptionFa": "New Big Fun 3: cut and say the vocabulary from every unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original New Big Fun 3 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "office",
+        "principal",
+        "janitor",
+        "playground",
+        "excited",
+        "worried",
+        "proud",
+        "tired",
+        "kitchen",
+        "bedroom",
+        "living room",
+        "bathroom"
+      ]
+    },
+    {
+      "id": "newbigfun_3_matching",
+      "titleEn": "New Big Fun 3 — Match words and meanings",
+      "titleFa": "New Big Fun 3 — برگهٔ وصل‌کردنی واژه و معنی برای همهٔ واحدها",
+      "category": "Matching",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_newbigfun_3_matching.pdf",
+      "descriptionFa": "New Big Fun 3: match the vocabulary in each unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original New Big Fun 3 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "office",
+        "principal",
+        "janitor",
+        "playground",
+        "excited",
+        "worried",
+        "proud",
+        "tired",
+        "kitchen",
+        "bedroom",
+        "living room",
+        "bathroom"
+      ]
+    },
+    {
+      "id": "newbigfun_3_family_teacher",
+      "titleEn": "New Big Fun 3 — Family & teacher mini-guide",
+      "titleFa": "New Big Fun 3 — راهنمای کوتاه خانواده و آموزگار برای تمرین هر واحد",
+      "category": "Teacher Guide",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_newbigfun_3_family_teacher.pdf",
+      "descriptionFa": "New Big Fun 3: original speaking activities based on this pack's goals، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original New Big Fun 3 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "office",
+        "principal",
+        "janitor",
+        "playground",
+        "excited",
+        "worried",
+        "proud",
+        "tired",
+        "kitchen",
+        "bedroom",
+        "living room",
+        "bathroom"
+      ]
+    }
+  ]
+}

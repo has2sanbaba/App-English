@@ -134,8 +134,8 @@ fun LearningSeriesLibraryScreen(
                     item(key = "series_picker_intro") {
                         PipSpeechCard(
                             emotion = PipEmotion.TEACHING,
-                            messageFa = "برای اینکه مسیرها قاطی نشوند، اول یکی از دو مجموعه را انتخاب کن. بعد فقط سطح‌های همان مجموعه را می‌بینی.",
-                            messageEn = "Choose one of the two series first. You will then see only that series' levels, so the learning paths stay clear.",
+                            messageFa = "نام روی جلد کتاب را نگاه کن: اگر نوشته Big English، کارت آبی را بزن؛ اگر نوشته New Big Fun، کارت صورتی را انتخاب کن. بعد فقط سطح‌های همان مجموعه را می‌بینی.",
+                            messageEn = "Check the book cover: choose Big English for a Big English book, or New Big Fun for a New Big Fun book. The next screen will show only that series' levels.",
                         )
                     }
                     items(series, key = { it.seriesId }) { entry ->

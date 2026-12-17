@@ -8,6 +8,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.fetchSemanticsNode
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -26,6 +27,9 @@ import app.zabanino.kids.core.theme.ZabaninoTheme
 import app.zabanino.kids.data.content.AssetContentDataSource
 import app.zabanino.kids.data.content.ContentRepository
 import app.zabanino.kids.data.model.EducationalGameType
+import app.zabanino.kids.data.model.Exercise
+import app.zabanino.kids.data.model.ExercisePair
+import app.zabanino.kids.data.model.ExerciseType
 import app.zabanino.kids.ui.features.exercise.ExerciseRunnerScreen
 import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
@@ -98,6 +102,105 @@ class GameLayoutTest {
         composeRule.onAllNodesWithTag("listen_catch_answer_recap").assertCountEquals(0)
         composeRule.onNodeWithTag("vocab_round_option_${target.id}").performScrollTo().performClick()
         composeRule.onNodeWithTag("listen_catch_answer_recap").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun memoryCardsKeepTheirPositionsAfterAMismatchAndUseAResponsiveDeckSize() {
+        val unit = firstUnit()
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(Modifier.fillMaxSize()) {
+                        GamePlayScreen(
+                            gameType = EducationalGameType.MEMORY_MATCH,
+                            unit = unit,
+                            onBack = {},
+                            onPlayAudio = { _, _, _ -> },
+                            onPlaySfx = {},
+                            onGameComplete = { _, _ -> },
+                        )
+                    }
+                }
+            }
+        }
+
+        val activePairs = unit.vocabulary.filter { word ->
+            composeRule.onAllNodesWithTag("memory_pair_word_${word.id}").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertTrue("The game should show a usable deck, capped at six pairs.", activePairs.size in 3..6)
+        assertEquals(
+            activePairs.size * 2,
+            activePairs.sumOf { word ->
+                composeRule.onAllNodesWithTag("memory_pair_word_${word.id}").fetchSemanticsNodes().size +
+                    composeRule.onAllNodesWithTag("memory_pair_meaning_${word.id}").fetchSemanticsNodes().size
+            },
+        )
+
+        val first = activePairs[0]
+        val second = activePairs[1]
+        val cardTags = activePairs.flatMap { listOf("memory_pair_word_${it.id}", "memory_pair_meaning_${it.id}") }
+        val positionsBefore = cardTags.associateWith { tag ->
+            composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.topLeft
+        }
+        composeRule.onNodeWithTag("memory_pair_word_${first.id}").performClick()
+        composeRule.onNodeWithTag("memory_pair_word_${second.id}").performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) {
+            composeRule.onAllNodesWithText(first.wordEn, substring = false).fetchSemanticsNodes().isEmpty() &&
+                composeRule.onAllNodesWithText(second.wordEn, substring = false).fetchSemanticsNodes().isEmpty()
+        }
+        val positionsAfter = cardTags.associateWith { tag ->
+            composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.topLeft
+        }
+        assertEquals("A wrong guess must flip cards down without reordering the board.", positionsBefore, positionsAfter)
+    }
+
+    @Test
+    fun vocabularyMatchingAcceptsEitherSelectionOrder() {
+        val exercise = Exercise(
+            id = "matching_order_test",
+            unitId = "unit_test",
+            type = ExerciseType.WORD_MATCHING,
+            promptEn = "Match each word to its meaning.",
+            promptFa = "واژه‌ها را به معنی درست وصل کن.",
+            correctAnswer = "apple=سیب|book=کتاب",
+            explanationFa = "",
+            pairs = listOf(
+                ExercisePair(left = "apple", right = "سیب", imageKey = "apple"),
+                ExercisePair(left = "book", right = "کتاب", imageKey = "book"),
+            ),
+        )
+        var evaluatedCorrectly: Boolean? = null
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    ExerciseRunnerScreen(
+                        titleFa = "تطبیق واژگان",
+                        titleEn = "Word Matching",
+                        exercises = listOf(exercise),
+                        onBack = {},
+                        onPlayAudio = { _, _, _ -> },
+                        onPlaySfx = {},
+                        onAnswerEvaluated = { _, correct -> evaluatedCorrectly = correct },
+                        onFinished = { _, _ -> },
+                    )
+                }
+            }
+        }
+
+        // First pair: meaning, then English. Second pair: English, then meaning.
+        composeRule.onNodeWithTag("matching_right_سیب").performScrollTo().performClick()
+        composeRule.onNodeWithTag("matching_left_apple").performScrollTo().performClick()
+        composeRule.onNodeWithTag("matching_left_book").performScrollTo().performClick()
+        composeRule.onNodeWithTag("matching_right_کتاب").performScrollTo().performClick()
+        composeRule.onNodeWithTag("exercise_check_answer").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 3_000) { evaluatedCorrectly != null }
+        assertEquals(true, evaluatedCorrectly)
     }
 
     @Test

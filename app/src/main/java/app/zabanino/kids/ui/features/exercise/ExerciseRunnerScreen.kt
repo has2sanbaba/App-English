@@ -117,6 +117,7 @@ fun ExerciseRunnerScreen(
 
     // Pair matching state
     var selectedLeft by rememberSaveable(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateOf<String?>(null) }
+    var selectedRight by rememberSaveable(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateOf<String?>(null) }
     val matchedPairs = remember(activeQueue.getOrNull(index)?.id, isMistakeRetryMode) { mutableStateListOf<Pair<String, String>>() }
 
     val scrollState = rememberScrollState()
@@ -456,6 +457,14 @@ fun ExerciseRunnerScreen(
                             )
                         }
                     }
+                    if (current.type in setOf(ExerciseType.WORD_MATCHING, ExerciseType.MEMORY_CARDS, ExerciseType.DRAG_AND_DROP) && current.pairs.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = tr("دو کارت را به هر ترتیبی انتخاب کن؛ می‌توانی از واژه یا معنی شروع کنی.", "Select either side first, then choose its matching card."),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
 
                 // Interactive Answer Area
@@ -479,7 +488,19 @@ fun ExerciseRunnerScreen(
                                         val isPaired = matchedPairs.any { it.first == p.left }
                                         val isActive = selectedLeft == p.left
                                         Surface(
-                                            onClick = { if (!submitted && !isPaired) selectedLeft = p.left },
+                                            onClick = {
+                                                if (!submitted && !isPaired) {
+                                                    val right = selectedRight
+                                                    if (right != null && matchedPairs.none { it.second == right }) {
+                                                        matchedPairs.add(p.left to right)
+                                                        selectedLeft = null
+                                                        selectedRight = null
+                                                        selectedOption = matchedPairs.joinToString("|") { "${it.first}=${it.second}" }
+                                                    } else {
+                                                        selectedLeft = p.left
+                                                    }
+                                                }
+                                            },
                                             shape = RoundedCornerShape(14.dp),
                                             color = when {
                                                 isPaired && submitted && !lastCorrect -> PetalColors.BerryPinkLight
@@ -490,6 +511,7 @@ fun ExerciseRunnerScreen(
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .defaultMinSize(minHeight = 56.dp)
+                                                .testTag("matching_left_${p.left}")
                                                 .border(
                                                     width = if (isActive) 2.5.dp else 1.5.dp,
                                                     color = when {
@@ -509,24 +531,32 @@ fun ExerciseRunnerScreen(
                                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     rightPool.forEach { (matchKey, rightFa, imgKey) ->
                                         val isPaired = matchedPairs.any { it.second == matchKey }
+                                        val isActive = selectedRight == matchKey
                                         Surface(
                                             onClick = {
-                                                val left = selectedLeft
-                                                if (!submitted && left != null && !isPaired) {
-                                                    matchedPairs.add(left to matchKey)
-                                                    selectedLeft = null
-                                                    selectedOption = matchedPairs.joinToString("|") { "${it.first}=${it.second}" }
+                                                if (!submitted && !isPaired) {
+                                                    val left = selectedLeft
+                                                    if (left != null && matchedPairs.none { it.first == left }) {
+                                                        matchedPairs.add(left to matchKey)
+                                                        selectedLeft = null
+                                                        selectedRight = null
+                                                        selectedOption = matchedPairs.joinToString("|") { "${it.first}=${it.second}" }
+                                                    } else {
+                                                        selectedRight = matchKey
+                                                    }
                                                 }
                                             },
                                             shape = RoundedCornerShape(14.dp),
                                             color = when {
                                                 isPaired && submitted && !lastCorrect -> PetalColors.BerryPinkLight
                                                 isPaired -> PetalColors.MeadowGreenLight
+                                                isActive -> MaterialTheme.colorScheme.secondaryContainer
                                                 else -> MaterialTheme.colorScheme.surface
                                             },
                                             modifier = Modifier
                                                 .fillMaxWidth()
                                                 .defaultMinSize(minHeight = 56.dp)
+                                                .testTag("matching_right_$matchKey")
                                                 .border(
                                                     width = 1.5.dp,
                                                     color = when {
@@ -577,6 +607,7 @@ fun ExerciseRunnerScreen(
                                     onClick = {
                                         matchedPairs.clear()
                                         selectedLeft = null
+                                        selectedRight = null
                                         selectedOption = ""
                                     },
                                 )
@@ -897,6 +928,7 @@ fun ExerciseRunnerScreen(
                             selectedTiles.clear()
                             matchedPairs.clear()
                             selectedLeft = null
+                            selectedRight = null
                             eliminatedOptions.clear()
                             lastCorrect = false
                             activeQueue = ExerciseQueuePolicy.moveCurrentToEnd(activeQueue, index)

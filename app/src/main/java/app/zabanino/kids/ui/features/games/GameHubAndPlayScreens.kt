@@ -305,8 +305,14 @@ private fun MemoryMatchGame(
         val audio: String?,
     )
 
-    val initialDeck = remember(unit.id, isEnglish) {
-        val sample = unit.vocabulary.shuffled().take(6)
+    val adaptive = currentAdaptiveInfo()
+    val requestedPairs = when {
+        adaptive.heightClass == app.zabanino.kids.core.adaptive.HeightSizeClass.COMPACT -> 3
+        adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 4
+        else -> 6
+    }
+    val initialDeck = remember(unit.id, isEnglish, requestedPairs) {
+        val sample = unit.vocabulary.shuffled().take(requestedPairs)
         val cards = mutableListOf<MemCard>()
         sample.forEachIndexed { i, v ->
             cards.add(MemCard(i * 2, v.id, v.wordEn, true, v.imageKey, v.wordEn, v.audioAsset))
@@ -314,27 +320,28 @@ private fun MemoryMatchGame(
         }
         cards.shuffled()
     }
-    val deck = remember(unit.id, isEnglish) {
+    val deck = remember(unit.id, isEnglish, requestedPairs) {
         androidx.compose.runtime.mutableStateListOf<MemCard>().apply { addAll(initialDeck) }
     }
     if (deck.isEmpty()) {
         GameFinishCard(score = 0, total = 1, onBack = onBack)
         return
     }
-    val matchedKeys = remember(unit.id) { mutableStateListOf<String>() }
-    val flippedIds = remember(unit.id) { mutableStateListOf<Int>() }
-    val missedPairKeys = remember(unit.id) { mutableStateListOf<String>() }
-    var moves by rememberSaveable { mutableIntStateOf(0) }
-    var firstPassMoves by rememberSaveable { mutableIntStateOf(0) }
-    var reviewStarted by rememberSaveable { mutableStateOf(false) }
-    var mismatchPending by rememberSaveable { mutableStateOf(false) }
-    var reported by rememberSaveable { mutableStateOf(false) }
+    val matchedKeys = remember(unit.id, isEnglish, requestedPairs) { mutableStateListOf<String>() }
+    val flippedIds = remember(unit.id, isEnglish, requestedPairs) { mutableStateListOf<Int>() }
+    val missedPairKeys = remember(unit.id, isEnglish, requestedPairs) { mutableStateListOf<String>() }
+    var moves by rememberSaveable(unit.id, isEnglish, requestedPairs) { mutableIntStateOf(0) }
+    var firstPassMoves by rememberSaveable(unit.id, isEnglish, requestedPairs) { mutableIntStateOf(0) }
+    var reviewStarted by rememberSaveable(unit.id, isEnglish, requestedPairs) { mutableStateOf(false) }
+    var mismatchPending by rememberSaveable(unit.id, isEnglish, requestedPairs) { mutableStateOf(false) }
+    var reported by rememberSaveable(unit.id, isEnglish, requestedPairs) { mutableStateOf(false) }
 
     LaunchedEffect(mismatchPending) {
         if (mismatchPending) {
             delay(650)
             flippedIds.clear()
-            deck.shuffle()
+            // Keep every card in its original position: changing positions after each miss
+            // defeats the memory task and can destabilize keyed LazyVerticalGrid items.
             mismatchPending = false
         }
     }
@@ -390,8 +397,14 @@ private fun MemoryMatchGame(
             }
         }
 
+        val boardColumns = when {
+            adaptive.heightClass == app.zabanino.kids.core.adaptive.HeightSizeClass.COMPACT -> 3
+            adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 2
+            adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.MEDIUM -> 3
+            else -> 4
+        }
         LazyVerticalGrid(
-            columns = GridCells.Fixed(3),
+            columns = GridCells.Fixed(boardColumns),
             modifier = Modifier.weight(1f).testTag("memory_match_board"),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -401,8 +414,10 @@ private fun MemoryMatchGame(
                 val isFaceUp = isMatched || card.id in flippedIds
                 Box(
                     modifier = Modifier
-                        .aspectRatio(1.28f)
+                        .fillMaxWidth()
+                        .aspectRatio(if (adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT) 1.08f else 1.28f)
                         .clip(RoundedCornerShape(18.dp))
+                        .testTag(if (card.isWordCard) "memory_pair_word_${card.pairKey}" else "memory_pair_meaning_${card.pairKey}")
                         .background(
                             when {
                                 isMatched -> PetalColors.MeadowGreenLight

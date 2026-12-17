@@ -89,7 +89,7 @@ object WordIllustrationRegistry {
         "hopscotch", "jump_rope", "tag", "exercise",
     )
 
-    val allSupportedKeys: Set<String> = catalogAKeys + catalogBKeys + catalogCKeys + catalogDKeys
+    val allSupportedKeys: Set<String> = catalogAKeys + catalogBKeys + catalogCKeys + catalogDKeys + OpenMojiIllustrationResources.allKeys
 
     fun normalizeKey(visualTag: String, wordEn: String = ""): String {
         val rawTag = visualTag.trim().lowercase()
@@ -133,9 +133,17 @@ object WordIllustrationRegistry {
             "bicycle" -> "bike"
             "airplane" -> "plane"
             "banana" -> "fruit"
-            "water" -> "drinking"
+            "water", "drink_water" -> "drinking"
             "bread" -> "sandwich"
             "cheese" -> "pizza"
+            "sing" -> "singing"
+            "dance" -> "dancing"
+            "clap" -> "clap_your_hands"
+            "wake_up" -> "get_up"
+            "feed_the_cat" -> "cat"
+            "make_my_bed", "go_to_bed" -> "go_to_bed"
+            "walk_the_dog" -> "dog"
+            "learned" -> "book"
             else -> rawTag.ifBlank { rawWord }
         }
     }

@@ -749,6 +749,7 @@ private fun ZabaninoNavHost(
         composable(Routes.CUTOUTS) {
             CutoutsPrintablesScreen(
                 catalog = state.curriculum?.cutouts,
+                learningSeriesLabel = learningPackDisplayName(state.curriculum?.manifest?.referenceBook).orEmpty(),
                 onBack = { navController.popBackStack() },
             )
         }

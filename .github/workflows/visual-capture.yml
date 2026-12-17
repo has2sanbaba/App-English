@@ -37,6 +37,8 @@ jobs:
       - name: Validate curriculum & synthesize offline American English audio
         run: |
           python3 scripts/build_and_validate_content.py
+          python3 -m pip install --break-system-packages --quiet --timeout 30 --retries 2 -r scripts/requirements-printables.txt
+          python3 scripts/generate_course_printables.py
           # Avoid apt-get update: runner package mirrors can stall for tens of minutes.
           # imageio-ffmpeg supplies a portable ffmpeg binary if the runner has none preinstalled.
           python3 -m pip install --break-system-packages --quiet --timeout 30 --retries 2 edge-tts imageio-ffmpeg

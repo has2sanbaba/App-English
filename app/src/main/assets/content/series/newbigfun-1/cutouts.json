@@ -1,0 +1,81 @@
+{
+  "id": "cutouts_newbigfun_1",
+  "titleEn": "New Big Fun 1 Printables",
+  "titleFa": "برگه‌های چاپی New Big Fun 1",
+  "descriptionEn": "Original family and classroom practice for New Big Fun 1, generated from the selected Zabanino pack.",
+  "descriptionFa": "برگه‌های تمرین تألیفی و متناسب با مجموعهٔ New Big Fun 1؛ محتوای هر برگه از مسیر انتخاب‌شده می‌آید.",
+  "items": [
+    {
+      "id": "newbigfun_1_word_cards",
+      "titleEn": "New Big Fun 1 — Vocabulary cards",
+      "titleFa": "New Big Fun 1 — فلش‌کارت‌های واژگان این مجموعه",
+      "category": "Word Cards",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_newbigfun_1_word_cards.pdf",
+      "descriptionFa": "New Big Fun 1: cut and say the vocabulary from every unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original New Big Fun 1 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "book",
+        "pencil",
+        "chair",
+        "classroom",
+        "eyes",
+        "hands",
+        "nose",
+        "ears",
+        "mother",
+        "father",
+        "sister",
+        "brother"
+      ]
+    },
+    {
+      "id": "newbigfun_1_matching",
+      "titleEn": "New Big Fun 1 — Match words and meanings",
+      "titleFa": "New Big Fun 1 — برگهٔ وصل‌کردنی واژه و معنی برای همهٔ واحدها",
+      "category": "Matching",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_newbigfun_1_matching.pdf",
+      "descriptionFa": "New Big Fun 1: match the vocabulary in each unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original New Big Fun 1 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "book",
+        "pencil",
+        "chair",
+        "classroom",
+        "eyes",
+        "hands",
+        "nose",
+        "ears",
+        "mother",
+        "father",
+        "sister",
+        "brother"
+      ]
+    },
+    {
+      "id": "newbigfun_1_family_teacher",
+      "titleEn": "New Big Fun 1 — Family & teacher mini-guide",
+      "titleFa": "New Big Fun 1 — راهنمای کوتاه خانواده و آموزگار برای تمرین هر واحد",
+      "category": "Teacher Guide",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_newbigfun_1_family_teacher.pdf",
+      "descriptionFa": "New Big Fun 1: original speaking activities based on this pack's goals، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original New Big Fun 1 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "book",
+        "pencil",
+        "chair",
+        "classroom",
+        "eyes",
+        "hands",
+        "nose",
+        "ears",
+        "mother",
+        "father",
+        "sister",
+        "brother"
+      ]
+    }
+  ]
+}

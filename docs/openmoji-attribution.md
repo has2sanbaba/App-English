@@ -1,6 +1,6 @@
 # OpenMoji vector illustrations
 
-The curriculum illustrations in `app/src/main/res/drawable/openmoji_*.xml` are converted Android VectorDrawable versions of selected **OpenMoji color SVGs, release 17.0.0**.
+The curriculum illustrations in `app/src/main/res/drawable/openmoji_*.xml` are converted Android VectorDrawable versions of selected **OpenMoji color SVGs, release 17.0.0**. The selected set now also covers concrete vocabulary introduced by the Big English 2–6 and New Big Fun 1–3 companion packs; abstract ideas and grammar words intentionally remain text-first instead of receiving misleading pictures.
 
 - Project: [OpenMoji](https://github.com/hfg-gmuend/openmoji)
 - Source package: [`openmoji@17.0.0`](https://registry.npmjs.org/openmoji/-/openmoji-17.0.0.tgz)

@@ -75,6 +75,11 @@ jobs:
       - name: Validate curriculum JSON bundle
         run: python3 scripts/build_and_validate_content.py
 
+      - name: Generate printables for every learning pack
+        run: |
+          python3 -m pip install --break-system-packages --quiet --timeout 30 --retries 2 -r scripts/requirements-printables.txt
+          python3 scripts/generate_course_printables.py
+
       - name: Test private feedback relay
         working-directory: backend/feedback-relay
         run: npm test

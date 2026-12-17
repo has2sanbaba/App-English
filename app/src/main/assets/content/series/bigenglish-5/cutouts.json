@@ -1,0 +1,81 @@
+{
+  "id": "cutouts_bigenglish_5",
+  "titleEn": "Big English 5 Printables",
+  "titleFa": "برگه‌های چاپی Big English 5",
+  "descriptionEn": "Original family and classroom practice for Big English 5, generated from the selected Zabanino pack.",
+  "descriptionFa": "برگه‌های تمرین تألیفی و متناسب با مجموعهٔ Big English 5؛ محتوای هر برگه از مسیر انتخاب‌شده می‌آید.",
+  "items": [
+    {
+      "id": "bigenglish_5_word_cards",
+      "titleEn": "Big English 5 — Vocabulary cards",
+      "titleFa": "Big English 5 — فلش‌کارت‌های واژگان این مجموعه",
+      "category": "Word Cards",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_5_word_cards.pdf",
+      "descriptionFa": "Big English 5: cut and say the vocabulary from every unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 5 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "acting",
+        "chess club",
+        "orchestra",
+        "writing",
+        "graduate",
+        "retire",
+        "relative",
+        "move",
+        "donate",
+        "raise money",
+        "poster",
+        "shelter"
+      ]
+    },
+    {
+      "id": "bigenglish_5_matching",
+      "titleEn": "Big English 5 — Match words and meanings",
+      "titleFa": "Big English 5 — برگهٔ وصل‌کردنی واژه و معنی برای همهٔ واحدها",
+      "category": "Matching",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_5_matching.pdf",
+      "descriptionFa": "Big English 5: match the vocabulary in each unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 5 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "acting",
+        "chess club",
+        "orchestra",
+        "writing",
+        "graduate",
+        "retire",
+        "relative",
+        "move",
+        "donate",
+        "raise money",
+        "poster",
+        "shelter"
+      ]
+    },
+    {
+      "id": "bigenglish_5_family_teacher",
+      "titleEn": "Big English 5 — Family & teacher mini-guide",
+      "titleFa": "Big English 5 — راهنمای کوتاه خانواده و آموزگار برای تمرین هر واحد",
+      "category": "Teacher Guide",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_5_family_teacher.pdf",
+      "descriptionFa": "Big English 5: original speaking activities based on this pack's goals، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 5 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "acting",
+        "chess club",
+        "orchestra",
+        "writing",
+        "graduate",
+        "retire",
+        "relative",
+        "move",
+        "donate",
+        "raise money",
+        "poster",
+        "shelter"
+      ]
+    }
+  ]
+}

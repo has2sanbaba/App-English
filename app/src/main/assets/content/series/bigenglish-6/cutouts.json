@@ -1,0 +1,81 @@
+{
+  "id": "cutouts_bigenglish_6",
+  "titleEn": "Big English 6 Printables",
+  "titleFa": "برگه‌های چاپی Big English 6",
+  "descriptionEn": "Original family and classroom practice for Big English 6, generated from the selected Zabanino pack.",
+  "descriptionFa": "برگه‌های تمرین تألیفی و متناسب با مجموعهٔ Big English 6؛ محتوای هر برگه از مسیر انتخاب‌شده می‌آید.",
+  "items": [
+    {
+      "id": "bigenglish_6_word_cards",
+      "titleEn": "Big English 6 — Vocabulary cards",
+      "titleFa": "Big English 6 — فلش‌کارت‌های واژگان این مجموعه",
+      "category": "Word Cards",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_6_word_cards.pdf",
+      "descriptionFa": "Big English 6: cut and say the vocabulary from every unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 6 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "assignment",
+        "field trip",
+        "schedule",
+        "hand in",
+        "achievement",
+        "invent",
+        "tournament",
+        "publish",
+        "dilemma",
+        "honest",
+        "consequence",
+        "return"
+      ]
+    },
+    {
+      "id": "bigenglish_6_matching",
+      "titleEn": "Big English 6 — Match words and meanings",
+      "titleFa": "Big English 6 — برگهٔ وصل‌کردنی واژه و معنی برای همهٔ واحدها",
+      "category": "Matching",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_6_matching.pdf",
+      "descriptionFa": "Big English 6: match the vocabulary in each unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 6 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "assignment",
+        "field trip",
+        "schedule",
+        "hand in",
+        "achievement",
+        "invent",
+        "tournament",
+        "publish",
+        "dilemma",
+        "honest",
+        "consequence",
+        "return"
+      ]
+    },
+    {
+      "id": "bigenglish_6_family_teacher",
+      "titleEn": "Big English 6 — Family & teacher mini-guide",
+      "titleFa": "Big English 6 — راهنمای کوتاه خانواده و آموزگار برای تمرین هر واحد",
+      "category": "Teacher Guide",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_6_family_teacher.pdf",
+      "descriptionFa": "Big English 6: original speaking activities based on this pack's goals، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 6 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "assignment",
+        "field trip",
+        "schedule",
+        "hand in",
+        "achievement",
+        "invent",
+        "tournament",
+        "publish",
+        "dilemma",
+        "honest",
+        "consequence",
+        "return"
+      ]
+    }
+  ]
+}
