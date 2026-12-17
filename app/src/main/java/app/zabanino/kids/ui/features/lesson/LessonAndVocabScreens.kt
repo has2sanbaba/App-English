@@ -71,6 +71,13 @@ import app.zabanino.kids.ui.components.TagPill
 import app.zabanino.kids.ui.components.WordIllustration
 import app.zabanino.kids.ui.state.AppUiState
 
+internal fun audioAwareGrammarExampleInstruction(instructionFa: String, hasAudio: Boolean): String =
+    if (hasAudio && instructionFa.contains("با صدای بلند بخوان")) {
+        "با دکمهٔ پخش گوش بده؛ اگر خواستی، خودت هم تکرار کن."
+    } else {
+        instructionFa
+    }
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LessonScreen(
@@ -238,7 +245,11 @@ fun LessonScreen(
                                         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                             EnglishText(text = ex.en, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
                                             if (app.zabanino.kids.core.localization.LocalAppLanguage.current != app.zabanino.kids.core.localization.AppLanguage.EN) {
-                                                PersianText(text = ex.fa, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                PersianText(
+                                                    text = audioAwareGrammarExampleInstruction(ex.fa, !ex.audioAsset.isNullOrBlank()),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
                                             }
                                             AudioActionRow(
                                                 onPlayNormal = { onPlayAudio(ex.audioAsset, ex.en, false) },

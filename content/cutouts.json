@@ -1,0 +1,81 @@
+{
+  "id": "cutouts_bigenglish_1",
+  "titleEn": "Big English 1 Printables",
+  "titleFa": "برگه‌های چاپی Big English 1",
+  "descriptionEn": "Original family and classroom practice for Big English 1, generated from the selected Zabanino pack.",
+  "descriptionFa": "برگه‌های تمرین تألیفی و متناسب با مجموعهٔ Big English 1؛ محتوای هر برگه از مسیر انتخاب‌شده می‌آید.",
+  "items": [
+    {
+      "id": "bigenglish_1_word_cards",
+      "titleEn": "Big English 1 — Vocabulary cards",
+      "titleFa": "Big English 1 — فلش‌کارت‌های واژگان این مجموعه",
+      "category": "Word Cards",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_1_word_cards.pdf",
+      "descriptionFa": "Big English 1: cut and say the vocabulary from every unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 1 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "student",
+        "teacher",
+        "door",
+        "window",
+        "stand up",
+        "sit down",
+        "raise your hand",
+        "clap your hands",
+        "turn around",
+        "hello",
+        "goodbye",
+        "friend"
+      ]
+    },
+    {
+      "id": "bigenglish_1_matching",
+      "titleEn": "Big English 1 — Match words and meanings",
+      "titleFa": "Big English 1 — برگهٔ وصل‌کردنی واژه و معنی برای همهٔ واحدها",
+      "category": "Matching",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_1_matching.pdf",
+      "descriptionFa": "Big English 1: match the vocabulary in each unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 1 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "student",
+        "teacher",
+        "door",
+        "window",
+        "stand up",
+        "sit down",
+        "raise your hand",
+        "clap your hands",
+        "turn around",
+        "hello",
+        "goodbye",
+        "friend"
+      ]
+    },
+    {
+      "id": "bigenglish_1_family_teacher",
+      "titleEn": "Big English 1 — Family & teacher mini-guide",
+      "titleFa": "Big English 1 — راهنمای کوتاه خانواده و آموزگار برای تمرین هر واحد",
+      "category": "Teacher Guide",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_1_family_teacher.pdf",
+      "descriptionFa": "Big English 1: original speaking activities based on this pack's goals، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 1 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "student",
+        "teacher",
+        "door",
+        "window",
+        "stand up",
+        "sit down",
+        "raise your hand",
+        "clap your hands",
+        "turn around",
+        "hello",
+        "goodbye",
+        "friend"
+      ]
+    }
+  ]
+}

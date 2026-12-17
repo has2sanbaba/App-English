@@ -1,0 +1,50 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="72dp"
+    android:height="72dp"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:fillColor="#FF9B9B9A"
+        android:pathData="M16 26h40v34H16z"/>
+    <path
+        android:fillColor="#FFD0CFCE"
+        android:pathData="M14 22h44v4H14z"/>
+    <path
+        android:fillColor="#FF92D3F5"
+        android:pathData="M31.5 50h9v10H31.5z"/>
+    <path
+        android:strokeColor="#FFF4AA41"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M36.95 34.26c-0.1-0.38-0.52-0.66-1.03-0.66l0 0c-0.58 0-1.05 0.37-1.05 0.83 0 0.46 0.47 0.84 1.05 0.84L35.9 35.27c0.58 0 1.05 0.37 1.05 0.83 0 0.46-0.47 0.84-1.05 0.84l0 0c-0.51 0-0.93-0.29-1.03-0.67"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M16 26h40v34H16z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M14 22h44v4H14z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M31.5 50h9v10H31.5z"/>
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeMiterLimit="10"
+        android:pathData="M36.95 34.26c-0.1-0.38-0.52-0.66-1.03-0.66l0 0c-0.58 0-1.05 0.37-1.05 0.83 0 0.46 0.47 0.84 1.05 0.84L35.9 35.27c0.58 0 1.05 0.37 1.05 0.83 0 0.46-0.47 0.84-1.05 0.84l0 0c-0.51 0-0.93-0.29-1.03-0.67"/>
+</vector>

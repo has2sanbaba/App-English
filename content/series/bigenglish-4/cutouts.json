@@ -1,0 +1,81 @@
+{
+  "id": "cutouts_bigenglish_4",
+  "titleEn": "Big English 4 Printables",
+  "titleFa": "برگه‌های چاپی Big English 4",
+  "descriptionEn": "Original family and classroom practice for Big English 4, generated from the selected Zabanino pack.",
+  "descriptionFa": "برگه‌های تمرین تألیفی و متناسب با مجموعهٔ Big English 4؛ محتوای هر برگه از مسیر انتخاب‌شده می‌آید.",
+  "items": [
+    {
+      "id": "bigenglish_4_word_cards",
+      "titleEn": "Big English 4 — Vocabulary cards",
+      "titleFa": "Big English 4 — فلش‌کارت‌های واژگان این مجموعه",
+      "category": "Word Cards",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_4_word_cards.pdf",
+      "descriptionFa": "Big English 4: cut and say the vocabulary from every unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 4 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "curly",
+        "straight",
+        "friendly",
+        "glasses",
+        "schedule",
+        "once a week",
+        "after school",
+        "practice",
+        "noodle soup",
+        "steamed bun",
+        "spicy",
+        "sour"
+      ]
+    },
+    {
+      "id": "bigenglish_4_matching",
+      "titleEn": "Big English 4 — Match words and meanings",
+      "titleFa": "Big English 4 — برگهٔ وصل‌کردنی واژه و معنی برای همهٔ واحدها",
+      "category": "Matching",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_4_matching.pdf",
+      "descriptionFa": "Big English 4: match the vocabulary in each unit، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 4 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "curly",
+        "straight",
+        "friendly",
+        "glasses",
+        "schedule",
+        "once a week",
+        "after school",
+        "practice",
+        "noodle soup",
+        "steamed bun",
+        "spicy",
+        "sour"
+      ]
+    },
+    {
+      "id": "bigenglish_4_family_teacher",
+      "titleEn": "Big English 4 — Family & teacher mini-guide",
+      "titleFa": "Big English 4 — راهنمای کوتاه خانواده و آموزگار برای تمرین هر واحد",
+      "category": "Teacher Guide",
+      "unitRef": "all",
+      "pdfAsset": "printables/cutouts_bigenglish_4_family_teacher.pdf",
+      "descriptionFa": "Big English 4: original speaking activities based on this pack's goals، بر پایهٔ محتوای تمرینی اصیل همین مسیر.",
+      "descriptionEn": "Original Big English 4 activity using this course's own vocabulary and unit goals; includes all units.",
+      "cards": [
+        "curly",
+        "straight",
+        "friendly",
+        "glasses",
+        "schedule",
+        "once a week",
+        "after school",
+        "practice",
+        "noodle soup",
+        "steamed bun",
+        "spicy",
+        "sour"
+      ]
+    }
+  ]
+}
