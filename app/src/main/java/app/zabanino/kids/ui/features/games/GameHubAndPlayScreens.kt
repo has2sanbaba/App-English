@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -68,7 +67,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -118,7 +116,7 @@ private val gameCatalog = listOf(
     GameCatalogEntry(EducationalGameType.LISTEN_AND_CATCH, "گوش بده و شکار کن", "Listen & Catch", "واژهٔ درست را از روی صدا انتخاب کن", "Listen and choose the word you hear", Icons.Rounded.Hearing, PetalColors.WarmOrange),
     GameCatalogEntry(EducationalGameType.SENTENCE_BUILDER, "قطار جمله‌سازی", "Sentence Builder", "کارت‌های کلمه را به ترتیب بچین تا جمله درست شود", "Tap word tiles in order to build an English sentence", Icons.Rounded.Extension, PetalColors.MeadowGreen),
     GameCatalogEntry(EducationalGameType.SPELLING_RACE, "مسابقه املا", "Spelling Race", "حروف به‌هم‌ریخته را مرتب کن و املا را کامل کن", "Arrange letter tiles to spell each English word", Icons.Rounded.Spellcheck, PetalColors.BerryPink),
-    GameCatalogEntry(EducationalGameType.VOCAB_BINGO, "بینگو واژگان ۳×۳", "Vocabulary Bingo", "واژه‌های خواسته‌شده را روی صفحه پیدا کن و بینگو بگیر", "Find prompted words on a 3x3 board to call BINGO", Icons.Rounded.GridOn, Color(0xFF2563EB)),
+    GameCatalogEntry(EducationalGameType.VOCAB_BINGO, "بینگو واژگان", "Vocabulary Bingo", "واژه‌های خواسته‌شده را پیدا کن و یک ردیف بساز", "Find the called words and complete a line", Icons.Rounded.GridOn, Color(0xFF2563EB)),
     GameCatalogEntry(EducationalGameType.MYSTERY_BOX, "جعبه معما", "Mystery Box", "جعبه‌های مرموز را باز کن و معمای واژه را حل کن", "Open mystery chests and solve playful riddles", Icons.Rounded.CardGiftcard, PetalColors.SunnyGold),
     GameCatalogEntry(EducationalGameType.DIALOGUE_THEATER, "تئاتر مکالمه", "Dialogue Theater", "در صحنه نمایش پاسخ درست را برای زینو انتخاب کن", "Pick the right line to complete Zino's stage dialogue", Icons.Rounded.TheaterComedy, Color(0xFF9333EA)),
     GameCatalogEntry(EducationalGameType.UNIT_CHALLENGE, "چالش قهرمان یونیت", "Unit Challenge", "ترکیب هیجان‌انگیز شنیداری، تصویر، املا و جمله", "Mixed-skill boss challenge across the whole unit", Icons.Rounded.EmojiEvents, Color(0xFFDC2626)),
@@ -281,9 +279,8 @@ fun GamePlayScreen(
 }
 
 /**
- * Memory Match Game: 6 pairs (12 cards).
- * - Persian mode: English Word ↔ Persian Meaning
- * - English mode: English Word ↔ Custom Illustration (ZERO Persian!)
+ * Memory Match keeps compact phones to six cards in two rows and larger screens to twelve.
+ * Persian mode pairs English words with Persian meanings; English mode uses original visuals.
  */
 @Composable
 private fun MemoryMatchGame(
@@ -306,9 +303,10 @@ private fun MemoryMatchGame(
     )
 
     val adaptive = currentAdaptiveInfo()
+    // Six cards across two rows on phones; tablets can show the full twelve-card deck.
     val requestedPairs = when {
         adaptive.heightClass == app.zabanino.kids.core.adaptive.HeightSizeClass.COMPACT -> 3
-        adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 4
+        adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 3
         else -> 6
     }
     val initialDeck = remember(unit.id, isEnglish, requestedPairs) {
@@ -340,8 +338,7 @@ private fun MemoryMatchGame(
         if (mismatchPending) {
             delay(650)
             flippedIds.clear()
-            // Keep every card in its original position: changing positions after each miss
-            // defeats the memory task and can destabilize keyed LazyVerticalGrid items.
+            // Keep every card in its original fixed-grid position after a mismatch.
             mismatchPending = false
         }
     }
@@ -398,95 +395,107 @@ private fun MemoryMatchGame(
         }
 
         val boardColumns = when {
-            adaptive.heightClass == app.zabanino.kids.core.adaptive.HeightSizeClass.COMPACT -> 3
-            adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 2
-            adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.MEDIUM -> 3
+            adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 3
+            adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.MEDIUM -> 4
             else -> 4
         }
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(boardColumns),
-            modifier = Modifier.weight(1f).testTag("memory_match_board"),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+        val boardRows = (deck.size + boardColumns - 1) / boardColumns
+        BoxWithConstraints(
+            modifier = Modifier.weight(1f).fillMaxWidth().testTag("memory_match_board"),
+            contentAlignment = Alignment.Center,
         ) {
-            items(items = deck, key = { it.id }) { card ->
-                val isMatched = card.pairKey in matchedKeys
-                val isFaceUp = isMatched || card.id in flippedIds
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(if (adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT) 1.08f else 1.28f)
-                        .clip(RoundedCornerShape(18.dp))
-                        .testTag(if (card.isWordCard) "memory_pair_word_${card.pairKey}" else "memory_pair_meaning_${card.pairKey}")
-                        .background(
-                            when {
-                                isMatched -> PetalColors.MeadowGreenLight
-                                isFaceUp -> MaterialTheme.colorScheme.primaryContainer
-                                else -> PetalColors.Purple
-                            },
-                        )
-                        .border(
-                            2.dp,
-                            when {
-                                isMatched -> PetalColors.MeadowGreen
-                                else -> Color.Transparent
-                            },
-                            RoundedCornerShape(18.dp),
-                        )
-                        .clickable(enabled = !isMatched && !mismatchPending) {
-                            if (card.id in flippedIds) return@clickable
-                            if (flippedIds.size == 2) flippedIds.clear()
-                            flippedIds.add(card.id)
-                            if (card.isWordCard) onPlayAudio(card.audio, card.wordEn, false)
-                            if (flippedIds.size == 2) {
-                                moves += 1
-                                val first = deck.first { it.id == flippedIds[0] }
-                                val second = deck.first { it.id == flippedIds[1] }
-                                if (first.pairKey == second.pairKey) {
-                                    matchedKeys.add(first.pairKey)
-                                    flippedIds.clear()
-                                    onPlaySfx(SfxKind.CORRECT)
-                                } else {
-                                    if (!reviewStarted) {
-                                        if (first.pairKey !in missedPairKeys) missedPairKeys.add(first.pairKey)
-                                        if (second.pairKey !in missedPairKeys) missedPairKeys.add(second.pairKey)
+            val gap = 8.dp
+            val cardWidth = (maxWidth - gap * (boardColumns - 1)) / boardColumns
+            val heightLimit = (maxHeight - gap * (boardRows - 1)).coerceAtLeast(1.dp) / boardRows
+            val cardHeight = minOf(cardWidth / 1.2f, heightLimit).coerceAtLeast(64.dp)
+            val illustrationSize = (cardHeight * 0.42f).coerceAtMost(50.dp).coerceAtLeast(24.dp)
+            Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+                deck.chunked(boardColumns).forEach { rowCards ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(gap),
+                    ) {
+                        rowCards.forEach { card ->
+                            val isMatched = card.pairKey in matchedKeys
+                            val isFaceUp = isMatched || card.id in flippedIds
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(cardHeight)
+                                    .clip(RoundedCornerShape(18.dp))
+                                    .testTag(if (card.isWordCard) "memory_pair_word_${card.pairKey}" else "memory_pair_meaning_${card.pairKey}")
+                                    .background(
+                                        when {
+                                            isMatched -> PetalColors.MeadowGreenLight
+                                            isFaceUp -> MaterialTheme.colorScheme.primaryContainer
+                                            else -> PetalColors.Purple
+                                        },
+                                    )
+                                    .border(
+                                        2.dp,
+                                        if (isMatched) PetalColors.MeadowGreen else Color.Transparent,
+                                        RoundedCornerShape(18.dp),
+                                    )
+                                    .clickable(enabled = !isMatched && !mismatchPending) {
+                                        if (card.id in flippedIds) return@clickable
+                                        if (flippedIds.size == 2) flippedIds.clear()
+                                        flippedIds.add(card.id)
+                                        if (card.isWordCard) onPlayAudio(card.audio, card.wordEn, false)
+                                        if (flippedIds.size == 2) {
+                                            moves += 1
+                                            val first = deck.first { it.id == flippedIds[0] }
+                                            val second = deck.first { it.id == flippedIds[1] }
+                                            if (first.pairKey == second.pairKey) {
+                                                matchedKeys.add(first.pairKey)
+                                                flippedIds.clear()
+                                                onPlaySfx(SfxKind.CORRECT)
+                                            } else {
+                                                if (!reviewStarted) {
+                                                    if (first.pairKey !in missedPairKeys) missedPairKeys.add(first.pairKey)
+                                                    if (second.pairKey !in missedPairKeys) missedPairKeys.add(second.pairKey)
+                                                }
+                                                mismatchPending = true
+                                                onPlaySfx(SfxKind.TRY_AGAIN)
+                                            }
+                                        }
                                     }
-                                    mismatchPending = true
-                                    onPlaySfx(SfxKind.TRY_AGAIN)
+                                    .padding(6.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (isFaceUp) {
+                                    if (card.isWordCard) {
+                                        EnglishText(
+                                            text = card.wordEn,
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    } else if (isEnglish) {
+                                        WordIllustration(
+                                            visualTag = card.imageKey.ifBlank { card.wordEn },
+                                            wordEn = card.wordEn,
+                                            size = illustrationSize,
+                                        )
+                                    } else {
+                                        PersianText(
+                                            text = card.label,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            fontWeight = FontWeight.Bold,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                } else {
+                                    Icon(Icons.Rounded.AutoAwesome, contentDescription = tr("کارت بسته", "Hidden card"), tint = Color.White)
                                 }
                             }
                         }
-                        .padding(8.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    if (isFaceUp) {
-                        if (card.isWordCard) {
-                            EnglishText(
-                                text = card.wordEn,
-                                style = MaterialTheme.typography.labelLarge,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        } else if (isEnglish) {
-                            WordIllustration(
-                                visualTag = card.imageKey.ifBlank { card.wordEn },
-                                wordEn = card.wordEn,
-                                size = 50.dp,
-                            )
-                        } else {
-                            PersianText(
-                                text = card.label,
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.Bold,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                        repeat(boardColumns - rowCards.size) {
+                            Spacer(modifier = Modifier.weight(1f).height(cardHeight))
                         }
-                    } else {
-                        Icon(Icons.Rounded.AutoAwesome, contentDescription = tr("کارت بسته", "Hidden card"), tint = Color.White)
                     }
                 }
             }
@@ -504,7 +513,7 @@ private fun MemoryMatchGame(
 }
 
 /**
- * 3x3 Vocabulary Bingo Game — Zero Persian in English mode and clear visual error feedback.
+ * Vocabulary Bingo uses a unique 2x2 or 3x3 board sized to the unit's real vocabulary.
  */
 @Composable
 private fun VocabBingoGame(
@@ -520,33 +529,45 @@ private fun VocabBingoGame(
         return
     }
     val board = remember(unit.id) {
-        val base = unit.vocabulary.shuffled().take(9)
-        if (base.size >= 9) base else List(9) { unit.vocabulary[it % unit.vocabulary.size] }
+        val uniqueWords = unit.vocabulary.filter { it.wordEn.isNotBlank() }
+            .distinctBy { it.wordEn.trim().lowercase() }
+            .shuffled()
+        uniqueWords.take(if (uniqueWords.size >= 9) 9 else uniqueWords.size.coerceAtMost(4))
     }
-    val callOrder = remember(unit.id) { board.indices.shuffled() }
-    var callCursor by rememberSaveable { mutableIntStateOf(0) }
+    if (board.isEmpty()) {
+        GameFinishCard(score = 0, total = 1, onBack = onBack)
+        return
+    }
+    val boardSide = when {
+        board.size >= 9 -> 3
+        board.size >= 4 -> 2
+        else -> board.size.coerceAtLeast(1)
+    }
+    val callOrder = remember(unit.id, board) { board.indices.shuffled() }
+    var callCursor by rememberSaveable(unit.id) { mutableIntStateOf(0) }
     val markedIndices = remember(unit.id) { mutableStateListOf<Int>() }
     val reviewTargets = remember(unit.id) { mutableStateListOf<VocabularyItem>() }
-    var wrongTapIdx by rememberSaveable { mutableIntStateOf(-1) }
-    var wrongAttempts by rememberSaveable { mutableIntStateOf(0) }
-    var reviewMode by rememberSaveable { mutableStateOf(false) }
-    var reviewIndex by rememberSaveable { mutableIntStateOf(0) }
-    var reviewAttempt by rememberSaveable { mutableIntStateOf(0) }
-    var reviewWrong by rememberSaveable { mutableStateOf(false) }
-    var won by rememberSaveable { mutableStateOf(false) }
+    var wrongTapIdx by rememberSaveable(unit.id) { mutableIntStateOf(-1) }
+    var wrongAttempts by rememberSaveable(unit.id) { mutableIntStateOf(0) }
+    var reviewMode by rememberSaveable(unit.id) { mutableStateOf(false) }
+    var reviewIndex by rememberSaveable(unit.id) { mutableIntStateOf(0) }
+    var reviewAttempt by rememberSaveable(unit.id) { mutableIntStateOf(0) }
+    var reviewWrong by rememberSaveable(unit.id) { mutableStateOf(false) }
+    var won by rememberSaveable(unit.id) { mutableStateOf(false) }
 
     val targetIndex = callOrder.getOrNull(callCursor)
     val calledTarget = targetIndex?.let { board[it] }
     val targetVocab = if (reviewMode) reviewTargets.getOrNull(reviewIndex) else calledTarget
-    val displayBoard = if (reviewMode) remember(reviewIndex, reviewAttempt) { board.shuffled() } else board
 
     fun hasBingoLine(marked: List<Int>): Boolean {
-        val lines = listOf(
-            listOf(0, 1, 2), listOf(3, 4, 5), listOf(6, 7, 8),
-            listOf(0, 3, 6), listOf(1, 4, 7), listOf(2, 5, 8),
-            listOf(0, 4, 8), listOf(2, 4, 6),
+        if (board.size < 4) return board.indices.all { it in marked }
+        val rows = (0 until boardSide).map { row -> (0 until boardSide).map { row * boardSide + it } }
+        val columns = (0 until boardSide).map { column -> (0 until boardSide).map { it * boardSide + column } }
+        val diagonals = listOf(
+            (0 until boardSide).map { it * boardSide + it },
+            (0 until boardSide).map { it * boardSide + (boardSide - 1 - it) },
         )
-        return lines.any { line -> line.all { it in marked } }
+        return (rows + columns + diagonals).any { line -> line.all { it in marked } }
     }
 
     Column(
@@ -560,140 +581,148 @@ private fun VocabBingoGame(
                 messageEn = "BINGO! You completed the line and reviewed the missed words too!",
             )
         } else if (targetVocab != null) {
-            PetalCard {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            PetalCard(modifier = Modifier.height(176.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (isEnglish) {
-                        WordIllustration(targetVocab.imageKey.ifBlank { targetVocab.wordEn }, targetVocab.wordEn, size = 54.dp)
+                        WordIllustration(targetVocab.imageKey.ifBlank { targetVocab.wordEn }, targetVocab.wordEn, size = 48.dp)
                     }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = if (reviewMode) tr("حالا واژه‌های دشوار را دوباره پیدا کن:", "Now find the tricky words again:")
-                            else tr("روی این واژه در جدول ضربه بزن:", "Find and tap this word on your Bingo board:"),
+                            text = if (reviewMode) tr("حالا واژه‌های دشوار را دوباره پیدا کن:", "Find a tricky word again:")
+                            else tr("واژهٔ هدف را روی صفحه پیدا کن:", "Find this word on your board:"),
                             style = MaterialTheme.typography.titleSmall,
+                            maxLines = 2,
                         )
                         if (!isEnglish) {
-                            PersianText(targetVocab.meaningFa, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                            PersianText(targetVocab.meaningFa, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary, maxLines = 1)
                         } else {
-                            EnglishText("Listen & match the picture!", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+                            EnglishText("Listen, look, and find the matching word.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary, maxLines = 2)
                         }
                     }
                 }
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(4.dp))
                 AudioActionRow(
                     onPlayNormal = { onPlayAudio(targetVocab.audioAsset, targetVocab.wordEn, false) },
                     onPlaySlow = { onPlayAudio(targetVocab.audioAsset, targetVocab.wordEn, true) },
                 )
+                Box(Modifier.fillMaxWidth().height(20.dp), contentAlignment = Alignment.CenterStart) {
+                    if (!won && ((wrongTapIdx in board.indices && !reviewMode) || reviewWrong)) {
+                        Text(
+                            text = if (reviewMode) tr("این گزینه درست نیست؛ دوباره تلاش کن.", "Not quite. Try again.")
+                            else tr("این گزینه درست نیست؛ دوباره گوش بده.", "Not quite. Listen and try again."),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = PetalColors.BerryPink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
             }
         }
 
-        if (!won && ((wrongTapIdx in board.indices && !reviewMode) || reviewWrong)) {
-            PipSpeechCard(
-                emotion = PipEmotion.ENCOURAGING,
-                messageFa = if (reviewMode) "این گزینه درست نیست؛ یک‌بار دیگر با دقت پیدا کن."
-                else "این گزینه درست نیست؛ دوباره گوش بده و گزینهٔ خواسته‌شده را پیدا کن.",
-                messageEn = if (reviewMode) "Not quite. Try the word again!"
-                else "Not quite. Listen again and find the requested word!",
-            )
-        }
-
         BoxWithConstraints(
-            modifier = Modifier.weight(1f).fillMaxWidth(),
+            modifier = Modifier.weight(1f).fillMaxWidth().testTag("vocab_bingo_board"),
+            contentAlignment = Alignment.Center,
         ) {
-            // Adapt tile width/height to the available board area without shrinking labels below readable size.
-            val cellAspectRatio = ((maxWidth - 16.dp).value / (maxHeight - 16.dp).value.coerceAtLeast(1f))
-                .coerceIn(1f, 1.55f)
-            // Keep the icon and up to two wrapped lines fully visible even when the feedback card is shown.
-            // If a very short screen cannot fit the board, the grid scrolls instead of squeezing its labels.
-            val minCellHeight = 56.dp + 32.dp * LocalDensity.current.fontScale
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(3),
-                modifier = Modifier.fillMaxSize().testTag("vocab_bingo_board"),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(count = displayBoard.size, key = { idx -> "${idx}_${displayBoard[idx].id}" }) { idx ->
-                    val item = displayBoard[idx]
-                    val isMarked = !reviewMode && idx in markedIndices
-                    val isWrong = wrongTapIdx == idx && !isMarked
-                    Box(
-                        modifier = Modifier
-                            .heightIn(min = minCellHeight)
-                            .aspectRatio(cellAspectRatio)
-                            .clip(RoundedCornerShape(18.dp))
-                            .background(
-                                when {
-                                    isMarked -> PetalColors.MeadowGreenLight
-                                    isWrong -> PetalColors.BerryPinkLight
-                                    else -> MaterialTheme.colorScheme.surface
-                                },
-                            )
-                            .border(
-                                2.dp,
-                                when {
-                                    isMarked -> PetalColors.MeadowGreen
-                                    isWrong -> PetalColors.BerryPink
-                                    else -> MaterialTheme.colorScheme.outlineVariant
-                                },
-                                RoundedCornerShape(18.dp),
-                            )
-                            .testTag("vocab_bingo_cell_${item.id}")
-                            .clickable(enabled = !won && !isMarked && targetVocab != null) {
-                                if (item.wordEn.equals(targetVocab?.wordEn, ignoreCase = true)) {
-                                    wrongTapIdx = -1
-                                    reviewWrong = false
-                                    onPlaySfx(SfxKind.CORRECT)
-                                    if (reviewMode) {
-                                        if (reviewIndex < reviewTargets.lastIndex) {
-                                            reviewIndex += 1
-                                            reviewAttempt = 0
-                                        } else {
-                                            won = true
-                                            onPlaySfx(SfxKind.CELEBRATE)
-                                            onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
-                                        }
-                                    } else {
-                                        markedIndices.add(idx)
-                                        if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
-                                            if (reviewTargets.isNotEmpty()) {
-                                                reviewTargets.shuffle()
-                                                reviewMode = true
-                                                reviewIndex = 0
-                                                reviewAttempt = 0
+            val gap = 8.dp
+            val rows = (board.size + boardSide - 1) / boardSide
+            val cellWidth = (maxWidth - gap * (boardSide - 1)) / boardSide
+            val cellHeight = minOf(cellWidth, (maxHeight - gap * (rows - 1)).coerceAtLeast(1.dp) / rows).coerceAtLeast(56.dp)
+            val illustrationSize = (cellHeight * 0.30f).coerceAtMost(38.dp).coerceAtLeast(22.dp)
+            Column(verticalArrangement = Arrangement.spacedBy(gap), modifier = Modifier.fillMaxWidth()) {
+                board.chunked(boardSide).forEachIndexed { rowIndex, rowItems ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(gap),
+                    ) {
+                        rowItems.forEachIndexed { offset, item ->
+                            val idx = rowIndex * boardSide + offset
+                            val isMarked = !reviewMode && idx in markedIndices
+                            val isWrong = wrongTapIdx == idx && !isMarked
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(cellHeight)
+                                    .clip(RoundedCornerShape(16.dp))
+                                    .testTag("vocab_bingo_cell_${item.id}")
+                                    .background(
+                                        when {
+                                            isMarked -> PetalColors.MeadowGreenLight
+                                            isWrong -> PetalColors.BerryPinkLight
+                                            else -> MaterialTheme.colorScheme.surface
+                                        },
+                                    )
+                                    .border(
+                                        2.dp,
+                                        when {
+                                            isMarked -> PetalColors.MeadowGreen
+                                            isWrong -> PetalColors.BerryPink
+                                            else -> MaterialTheme.colorScheme.outlineVariant
+                                        },
+                                        RoundedCornerShape(16.dp),
+                                    )
+                                    .clickable(enabled = !won && !isMarked && targetVocab != null) {
+                                        if (item.wordEn.equals(targetVocab?.wordEn, ignoreCase = true)) {
+                                            wrongTapIdx = -1
+                                            reviewWrong = false
+                                            onPlaySfx(SfxKind.CORRECT)
+                                            if (reviewMode) {
+                                                if (reviewIndex < reviewTargets.lastIndex) {
+                                                    reviewIndex += 1
+                                                    reviewAttempt = 0
+                                                } else {
+                                                    won = true
+                                                    onPlaySfx(SfxKind.CELEBRATE)
+                                                    onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
+                                                }
                                             } else {
-                                                won = true
-                                                onPlaySfx(SfxKind.CELEBRATE)
-                                                onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
+                                                markedIndices.add(idx)
+                                                if (hasBingoLine(markedIndices) || callCursor >= callOrder.lastIndex) {
+                                                    if (reviewTargets.isNotEmpty()) {
+                                                        reviewTargets.shuffle()
+                                                        reviewMode = true
+                                                        reviewIndex = 0
+                                                        reviewAttempt = 0
+                                                    } else {
+                                                        won = true
+                                                        onPlaySfx(SfxKind.CELEBRATE)
+                                                        onComplete(markedIndices.size, markedIndices.size + wrongAttempts)
+                                                    }
+                                                } else {
+                                                    callCursor += 1
+                                                }
                                             }
                                         } else {
-                                            callCursor += 1
+                                            if (reviewMode) {
+                                                reviewWrong = true
+                                                reviewAttempt += 1
+                                            } else {
+                                                wrongTapIdx = idx
+                                                wrongAttempts += 1
+                                                if (calledTarget != null && reviewTargets.none { it.id == calledTarget.id }) {
+                                                    reviewTargets.add(calledTarget)
+                                                }
+                                            }
+                                            onPlaySfx(SfxKind.TRY_AGAIN)
                                         }
                                     }
-                                } else {
-                                    if (reviewMode) {
-                                        reviewWrong = true
-                                        reviewAttempt += 1
-                                    } else {
-                                        wrongTapIdx = idx
-                                        wrongAttempts += 1
-                                        if (calledTarget != null && reviewTargets.none { it.id == calledTarget.id }) {
-                                            reviewTargets.add(calledTarget)
-                                        }
-                                    }
-                                    onPlaySfx(SfxKind.TRY_AGAIN)
+                                    .padding(5.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                    WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = illustrationSize)
+                                    EnglishText(
+                                        text = item.wordEn,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
                                 }
                             }
-                            .padding(4.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            WordIllustration(item.imageKey.ifBlank { item.category }, item.wordEn, size = 32.dp)
-                            EnglishText(
-                                text = item.wordEn,
-                                style = MaterialTheme.typography.labelMedium,
-                                textAlign = TextAlign.Center,
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                        }
+                        repeat(boardSide - rowItems.size) {
+                            Spacer(modifier = Modifier.weight(1f).height(cellHeight))
                         }
                     }
                 }

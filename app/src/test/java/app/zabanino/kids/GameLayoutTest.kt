@@ -30,6 +30,8 @@ import app.zabanino.kids.data.model.Exercise
 import app.zabanino.kids.data.model.ExercisePair
 import app.zabanino.kids.data.model.ExerciseType
 import app.zabanino.kids.ui.features.exercise.ExerciseRunnerScreen
+import app.zabanino.kids.ui.features.home.HomeDashboardScreen
+import app.zabanino.kids.ui.state.AppUiState
 import app.zabanino.kids.data.settings.ThemeMode
 import app.zabanino.kids.data.settings.UiLanguage
 import app.zabanino.kids.ui.features.games.GamePlayScreen
@@ -129,7 +131,7 @@ class GameLayoutTest {
         val activePairs = unit.vocabulary.filter { word ->
             composeRule.onAllNodesWithTag("memory_pair_word_${word.id}").fetchSemanticsNodes().isNotEmpty()
         }
-        assertTrue("The game should show a usable deck, capped at six pairs.", activePairs.size in 3..6)
+        assertEquals("A compact phone should show three pairs as six cards in two rows.", 3, activePairs.size)
         assertEquals(
             activePairs.size * 2,
             activePairs.sumOf { word ->
@@ -141,6 +143,11 @@ class GameLayoutTest {
         val first = activePairs[0]
         val second = activePairs[1]
         val cardTags = activePairs.flatMap { listOf("memory_pair_word_${it.id}", "memory_pair_meaning_${it.id}") }
+        val boardBounds = composeRule.onNodeWithTag("memory_match_board").fetchSemanticsNode().boundsInRoot
+        cardTags.forEach { tag ->
+            val cardBounds = composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+            assertTrue("Memory cards should fit inside the visible board without scrolling.", cardBounds.bottom <= boardBounds.bottom + 1f)
+        }
         val positionsBefore = cardTags.associateWith { tag ->
             composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.topLeft
         }
@@ -200,6 +207,38 @@ class GameLayoutTest {
         composeRule.onNodeWithTag("exercise_check_answer").performClick()
         composeRule.waitUntil(timeoutMillis = 3_000) { evaluatedCorrectly != null }
         assertEquals(true, evaluatedCorrectly)
+    }
+
+    @Test
+    fun bookSeriesSelectorHasItsOwnProminentHomeRow() {
+        var openedSeries = false
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    HomeDashboardScreen(
+                        state = AppUiState(isLoading = false),
+                        onOpenUnit = {},
+                        onOpenCurriculum = {},
+                        onOpenGames = {},
+                        onOpenReview = {},
+                        onOpenListeningStudio = {},
+                        onOpenStarters = {},
+                        onOpenCutouts = {},
+                        onOpenProgress = {},
+                        onOpenSettings = {},
+                        onOpenCheckpoint = {},
+                        onOpenSeriesLibrary = { openedSeries = true },
+                    )
+                }
+            }
+        }
+
+        composeRule.onNodeWithTag("home_active_series_selector").assertIsDisplayed().performClick()
+        assertTrue("Tapping the prominent selector should open the book library.", openedSeries)
+        composeRule.onAllNodesWithTag("home_quick_tile_series_library").assertCountEquals(0)
     }
 
     @Test
@@ -327,7 +366,8 @@ class GameLayoutTest {
 
     @Test
     fun bingoMistakesDoNotAwardSuccessAndReduceFinalAccuracy() {
-        val unit = firstUnit()
+        val sourceUnit = firstUnit()
+        val unit = sourceUnit.copy(vocabulary = sourceUnit.vocabulary.take(4))
         var currentTargetWord = ""
         var finalResult: Pair<Int, Int>? = null
         composeRule.setContent {
@@ -359,9 +399,17 @@ class GameLayoutTest {
         }?.wordEn
         assertTrue("The board should offer a non-target word for the wrong-answer check.", !wrongWord.isNullOrBlank())
         val wrongItem = unit.vocabulary.first { it.wordEn == wrongWord }
+        val bingoTags = unit.vocabulary.map { "vocab_bingo_cell_${it.id}" }
+        val boardPositionsBefore = bingoTags.associateWith { tag ->
+            composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        }
 
         composeRule.onNodeWithText(wrongWord!!).performClick()
         assertTrue("A wrong tap must not finish or score the Bingo game.", finalResult == null)
+        val boardPositionsAfter = bingoTags.associateWith { tag ->
+            composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+        }
+        assertEquals("Board cell sizes and positions must remain stable after a wrong choice.", boardPositionsBefore, boardPositionsAfter)
         val wrongCellHeightPx = composeRule.onNodeWithTag("vocab_bingo_cell_${wrongItem.id}")
             .fetchSemanticsNode().boundsInRoot.height
         val minimumCellHeightPx = with(composeRule.density) { 80.dp.toPx() }

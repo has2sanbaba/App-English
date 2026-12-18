@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.zabanino.kids.core.adaptive.currentAdaptiveInfo
 import app.zabanino.kids.core.audio.SfxKind
@@ -303,9 +304,6 @@ fun ExerciseRunnerScreen(
             val shuffled = options.shuffled()
             if (shuffled == options && shuffled.size > 1) shuffled.reversed() else shuffled
         }
-        val optionIllustrations = remember(current.id, activeOptions, allVocab) {
-            resolveExerciseOptionIllustrations(activeOptions, allVocab)
-        }
         val activeCorrectAnswer = remember(current.id, isEnglish) {
             if (isEnglish && !current.correctAnswerEn.isNullOrBlank()) current.correctAnswerEn
             else current.correctAnswer
@@ -414,48 +412,52 @@ fun ExerciseRunnerScreen(
                     }
                 }
 
-                // Question Prompt Card (ZERO duplicated prompt in English mode!)
+                // Compact prompt: keep the clue beside the text so answer choices stay in view.
                 PetalCard {
-                    if (isEnglish) {
-                        EnglishText(
-                            text = activePromptEn,
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                    } else {
-                        Text(
-                            text = current.promptFa,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        if (current.optionsEn.isEmpty() && current.promptEn.isNotBlank()) {
-                            Spacer(Modifier.height(6.dp))
-                            EnglishText(
-                                text = current.promptEn,
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.primary,
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (isEnglish) {
+                                EnglishText(
+                                    text = activePromptEn,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                            } else {
+                                Text(
+                                    text = current.promptFa,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                if (current.optionsEn.isEmpty() && current.promptEn.isNotBlank()) {
+                                    EnglishText(
+                                        text = current.promptEn,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                }
+                            }
+                        }
+                        if (!current.imageKey.isNullOrBlank()) {
+                            val clueWord = current.imageKey.removePrefix("img_").replace("_", " ")
+                            WordIllustration(
+                                visualTag = current.imageKey,
+                                wordEn = clueWord,
+                                size = 56.dp,
                             )
                         }
                     }
                     // ZERO-SPOILER AUDIO: only play explicit pre-answer prompt audio
                     val promptAudioText = current.audioTextEn?.takeIf { it.isNotBlank() }
                     if (!current.audioAsset.isNullOrBlank() || promptAudioText != null) {
-                        Spacer(Modifier.height(10.dp))
+                        Spacer(Modifier.height(6.dp))
                         AudioActionRow(
                             onPlayNormal = { onPlayAudio(current.audioAsset, promptAudioText ?: "", false) },
                             onPlaySlow = { onPlayAudio(current.audioAsset, promptAudioText ?: "", true) },
                         )
-                    }
-                    if (!current.imageKey.isNullOrBlank()) {
-                        Spacer(Modifier.height(10.dp))
-                        val clueWord = current.imageKey.removePrefix("img_").replace("_", " ")
-                        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            WordIllustration(
-                                visualTag = current.imageKey,
-                                wordEn = clueWord,
-                                size = 92.dp,
-                            )
-                        }
                     }
                     if (current.type in setOf(ExerciseType.WORD_MATCHING, ExerciseType.MEMORY_CARDS, ExerciseType.DRAG_AND_DROP) && current.pairs.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
@@ -620,7 +622,6 @@ fun ExerciseRunnerScreen(
                                 answerWasCorrect = lastCorrect,
                                 correctAnswer = activeCorrectAnswer,
                                 eliminated = eliminatedOptions,
-                                illustrations = optionIllustrations,
                                 onSelect = { selectedOption = it },
                             )
                         }
@@ -715,7 +716,6 @@ fun ExerciseRunnerScreen(
                                 answerWasCorrect = lastCorrect,
                                 correctAnswer = activeCorrectAnswer,
                                 eliminated = eliminatedOptions,
-                                illustrations = optionIllustrations,
                                 onSelect = { selectedOption = it },
                             )
                         } else {
@@ -744,7 +744,6 @@ fun ExerciseRunnerScreen(
                             answerWasCorrect = lastCorrect,
                             correctAnswer = activeCorrectAnswer,
                             eliminated = eliminatedOptions,
-                            illustrations = optionIllustrations,
                             onSelect = { selectedOption = it },
                         )
                     }
@@ -976,14 +975,10 @@ private fun OptionButtonList(
     answerWasCorrect: Boolean,
     correctAnswer: String,
     eliminated: List<String>,
-    illustrations: Map<String, VocabularyItem> = emptyMap(),
     onSelect: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         options.forEach { option ->
-            val optionIllustration = illustrations[option]?.takeIf {
-                WordIllustrationRegistry.hasDedicatedIllustration(it.imageKey, it.wordEn)
-            }
             val isEliminated = !submitted && eliminated.any { it.equals(option, ignoreCase = true) }
             val isSelected = selected.equals(option, ignoreCase = true)
             val isRight = option.equals(correctAnswer, ignoreCase = true)
@@ -1003,36 +998,25 @@ private fun OptionButtonList(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .defaultMinSize(minHeight = 56.dp)
+                    .defaultMinSize(minHeight = 52.dp)
                     .alpha(if (isEliminated) 0.42f else 1f)
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(16.dp))
                     .background(bg)
-                    .border(2.dp, border, RoundedCornerShape(18.dp))
+                    .border(1.5.dp, border, RoundedCornerShape(16.dp))
                     .clickable(enabled = !submitted && !isEliminated) { onSelect(option) }
-                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                    .padding(horizontal = 14.dp, vertical = 9.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Row(
+                Text(
+                    text = option,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = if (isSelected || (submitted && answerWasCorrect && isRight)) FontWeight.Bold else FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.weight(1f),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    optionIllustration?.let { item ->
-                        WordIllustration(
-                            visualTag = item.imageKey,
-                            wordEn = item.wordEn,
-                            size = 42.dp,
-                        )
-                    }
-                    Text(
-                        text = option,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = if (isSelected || (submitted && answerWasCorrect && isRight)) FontWeight.Bold else FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 // Crystal-clear ✓ / ✗ visual badge after submission!
                 if (submitted && answerWasCorrect && isRight) {
                     Box(
