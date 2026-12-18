@@ -105,8 +105,8 @@ class ComposeUiAndNavigationTest {
         composeRule.waitUntil(timeoutMillis = 15_000) {
             composeRule.onAllNodesWithTag("home_profile_switcher").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("home_dashboard_list").performScrollToNode(hasText("انتخاب مجموعه کتاب"))
-        composeRule.onNodeWithText("انتخاب مجموعه کتاب").performClick()
+        composeRule.onNodeWithTag("home_dashboard_list").performScrollToNode(hasTestTag("home_active_series_selector"))
+        composeRule.onNodeWithTag("home_active_series_selector").assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 10_000) {
             composeRule.onAllNodesWithTag("series_choice_bigenglish").fetchSemanticsNodes().isNotEmpty()
         }

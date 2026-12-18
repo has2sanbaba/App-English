@@ -100,16 +100,6 @@ fun HomeDashboardScreen(
 
     val quickTiles = listOf(
         HomeQuickTile(
-            id = "series_library",
-            titleFa = "انتخاب مجموعه کتاب",
-            titleEn = "Choose a Book Series",
-            subtitleFa = "مجموعهٔ فعلی: $activePackName",
-            subtitleEn = "Currently learning: $activePackName",
-            icon = Icons.AutoMirrored.Rounded.MenuBook,
-            color = PetalColors.SkyBlue,
-            onClick = onOpenSeriesLibrary,
-        ),
-        HomeQuickTile(
             id = "map",
             titleFa = "نقشه کل کتاب",
             titleEn = "Curriculum Map",
@@ -273,6 +263,48 @@ fun HomeDashboardScreen(
                             contentDescription = tr("تنظیمات", "Settings"),
                         )
                     }
+                }
+            }
+        }
+
+        // Keep book selection prominent, outside the two-column quick-action grid.
+        item(key = "active_series_selector", span = { GridItemSpan(maxLineSpan) }, contentType = "series_selector") {
+            PetalCard(
+                modifier = Modifier.fillMaxWidth().testTag("home_active_series_selector"),
+                onClick = onOpenSeriesLibrary,
+                borderColor = PetalColors.SkyBlue.copy(alpha = 0.42f),
+                containerColor = PetalColors.SkyBlueLight.copy(alpha = 0.34f),
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(46.dp)
+                            .clip(RoundedCornerShape(15.dp))
+                            .background(PetalColors.SkyBlue.copy(alpha = 0.16f)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.MenuBook, contentDescription = null, tint = PetalColors.SkyBlue)
+                    }
+                    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(
+                            text = tr("مجموعهٔ فعال", "Active book series"),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(
+                            text = activePackName,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    TagPill(text = tr("تغییر", "Change"), color = PetalColors.SkyBlue)
+                    Icon(Icons.Rounded.SwapHoriz, contentDescription = null, tint = PetalColors.SkyBlue)
                 }
             }
         }

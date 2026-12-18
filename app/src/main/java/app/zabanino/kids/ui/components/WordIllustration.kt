@@ -151,6 +151,9 @@ object WordIllustrationRegistry {
     private val customIllustrationKeys = setOf(
         "desk", "table", "red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white",
         "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        // Purpose-drawn assets replace upstream blank placeholders and misleading emoji stand-ins.
+        "pencil", "crayon", "eraser", "eye", "look", "see", "circle", "square", "triangle", "rectangle",
+        "dry", "hopscotch", "juice", "lemonade",
     )
 
     fun hasDedicatedIllustration(visualTag: String, wordEn: String = ""): Boolean {
@@ -224,6 +227,114 @@ fun WordIllustration(
                     cornerRadius = corner,
                     style = Stroke(width = 2.dp.toPx()),
                 )
+            }
+            key in setOf("pencil", "crayon", "eraser", "eye", "look", "see", "circle", "square", "triangle", "rectangle", "dry", "hopscotch", "juice", "lemonade") -> Canvas(Modifier.size(size * 0.78f)) {
+                val w = this.size.width
+                val h = this.size.height
+                val outline = Color(0xFF243746)
+                when (key) {
+                    "pencil", "crayon" -> {
+                        val body = if (key == "pencil") Color(0xFFFFC83D) else Color(0xFF8B5CF6)
+                        val start = Offset(w * 0.20f, h * 0.78f)
+                        val end = Offset(w * 0.78f, h * 0.20f)
+                        drawLine(outline, start, end, strokeWidth = h * 0.22f)
+                        drawLine(body, start, end, strokeWidth = h * 0.15f)
+                        if (key == "pencil") {
+                            drawLine(Color(0xFFE7B47A), Offset(w * 0.13f, h * 0.85f), start, strokeWidth = h * 0.15f)
+                            drawLine(outline, Offset(w * 0.12f, h * 0.86f), Offset(w * 0.20f, h * 0.78f), strokeWidth = h * 0.08f)
+                            drawLine(Color(0xFF374151), Offset(w * 0.09f, h * 0.89f), Offset(w * 0.13f, h * 0.85f), strokeWidth = h * 0.06f)
+                        } else {
+                            drawLine(Color(0xFFFDE68A), Offset(w * 0.48f, h * 0.51f), Offset(w * 0.57f, h * 0.42f), strokeWidth = h * 0.055f)
+                            drawLine(Color(0xFFEC4899), Offset(w * 0.69f, h * 0.29f), end, strokeWidth = h * 0.13f)
+                        }
+                    }
+                    "eraser" -> {
+                        drawRoundRect(Color(0xFFF7A8B8), Offset(w * 0.18f, h * 0.28f), Size(w * 0.64f, h * 0.44f), CornerRadius(h * 0.12f))
+                        drawRoundRect(outline, Offset(w * 0.18f, h * 0.28f), Size(w * 0.64f, h * 0.44f), CornerRadius(h * 0.12f), style = Stroke(width = h * 0.035f))
+                        drawRoundRect(Color(0xFFFFE7EC), Offset(w * 0.18f, h * 0.28f), Size(w * 0.32f, h * 0.44f), CornerRadius(h * 0.12f))
+                        drawLine(outline, Offset(w * 0.50f, h * 0.31f), Offset(w * 0.50f, h * 0.69f), strokeWidth = h * 0.025f)
+                    }
+                    "eye", "look", "see" -> {
+                        drawOval(Color.White, Offset(w * 0.10f, h * 0.32f), Size(w * 0.80f, h * 0.40f))
+                        drawOval(outline, Offset(w * 0.10f, h * 0.32f), Size(w * 0.80f, h * 0.40f), style = Stroke(width = h * 0.035f))
+                        drawCircle(Color(0xFF36A6B5), radius = h * 0.16f, center = Offset(w * 0.50f, h * 0.52f))
+                        drawCircle(outline, radius = h * 0.075f, center = Offset(w * 0.50f, h * 0.52f))
+                        drawCircle(Color.White, radius = h * 0.035f, center = Offset(w * 0.46f, h * 0.47f))
+                        if (key != "eye") {
+                            drawLine(Color(0xFF36A6B5), Offset(w * 0.17f, h * 0.22f), Offset(w * 0.32f, h * 0.28f), strokeWidth = h * 0.035f)
+                            drawLine(Color(0xFF36A6B5), Offset(w * 0.83f, h * 0.22f), Offset(w * 0.68f, h * 0.28f), strokeWidth = h * 0.035f)
+                        }
+                    }
+                    "circle", "square", "triangle", "rectangle" -> {
+                        val fill = Color(0xFF35AFC1)
+                        when (key) {
+                            "circle" -> {
+                                drawCircle(fill, radius = minOf(w, h) * 0.34f)
+                                drawCircle(outline, radius = minOf(w, h) * 0.34f, style = Stroke(width = h * 0.035f))
+                            }
+                            "square" -> {
+                                val pos = Offset(w * 0.18f, h * 0.18f); val dims = Size(w * 0.64f, h * 0.64f)
+                                drawRoundRect(fill, pos, dims, CornerRadius(h * 0.04f))
+                                drawRoundRect(outline, pos, dims, CornerRadius(h * 0.04f), style = Stroke(width = h * 0.035f))
+                            }
+                            "rectangle" -> {
+                                val pos = Offset(w * 0.12f, h * 0.30f); val dims = Size(w * 0.76f, h * 0.40f)
+                                drawRoundRect(fill, pos, dims, CornerRadius(h * 0.04f))
+                                drawRoundRect(outline, pos, dims, CornerRadius(h * 0.04f), style = Stroke(width = h * 0.035f))
+                            }
+                            else -> {
+                                val path = androidx.compose.ui.graphics.Path().apply {
+                                    moveTo(w * 0.50f, h * 0.12f)
+                                    lineTo(w * 0.88f, h * 0.82f)
+                                    lineTo(w * 0.12f, h * 0.82f)
+                                    close()
+                                }
+                                drawPath(path, fill)
+                                drawPath(path, outline, style = Stroke(width = h * 0.035f))
+                            }
+                        }
+                    }
+                    "dry" -> {
+                        val center = Offset(w * 0.50f, h * 0.50f)
+                        for (ray in 0 until 8) {
+                            val angle = ray * (Math.PI / 4.0)
+                            val inner = h * 0.29f
+                            val outer = h * 0.41f
+                            drawLine(
+                                Color(0xFFE6A700),
+                                Offset(center.x + kotlin.math.cos(angle).toFloat() * inner, center.y + kotlin.math.sin(angle).toFloat() * inner),
+                                Offset(center.x + kotlin.math.cos(angle).toFloat() * outer, center.y + kotlin.math.sin(angle).toFloat() * outer),
+                                strokeWidth = h * 0.045f,
+                            )
+                        }
+                        drawCircle(Color(0xFFFFC83D), radius = h * 0.23f, center = center)
+                        drawCircle(outline.copy(alpha = 0.55f), radius = h * 0.23f, center = center, style = Stroke(width = h * 0.025f))
+                    }
+                    "hopscotch" -> {
+                        val cell = h * 0.25f
+                        val cells = listOf(
+                            Offset(w * 0.38f, h * 0.08f), Offset(w * 0.22f, h * 0.34f), Offset(w * 0.54f, h * 0.34f),
+                            Offset(w * 0.38f, h * 0.60f),
+                        )
+                        cells.forEachIndexed { index, topLeft ->
+                            val color = if (index % 2 == 0) Color(0xFFFFD166) else Color(0xFF75D8C3)
+                            drawRoundRect(color, topLeft, Size(cell, cell), CornerRadius(h * 0.025f))
+                            drawRoundRect(outline, topLeft, Size(cell, cell), CornerRadius(h * 0.025f), style = Stroke(width = h * 0.025f))
+                            drawCircle(outline, radius = h * 0.035f, center = Offset(topLeft.x + cell / 2f, topLeft.y + cell / 2f))
+                        }
+                    }
+                    "juice", "lemonade" -> {
+                        val glassTop = h * 0.22f
+                        val glassLeft = w * 0.26f
+                        val glassWidth = w * 0.48f
+                        val glassHeight = h * 0.65f
+                        drawRoundRect(Color(0xFFB9E8EF), Offset(glassLeft, glassTop), Size(glassWidth, glassHeight), CornerRadius(h * 0.08f))
+                        drawRoundRect(if (key == "juice") Color(0xFFFFB52E) else Color(0xFFFFE16B), Offset(glassLeft + w * 0.04f, h * 0.48f), Size(glassWidth - w * 0.08f, h * 0.34f), CornerRadius(h * 0.04f))
+                        drawRoundRect(outline, Offset(glassLeft, glassTop), Size(glassWidth, glassHeight), CornerRadius(h * 0.08f), style = Stroke(width = h * 0.035f))
+                        drawLine(Color(0xFFEC4899), Offset(w * 0.58f, h * 0.42f), Offset(w * 0.70f, h * 0.08f), strokeWidth = h * 0.045f)
+                        drawCircle(Color.White.copy(alpha = 0.7f), radius = h * 0.025f, center = Offset(w * 0.40f, h * 0.38f))
+                    }
+                }
             }
             key == "desk" || key == "table" -> Canvas(Modifier.size(size * 0.78f)) {
                 val wood = Color(0xFF9B6A3C)
