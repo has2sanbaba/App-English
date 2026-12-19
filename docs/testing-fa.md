@@ -30,7 +30,7 @@
 
 ## ۵. تست‌های تصویری واقعی و ماتریس ۱۲ اندازه صفحه (`ScreenshotRoborazziTest.kt`)
 با استفاده از **Roborazzi + Robolectric Native Graphics**:
-- اجرای CI روی commit `244929b` هر ۳۶ سناریوی Roborazzi را ثبت کرد؛ تصاویر به‌روز در `docs/screenshots/` و commit تصویری `e56bce9` هستند. فهرست سناریوها در `ScreenshotRoborazziTest.kt` است. این خروجی شبیه‌سازی Robolectric/Roborazzi است، نه عکس گوشی فیزیکی.
+- اجرای CI روی commit `244929b` هر ۳۶ سناریوی Roborazzi را ثبت کرد؛ تصاویر به‌روز در `docs/screenshots/` و آخرین commit تصویری `9e01aa6` هستند. فهرست سناریوها در `ScreenshotRoborazziTest.kt` است. این خروجی شبیه‌سازی Robolectric/Roborazzi است، نه عکس گوشی فیزیکی.
 - اجرای ماتریس کامل اندازه صفحه‌ها برای جلوگیری از سرریز متن و بریدگی دکمه‌ها.
 
 ## محدودیت شفاف تست
