@@ -193,3 +193,58 @@ jobs:
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml
           retention-days: 14
+
+  commit-current-branch-screenshots:
+    name: Commit Fresh Screenshots on Active Arena Branch
+    needs: validate-and-build
+    if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/heads/arena/') && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the tested branch revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6.0.2
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Download screenshots from the successful Roborazzi run
+        uses: actions/download-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: roborazzi-screenshots
+          path: .ci-roborazzi-screenshots
+
+      - name: Replace stale screenshots with the captured app state
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          checked_out_sha="$(git rev-parse HEAD)"
+          if [ "$checked_out_sha" != "$EXPECTED_SHA" ]; then
+            echo "Branch advanced during capture; not committing screenshots from stale revision $EXPECTED_SHA."
+            exit 0
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          source = Path(".ci-roborazzi-screenshots")
+          destination = Path("docs/screenshots")
+          captured = sorted(source.rglob("*.png"))
+          if not captured:
+              raise SystemExit("Roborazzi artifact contains no PNG screenshots.")
+          destination.mkdir(parents=True, exist_ok=True)
+          for old in destination.glob("*.png"):
+              old.unlink()
+          for image in captured:
+              shutil.copy2(image, destination / image.name)
+          print(f"Installed {len(captured)} fresh Roborazzi screenshots in docs/screenshots/.")
+          PY
+          git add docs/screenshots
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "docs: refresh screenshots from successful Android CI [skip ci]"
+            git push origin "HEAD:${BRANCH_NAME}"
+          fi
