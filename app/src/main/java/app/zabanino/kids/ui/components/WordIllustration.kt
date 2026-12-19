@@ -47,14 +47,10 @@ object WordIllustrationRegistry {
             .removePrefix("img_")
             .replace("-", "_")
             .replace(" ", "_")
-        if (rawTag in allSupportedKeys) return rawTag
-
         val rawWord = wordEn.trim().lowercase()
             .replace("-", "_")
             .replace(" ", "_")
-        if (rawWord in allSupportedKeys) return rawWord
-
-        return when (rawTag.ifBlank { rawWord }) {
+        val candidate = when (rawTag.ifBlank { rawWord }) {
             "mom" -> "mother"
             "dad" -> "father"
             "grandpa" -> "grandfather"
@@ -90,6 +86,11 @@ object WordIllustrationRegistry {
             "make_my_bed", "go_to_bed" -> "go_to_bed"
             "walk_the_dog" -> "dog"
             else -> rawTag.ifBlank { rawWord }
+        }
+        return when {
+            candidate in allSupportedKeys -> candidate
+            rawWord in allSupportedKeys -> rawWord
+            else -> candidate
         }
     }
 
