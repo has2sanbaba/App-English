@@ -105,9 +105,9 @@ fun PrivateFeedbackScreen(
         val allValid = inspected.size == selectedUris.distinctBy { it.toString() }.size
         val totalKnownBytes = inspected.sumOf { it.sizeBytes.coerceAtLeast(0L) }
         if (!allValid) {
-            attachmentError = tr("نوع یکی از فایل‌ها پشتیبانی نمی‌شود یا پسوند و محتوا سازگار نیست.", "One selected file type is unsupported or its extension does not match.")
+            attachmentError = unsupportedAttachmentMessage
         } else if (inspected.size > FeedbackAttachmentStorage.MAX_ATTACHMENTS || totalKnownBytes > FeedbackAttachmentStorage.MAX_TOTAL_BYTES) {
-            attachmentError = tr("حداکثر ۳ فایل و در مجموع ۳ مگابایت مجاز است.", "Choose up to 3 files, no more than 3 MiB in total.")
+            attachmentError = attachmentLimitMessage
         } else {
             attachments = inspected
             attachmentError = null
@@ -123,6 +123,9 @@ fun PrivateFeedbackScreen(
     val sentOkPrefix = tr("گزارش شما با موفقیت و کاملاً خصوصی ارسال شد! کد پیگیری: ", "Submitted privately to the developer! Reference: ")
     val sendFailedMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
     val retryFailedMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
+    val unsupportedAttachmentMessage = tr("نوع یکی از فایل‌ها پشتیبانی نمی‌شود یا پسوند و محتوا سازگار نیست.", "One selected file type is unsupported or its extension does not match.")
+    val attachmentLimitMessage = tr("حداکثر ۳ فایل و در مجموع ۳ مگابایت مجاز است.", "Choose up to 3 files, no more than 3 MiB in total.")
+    val attachmentReadFailureMessage = tr("یکی از پیوست‌ها خوانده نشد یا از حد مجاز بزرگ‌تر است؛ فایل دیگری انتخاب کنید.", "An attachment could not be read or exceeds the size limit. Choose a different file.")
     val relayConfigured = remember { PrivateFeedbackClient.isRelayConfigured() }
 
     Column(
@@ -338,7 +341,7 @@ fun PrivateFeedbackScreen(
                                     }
                                 } catch (_: IllegalArgumentException) {
                                     bannerSuccess = false
-                                    bannerMessage = tr("یکی از پیوست‌ها خوانده نشد یا از حد مجاز بزرگ‌تر است؛ فایل دیگری انتخاب کنید.", "An attachment could not be read or exceeds the size limit. Choose a different file.")
+                                    bannerMessage = attachmentReadFailureMessage
                                 } catch (_: Exception) {
                                     bannerSuccess = false
                                     bannerMessage = sendFailedMessage
