@@ -9,7 +9,7 @@
   "subtitleFa": "نقش‌های مدرسه و پرسش دربارهٔ افراد",
   "themeColorHex": "#0F766E",
   "accentColorHex": "#2DD4BF",
-  "bookPagesRef": "",
+  "bookPagesRef": "p. 1",
   "objectives": [
     {
       "en": "Use English to talk about my school.",
@@ -501,8 +501,8 @@
     "unit_challenge"
   ],
   "bookAlignment": {
-    "studentBookPages": "",
-    "studentBookPageStatus": "PENDING_VERIFICATION",
+    "studentBookPages": "p. 1",
+    "studentBookPageStatus": "VERIFIED",
     "workbookPages": "",
     "workbookPageStatus": "PENDING_VERIFICATION",
     "alignedSections": [
