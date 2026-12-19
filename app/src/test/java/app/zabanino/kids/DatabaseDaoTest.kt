@@ -183,6 +183,14 @@ class DatabaseDaoTest {
             assertTrue("2→3 adds parent-created flag", "createdByParent" in columns)
             assertTrue("2→3 adds daily lesson date", "lastLessonCompletedDayEpoch" in columns)
 
+            ZabaninoDatabase.MIGRATION_3_4.migrate(sqlite)
+            val feedbackColumns = mutableSetOf<String>()
+            sqlite.query("PRAGMA table_info(`feedback_reports`)").use { cursor ->
+                val nameIndex = cursor.getColumnIndexOrThrow("name")
+                while (cursor.moveToNext()) feedbackColumns += cursor.getString(nameIndex)
+            }
+            assertTrue("3→4 adds private attachment path storage", "attachmentPaths" in feedbackColumns)
+
             sqlite.query("SELECT * FROM `learner_profiles` WHERE `id`=7").use { cursor ->
                 assertTrue(cursor.moveToFirst())
                 assertEquals("Aria", cursor.getString(cursor.getColumnIndexOrThrow("nickname")))
@@ -208,6 +216,7 @@ class DatabaseDaoTest {
                 screenContext = "Unit 3",
                 appVersion = "3.0.0",
                 deviceSummary = "Android 14",
+                attachmentPaths = "[{\"filePath\":\"/app/files/feedback-attachments/a.png\",\"fileName\":\"a.png\",\"mimeType\":\"image/png\",\"sizeBytes\":8}]",
             ),
         )
         assertEquals(1, dao.observeAll().first().size)
@@ -215,6 +224,7 @@ class DatabaseDaoTest {
             FeedbackSyncStatus.QUEUED_OFFLINE.name,
             dao.getAll().first().status,
         )
+        assertTrue(dao.getAll().first().attachmentPaths.contains("a.png"))
 
         dao.updateStatus(
             id = id,

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from companion_vocabulary_examples import EXAMPLES
+from companion_pronunciation_hints import PRONUNCIATION_HINTS
 from generate_bigenglish2_pack import UNITS as BIG_ENGLISH_2_UNITS, build_unit
 from generate_remaining_series_packs import PACKS, make_row
 
@@ -37,6 +38,21 @@ class CompanionVocabularyExamplesTest(unittest.TestCase):
                         self.assertNotIn("یک جملهٔ تازه بساز", example_fa)
                         self.assertIn(vocab["wordEn"].casefold(), example_en.casefold())
                         self.assertNotEqual(example_en, example_fa)
+                        hint = vocab["pronunciationHintFa"].strip()
+                        self.assertTrue(hint)
+                        self.assertRegex(hint, PERSIAN)
+                        for token in hint.replace("\u200c", " ").split():
+                            if PERSIAN.search(token):
+                                self.assertTrue(
+                                    any("\u064b" <= char <= "\u065f" for char in token) or token == "آی",
+                                    f"Pronunciation hint needs vowel marks: {token}",
+                                )
+
+    def test_pronunciation_table_covers_all_companion_vocabulary(self):
+        rows = {"be2": BIG_ENGLISH_2_UNITS}
+        rows.update({pack_id: data[2] for pack_id, data in PACKS.items()})
+        expected = {word.casefold() for units in rows.values() for unit in units for word, *_ in unit[5]}
+        self.assertEqual(expected, set(PRONUNCIATION_HINTS))
 
     def test_generated_assets_and_mirrors_use_the_same_sentence_translation(self):
         for folder in ["bigenglish-2", "bigenglish-3", "bigenglish-4", "bigenglish-5", "bigenglish-6",
@@ -51,6 +67,8 @@ class CompanionVocabularyExamplesTest(unittest.TestCase):
                         self.assertIsNone(PLACEHOLDER.search(vocab["exampleEn"]))
                         self.assertRegex(vocab["exampleFa"], PERSIAN)
                         self.assertNotIn("یک جملهٔ تازه بساز", vocab["exampleFa"])
+                        self.assertTrue(vocab["pronunciationHintFa"].strip(), str(relative))
+                        self.assertTrue(PERSIAN.search(vocab["pronunciationHintFa"]), str(relative))
 
 
 if __name__ == "__main__":

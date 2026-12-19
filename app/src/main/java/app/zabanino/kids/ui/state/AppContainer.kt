@@ -14,6 +14,7 @@ import java.io.File
 import java.util.UUID
 
 class AppContainer(
+    val applicationContext: Context,
     val contentRepository: ContentRepository,
     val learningSeriesCatalogRepository: LearningSeriesCatalogRepository,
     val database: ZabaninoDatabase,
@@ -25,6 +26,7 @@ class AppContainer(
             val appCtx = context.applicationContext
             val contentDataSource = AssetContentDataSource(appCtx)
             return AppContainer(
+                applicationContext = appCtx,
                 contentRepository = ContentRepository(contentDataSource),
                 learningSeriesCatalogRepository = LearningSeriesCatalogRepository(contentDataSource),
                 database = ZabaninoDatabase.getInstance(appCtx),
@@ -42,6 +44,7 @@ class AppContainer(
             )
             val contentDataSource = AssetContentDataSource(appCtx)
             return AppContainer(
+                applicationContext = appCtx,
                 contentRepository = ContentRepository(contentDataSource),
                 learningSeriesCatalogRepository = LearningSeriesCatalogRepository(contentDataSource),
                 database = ZabaninoDatabase.createInMemory(appCtx),

@@ -8,7 +8,7 @@ plugins {
     jacoco
 }
 
-val appVersionName = "3.1.0"
+val appVersionName = "1.0.0"
 
 base {
     archivesName.set("zabanino-v$appVersionName")
@@ -22,7 +22,8 @@ android {
         applicationId = "app.zabanino.kids"
         minSdk = 21
         targetSdk = 35
-        versionCode = 4
+        // Keep the Play/Bazaar upgrade code monotonic after prior v3.x test/release builds.
+        versionCode = 5
         versionName = appVersionName
 
         val feedbackUrl = (System.getenv("ZABANINO_FEEDBACK_ENDPOINT_URL")

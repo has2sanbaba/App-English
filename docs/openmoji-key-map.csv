@@ -4,31 +4,35 @@ apple,1F34E,red apple
 arm,1F4AA,flexed biceps
 backpack,1F392,backpack
 ball,26BD,soccer ball
+banana,CUSTOM,App-drawn yellow curved banana
 bathroom,1F6BD,toilet
 bedroom,1F6CF,bed
 big,1F418,elephant
 bike,1F6B2,bicycle
 black,26AB,black circle
-blocks,1F9F1,brick
+blocks,CUSTOM,App-drawn stack of toy building blocks
 blouse,1F45A,woman’s clothes
 blue,1F535,blue circle
 book,1F4D5,closed book
 boots,1F462,woman’s boot
 boy,1F466,boy
-brother,1F466,boy
+bread,CUSTOM,App-drawn loaf of bread
+brother,CUSTOM,"App-drawn pair of brothers, shown together"
 brown,1F7E4,brown circle
 brushing_my_teeth,1FAA5,toothbrush
 cake,1F370,shortcake
-calf,1F404,cow
+calf,CUSTOM,App-drawn small spotted young cow with short legs
 cars,1F697,automobile
 cat,1F431,cat face
 catching,26F9,person bouncing ball
 chair,1FA91,chair
+cheese,CUSTOM,App-drawn cheese wedge with holes
 chick,1F423,hatching chick
 chips,1F35F,french fries
 chocolate,1F36B,chocolate bar
 circle,1F534,red circle
 clap_your_hands,1F44F,clapping hands
+classroom,CUSTOM,"App-drawn indoor classroom with chalkboard, writing, desks, and pupils"
 cold,1F976,cold face
 combing_my_hair,1FAAE,hair pick
 couch,1F6CB,couch and lamp
@@ -52,10 +56,11 @@ eraser,270F,pencil
 exercise,1F3CB,person lifting weights
 eye,1F441,eye
 father,1F468,man
+feed_the_cat,CUSTOM,App-drawn child feeding a cat from a bowl
 fifteen,0035-FE0F-20E3,keycap: 5
 fingers,1F90C,pinched fingers
 five,0035-FE0F-20E3,keycap: 5
-flying,1F426,bird
+flying,CUSTOM,App-drawn bird with wings spread and motion trails
 foot,1F9B6,foot
 four,0034-FE0F-20E3,keycap: 4
 friend,1F91D,handshake
@@ -78,7 +83,7 @@ head,1F464,bust in silhouette
 hear,1F442,ear
 hello,1F44B,waving hand
 hen,1F414,chicken
-hitting,1F94A,boxing glove
+hitting,CUSTOM,App-drawn person swinging a bat to strike
 hopscotch,1F3B2,game die
 horse,1F40E,horse
 hot,1F975,hot face
@@ -87,10 +92,11 @@ ice_cream,1F368,ice cream
 jacket,1F9E5,coat
 juice,1F964,cup with straw
 jump_rope,E157,horse jumping hurdle
-jumping,E157,horse jumping hurdle
-kicking,26BD,soccer ball
+jumping,CUSTOM,App-drawn person visibly jumping with bent limbs and motion cues
+kicking,CUSTOM,App-drawn person kicking a ball
 kitchen,1F373,cooking
 kitten,1F431,cat face
+learned,CUSTOM,App-drawn open book and lightbulb (learning action)
 leg,1F9B5,leg
 listen,1F442,ear
 living_room,1F6CB,couch and lamp
@@ -98,7 +104,7 @@ long,1F40D,snake
 look,1F440,eyes
 making_lunch,1F373,cooking
 man,1F468,man
-marker,1F58C,paintbrush
+marker,CUSTOM,App-drawn marker pen with cap and felt tip
 me,1F9D1,person
 milk,1F95B,glass of milk
 monday,1F4C5,calendar
@@ -120,7 +126,7 @@ pizza,1F355,pizza
 plane,2708,airplane
 playing,1F3AE,video game
 point,261D,index pointing up
-puppet,1F38E,Japanese dolls
+puppet,CUSTOM,App-drawn puppet character on a control stick
 puppy,1F436,dog face
 purple,1F7E3,purple circle
 raise_your_hand,1F64C,raising hands
@@ -146,7 +152,7 @@ shoes,1F45F,running shoe
 short,1F539,small blue diamond
 shorts,1FA73,shorts
 singing,1F3A4,microphone
-sister,1F467,girl
+sister,CUSTOM,"App-drawn pair of sisters, shown together"
 sit_down,1F9D8,person in lotus position
 skates,1F6FC,roller skate
 skating,26F8,ice skate
@@ -170,9 +176,9 @@ taste,1F445,tongue
 teacher,1F9D1-1F3FD-200D-1F3EB,teacher: medium skin tone
 ten,1F51F,keycap: 10
 three,0033-FE0F-20E3,keycap: 3
-throwing,1F3C0,basketball
+throwing,CUSTOM,App-drawn person throwing a ball
 toes,1F9B6,foot
-toy_box,1F381,wrapped gift
+toy_box,CUSTOM,App-drawn toy storage box with toys visible inside
 train,1F686,train
 triangle,1F53A,red triangle pointed up
 turn_around,21A9,right arrow curving left
@@ -181,7 +187,8 @@ twelve,0032-FE0F-20E3,keycap: 2
 twenty,0032-FE0F-20E3,keycap: 2
 two,0032-FE0F-20E3,keycap: 2
 washing,E1CF,washing machine
-wet,2602,umbrella
+water,CUSTOM,App-drawn blue water droplet
+wet,CUSTOM,App-drawn water droplet and wet surface
 white,26AA,white circle
 window,1FA9F,window
 woman,1F469,woman

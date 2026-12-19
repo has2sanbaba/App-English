@@ -16,7 +16,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         AchievementEntity::class,
         FeedbackReportEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class ZabaninoDatabase : RoomDatabase() {
@@ -59,6 +59,12 @@ abstract class ZabaninoDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `feedback_reports` ADD COLUMN `attachmentPaths` TEXT NOT NULL DEFAULT '[]'")
+            }
+        }
+
         @Volatile
         private var instance: ZabaninoDatabase? = null
 
@@ -68,7 +74,7 @@ abstract class ZabaninoDatabase : RoomDatabase() {
                     context.applicationContext,
                     ZabaninoDatabase::class.java,
                     DB_NAME,
-                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .fallbackToDestructiveMigration(dropAllTables = false)
                     .build()
                     .also { instance = it }

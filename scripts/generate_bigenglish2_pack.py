@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from book_alignment import get_book_alignment, get_lesson_self_check
 from companion_vocabulary_examples import EXAMPLES
+from companion_pronunciation_hints import PRONUNCIATION_HINTS
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSET = ROOT / "app/src/main/assets/content/series/bigenglish-2"
@@ -74,17 +75,20 @@ def build_unit(number, row, pack_id="be2"):
             raise ValueError(f"Every {pack_id} vocabulary entry needs an original English example and Persian translation")
         if not example.strip() or not example_fa.strip():
             raise ValueError(f"Empty vocabulary example for {pack_id} unit {number}: {word}")
-        normalized_words.append((word, meaning, example, example_fa))
+        pronunciation_hint = PRONUNCIATION_HINTS.get(word.strip().casefold(), "")
+        if not pronunciation_hint:
+            raise ValueError(f"Missing Persian pronunciation hint for {pack_id} unit {number}: {word}")
+        normalized_words.append((word, meaning, example, example_fa, pronunciation_hint))
     vocab = []
-    for i, (word, meaning, example, example_fa) in enumerate(normalized_words, 1):
+    for i, (word, meaning, example, example_fa, pronunciation_hint) in enumerate(normalized_words, 1):
         vocab.append({"id": f"{uid}_v{i:02d}", "unitId": uid, "wordEn": word, "meaningFa": meaning,
-                      "pronunciationHintFa": "", "audioAsset": f"audio/{uid}_v{i:02d}_word.ogg",
+                      "pronunciationHintFa": pronunciation_hint, "audioAsset": f"audio/{uid}_v{i:02d}_word.ogg",
                       "exampleAudioAsset": f"audio/{uid}_v{i:02d}_example.ogg",
                       "imageKey": word.lower().replace(" ", "_"),
                       "exampleEn": example, "exampleFa": example_fa, "category": f"unit_{number}",
                       "sourceTag": "EXTRA_PRACTICE"})
     exercises = []
-    for i, (word, meaning, example, example_fa) in enumerate(normalized_words, 1):
+    for i, (word, meaning, example, example_fa, pronunciation_hint) in enumerate(normalized_words, 1):
         options = [meaning] + [w[1] for j, w in enumerate(words, 1) if j != i][:3]
         exercises.append({"id": f"{uid}_ex{i:02d}", "unitId": uid, "type": "MULTIPLE_CHOICE",
                           "promptEn": f"Choose the Persian meaning of {word}.", "promptEnOnly": f"Choose the meaning of {word}.",

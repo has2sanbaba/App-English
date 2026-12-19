@@ -1,5 +1,6 @@
 package app.zabanino.kids.data.database
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -115,5 +116,7 @@ data class FeedbackReportEntity(
     val deviceSummary: String = "",
     val status: String = FeedbackSyncStatus.QUEUED_OFFLINE.name,
     val remoteReference: String = "",
+    @ColumnInfo(defaultValue = "'[]'")
+    val attachmentPaths: String = "[]",
     val createdAtMs: Long = System.currentTimeMillis(),
 )

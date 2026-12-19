@@ -24,6 +24,7 @@ data class PrivateFeedbackPayload(
     val description: String,
     val screenContext: String,
     val deviceSummary: String,
+    val attachments: List<FeedbackAttachmentUpload> = emptyList(),
 )
 
 @Serializable
@@ -64,6 +65,7 @@ internal fun feedbackSubmissionEndpoint(endpointUrl: String): String? {
 
 internal fun feedbackRelayFailureMessage(code: Int): Pair<String, String> = when {
     code == 401 -> "کلید امن برنامه با سرویس ارسال هماهنگ نیست؛ گزارش در دستگاه ذخیره شد. تنظیم کلیدها باید بررسی شود." to "The app could not authenticate with the feedback service. The report is saved locally; the relay configuration needs checking."
+    code == 400 -> "گزارش یا یکی از پیوست‌ها پذیرفته نشد؛ نوع و اندازهٔ فایل را بررسی کنید. گزارش در دستگاه باقی ماند." to "The report or an attachment was rejected. Check allowed file types and size; the report remains queued locally."
     code == 404 -> "آدرس سرویس ارسال پیدا نشد؛ گزارش در دستگاه ذخیره شد. آدرس Worker باید بررسی شود." to "The feedback endpoint was not found. The report is saved locally; check the Worker URL."
     code == 413 -> "گزارش بیش از اندازه بزرگ است؛ متن را کوتاه‌تر کنید." to "The report is too large. Please shorten it."
     code == 503 -> "سرویس ارسال هنوز کامل پیکربندی نشده؛ گزارش در دستگاه ذخیره شد." to "The feedback relay is not fully configured. The report is saved locally; check the relay setup."
@@ -98,6 +100,7 @@ object PrivateFeedbackClient {
         report: FeedbackReportEntity,
         endpointUrl: String = BuildConfig.FEEDBACK_ENDPOINT_URL,
         appKey: String = BuildConfig.FEEDBACK_APP_KEY,
+        context: Context? = null,
     ): FeedbackDispatchResult = withContext(Dispatchers.IO) {
         if (!isRelayConfigured(endpointUrl, appKey)) {
             return@withContext FeedbackDispatchResult.SavedLocally(
@@ -106,6 +109,28 @@ object PrivateFeedbackClient {
             )
         }
         try {
+            val storedAttachments = runCatching { FeedbackAttachmentStorage.decode(report.attachmentPaths) }
+                .getOrElse {
+                    return@withContext FeedbackDispatchResult.SavedLocally(
+                        reasonFa = "اطلاعات پیوست صف‌شده قابل خواندن نیست؛ گزارش روی دستگاه باقی ماند.",
+                        reasonEn = "Queued attachment metadata is unreadable; the report remains on this device.",
+                    )
+                }
+            val uploadAttachments = if (storedAttachments.isEmpty()) {
+                emptyList()
+            } else {
+                val attachmentContext = context ?: return@withContext FeedbackDispatchResult.SavedLocally(
+                    reasonFa = "برای ارسال پیوست، دسترسی امن به فایل صف‌شده فراهم نیست؛ گزارش محلی باقی ماند.",
+                    reasonEn = "Queued attachment storage is unavailable; the report remains on this device.",
+                )
+                runCatching { FeedbackAttachmentStorage.readForUpload(attachmentContext, storedAttachments) }
+                    .getOrElse {
+                        return@withContext FeedbackDispatchResult.SavedLocally(
+                            reasonFa = "خواندن یکی از پیوست‌های ذخیره‌شده ناموفق بود؛ گزارش در دستگاه باقی ماند.",
+                            reasonEn = "A queued attachment could not be read. The report remains on this device.",
+                        )
+                    }
+            }
             val payload = PrivateFeedbackPayload(
                 versionName = report.appVersion.ifBlank { BuildConfig.VERSION_NAME },
                 versionCode = BuildConfig.VERSION_CODE,
@@ -114,8 +139,15 @@ object PrivateFeedbackClient {
                 description = report.description.trim(),
                 screenContext = report.screenContext.trim(),
                 deviceSummary = report.deviceSummary.ifBlank { buildAnonymousDeviceSummary() },
+                attachments = uploadAttachments,
             )
             val bodyBytes = json.encodeToString(payload).toByteArray(Charsets.UTF_8)
+            if (bodyBytes.size > 5 * 1024 * 1024) {
+                return@withContext FeedbackDispatchResult.SavedLocally(
+                    reasonFa = "حجم گزارش و پیوست‌ها از حد مجاز بیشتر است؛ فایل کوچک‌تری انتخاب کنید.",
+                    reasonEn = "The report and attachments exceed the upload limit. Choose smaller files.",
+                )
+            }
             val submissionEndpoint = feedbackSubmissionEndpoint(endpointUrl)
                 ?: return@withContext FeedbackDispatchResult.SavedLocally(
                     reasonFa = "آدرس سرویس ارسال معتبر نیست؛ گزارش در دستگاه ذخیره شد.",
@@ -125,7 +157,8 @@ object PrivateFeedbackClient {
                 requestMethod = "POST"
                 doOutput = true
                 connectTimeout = 10_000
-                readTimeout = 12_000
+                readTimeout = 30_000
+                setFixedLengthStreamingMode(bodyBytes.size)
                 setRequestProperty("Content-Type", "application/json; charset=utf-8")
                 setRequestProperty("User-Agent", "Zabanino-Android/${BuildConfig.VERSION_NAME}")
                 if (appKey.isNotBlank()) {

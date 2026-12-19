@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Tag to publish/update (e.g. v3.1.0). Re-running an existing tag replaces its release assets and notes."
+        description: "Tag to publish/update (e.g. v1.0.0). Re-running an existing tag replaces its release assets and notes."
         required: true
-        default: "v3.1.0"
+        default: "v1.0.0"
 
 permissions:
   contents: write
@@ -108,10 +108,20 @@ jobs:
             exit 1
           fi
           echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "Selected existing release $RELEASE_TAG; this run will replace matching assets and refresh its notes."
-          else
+          expected_release_name="زبانینو — Zabanino $RELEASE_TAG"
+          if release_output=$(gh release view "$RELEASE_TAG" --json name 2>&1); then
+            existing_release_name=$(python3 -c 'import json,sys; print(json.load(sys.stdin).get("name", ""))' <<<"$release_output")
+            if [[ "$existing_release_name" != "$expected_release_name" ]]; then
+              echo "::error::Tag $RELEASE_TAG already belongs to a different product release ('$existing_release_name'). Refusing to replace its assets or move its tag. Choose a non-conflicting Zabanino version/tag first."
+              exit 1
+            fi
+            echo "Selected existing Zabanino release $RELEASE_TAG; this run will replace matching assets and refresh its notes."
+          elif grep -qiE 'HTTP 404|release not found' <<<"$release_output"; then
             echo "Preparing new release $RELEASE_TAG."
+          else
+            echo "::error::Could not verify whether tag $RELEASE_TAG already has a release; refusing to continue."
+            echo "$release_output"
+            exit 1
           fi
 
       - name: Test Release packaging and tag helpers
