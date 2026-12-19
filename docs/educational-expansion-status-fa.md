@@ -2,7 +2,7 @@
 
 **آخرین به‌روزرسانی:** ۲۰۲۶-۱۱-۲۸
 **شاخه:** `arena/70789801-app-english` (فعال؛ مبنا طبق یادداشت Arena: `fd36d24feff0d6174d69e266f9f50de93a7c3482`)
-**نسخهٔ فعلی اپ:** `3.1.0`، `versionCode=4`، `applicationId=app.zabanino.kids`، `minSdk=21`، `targetSdk=35`
+**نسخهٔ آماده‌سازی‌شده برای نخستین انتشار کافه‌بازار:** `versionName=1.0.0`، `versionCode=5`، `applicationId=app.zabanino.kids`، `minSdk=21`، `targetSdk=35`. این شاخه هنوز در بازار منتشر نشده است.
 **وضعیت شروع این نوبت:** working tree از قبل تغییرات گسترده و commit‌نشده داشت. این کار آن‌ها را حفظ کرده و فقط تغییرات زیر را روی همان شاخه افزوده است.
 
 ## خلاصهٔ وضعیت واقعی

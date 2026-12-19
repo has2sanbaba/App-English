@@ -1,7 +1,10 @@
 package app.zabanino.kids
 
+import androidx.test.core.app.ApplicationProvider
+import app.zabanino.kids.core.network.FeedbackAttachmentStorage
 import app.zabanino.kids.core.network.FeedbackDispatchResult
 import app.zabanino.kids.core.network.PrivateFeedbackClient
+import app.zabanino.kids.core.network.StoredFeedbackAttachment
 import app.zabanino.kids.data.database.FeedbackCategory
 import app.zabanino.kids.data.database.FeedbackReportEntity
 import org.junit.Assert.assertTrue
@@ -28,17 +31,29 @@ class FeedbackRelayLiveIntegrationTest {
         assertTrue("Configured feedback URL/key is not accepted by the Android client", PrivateFeedbackClient.isRelayConfigured())
 
         val runId = System.getenv("GITHUB_RUN_ID")?.takeIf { it.isNotBlank() } ?: "manual"
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val attachmentDirectory = java.io.File(context.filesDir, "feedback-attachments/live-smoke-$runId").apply { mkdirs() }
+        val pngFile = java.io.File(attachmentDirectory, "smoke-test.png").apply {
+            writeBytes(android.util.Base64.decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=", android.util.Base64.DEFAULT))
+        }
+        val attachment = StoredFeedbackAttachment(
+            filePath = pngFile.path,
+            fileName = pngFile.name,
+            mimeType = "image/png",
+            sizeBytes = pngFile.length().toInt(),
+        )
         val report = FeedbackReportEntity(
             category = FeedbackCategory.BUG_REPORT.name,
-            title = "Automated feedback relay smoke test",
-            description = "Synthetic connectivity check from GitHub Actions run $runId. No user data included.",
+            title = "Automated feedback relay and attachment smoke test",
+            description = "Synthetic connectivity check from GitHub Actions run $runId. Includes a tiny generated PNG; no user data included.",
             screenContext = "Automated integration check",
             appVersion = "${BuildConfig.VERSION_NAME}-relay-smoke-test",
             deviceSummary = "GitHub Actions synthetic test",
+            attachmentPaths = FeedbackAttachmentStorage.encode(listOf(attachment)),
         )
 
         val result = kotlinx.coroutines.runBlocking {
-            PrivateFeedbackClient.sendPrivately(report)
+            PrivateFeedbackClient.sendPrivately(report, context = context)
         }
         if (result !is FeedbackDispatchResult.SentPrivately) {
             val failure = result as FeedbackDispatchResult.SavedLocally

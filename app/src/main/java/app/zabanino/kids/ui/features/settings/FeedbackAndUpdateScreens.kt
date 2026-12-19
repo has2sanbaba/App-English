@@ -13,12 +13,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.size
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
+import androidx.compose.material.icons.rounded.AttachFile
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
@@ -28,6 +32,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,6 +53,8 @@ import androidx.compose.ui.unit.dp
 import app.zabanino.kids.BuildConfig
 import app.zabanino.kids.core.localization.tr
 import app.zabanino.kids.core.network.AppUpdateManager
+import app.zabanino.kids.core.network.FeedbackAttachmentSelection
+import app.zabanino.kids.core.network.FeedbackAttachmentStorage
 import app.zabanino.kids.core.network.FeedbackDispatchResult
 import app.zabanino.kids.core.network.PrivateFeedbackClient
 import app.zabanino.kids.core.network.ReleaseUpdateInfo
@@ -76,7 +83,7 @@ import kotlinx.coroutines.launch
 fun PrivateFeedbackScreen(
     state: AppUiState,
     onBack: () -> Unit,
-    onSubmitReport: suspend (FeedbackCategory, String, String, String) -> FeedbackDispatchResult,
+    onSubmitReport: suspend (FeedbackCategory, String, String, String, List<FeedbackAttachmentSelection>) -> FeedbackDispatchResult,
     onRetryReport: suspend (FeedbackReportEntity) -> FeedbackDispatchResult,
     onDeleteReport: (Long) -> Unit,
 ) {
@@ -87,6 +94,28 @@ fun PrivateFeedbackScreen(
     var title by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
     var section by remember { mutableStateOf("") }
+    var attachments by remember { mutableStateOf<List<FeedbackAttachmentSelection>>(emptyList()) }
+    var attachmentError by remember { mutableStateOf<String?>(null) }
+    val unsupportedAttachmentMessage = tr("نوع یکی از فایل‌ها پشتیبانی نمی‌شود یا پسوند و محتوا سازگار نیست.", "One selected file type is unsupported or its extension does not match.")
+    val attachmentLimitMessage = tr("حداکثر ۳ فایل و در مجموع ۳ مگابایت مجاز است.", "Choose up to 3 files, no more than 3 MiB in total.")
+    val attachmentReadFailureMessage = tr("یکی از پیوست‌ها خوانده نشد یا از حد مجاز بزرگ‌تر است؛ فایل دیگری انتخاب کنید.", "An attachment could not be read or exceeds the size limit. Choose a different file.")
+    val attachmentPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenMultipleDocuments(),
+    ) { selectedUris ->
+        val inspected = selectedUris.distinctBy { it.toString() }.mapNotNull { uri ->
+            runCatching { FeedbackAttachmentStorage.inspect(context, uri) }.getOrNull()
+        }
+        val allValid = inspected.size == selectedUris.distinctBy { it.toString() }.size
+        val totalKnownBytes = inspected.sumOf { it.sizeBytes.coerceAtLeast(0L) }
+        if (!allValid) {
+            attachmentError = unsupportedAttachmentMessage
+        } else if (inspected.size > FeedbackAttachmentStorage.MAX_ATTACHMENTS || totalKnownBytes > FeedbackAttachmentStorage.MAX_TOTAL_BYTES) {
+            attachmentError = attachmentLimitMessage
+        } else {
+            attachments = inspected
+            attachmentError = null
+        }
+    }
     var isSending by remember { mutableStateOf(false) }
     var retryingReportId by remember { mutableLongStateOf(0L) }
     var bannerMessage by remember { mutableStateOf<String?>(null) }
@@ -201,6 +230,40 @@ fun PrivateFeedbackScreen(
                     )
 
                     Spacer(Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = { attachmentPickerLauncher.launch(FeedbackAttachmentStorage.supportedMimeTypes) },
+                        enabled = !isSending && attachments.size < FeedbackAttachmentStorage.MAX_ATTACHMENTS,
+                    ) {
+                        Icon(Icons.Rounded.AttachFile, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Text(" " + tr("افزودن تصویر یا فایل", "Add image or file"))
+                    }
+                    Text(
+                        text = tr(
+                            "تا ۳ فایل، هرکدام حداکثر ۱ مگابایت (تصویر، PDF، متن، JSON یا CSV). انتخاب با شماست؛ فایل‌ها فقط همراه گزارش خصوصی ارسال می‌شوند.",
+                            "Up to 3 files, max 1 MiB each (images, PDF, text, JSON, or CSV). Files are only sent with this private report.",
+                        ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    attachments.forEachIndexed { index, attachment ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                        ) {
+                            Text(
+                                text = "${attachment.fileName} • ${if (attachment.sizeBytes >= 0) "${(attachment.sizeBytes / 1024).coerceAtLeast(1)} KB" else "size checked on send"}",
+                                style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.weight(1f),
+                            )
+                            IconButton(onClick = { attachments = attachments.filterIndexed { i, _ -> i != index } }) {
+                                Icon(Icons.Rounded.Close, contentDescription = tr("حذف پیوست", "Remove attachment"))
+                            }
+                        }
+                    }
+                    attachmentError?.let { message ->
+                        Text(message, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
+                    }
                     Text(
                         text = tr(
                             "اطلاعات فنی ناشناس پیوست‌شده: زبانینو v${BuildConfig.VERSION_NAME} • ${PrivateFeedbackClient.buildAnonymousDeviceSummary()}",
@@ -254,7 +317,7 @@ fun PrivateFeedbackScreen(
                             bannerMessage = null
                             scope.launch {
                                 try {
-                                    val res = onSubmitReport(category, title, description, section)
+                                    val res = onSubmitReport(category, title, description, section, attachments)
                                     when (res) {
                                     is FeedbackDispatchResult.SentPrivately -> {
                                         bannerSuccess = true
@@ -262,6 +325,8 @@ fun PrivateFeedbackScreen(
                                         title = ""
                                         description = ""
                                         section = ""
+                                        attachments = emptyList()
+                                        attachmentError = null
                                     }
                                     is FeedbackDispatchResult.SavedLocally -> {
                                         // Keep the draft visible until delivery is confirmed. The report
@@ -274,6 +339,9 @@ fun PrivateFeedbackScreen(
                                         }
                                     }
                                     }
+                                } catch (_: IllegalArgumentException) {
+                                    bannerSuccess = false
+                                    bannerMessage = attachmentReadFailureMessage
                                 } catch (_: Exception) {
                                     bannerSuccess = false
                                     bannerMessage = sendFailedMessage
@@ -324,6 +392,13 @@ fun PrivateFeedbackScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 3,
                         )
+                        if (report.attachmentPaths != "[]") {
+                            Text(
+                                text = tr("پیوست‌ها به‌صورت خصوصی روی دستگاه نگه داشته شده‌اند و با تلاش مجدد ارسال می‌شوند.", "Attachments are kept privately on this device and will be included on retry."),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         if (report.remoteReference.isNotBlank()) {
                             Spacer(Modifier.height(4.dp))
                             Text(

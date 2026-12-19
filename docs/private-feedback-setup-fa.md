@@ -8,7 +8,7 @@ This guide configures the optional private feedback path used by Zabanino Androi
 
 - A Cloudflare account with Workers enabled and a `workers.dev` subdomain.
 - A dedicated **private** GitHub repository for the inbox, for example `OWNER/zabanino-private-feedback`.
-- A GitHub fine-grained personal access token with access only to that repository and **Issues: Read and write** permission.
+- A GitHub fine-grained personal access token scoped only to that repository with **Issues: Read and write** and **Contents: Read and write** permissions.
 - A cryptographically random shared key of at least 32 characters. Generate one locally, for example with `openssl rand -hex 32`. Keep it private.
 - The repository's GitHub Actions secrets configured before publishing a release.
 
@@ -16,7 +16,7 @@ This guide configures the optional private feedback path used by Zabanino Androi
 
 1. Create a new GitHub repository and set its visibility to **Private**. Do not use `has2sanbaba/App-English` or any public repository as the inbox.
 2. In GitHub, open **Settings → Developer settings → Personal access tokens → Fine-grained tokens** and create a token.
-3. Restrict repository access to only the private inbox repository. Under **Repository permissions**, grant **Issues: Read and write**. Do not grant unrelated permissions.
+3. Restrict repository access to only the private inbox repository. Under **Repository permissions**, grant **Issues: Read and write** and **Contents: Read and write**. Do not grant unrelated permissions.
 4. Copy the token once into a secure password manager. It will be entered as the Worker secret `GITHUB_TOKEN`; do not put it in `wrangler.toml` or commit it.
 5. Generate a separate random key (32+ characters) for `APP_INTAKE_KEY`. The exact same value must later be configured as GitHub Actions secret `ZABANINO_FEEDBACK_APP_KEY`.
 
@@ -70,10 +70,10 @@ Save the settings and deploy the Worker. For later source changes, deploy the up
 Open `https://<worker-name>.<your-subdomain>.workers.dev/health` in a browser. A healthy, configured Worker returns JSON similar to:
 
 ```json
-{"ok":true,"service":"zabanino-private-feedback-relay","version":"3.0.0","configured":true}
+{"ok":true,"service":"zabanino-private-feedback-relay","version":"3.1.0","configured":true}
 ```
 
-The GET health endpoint confirms that required configuration exists, but **does not verify the shared key or GitHub token's permissions**. The release workflow performs the authenticated `POST /health` preflight with the configured app key; that check creates no issue. The Worker rejects missing/wrong keys and misconfigured requests. Never paste the key into a URL or publish it in logs.
+The GET health endpoint confirms that required configuration exists. The authenticated `POST /health` preflight checks the shared key and confirms that the inbox repository exists and is private; it creates no issue. It cannot verify the token's `Contents: write` permission, so run the live smoke test after updating the token. The Worker rejects missing/wrong keys and misconfigured requests. Never paste the key into a URL or publish it in logs.
 
 ## 4. Configure GitHub Actions for Android releases
 
@@ -90,7 +90,7 @@ Do not add these credentials to repository variables, checked-in Gradle files, `
 
 ### Run the live end-to-end smoke test
 
-For a real submission check (including the Worker-to-GitHub permissions that the health preflight cannot verify), open **Actions → Private Feedback Relay — Live Smoke Test → Run workflow** in the application repository and run it from `main`. It reads the same `ZABANINO_FEEDBACK_ENDPOINT_URL` and `ZABANINO_FEEDBACK_APP_KEY` secrets used by releases and invokes the Android app's `PrivateFeedbackClient` itself. It sends one clearly labeled synthetic report through the deployed Worker; each successful run creates an issue in the private inbox. No user data is included, and neither the app key nor the report payload is printed. Avoid repeated runs unless needed; close the synthetic issue after checking it if you want to keep the inbox tidy.
+For a real submission check (including the Worker-to-GitHub permissions that the health preflight cannot verify), open **Actions → Private Feedback Relay — Live Smoke Test → Run workflow** in the application repository and run it from `main`. It reads the same `ZABANINO_FEEDBACK_ENDPOINT_URL` and `ZABANINO_FEEDBACK_APP_KEY` secrets used by releases and invokes the Android app's `PrivateFeedbackClient` itself. It sends one clearly labeled synthetic report and a tiny generated PNG through the deployed Worker; each successful run creates an issue and a private attachment file in the inbox. No user data is included, and neither the app key nor the report payload is printed. Avoid repeated runs unless needed; close the synthetic issue after checking it if you want to keep the inbox tidy.
 
 This live test is distinct from the release `POST /health` preflight: health confirms configuration and app-key authentication without creating an issue, while the smoke test exercises the actual report path and verifies the returned `ZBN-…` reference. If it fails, check the Action result and the Worker logs for the sanitized upstream status/request ID; do not copy secrets or report text into logs or comments.
 
@@ -113,11 +113,14 @@ Use the local URL printed by Wrangler to test. The local Worker needs valid cred
 
 - Reports are sent to the configured Worker and routed to the configured private GitHub inbox. The relay code does not create issues in the public app repository unless an operator incorrectly configures `PRIVATE_GITHUB_REPO`.
 - The Android client uses HTTPS and an app intake key. The GitHub token stays on the Worker and is never bundled into the APK.
+
+- Attachments are stored as files in the private inbox repository using GitHub Contents API, then linked from the private issue. The app permits up to 3 files (1 MiB each, 3 MiB total): PNG/JPG/JPEG/GIF, PDF, TXT/LOG, JSON, CSV. User-selected files are first copied to app-private storage for offline retries; after confirmed delivery, local copies are removed.
+- Uploaded attachments remain in the private repository's Git history until a maintainer removes them. If issue creation fails after a file commit, the Worker tries to remove the file from the branch tip, but its blob can remain in Git history. Repository access controls the links; never make the inbox public. The token is never included in the APK.
 - The Worker accepts authenticated JSON `POST` requests, limits payload size, and does not log report contents or secrets. Its health responses do not disclose credentials or repository details.
 - If the relay is unavailable, the app's feedback flow can report a submission failure; use its retry option when available. A release workflow failure is a configuration gate, not a submitted user report.
 - **`configured: false` on GET `/health`:** check the Worker variable and both encrypted secrets, then redeploy/restart as appropriate.
 - **Authenticated release preflight fails:** confirm `ZABANINO_FEEDBACK_ENDPOINT_URL` is the correct HTTPS Worker URL, both app/Worker keys match exactly, the latest Worker is deployed, and `POST /health` is supported.
-- **Issue creation fails:** ensure the repository exists, is private, is spelled exactly as `OWNER/REPO`, and the fine-grained token is unexpired and has **Issues: Read and write** access to that repository. Check Cloudflare Worker logs for the sanitized upstream status/request ID; do not log or share report bodies or secrets.
+- **Issue creation fails:** ensure the repository exists, is private, is spelled exactly as `OWNER/REPO`, and the fine-grained token is unexpired and has **Issues: Read and write** and **Contents: Read and write** access to that repository. Check Cloudflare Worker logs for the sanitized upstream status/request ID; do not log or share report bodies or secrets.
 - **No production secrets are set:** configure them in Cloudflare and GitHub Actions as above. Do not put secret values in this document or commit them to the repository.
 
 ---
@@ -132,7 +135,7 @@ Use the local URL printed by Wrangler to test. The local Worker needs valid cred
 
 - حساب Cloudflare با دسترسی Workers و یک زیردامنهٔ `workers.dev`.
 - یک مخزن GitHub جداگانه و **خصوصی** برای دریافت گزارش‌ها؛ مثلاً `OWNER/zabanino-private-feedback`.
-- توکن Fine-grained گیت‌هاب که فقط به همان مخزن دسترسی داشته و مجوز **Issues: Read and write** داشته باشد.
+- توکن Fine-grained گیت‌هاب که فقط به همان مخزن دسترسی داشته و مجوزهای **Issues: Read and write** و **Contents: Read and write** داشته باشد.
 - یک کلید تصادفی امن با حداقل ۳۲ نویسه؛ می‌توانید آن را به‌صورت محلی با `openssl rand -hex 32` بسازید. کلید را محرمانه نگه دارید.
 - تنظیم Secretهای GitHub Actions در مخزن برنامه، پیش از انتشار نسخه.
 
@@ -140,7 +143,7 @@ Use the local URL printed by Wrangler to test. The local Worker needs valid cred
 
 1. در GitHub مخزنی تازه بسازید و سطح دسترسی آن را **Private** قرار دهید. از مخزن عمومی `has2sanbaba/App-English` برای صندوق گزارش استفاده نکنید.
 2. به **Settings → Developer settings → Personal access tokens → Fine-grained tokens** بروید و توکن جدید بسازید.
-3. دسترسی توکن را فقط به مخزن خصوصی صندوق گزارش محدود کنید. در **Repository permissions** فقط مجوز **Issues: Read and write** را بدهید؛ مجوز نامرتبط دیگری لازم نیست.
+3. دسترسی توکن را فقط به مخزن خصوصی صندوق گزارش محدود کنید. در **Repository permissions** مجوزهای **Issues: Read and write** و **Contents: Read and write** را بدهید؛ مجوز نامرتبط دیگری لازم نیست.
 4. توکن را فقط یک‌بار در password manager امن ذخیره کنید. این مقدار برای Secret به نام `GITHUB_TOKEN` در Worker است؛ آن را در `wrangler.toml` یا Git commit نکنید.
 5. کلید تصادفی جداگانه‌ای با حداقل ۳۲ نویسه برای `APP_INTAKE_KEY` بسازید. همین مقدار باید بعداً عیناً در GitHub Actions با نام `ZABANINO_FEEDBACK_APP_KEY` ثبت شود.
 
@@ -194,10 +197,10 @@ npx wrangler deploy
 در مرورگر آدرس `https://<worker-name>.<your-subdomain>.workers.dev/health` را باز کنید. پاسخ Worker تنظیم‌شده شبیه این است:
 
 ```json
-{"ok":true,"service":"zabanino-private-feedback-relay","version":"3.0.0","configured":true}
+{"ok":true,"service":"zabanino-private-feedback-relay","version":"3.1.0","configured":true}
 ```
 
-درخواست GET سلامت فقط وجود تنظیمات لازم را بررسی می‌کند؛ **کلید مشترک یا مجوز توکن گیت‌هاب را آزمایش نمی‌کند**. پیش‌آزمایی انتشار، درخواست احراز هویت‌شدهٔ `POST /health` را با کلید برنامه انجام می‌دهد و هیچ گزارشی ثبت نمی‌کند. Worker درخواست‌های فاقد کلید صحیح یا پیکربندی ناقص را رد می‌کند. کلید را در URL قرار ندهید و در log منتشر نکنید.
+درخواست GET سلامت فقط وجود تنظیمات را نشان می‌دهد. پیش‌آزمایی احراز هویت‌شدهٔ `POST /health` کلید برنامه را می‌سنجد و وجود/خصوصی‌بودن صندوق را با GitHub بررسی می‌کند؛ هیچ گزارشی ثبت نمی‌کند. این بررسی مجوز `Contents: write` را آزمایش نمی‌کند، پس پس از ارتقای توکن، آزمون زنده را اجرا کنید. Worker درخواست‌های فاقد کلید صحیح یا پیکربندی ناقص را رد می‌کند. کلید را در URL قرار ندهید و در log منتشر نکنید.
 
 ## ۴. تنظیم GitHub Actions برای انتشار اندروید
 
@@ -214,7 +217,7 @@ npx wrangler deploy
 
 ### اجرای آزمون زندهٔ انتها به انتها
 
-برای بررسی ارسال واقعی گزارش (از جمله مجوز Worker برای ساخت Issue که پیش‌آزمایی سلامت آن را نمی‌سنجد)، در مخزن برنامه به **Actions → Private Feedback Relay — Live Smoke Test → Run workflow** بروید و آن را از شاخهٔ `main` اجرا کنید. این آزمون همان Secretهای `ZABANINO_FEEDBACK_ENDPOINT_URL` و `ZABANINO_FEEDBACK_APP_KEY` را می‌خواند و خود `PrivateFeedbackClient` برنامهٔ اندروید را اجرا می‌کند. یک گزارش ساختگی و مشخص به Worker مستقرشده می‌فرستد؛ هر اجرای موفق یک Issue در صندوق خصوصی می‌سازد. هیچ اطلاعات کاربری در گزارش نیست و کلید برنامه یا متن گزارش در log چاپ نمی‌شود. از اجرای پیاپی و غیرضروری خودداری کنید؛ در صورت تمایل پس از بررسی، Issue ساختگی را ببندید تا صندوق مرتب بماند.
+برای بررسی ارسال واقعی گزارش (از جمله مجوز Worker برای ساخت Issue که پیش‌آزمایی سلامت آن را نمی‌سنجد)، در مخزن برنامه به **Actions → Private Feedback Relay — Live Smoke Test → Run workflow** بروید و آن را از شاخهٔ `main` اجرا کنید. این آزمون همان Secretهای `ZABANINO_FEEDBACK_ENDPOINT_URL` و `ZABANINO_FEEDBACK_APP_KEY` را می‌خواند و خود `PrivateFeedbackClient` برنامهٔ اندروید را اجرا می‌کند. یک گزارش ساختگی و مشخص به همراه PNG کوچکِ تولیدشده به Worker مستقرشده می‌فرستد؛ هر اجرای موفق یک Issue و یک فایل پیوست خصوصی در صندوق می‌سازد. هیچ اطلاعات کاربری در گزارش نیست و کلید برنامه یا متن گزارش در log چاپ نمی‌شود. از اجرای پیاپی و غیرضروری خودداری کنید؛ در صورت تمایل پس از بررسی، Issue ساختگی را ببندید تا صندوق مرتب بماند.
 
 این آزمون زنده با پیش‌آزمایی `POST /health` انتشار متفاوت است: درخواست سلامت، وجود تنظیمات و احراز هویت کلید برنامه را بدون ساخت Issue بررسی می‌کند؛ آزمون زنده مسیر واقعی گزارش را می‌پیماید و دریافت شناسهٔ `ZBN-…` را تأیید می‌کند. اگر آزمون شکست خورد، نتیجهٔ Action و logهای Worker را برای وضعیت پالایش‌شده و request ID بررسی کنید؛ Secret یا متن گزارش را در log و دیدگاه‌ها کپی نکنید.
 
@@ -237,9 +240,11 @@ npm run dev
 
 - گزارش‌ها به Worker تنظیم‌شده ارسال و به صندوق خصوصی تنظیم‌شده هدایت می‌شوند. کد رله به مخزن عمومی برنامه Issue نمی‌سازد، مگر آنکه مدیر به‌اشتباه `PRIVATE_GITHUB_REPO` را روی مخزن عمومی تنظیم کند.
 - برنامهٔ اندروید از HTTPS و کلید ورودی برنامه استفاده می‌کند. توکن GitHub روی Worker می‌ماند و داخل APK قرار نمی‌گیرد.
+- پیوست‌ها با Contents API در مخزن خصوصی ذخیره و پیوندشان در Issue خصوصی درج می‌شود. حداکثر ۳ فایل (هرکدام ۱ مگابایت، مجموعاً ۳ مگابایت) از نوع PNG/JPG/JPEG/GIF، PDF، TXT/LOG، JSON یا CSV پذیرفته می‌شود. فایل انتخاب‌شده ابتدا در فضای خصوصی برنامه نگه‌داری می‌شود تا ارسال آفلاین قابل retry باشد؛ پس از تأیید ارسال، نسخهٔ محلی حذف می‌شود.
+- فایل‌های آپلودشده در تاریخچهٔ Git مخزن خصوصی می‌مانند. اگر ساخت Issue پس از commit پیوست شکست بخورد، Worker برای حذف فایل از شاخه تلاش می‌کند اما blob ممکن است در تاریخچه باقی بماند. دسترسی پیوندها به خصوصی‌بودن مخزن وابسته است؛ آن را عمومی نکنید.
 - Worker درخواست JSON احراز هویت‌شده را می‌پذیرد، اندازهٔ payload را محدود می‌کند و متن گزارش یا Secretها را log نمی‌کند. پاسخ سلامت نیز کلیدها یا جزئیات مخزن را افشا نمی‌کند.
 - اگر رله در دسترس نباشد، فرایند گزارش برنامه می‌تواند خطای ارسال نشان دهد؛ در صورت وجود، از گزینهٔ تلاش مجدد استفاده کنید. خطای workflow انتشار یک مانع پیکربندی است و به معنی ارسال گزارش کاربر نیست.
 - **`configured: false` در GET `/health`:** متغیر Worker و هر دو Secret رمزگذاری‌شده را بررسی و سپس Worker را دوباره مستقر/راه‌اندازی کنید.
 - **شکست پیش‌آزمایی انتشار:** آدرس صحیح HTTPS، یکسان‌بودن دقیق کلیدهای دو سمت، استقرار آخرین نسخهٔ Worker و پشتیبانی از `POST /health` را بررسی کنید.
-- **ثبت Issue ناموفق است:** وجود و خصوصی‌بودن مخزن، املای دقیق `OWNER/REPO`، انقضانداشتن توکن و مجوز **Issues: Read and write** را بررسی کنید. در Cloudflare logs فقط وضعیت پالایش‌شده و request ID را ببینید؛ متن گزارش یا Secret را log یا ارسال نکنید.
+- **ثبت Issue ناموفق است:** وجود و خصوصی‌بودن مخزن، املای دقیق `OWNER/REPO`، انقضانداشتن توکن و مجوزهای **Issues: Read and write** و **Contents: Read and write** را بررسی کنید. در Cloudflare logs فقط وضعیت پالایش‌شده و request ID را ببینید؛ متن گزارش یا Secret را log یا ارسال نکنید.
 - **Secretهای محیط production تنظیم نشده‌اند:** مراحل Cloudflare و GitHub Actions بالا را انجام دهید. مقدار Secretها را در این سند یا مخزن Git ننویسید.

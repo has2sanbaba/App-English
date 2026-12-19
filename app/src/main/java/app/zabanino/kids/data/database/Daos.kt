@@ -140,6 +140,15 @@ interface FeedbackReportDao {
     @Query("SELECT * FROM feedback_reports ORDER BY createdAtMs DESC")
     suspend fun getAll(): List<FeedbackReportEntity>
 
+    @Query("SELECT * FROM feedback_reports WHERE id = :id LIMIT 1")
+    suspend fun getById(id: Long): FeedbackReportEntity?
+
+    @Query("UPDATE feedback_reports SET attachmentPaths = '[]' WHERE id = :id")
+    suspend fun clearAttachmentPaths(id: Long)
+
+    @Query("UPDATE feedback_reports SET attachmentPaths = :paths WHERE id = :id")
+    suspend fun updateAttachmentPaths(id: Long, paths: String)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(report: FeedbackReportEntity): Long
 

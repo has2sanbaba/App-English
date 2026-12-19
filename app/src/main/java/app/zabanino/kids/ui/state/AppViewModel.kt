@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import app.zabanino.kids.BuildConfig
 import app.zabanino.kids.core.audio.SfxKind
+import app.zabanino.kids.core.network.FeedbackAttachmentSelection
+import app.zabanino.kids.core.network.FeedbackAttachmentStorage
 import app.zabanino.kids.core.network.FeedbackDispatchResult
 import app.zabanino.kids.core.network.PrivateFeedbackClient
 import app.zabanino.kids.core.security.ParentGateCrypto
@@ -560,7 +562,11 @@ class AppViewModel(
         title: String,
         description: String,
         screenContext: String,
+        attachments: List<FeedbackAttachmentSelection> = emptyList(),
     ): FeedbackDispatchResult {
+        val storedAttachments = withContext(Dispatchers.IO) {
+            FeedbackAttachmentStorage.copySelectionsToPrivateStorage(container.applicationContext, attachments)
+        }
         val draft = FeedbackReportEntity(
             category = category.name,
             title = title.trim(),
@@ -569,14 +575,17 @@ class AppViewModel(
             appVersion = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             deviceSummary = PrivateFeedbackClient.buildAnonymousDeviceSummary(),
             status = FeedbackSyncStatus.QUEUED_OFFLINE.name,
+            attachmentPaths = FeedbackAttachmentStorage.encode(storedAttachments),
         )
         val insertedId = withContext(Dispatchers.IO) { feedbackDao.insert(draft) }
         val saved = draft.copy(id = insertedId)
-        val dispatch = PrivateFeedbackClient.sendPrivately(saved)
+        val dispatch = PrivateFeedbackClient.sendPrivately(saved, context = container.applicationContext)
         withContext(Dispatchers.IO) {
             when (dispatch) {
                 is FeedbackDispatchResult.SentPrivately -> {
                     feedbackDao.updateStatus(insertedId, FeedbackSyncStatus.SENT_PRIVATE.name, dispatch.reference)
+                    FeedbackAttachmentStorage.deletePrivateCopies(container.applicationContext, storedAttachments)
+                    feedbackDao.clearAttachmentPaths(insertedId)
                 }
                 is FeedbackDispatchResult.SavedLocally -> {
                     feedbackDao.updateStatus(insertedId, FeedbackSyncStatus.QUEUED_OFFLINE.name, "")
@@ -587,11 +596,13 @@ class AppViewModel(
     }
 
     suspend fun retryFeedbackReport(report: FeedbackReportEntity): FeedbackDispatchResult {
-        val dispatch = PrivateFeedbackClient.sendPrivately(report)
+        val dispatch = PrivateFeedbackClient.sendPrivately(report, context = container.applicationContext)
         withContext(Dispatchers.IO) {
             when (dispatch) {
                 is FeedbackDispatchResult.SentPrivately -> {
                     feedbackDao.updateStatus(report.id, FeedbackSyncStatus.SENT_PRIVATE.name, dispatch.reference)
+                    FeedbackAttachmentStorage.deleteFromEncoded(container.applicationContext, report.attachmentPaths)
+                    feedbackDao.clearAttachmentPaths(report.id)
                 }
                 is FeedbackDispatchResult.SavedLocally -> {
                     feedbackDao.updateStatus(report.id, FeedbackSyncStatus.FAILED_RETRY.name, report.remoteReference)
@@ -602,7 +613,12 @@ class AppViewModel(
     }
 
     fun deleteFeedbackReport(id: Long) {
-        viewModelScope.launch(Dispatchers.IO) { feedbackDao.deleteById(id) }
+        viewModelScope.launch(Dispatchers.IO) {
+            feedbackDao.getById(id)?.let { report ->
+                FeedbackAttachmentStorage.deleteFromEncoded(container.applicationContext, report.attachmentPaths)
+            }
+            feedbackDao.deleteById(id)
+        }
     }
 
     fun toggleFavoriteVocab(vocabId: String, unitId: String) {

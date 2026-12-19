@@ -9,6 +9,8 @@ import app.zabanino.kids.core.adaptive.WidthSizeClass
 import app.zabanino.kids.core.adaptive.calculateAdaptiveLayoutInfo
 import app.zabanino.kids.core.audio.SpeechPlaybackRate
 import app.zabanino.kids.core.network.AppUpdateManager
+import app.zabanino.kids.core.network.FeedbackAttachmentStorage
+import app.zabanino.kids.core.network.StoredFeedbackAttachment
 import app.zabanino.kids.core.network.PrivateFeedbackClient
 import app.zabanino.kids.core.network.SemVer
 import app.zabanino.kids.core.security.IntentValidator
@@ -169,6 +171,11 @@ class ContentAndSecurityTest {
         assertNotEquals("boots", WordIllustrationRegistry.normalizeKey("socks"))
         assertTrue("Desk must use a purpose-drawn furniture illustration.", WordIllustrationRegistry.hasDedicatedIllustration("desk"))
         assertTrue("Table must use a purpose-drawn furniture illustration.", WordIllustrationRegistry.hasDedicatedIllustration("table"))
+        assertEquals("water", WordIllustrationRegistry.normalizeKey("drink_water"))
+        assertEquals("banana", WordIllustrationRegistry.normalizeKey("banana"))
+        listOf("classroom", "brother", "sister", "banana", "water", "bread", "cheese", "learned", "feed_the_cat", "blocks", "calf", "jumping", "kicking", "hitting", "flying", "marker", "puppet", "toy_box", "throwing", "wet").forEach {
+            assertTrue("$it must use a purpose-drawn semantic illustration.", WordIllustrationRegistry.hasDedicatedIllustration(it))
+        }
         listOf("red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white").forEach {
             assertTrue("Color $it must have a visible color swatch.", WordIllustrationRegistry.hasDedicatedIllustration(it))
         }
@@ -403,6 +410,20 @@ class ContentAndSecurityTest {
         assertTrue(summary.contains("Zabanino Private Feedback"))
         assertTrue(summary.contains("More phonics games"))
         assertTrue(summary.contains("Unit 2"))
+    }
+
+    @Test
+    fun feedbackAttachmentMetadata_roundTripsForOfflineQueue() {
+        val original = listOf(
+            StoredFeedbackAttachment(
+                filePath = "/private/app/files/feedback-attachments/report/screen.png",
+                fileName = "screen.png",
+                mimeType = "image/png",
+                sizeBytes = 128,
+            ),
+        )
+        assertEquals(original, FeedbackAttachmentStorage.decode(FeedbackAttachmentStorage.encode(original)))
+        assertEquals(emptyList<StoredFeedbackAttachment>(), FeedbackAttachmentStorage.decode("[]"))
     }
 
     @Test

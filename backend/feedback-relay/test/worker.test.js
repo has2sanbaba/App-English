@@ -7,6 +7,7 @@ const env = {
   GITHUB_TOKEN: "test-token",
   APP_INTAKE_KEY: "test-intake-key",
 };
+const VALID_PNG_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII=";
 
 function makeRequest(body, key = env.APP_INTAKE_KEY) {
   return new Request("https://relay.example/", {
@@ -25,14 +26,15 @@ test("health check reports configured status without exposing secrets", async ()
   assert.deepEqual(await response.json(), {
     ok: true,
     service: "zabanino-private-feedback-relay",
-    version: "3.0.0",
+    version: "3.1.0",
     configured: true,
   });
 });
 
-test("authenticated release preflight confirms the app key without creating an issue", async (t) => {
-  const fetchMock = t.mock.method(globalThis, "fetch", async () => {
-    throw new Error("Health preflight must not contact GitHub");
+test("authenticated release preflight verifies that the inbox repository is private", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async (url) => {
+    assert.equal(url, "https://api.github.com/repos/owner/private-feedback");
+    return Response.json({ private: true }, { status: 200 });
   });
   const response = await worker.fetch(new Request("https://relay.example/health", {
     method: "POST",
@@ -45,7 +47,7 @@ test("authenticated release preflight confirms the app key without creating an i
     service: "zabanino-private-feedback-relay",
     configured: true,
   });
-  assert.equal(fetchMock.mock.callCount(), 0);
+  assert.equal(fetchMock.mock.callCount(), 1);
 });
 
 test("release preflight rejects an app key that does not match the relay", async () => {
@@ -58,9 +60,25 @@ test("release preflight rejects an app key that does not match the relay", async
   assert.deepEqual(await response.json(), { ok: false, error: "Unauthorized" });
 });
 
+test("refuses a public inbox repository before creating any report", async (t) => {
+  let calls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    calls += 1;
+    return Response.json({ private: false }, { status: 200 });
+  });
+
+  const response = await worker.fetch(makeRequest({ title: "Private report", description: "Must not be sent to a public repository." }), env);
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { ok: false, error: "Private inbox unavailable" });
+  assert.equal(calls, 1);
+});
+
 test("creates private inbox issue without depending on pre-created labels", async (t) => {
   let sentIssue;
   t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (String(url) === "https://api.github.com/repos/owner/private-feedback") {
+      return Response.json({ private: true }, { status: 200 });
+    }
     assert.equal(url, "https://api.github.com/repos/owner/private-feedback/issues");
     sentIssue = JSON.parse(options.body);
     return Response.json({ number: 42 }, { status: 201 });
@@ -82,6 +100,108 @@ test("creates private inbox issue without depending on pre-created labels", asyn
   assert.equal("labels" in sentIssue, false);
 });
 
+test("uploads allowed attachment to private repo and links it in the private issue", async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push({ url: String(url), options });
+    if (String(url) === "https://api.github.com/repos/owner/private-feedback") {
+      return Response.json({ private: true }, { status: 200 });
+    }
+    if (String(url).includes("/contents/")) {
+      return Response.json({
+        content: {
+          sha: "private-file-sha",
+          html_url: "https://github.com/owner/private-feedback/blob/main/feedback-attachments/opaque/screen.png",
+        },
+      }, { status: 201 });
+    }
+    return Response.json({ number: 43 }, { status: 201 });
+  });
+
+  const png = VALID_PNG_BASE64;
+  const response = await worker.fetch(makeRequest({
+    title: "Screenshot report",
+    description: "Please inspect this screen.",
+    attachments: [{ name: "screen shot.png", mimeType: "image/png", base64: png }],
+  }), env);
+
+  assert.equal(response.status, 201);
+  assert.deepEqual(await response.json(), { ok: true, reference: "ZBN-43" });
+  assert.equal(calls.length, 3);
+  assert.equal(calls[0].options.method, "GET");
+  assert.equal(calls[1].options.method, "PUT");
+  assert.ok(calls[1].url.startsWith("https://api.github.com/repos/owner/private-feedback/contents/feedback-attachments/"));
+  assert.equal(calls[1].options.headers.Authorization, "Bearer test-token");
+  const issue = JSON.parse(calls[2].options.body);
+  assert.ok(issue.body.includes("### Private attachments"));
+  assert.ok(issue.body.includes("![screen_shot.png](https://github.com/owner/private-feedback/blob/main/feedback-attachments/opaque/screen.png)"));
+});
+
+test("rejects attachment type mismatch before calling GitHub", async (t) => {
+  const fetchMock = t.mock.method(globalThis, "fetch", async (url) => {
+    if (String(url) === "https://api.github.com/repos/owner/private-feedback") {
+      return Response.json({ private: true }, { status: 200 });
+    }
+    throw new Error("GitHub must not receive an invalid attachment");
+  });
+  const response = await worker.fetch(makeRequest({
+    title: "Invalid attachment",
+    description: "The file is not a PNG.",
+    attachments: [{ name: "screen.png", mimeType: "image/png", base64: Buffer.from("not png").toString("base64") }],
+  }), env);
+
+  assert.equal(response.status, 400);
+  assert.deepEqual(await response.json(), { ok: false, error: "Invalid attachment" });
+  assert.equal(fetchMock.mock.callCount(), 1);
+});
+
+test("enforces the attachment count before uploading any file", async (t) => {
+  let githubCalls = 0;
+  t.mock.method(globalThis, "fetch", async () => {
+    githubCalls += 1;
+    return Response.json({ private: true }, { status: 200 });
+  });
+  const png = VALID_PNG_BASE64;
+  const attachments = Array.from({ length: 4 }, (_, index) => ({ name: `screen-${index}.png`, mimeType: "image/png", base64: png }));
+  const response = await worker.fetch(makeRequest({ title: "Too many files", description: "Only three files are permitted.", attachments }), env);
+  assert.equal(response.status, 400);
+  assert.equal(githubCalls, 1); // private-repo check only; no file or issue upload
+});
+
+test("rejects a request above the bounded payload size without contacting GitHub", async () => {
+  const response = await worker.fetch(makeRequest({
+    title: "Oversized payload",
+    description: "x".repeat(5 * 1024 * 1024),
+  }), env);
+  assert.equal(response.status, 413);
+  assert.deepEqual(await response.json(), { ok: false, error: "Payload too large" });
+});
+
+test("removes an uploaded private file if issue creation fails", async (t) => {
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    calls.push({ url: String(url), options });
+    if (String(url) === "https://api.github.com/repos/owner/private-feedback") {
+      return Response.json({ private: true }, { status: 200 });
+    }
+    if (options.method === "PUT") {
+      return Response.json({ content: { sha: "orphan-sha", html_url: "https://github.com/owner/private-feedback/blob/main/feedback-attachments/opaque/screen.png" } }, { status: 201 });
+    }
+    if (options.method === "DELETE") return Response.json({ commit: { sha: "cleanup" } }, { status: 200 });
+    return Response.json({ message: "permission denied" }, { status: 403 });
+  });
+
+  const png = VALID_PNG_BASE64;
+  const response = await worker.fetch(makeRequest({
+    title: "Failure cleanup",
+    description: "Issue creation is intentionally rejected.",
+    attachments: [{ name: "screen.png", mimeType: "image/png", base64: png }],
+  }), env);
+
+  assert.equal(response.status, 502);
+  assert.ok(calls.some((call) => call.options.method === "DELETE"));
+});
+
 test("rejects a mismatched intake key without contacting GitHub", async (t) => {
   const fetchMock = t.mock.method(globalThis, "fetch", async () => {
     throw new Error("GitHub must not be called for unauthorized requests");
@@ -95,10 +215,15 @@ test("rejects a mismatched intake key without contacting GitHub", async (t) => {
 test("logs safe upstream status details when GitHub rejects issue creation", async (t) => {
   const logs = [];
   t.mock.method(console, "error", (line) => logs.push(line));
-  t.mock.method(globalThis, "fetch", async () => Response.json(
-    { message: "Resource not accessible by integration" },
-    { status: 403, headers: { "x-github-request-id": "safe-request-id" } },
-  ));
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (String(url) === "https://api.github.com/repos/owner/private-feedback") {
+      return Response.json({ private: true }, { status: 200 });
+    }
+    return Response.json(
+      { message: "Resource not accessible by integration" },
+      { status: 403, headers: { "x-github-request-id": "safe-request-id" } },
+    );
+  });
 
   const response = await worker.fetch(makeRequest({
     title: "A safe test title",

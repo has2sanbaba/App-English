@@ -41,7 +41,8 @@ class PrepareReleaseTests(unittest.TestCase):
         self.assertRegex(gradle, r'val appVersionName = "[0-9]+\.[0-9]+\.[0-9]+"')
         self.assertIn('archivesName.set("zabanino-v$appVersionName")', gradle)
         self.assertIn('versionName = appVersionName', gradle)
-        self.assertEqual("3.1.0", read_app_version())
+        self.assertRegex(gradle, r'versionCode = 5')
+        self.assertEqual("1.0.0", read_app_version())
         workflow = (release.ROOT / ".github" / "workflows" / "android-release.yml").read_text(encoding="utf-8")
         self.assertIn("APP_VERSION=$(python3 scripts/read_app_version.py)", workflow)
 
