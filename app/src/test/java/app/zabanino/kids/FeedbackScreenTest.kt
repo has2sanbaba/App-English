@@ -33,7 +33,7 @@ class FeedbackScreenTest {
             PrivateFeedbackScreen(
                 state = AppUiState(isLoading = false),
                 onBack = {},
-                onSubmitReport = { _, _, _, _ ->
+                onSubmitReport = { _, _, _, _, _ ->
                     FeedbackDispatchResult.SavedLocally(
                         "گزارش ذخیره شد و بعداً می‌توانید دوباره تلاش کنید.",
                         "Saved locally. You can retry later.",
