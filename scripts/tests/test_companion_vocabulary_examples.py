@@ -48,6 +48,10 @@ class CompanionVocabularyExamplesTest(unittest.TestCase):
                                     f"Pronunciation hint needs vowel marks: {token}",
                                 )
 
+    def test_basketball_hint_uses_a_short_a_and_not_a_bowl_like_ending(self):
+        self.assertEqual(PRONUNCIATION_HINTS["basketball"], "بَسکِتبال")
+        self.assertNotIn("بُول", PRONUNCIATION_HINTS["basketball"])
+
     def test_pronunciation_table_covers_all_companion_vocabulary(self):
         rows = {"be2": BIG_ENGLISH_2_UNITS}
         rows.update({pack_id: data[2] for pack_id, data in PACKS.items()})
