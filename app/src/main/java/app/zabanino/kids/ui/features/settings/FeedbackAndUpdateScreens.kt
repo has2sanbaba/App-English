@@ -96,6 +96,9 @@ fun PrivateFeedbackScreen(
     var section by remember { mutableStateOf("") }
     var attachments by remember { mutableStateOf<List<FeedbackAttachmentSelection>>(emptyList()) }
     var attachmentError by remember { mutableStateOf<String?>(null) }
+    val unsupportedAttachmentMessage = tr("نوع یکی از فایل‌ها پشتیبانی نمی‌شود یا پسوند و محتوا سازگار نیست.", "One selected file type is unsupported or its extension does not match.")
+    val attachmentLimitMessage = tr("حداکثر ۳ فایل و در مجموع ۳ مگابایت مجاز است.", "Choose up to 3 files, no more than 3 MiB in total.")
+    val attachmentReadFailureMessage = tr("یکی از پیوست‌ها خوانده نشد یا از حد مجاز بزرگ‌تر است؛ فایل دیگری انتخاب کنید.", "An attachment could not be read or exceeds the size limit. Choose a different file.")
     val attachmentPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments(),
     ) { selectedUris ->
@@ -123,9 +126,6 @@ fun PrivateFeedbackScreen(
     val sentOkPrefix = tr("گزارش شما با موفقیت و کاملاً خصوصی ارسال شد! کد پیگیری: ", "Submitted privately to the developer! Reference: ")
     val sendFailedMessage = tr("ارسال انجام نشد؛ متن گزارش را نگه داشتیم تا دوباره تلاش کنید.", "Submission failed; your draft is still here so you can retry.")
     val retryFailedMessage = tr("ارسال ناموفق بود؛ گزارش در صف محلی باقی ماند.", "Retry failed; the report remains safely queued.")
-    val unsupportedAttachmentMessage = tr("نوع یکی از فایل‌ها پشتیبانی نمی‌شود یا پسوند و محتوا سازگار نیست.", "One selected file type is unsupported or its extension does not match.")
-    val attachmentLimitMessage = tr("حداکثر ۳ فایل و در مجموع ۳ مگابایت مجاز است.", "Choose up to 3 files, no more than 3 MiB in total.")
-    val attachmentReadFailureMessage = tr("یکی از پیوست‌ها خوانده نشد یا از حد مجاز بزرگ‌تر است؛ فایل دیگری انتخاب کنید.", "An attachment could not be read or exceeds the size limit. Choose a different file.")
     val relayConfigured = remember { PrivateFeedbackClient.isRelayConfigured() }
 
     Column(
