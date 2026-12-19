@@ -7,6 +7,8 @@ contains publisher page scans, exercise text, song lyrics, or answer keys.
 
 BIG_ENGLISH_UNIT_STARTS = (4, 16, 28, 44, 56, 68, 84, 96, 108)
 NEW_BIG_FUN_1_STUDENT_STARTS = (1, 15, 29, 43, 57, 71, 85, 99, 113)
+NEW_BIG_FUN_2_STUDENT_STARTS = (1, 15, 29, 43, 57, 71, 85, 99, 113)
+NEW_BIG_FUN_3_STUDENT_STARTS = (1, 15, 29, 43, 57, 71, 85, 99, 113)
 NEW_BIG_FUN_1_WORKBOOK_STARTS = (1, 11, 21, 31, 41, 51, 61, 71, 81)
 
 BIG_ENGLISH_SECTIONS = [
@@ -70,6 +72,13 @@ def get_book_alignment(pack_id: str, unit_number: int) -> dict:
         student_status = "VERIFIED"
         workbook_pages = _page_range(NEW_BIG_FUN_1_WORKBOOK_STARTS, unit_number, 10)
         workbook_status = "VERIFIED"
+        sections = NEW_BIG_FUN_SECTIONS
+    elif pack_id in {"nbf2", "nbf3"}:
+        starts = NEW_BIG_FUN_2_STUDENT_STARTS if pack_id == "nbf2" else NEW_BIG_FUN_3_STUDENT_STARTS
+        student_pages = f"p. {starts[unit_number - 1]}"
+        student_status = "VERIFIED"
+        workbook_pages = ""
+        workbook_status = "PENDING_VERIFICATION"
         sections = NEW_BIG_FUN_SECTIONS
     elif pack_id.startswith("nbf"):
         student_pages = ""

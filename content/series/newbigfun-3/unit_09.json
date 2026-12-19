@@ -9,7 +9,7 @@
   "subtitleFa": "داستان‌گویی و شرح رویدادها",
   "themeColorHex": "#0F766E",
   "accentColorHex": "#2DD4BF",
-  "bookPagesRef": "",
+  "bookPagesRef": "p. 113",
   "objectives": [
     {
       "en": "Use English to talk about show time!.",
@@ -505,8 +505,8 @@
     "unit_challenge"
   ],
   "bookAlignment": {
-    "studentBookPages": "",
-    "studentBookPageStatus": "PENDING_VERIFICATION",
+    "studentBookPages": "p. 113",
+    "studentBookPageStatus": "VERIFIED",
     "workbookPages": "",
     "workbookPageStatus": "PENDING_VERIFICATION",
     "alignedSections": [

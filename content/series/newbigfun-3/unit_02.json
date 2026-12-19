@@ -9,7 +9,7 @@
   "subtitleFa": "احساس‌ها و دلیل آن‌ها",
   "themeColorHex": "#0F766E",
   "accentColorHex": "#2DD4BF",
-  "bookPagesRef": "",
+  "bookPagesRef": "p. 15",
   "objectives": [
     {
       "en": "Use English to talk about feelings.",
@@ -509,8 +509,8 @@
     "unit_challenge"
   ],
   "bookAlignment": {
-    "studentBookPages": "",
-    "studentBookPageStatus": "PENDING_VERIFICATION",
+    "studentBookPages": "p. 15",
+    "studentBookPageStatus": "VERIFIED",
     "workbookPages": "",
     "workbookPageStatus": "PENDING_VERIFICATION",
     "alignedSections": [
