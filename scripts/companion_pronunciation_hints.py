@@ -23,7 +23,7 @@ PRONUNCIATION_HINTS = {
     'ball': 'بَال',
     'banana': 'بَنَنَ',
     'bank': 'بَنگک',
-    'basketball': 'بَسکَتبُول',
+    'basketball': 'بَسکِتبال',
     'bathroom': 'بَثروم',
     'bathtub': 'بَثتَب',
     'bedroom': 'بِدروم',

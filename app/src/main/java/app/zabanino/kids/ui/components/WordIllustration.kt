@@ -1,7 +1,6 @@
 package app.zabanino.kids.ui.components
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,8 +19,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -35,61 +31,16 @@ import app.zabanino.kids.core.theme.PetalColors
 /** Curated key normalization and illustration coverage for curriculum and exercise visuals. */
 object WordIllustrationRegistry {
 
-    val catalogAKeys: Set<String> = setOf(
-        // Colors
-        "red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white",
-        // Classroom objects & places
-        "backpack", "book", "chair", "crayon", "desk", "door", "eraser", "marker", "pen", "pencil", "ruler", "window",
-        // Welcome greetings & actions
-        "hello", "goodbye", "friend", "teacher", "student", "classroom", "learned", "feed_the_cat",
-        "clap_your_hands", "raise_your_hand", "sit_down", "stand_up", "turn_around",
-        // Family & people
-        "mother", "father", "brother", "sister", "grandfather", "grandmother", "me",
-        "boy", "girl", "man", "woman", "photo_album",
+    private val customIllustrationKeys = setOf(
+        "desk", "table", "red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white",
+        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "water",
+        "pencil", "crayon", "eraser", "eye", "look", "see", "circle", "square", "triangle", "rectangle",
+        "dry", "hopscotch", "juice", "lemonade", "classroom", "brother", "sister",
+        "banana", "bread", "cheese", "learned", "feed_the_cat", "blocks", "calf",
+        "jumping", "kicking", "hitting", "flying", "marker", "puppet", "toy_box", "throwing", "wet",
     )
 
-    val catalogBKeys: Set<String> = setOf(
-        // Body parts & size adjectives
-        "head", "eye", "ear", "nose", "mouth", "hair", "arm", "hand", "fingers", "leg", "shin", "foot", "toes",
-        "big", "small", "long", "short",
-        // Clothes & adjectives
-        "blouse", "boots", "dress", "gloves", "hat", "jacket", "pants", "shirt", "shoes", "shorts", "skirt", "sock", "t_shirt",
-        "new", "old",
-        // Rooms & furniture
-        "bathroom", "bedroom", "dining_room", "kitchen", "living_room",
-        "couch", "shelf", "table", "toy_box",
-        // Home activities
-        "brushing_my_teeth", "combing_my_hair", "drawing", "drinking", "eating",
-        "making_lunch", "playing", "reading", "taking_a_bath", "talking_on_the_phone", "washing",
-    )
-
-    val catalogCKeys: Set<String> = setOf(
-        // Animals & animal actions
-        "cat", "cow", "dog", "duck", "frog", "goat", "hen", "horse", "sheep", "turtle",
-        "flying", "sleeping", "swimming",
-        // Food, drinks & days
-        "apple", "cake", "fruit", "grapes", "hamburger", "hot_dog", "ice_cream", "juice",
-        "milk", "orange", "pizza", "salad", "sandwich", "banana", "water", "bread", "cheese", "monday", "saturday",
-        // Toys
-        "action_figure", "ball", "bike", "blocks", "cars", "doll", "game", "plane", "puppet",
-        "skates", "stuffed_animals", "train",
-        // Playground actions & games
-        "catching", "dancing", "hitting", "jumping", "kicking", "riding", "running",
-        "singing", "skating", "throwing", "rock", "paper", "scissors",
-    )
-
-    val catalogDKeys: Set<String> = setOf(
-        // CLIL Shapes, Numbers, Weather, Baby Animals, Senses, Actions, Snacks, Playground Games
-        "circle", "square", "triangle", "rectangle",
-        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "fifteen", "twenty",
-        "hot", "cold", "wet", "dry",
-        "chick", "puppy", "kitten", "calf",
-        "see", "look", "hear", "listen", "smell", "taste", "say", "point",
-        "sweet", "salty", "chocolate", "chips",
-        "hopscotch", "jump_rope", "tag", "exercise",
-    )
-
-    val allSupportedKeys: Set<String> = catalogAKeys + catalogBKeys + catalogCKeys + catalogDKeys + OpenMojiIllustrationResources.allKeys
+    val allSupportedKeys: Set<String> = LegacyWordIllustrationKeys.all + CompanionWordIllustrationKeys.all + customIllustrationKeys
 
     fun normalizeKey(visualTag: String, wordEn: String = ""): String {
         val rawTag = visualTag.trim().lowercase()
@@ -103,7 +54,6 @@ object WordIllustrationRegistry {
             .replace(" ", "_")
         if (rawWord in allSupportedKeys) return rawWord
 
-        // Friendly aliases (plural / synonyms)
         return when (rawTag.ifBlank { rawWord }) {
             "mom" -> "mother"
             "dad" -> "father"
@@ -143,19 +93,9 @@ object WordIllustrationRegistry {
         }
     }
 
-    private val customIllustrationKeys = setOf(
-        "desk", "table", "red", "blue", "yellow", "green", "orange_color", "purple", "pink", "brown", "black", "white",
-        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-        // Purpose-drawn assets replace upstream blank placeholders and misleading emoji stand-ins.
-        "pencil", "crayon", "eraser", "eye", "look", "see", "circle", "square", "triangle", "rectangle",
-        "dry", "hopscotch", "juice", "lemonade", "classroom", "brother", "sister",
-        "banana", "water", "bread", "cheese", "learned", "feed_the_cat", "blocks", "calf",
-        "jumping", "kicking", "hitting", "flying", "marker", "puppet", "toy_box", "throwing", "wet",
-    )
-
     fun hasDedicatedIllustration(visualTag: String, wordEn: String = ""): Boolean {
         val key = normalizeKey(visualTag, wordEn)
-        return key in allSupportedKeys && (key in customIllustrationKeys || OpenMojiIllustrationResources.contains(key))
+        return key in allSupportedKeys
     }
 
     fun hasIllustration(visualTag: String, wordEn: String = ""): Boolean {
@@ -163,7 +103,7 @@ object WordIllustrationRegistry {
     }
 }
 
-/** Renders literal color swatches, counting dots, custom furniture, or a curated OpenMoji vector. */
+/** Renders purpose-drawn Canvas art for vocabulary, including custom furniture and color swatches. */
 @Composable
 fun WordIllustration(
     visualTag: String,
@@ -578,13 +518,18 @@ fun WordIllustration(
                     drawRoundRect(wood, Offset(this.size.width * 0.32f, top + depth + this.size.height * 0.06f), Size(this.size.width * 0.36f, this.size.height * 0.15f), CornerRadius(2.dp.toPx()))
                 }
             }
-            OpenMojiIllustrationResources.contains(key) -> Image(
-                painter = painterResource(OpenMojiIllustrationResources.forKey(key)),
-                contentDescription = wordEn.takeIf { it.isNotBlank() },
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(size * 0.86f),
-            )
-            else -> Text("—", fontSize = 24.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            key in LegacyWordIllustrationKeys.all -> Canvas(Modifier.size(size * 0.84f)) {
+                when {
+                    key in LegacyWordIllustrationKeys.catalogAKeys -> drawCatalogAIllustration(key, accentColor)
+                    key in LegacyWordIllustrationKeys.catalogBKeys -> drawCatalogBIllustration(key, accentColor)
+                    key in LegacyWordIllustrationKeys.catalogCKeys -> drawCatalogCIllustration(key, accentColor)
+                    key in LegacyWordIllustrationKeys.catalogDKeys -> drawCatalogDIllustration(key, accentColor)
+                }
+            }
+            key in CompanionWordIllustrationKeys.all -> Canvas(Modifier.size(size * 0.84f)) {
+                drawCompanionWordIllustration(key)
+            }
+            else -> Text("?", fontSize = 24.sp, color = Color(0xFF263747), textAlign = TextAlign.Center)
         }
     }
 }
