@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_06_v01_example.ogg",
       "imageKey": "get_up",
       "exampleEn": "I get up early on school days.",
-      "exampleFa": "این مثال را بخوان و با «از خواب بیدارشدن» یک جملهٔ تازه بساز.",
+      "exampleFa": "روزهای مدرسه زود از خواب بیدار می‌شوم.",
       "category": "unit_6",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -45,7 +45,7 @@
       "exampleAudioAsset": "audio/be2_unit_06_v02_example.ogg",
       "imageKey": "finish",
       "exampleEn": "We finish our lesson at noon.",
-      "exampleFa": "این مثال را بخوان و با «تمام‌کردن» یک جملهٔ تازه بساز.",
+      "exampleFa": "ما درس‌مان را ظهر تمام می‌کنیم.",
       "category": "unit_6",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_06_v03_example.ogg",
       "imageKey": "go_to_bed",
       "exampleEn": "I go to bed before nine.",
-      "exampleFa": "این مثال را بخوان و با «به رختخواب رفتن» یک جملهٔ تازه بساز.",
+      "exampleFa": "پیش از ساعت نه به رختخواب می‌روم.",
       "category": "unit_6",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_06_v04_example.ogg",
       "imageKey": "start",
       "exampleEn": "The show starts at six.",
-      "exampleFa": "این مثال را بخوان و با «شروع‌شدن» یک جملهٔ تازه بساز.",
+      "exampleFa": "نمایش ساعت شش شروع می‌شود.",
       "category": "unit_6",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_06_v05_example.ogg",
       "imageKey": "watch_tv",
       "exampleEn": "We watch TV together on Saturday.",
-      "exampleFa": "این مثال را بخوان و با «تلویزیون تماشا کردن» یک جملهٔ تازه بساز.",
+      "exampleFa": "شنبه‌ها با هم تلویزیون تماشا می‌کنیم.",
       "category": "unit_6",
       "sourceTag": "EXTRA_PRACTICE"
     }

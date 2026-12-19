@@ -7,6 +7,7 @@ The source book informs topic sequencing only; all lesson text and practice belo
 import json
 from pathlib import Path
 from book_alignment import get_book_alignment, get_lesson_self_check
+from companion_vocabulary_examples import EXAMPLES
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSET = ROOT / "app/src/main/assets/content/series/bigenglish-2"
@@ -27,7 +28,7 @@ UNITS = [
         ("dresser", "دراور", "The socks are in the dresser."), ("fridge", "یخچال", "The milk is in the fridge."),
         ("cousin", "پسرعمو یا دخترعمو", "My cousin visits on Friday.")]),
     ("In My Town", "در شهر من", "مکان‌های شهری و مسیرپرسیدن", "Is there a bookstore nearby?", "Yes, there is, across the street.", [
-        ("bank", "بانک", "The bank is next to the café."), ("bookstore", "کتاب‌فروشی", "I want to buy a storybook."),
+        ("bank", "بانک", "The bank is next to the café."), ("bookstore", "کتاب‌فروشی", "The bookstore has many storybooks."),
         ("bus stop", "ایستگاه اتوبوس", "We wait at the bus stop."), ("post office", "ادارهٔ پست", "She sends a card at the post office."),
         ("supermarket", "سوپرمارکت", "Dad buys fruit at the supermarket.")]),
     ("My Dream Job", "شغل رؤیایی من", "شغل‌ها و بیان علاقه", "What would you like to be?", "I would like to be a vet.", [
@@ -59,16 +60,31 @@ def build_unit(number, row, pack_id="be2"):
     title, title_fa, subtitle, question, answer, words = row
     uid = f"{pack_id}_unit_{number:02d}"
     book_alignment = get_book_alignment(pack_id, number)
+    normalized_words = []
+    for item in words:
+        if len(item) == 4:
+            word, meaning, example, example_fa = item
+        elif len(item) == 3 and pack_id == "be2":
+            word, meaning, example = item
+            try:
+                example_fa = EXAMPLES["be2"][number - 1][word]
+            except (KeyError, IndexError) as exc:
+                raise ValueError(f"Missing Persian example translation for Big English 2 unit {number}: {word}") from exc
+        else:
+            raise ValueError(f"Every {pack_id} vocabulary entry needs an original English example and Persian translation")
+        if not example.strip() or not example_fa.strip():
+            raise ValueError(f"Empty vocabulary example for {pack_id} unit {number}: {word}")
+        normalized_words.append((word, meaning, example, example_fa))
     vocab = []
-    for i, (word, meaning, example) in enumerate(words, 1):
+    for i, (word, meaning, example, example_fa) in enumerate(normalized_words, 1):
         vocab.append({"id": f"{uid}_v{i:02d}", "unitId": uid, "wordEn": word, "meaningFa": meaning,
                       "pronunciationHintFa": "", "audioAsset": f"audio/{uid}_v{i:02d}_word.ogg",
                       "exampleAudioAsset": f"audio/{uid}_v{i:02d}_example.ogg",
                       "imageKey": word.lower().replace(" ", "_"),
-                      "exampleEn": example, "exampleFa": f"این مثال را بخوان و با «{meaning}» یک جملهٔ تازه بساز.", "category": f"unit_{number}",
+                      "exampleEn": example, "exampleFa": example_fa, "category": f"unit_{number}",
                       "sourceTag": "EXTRA_PRACTICE"})
     exercises = []
-    for i, (word, meaning, example) in enumerate(words, 1):
+    for i, (word, meaning, example, example_fa) in enumerate(normalized_words, 1):
         options = [meaning] + [w[1] for j, w in enumerate(words, 1) if j != i][:3]
         exercises.append({"id": f"{uid}_ex{i:02d}", "unitId": uid, "type": "MULTIPLE_CHOICE",
                           "promptEn": f"Choose the Persian meaning of {word}.", "promptEnOnly": f"Choose the meaning of {word}.",
@@ -93,7 +109,7 @@ def build_unit(number, row, pack_id="be2"):
     # Short controlled practice plus a sentence-construction task give the grammar stage
     # two different interactions; all answer choices remain authored for this unit.
     answer_token = answer.split()[-1].rstrip(".,?!;:")
-    distractors = [word for word, _, _ in words if word.casefold() != answer_token.casefold()]
+    distractors = [word for word, *_ in normalized_words if word.casefold() != answer_token.casefold()]
     blank_options = [answer_token] + distractors[:3]
     blank_prompt = answer.replace(answer_token, "_____", 1)
     exercises.append({"id": f"{uid}_ex_blank", "unitId": uid, "type": "FILL_IN_BLANKS",
