@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_05_v01_example.ogg",
       "imageKey": "artist",
       "exampleEn": "The artist paints a mountain.",
-      "exampleFa": "این مثال را بخوان و با «هنرمند» یک جملهٔ تازه بساز.",
+      "exampleFa": "هنرمند تصویری از کوه می‌کشد.",
       "category": "unit_5",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -45,7 +45,7 @@
       "exampleAudioAsset": "audio/be2_unit_05_v02_example.ogg",
       "imageKey": "athlete",
       "exampleEn": "The athlete trains every day.",
-      "exampleFa": "این مثال را بخوان و با «ورزشکار» یک جملهٔ تازه بساز.",
+      "exampleFa": "ورزشکار هر روز تمرین می‌کند.",
       "category": "unit_5",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_05_v03_example.ogg",
       "imageKey": "chef",
       "exampleEn": "The chef makes a healthy lunch.",
-      "exampleFa": "این مثال را بخوان و با «سرآشپز» یک جملهٔ تازه بساز.",
+      "exampleFa": "سرآشپز یک ناهار سالم آماده می‌کند.",
       "category": "unit_5",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_05_v04_example.ogg",
       "imageKey": "pilot",
       "exampleEn": "A pilot flies an airplane.",
-      "exampleFa": "این مثال را بخوان و با «خلبان» یک جملهٔ تازه بساز.",
+      "exampleFa": "خلبان هواپیما را هدایت می‌کند.",
       "category": "unit_5",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_05_v05_example.ogg",
       "imageKey": "writer",
       "exampleEn": "The writer creates a new story.",
-      "exampleFa": "این مثال را بخوان و با «نویسنده» یک جملهٔ تازه بساز.",
+      "exampleFa": "نویسنده داستان تازه‌ای می‌نویسد.",
       "category": "unit_5",
       "sourceTag": "EXTRA_PRACTICE"
     }

@@ -279,7 +279,7 @@ fun GamePlayScreen(
 }
 
 /**
- * Memory Match keeps compact phones to six cards in two rows and larger screens to twelve.
+ * Memory Match keeps six complete pairs across screen sizes; the card grid adapts to available space.
  * Persian mode pairs English words with Persian meanings; English mode uses original visuals.
  */
 @Composable
@@ -303,12 +303,8 @@ private fun MemoryMatchGame(
     )
 
     val adaptive = currentAdaptiveInfo()
-    // Six cards across two rows on phones; tablets can show the full twelve-card deck.
-    val requestedPairs = when {
-        adaptive.heightClass == app.zabanino.kids.core.adaptive.HeightSizeClass.COMPACT -> 3
-        adaptive.widthClass == app.zabanino.kids.core.adaptive.WidthSizeClass.COMPACT -> 3
-        else -> 6
-    }
+    // Keep the full six-pair deck on phones too; only card dimensions/columns adapt to the viewport.
+    val requestedPairs = 6
     val initialDeck = remember(unit.id, isEnglish, requestedPairs) {
         val sample = unit.vocabulary.shuffled().take(requestedPairs)
         val cards = mutableListOf<MemCard>()
@@ -407,8 +403,9 @@ private fun MemoryMatchGame(
             val gap = 8.dp
             val cardWidth = (maxWidth - gap * (boardColumns - 1)) / boardColumns
             val heightLimit = (maxHeight - gap * (boardRows - 1)).coerceAtLeast(1.dp) / boardRows
-            val cardHeight = minOf(cardWidth / 1.2f, heightLimit).coerceAtLeast(64.dp)
-            val illustrationSize = (cardHeight * 0.42f).coerceAtMost(50.dp).coerceAtLeast(24.dp)
+            // Never impose a minimum larger than the measured row height; that caused overflow on short screens.
+            val cardHeight = minOf(cardWidth / 1.2f, heightLimit)
+            val illustrationSize = minOf(cardHeight * 0.42f, 50.dp)
             Column(verticalArrangement = Arrangement.spacedBy(gap)) {
                 deck.chunked(boardColumns).forEach { rowCards ->
                     Row(
@@ -466,7 +463,7 @@ private fun MemoryMatchGame(
                                     if (card.isWordCard) {
                                         EnglishText(
                                             text = card.wordEn,
-                                            style = MaterialTheme.typography.labelLarge,
+                                            style = if (cardHeight < 64.dp) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelLarge,
                                             fontWeight = FontWeight.Bold,
                                             textAlign = TextAlign.Center,
                                             maxLines = 2,
@@ -481,7 +478,7 @@ private fun MemoryMatchGame(
                                     } else {
                                         PersianText(
                                             text = card.label,
-                                            style = MaterialTheme.typography.bodySmall,
+                                            style = if (cardHeight < 64.dp) MaterialTheme.typography.labelSmall else MaterialTheme.typography.bodySmall,
                                             fontWeight = FontWeight.Bold,
                                             textAlign = TextAlign.Center,
                                             maxLines = 2,
@@ -489,7 +486,12 @@ private fun MemoryMatchGame(
                                         )
                                     }
                                 } else {
-                                    Icon(Icons.Rounded.AutoAwesome, contentDescription = tr("کارت بسته", "Hidden card"), tint = Color.White)
+                                    Icon(
+                                        Icons.Rounded.AutoAwesome,
+                                        contentDescription = tr("کارت بسته", "Hidden card"),
+                                        modifier = Modifier.size(minOf(28.dp, cardHeight * 0.5f)),
+                                        tint = Color.White,
+                                    )
                                 }
                             }
                         }

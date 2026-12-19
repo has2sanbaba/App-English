@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_02_v01_example.ogg",
       "imageKey": "basketball",
       "exampleEn": "We play basketball after school.",
-      "exampleFa": "این مثال را بخوان و با «بسکتبال» یک جملهٔ تازه بساز.",
+      "exampleFa": "بعد از مدرسه بسکتبال بازی می‌کنیم.",
       "category": "unit_2",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -45,7 +45,7 @@
       "exampleAudioAsset": "audio/be2_unit_02_v02_example.ogg",
       "imageKey": "skateboard",
       "exampleEn": "My skateboard is blue.",
-      "exampleFa": "این مثال را بخوان و با «اسکیت‌بورد» یک جملهٔ تازه بساز.",
+      "exampleFa": "اسکیت‌بورد من آبی است.",
       "category": "unit_2",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_02_v03_example.ogg",
       "imageKey": "slide",
       "exampleEn": "The children are near the slide.",
-      "exampleFa": "این مثال را بخوان و با «سرسره» یک جملهٔ تازه بساز.",
+      "exampleFa": "بچه‌ها نزدیک سرسره هستند.",
       "category": "unit_2",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_02_v04_example.ogg",
       "imageKey": "between",
       "exampleEn": "The ball is between two bags.",
-      "exampleFa": "این مثال را بخوان و با «بین» یک جملهٔ تازه بساز.",
+      "exampleFa": "توپ بین دو کیف است.",
       "category": "unit_2",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_02_v05_example.ogg",
       "imageKey": "behind",
       "exampleEn": "The kite is behind the tree.",
-      "exampleFa": "این مثال را بخوان و با «پشت» یک جملهٔ تازه بساز.",
+      "exampleFa": "بادبادک پشت درخت است.",
       "category": "unit_2",
       "sourceTag": "EXTRA_PRACTICE"
     }

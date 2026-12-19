@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_07_v01_example.ogg",
       "imageKey": "carrot",
       "exampleEn": "A carrot is a crunchy vegetable.",
-      "exampleFa": "این مثال را بخوان و با «هویج» یک جملهٔ تازه بساز.",
+      "exampleFa": "هویج یک سبزی ترد است.",
       "category": "unit_7",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -45,7 +45,7 @@
       "exampleAudioAsset": "audio/be2_unit_07_v02_example.ogg",
       "imageKey": "lemonade",
       "exampleEn": "We drink lemonade on a warm day.",
-      "exampleFa": "این مثال را بخوان و با «لیموناد» یک جملهٔ تازه بساز.",
+      "exampleFa": "روز گرمی لیموناد می‌نوشیم.",
       "category": "unit_7",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_07_v03_example.ogg",
       "imageKey": "mango",
       "exampleEn": "This mango is ripe.",
-      "exampleFa": "این مثال را بخوان و با «انبه» یک جملهٔ تازه بساز.",
+      "exampleFa": "این انبه رسیده است.",
       "category": "unit_7",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_07_v04_example.ogg",
       "imageKey": "spaghetti",
       "exampleEn": "We have spaghetti for dinner.",
-      "exampleFa": "این مثال را بخوان و با «اسپاگتی» یک جملهٔ تازه بساز.",
+      "exampleFa": "برای شام اسپاگتی می‌خوریم.",
       "category": "unit_7",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_07_v05_example.ogg",
       "imageKey": "yogurt",
       "exampleEn": "I eat yogurt with fruit.",
-      "exampleFa": "این مثال را بخوان و با «ماست» یک جملهٔ تازه بساز.",
+      "exampleFa": "ماست را با میوه می‌خورم.",
       "category": "unit_7",
       "sourceTag": "EXTRA_PRACTICE"
     }

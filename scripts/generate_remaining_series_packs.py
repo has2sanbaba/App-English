@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from generate_bigenglish2_pack import build_unit
+from companion_vocabulary_examples import EXAMPLES
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "app/src/main/assets/content"
@@ -97,12 +98,18 @@ PACKS = {
 ]),
 }
 
-def make_row(unit):
+def make_row(unit, pack_id, unit_number):
     title, title_fa, focus, question, answer, words = unit
+    examples = EXAMPLES[pack_id][unit_number - 1]
+    word_keys = {word for word, _meaning in words}
+    if word_keys != set(examples):
+        missing = sorted(word_keys - set(examples))
+        extra = sorted(set(examples) - word_keys)
+        raise ValueError(f"{pack_id} unit {unit_number}: example coverage mismatch; missing={missing}, extra={extra}")
     enriched = []
     for word, meaning in words:
-        example = f"We can talk about “{word}” in this lesson."
-        enriched.append((word, meaning, example))
+        example_en, example_fa = examples[word]
+        enriched.append((word, meaning, example_en, example_fa))
     return (title, title_fa, focus, question, answer, enriched)
 
 def build_pack(pack_id, title, folder, units):
@@ -114,7 +121,7 @@ def build_pack(pack_id, title, folder, units):
     for number, raw in enumerate(units, 1):
         filename = f"unit_{number:02d}.json"
         unit_files.append(filename)
-        content = json.dumps(build_unit(number, make_row(raw), pack_id=pack_id), ensure_ascii=False, indent=2) + "\n"
+        content = json.dumps(build_unit(number, make_row(raw, pack_id, number), pack_id=pack_id), ensure_ascii=False, indent=2) + "\n"
         (asset_dir / filename).write_text(content, encoding="utf-8")
         (mirror_dir / filename).write_text(content, encoding="utf-8")
     manifest = {"schemaVersion": 3, "appBrand": "Zabanino", "appBrandFa": "زبانینو",

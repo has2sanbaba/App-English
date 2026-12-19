@@ -131,7 +131,7 @@ class GameLayoutTest {
         val activePairs = unit.vocabulary.filter { word ->
             composeRule.onAllNodesWithTag("memory_pair_word_${word.id}").fetchSemanticsNodes().isNotEmpty()
         }
-        assertEquals("A compact phone should show three pairs as six cards in two rows.", 3, activePairs.size)
+        assertEquals("A compact phone should keep the full six-pair memory deck.", 6, activePairs.size)
         assertEquals(
             activePairs.size * 2,
             activePairs.sumOf { word ->
@@ -146,7 +146,9 @@ class GameLayoutTest {
         val boardBounds = composeRule.onNodeWithTag("memory_match_board").fetchSemanticsNode().boundsInRoot
         cardTags.forEach { tag ->
             val cardBounds = composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
-            assertTrue("Memory cards should fit inside the visible board without scrolling.", cardBounds.bottom <= boardBounds.bottom + 1f)
+            assertTrue("Memory card should stay below the board top.", cardBounds.top >= boardBounds.top - 1f)
+            assertTrue("Memory card should fit inside the visible board without scrolling.", cardBounds.bottom <= boardBounds.bottom + 1f)
+            assertTrue("Memory card should stay inside the board width.", cardBounds.left >= boardBounds.left - 1f && cardBounds.right <= boardBounds.right + 1f)
         }
         val positionsBefore = cardTags.associateWith { tag ->
             composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.topLeft
@@ -161,6 +163,44 @@ class GameLayoutTest {
             composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.topLeft
         }
         assertEquals("A wrong guess must flip cards down without reordering the board.", positionsBefore, positionsAfter)
+    }
+
+    @Test
+    @Config(qualifiers = "w360dp-h440dp-mdpi")
+    fun memoryKeepsTwelveCardsInsideTheAvailableBoardOnShortPhones() {
+        val unit = firstUnit()
+        composeRule.setContent {
+            CompositionLocalProvider(
+                LocalAppLanguage provides UiLanguage.PERSIAN,
+                LocalLayoutDirection provides LayoutDirection.Rtl,
+            ) {
+                ZabaninoTheme(themeMode = ThemeMode.LIGHT) {
+                    Box(Modifier.fillMaxSize()) {
+                        GamePlayScreen(
+                            gameType = EducationalGameType.MEMORY_MATCH,
+                            unit = unit,
+                            onBack = {},
+                            onPlayAudio = { _, _, _ -> },
+                            onPlaySfx = {},
+                            onGameComplete = { _, _ -> },
+                        )
+                    }
+                }
+            }
+        }
+
+        val pairIds = unit.vocabulary.filter { word ->
+            composeRule.onAllNodesWithTag("memory_pair_word_${word.id}").fetchSemanticsNodes().isNotEmpty()
+        }
+        assertEquals("Short phones should not reduce the memory deck.", 6, pairIds.size)
+        val board = composeRule.onNodeWithTag("memory_match_board").fetchSemanticsNode().boundsInRoot
+        pairIds.forEach { word ->
+            listOf("memory_pair_word_${word.id}", "memory_pair_meaning_${word.id}").forEach { tag ->
+                val bounds = composeRule.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+                assertTrue("Every card should fit vertically in the short-screen board.", bounds.top >= board.top - 1f && bounds.bottom <= board.bottom + 1f)
+                assertTrue("Every card should fit horizontally in the board.", bounds.left >= board.left - 1f && bounds.right <= board.right + 1f)
+            }
+        }
     }
 
     @Test

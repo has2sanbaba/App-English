@@ -16,5 +16,5 @@
   ],
   "checkpointFiles": [],
   "startersFile": "starters.json",
-  "cutoutsFile": "series/bigenglish-2/cutouts.json"
+  "cutoutsFile": "cutouts.json"
 }

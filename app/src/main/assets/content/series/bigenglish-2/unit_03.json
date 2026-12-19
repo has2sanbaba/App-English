@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_03_v01_example.ogg",
       "imageKey": "bathtub",
       "exampleEn": "The bathtub is in the bathroom.",
-      "exampleFa": "این مثال را بخوان و با «وان» یک جملهٔ تازه بساز.",
+      "exampleFa": "وان در حمام است.",
       "category": "unit_3",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -45,7 +45,7 @@
       "exampleAudioAsset": "audio/be2_unit_03_v02_example.ogg",
       "imageKey": "closet",
       "exampleEn": "My jacket is in the closet.",
-      "exampleFa": "این مثال را بخوان و با «کمد» یک جملهٔ تازه بساز.",
+      "exampleFa": "کاپشنم داخل کمد است.",
       "category": "unit_3",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_03_v03_example.ogg",
       "imageKey": "dresser",
       "exampleEn": "The socks are in the dresser.",
-      "exampleFa": "این مثال را بخوان و با «دراور» یک جملهٔ تازه بساز.",
+      "exampleFa": "جوراب‌ها داخل دراور هستند.",
       "category": "unit_3",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_03_v04_example.ogg",
       "imageKey": "fridge",
       "exampleEn": "The milk is in the fridge.",
-      "exampleFa": "این مثال را بخوان و با «یخچال» یک جملهٔ تازه بساز.",
+      "exampleFa": "شیر داخل یخچال است.",
       "category": "unit_3",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_03_v05_example.ogg",
       "imageKey": "cousin",
       "exampleEn": "My cousin visits on Friday.",
-      "exampleFa": "این مثال را بخوان و با «پسرعمو یا دخترعمو» یک جملهٔ تازه بساز.",
+      "exampleFa": "پسرعمویم جمعه به دیدنم می‌آید.",
       "category": "unit_3",
       "sourceTag": "EXTRA_PRACTICE"
     }

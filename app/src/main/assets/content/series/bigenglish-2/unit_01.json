@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_01_v01_example.ogg",
       "imageKey": "notebook",
       "exampleEn": "This is my new notebook.",
-      "exampleFa": "این مثال را بخوان و با «دفتر» یک جملهٔ تازه بساز.",
+      "exampleFa": "این دفتر جدید من است.",
       "category": "unit_1",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -45,7 +45,7 @@
       "exampleAudioAsset": "audio/be2_unit_01_v02_example.ogg",
       "imageKey": "pencil_case",
       "exampleEn": "My pencils are in the pencil case.",
-      "exampleFa": "این مثال را بخوان و با «جامدادی» یک جملهٔ تازه بساز.",
+      "exampleFa": "مدادهایم داخل جامدادی هستند.",
       "category": "unit_1",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_01_v03_example.ogg",
       "imageKey": "scissors",
       "exampleEn": "Please use the scissors carefully.",
-      "exampleFa": "این مثال را بخوان و با «قیچی» یک جملهٔ تازه بساز.",
+      "exampleFa": "لطفاً از قیچی بااحتیاط استفاده کن.",
       "category": "unit_1",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_01_v04_example.ogg",
       "imageKey": "shelf",
       "exampleEn": "The storybooks are on the shelf.",
-      "exampleFa": "این مثال را بخوان و با «قفسه» یک جملهٔ تازه بساز.",
+      "exampleFa": "کتاب‌های داستان روی قفسه هستند.",
       "category": "unit_1",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_01_v05_example.ogg",
       "imageKey": "poster",
       "exampleEn": "Our class made a colorful poster.",
-      "exampleFa": "این مثال را بخوان و با «پوستر» یک جملهٔ تازه بساز.",
+      "exampleFa": "کلاس ما یک پوستر رنگارنگ درست کرد.",
       "category": "unit_1",
       "sourceTag": "EXTRA_PRACTICE"
     }

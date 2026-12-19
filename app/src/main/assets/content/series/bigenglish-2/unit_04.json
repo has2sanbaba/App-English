@@ -31,7 +31,7 @@
       "exampleAudioAsset": "audio/be2_unit_04_v01_example.ogg",
       "imageKey": "bank",
       "exampleEn": "The bank is next to the café.",
-      "exampleFa": "این مثال را بخوان و با «بانک» یک جملهٔ تازه بساز.",
+      "exampleFa": "بانک کنار کافه است.",
       "category": "unit_4",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -44,8 +44,8 @@
       "audioAsset": "audio/be2_unit_04_v02_word.ogg",
       "exampleAudioAsset": "audio/be2_unit_04_v02_example.ogg",
       "imageKey": "bookstore",
-      "exampleEn": "I want to buy a storybook.",
-      "exampleFa": "این مثال را بخوان و با «کتاب‌فروشی» یک جملهٔ تازه بساز.",
+      "exampleEn": "The bookstore has many storybooks.",
+      "exampleFa": "در کتاب‌فروشی کتاب‌های داستان زیادی هست.",
       "category": "unit_4",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -59,7 +59,7 @@
       "exampleAudioAsset": "audio/be2_unit_04_v03_example.ogg",
       "imageKey": "bus_stop",
       "exampleEn": "We wait at the bus stop.",
-      "exampleFa": "این مثال را بخوان و با «ایستگاه اتوبوس» یک جملهٔ تازه بساز.",
+      "exampleFa": "ما در ایستگاه اتوبوس منتظر می‌مانیم.",
       "category": "unit_4",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -73,7 +73,7 @@
       "exampleAudioAsset": "audio/be2_unit_04_v04_example.ogg",
       "imageKey": "post_office",
       "exampleEn": "She sends a card at the post office.",
-      "exampleFa": "این مثال را بخوان و با «ادارهٔ پست» یک جملهٔ تازه بساز.",
+      "exampleFa": "او در ادارهٔ پست یک کارت می‌فرستد.",
       "category": "unit_4",
       "sourceTag": "EXTRA_PRACTICE"
     },
@@ -87,7 +87,7 @@
       "exampleAudioAsset": "audio/be2_unit_04_v05_example.ogg",
       "imageKey": "supermarket",
       "exampleEn": "Dad buys fruit at the supermarket.",
-      "exampleFa": "این مثال را بخوان و با «سوپرمارکت» یک جملهٔ تازه بساز.",
+      "exampleFa": "بابا از سوپرمارکت میوه می‌خرد.",
       "category": "unit_4",
       "sourceTag": "EXTRA_PRACTICE"
     }
@@ -383,9 +383,9 @@
       "audioAsset": "audio/be2_unit_04_v02_word.ogg",
       "audioTextEn": "bookstore",
       "answerAudioAsset": "audio/be2_unit_04_v02_example.ogg",
-      "answerAudioTextEn": "I want to buy a storybook.",
-      "explanationEn": "bookstore: I want to buy a storybook.",
-      "explanationFa": "bookstore یعنی «کتاب‌فروشی». مثال: I want to buy a storybook.",
+      "answerAudioTextEn": "The bookstore has many storybooks.",
+      "explanationEn": "bookstore: The bookstore has many storybooks.",
+      "explanationFa": "bookstore یعنی «کتاب‌فروشی». مثال: The bookstore has many storybooks.",
       "hintFa": "به جملهٔ نمونه توجه کن.",
       "difficulty": "EASY",
       "imageKey": "bookstore",
