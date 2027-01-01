@@ -136,7 +136,7 @@ jobs:
           java-version: "17"
 
       - name: Cache Robolectric Android 14 and 15 runtimes
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             ~/.m2/repository/org/robolectric/android-all-instrumented/14-robolectric-10818077-i7
@@ -172,7 +172,7 @@ jobs:
           done
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.1.0
+        uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.1.0
 
       - name: Validate curriculum & bundle offline American English audio
         run: |
@@ -266,7 +266,7 @@ jobs:
           subject-path: "release_assets/*.apk"
 
       - name: Publish Signed GitHub Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v2.6.1
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v2.6.1
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
           name: "زبانینو — Zabanino ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}"
